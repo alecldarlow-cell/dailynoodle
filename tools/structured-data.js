@@ -8,7 +8,10 @@
      <script type="application/ld+json" data-dn="ld">…</script>
 
    - Home (/) and puzzles.html (its alternate): WebSite + Organization + ItemList of
-     today's daily puzzles (22 Nov 2026: the site is puzzles only)
+     today's daily puzzles (22 Nov 2026: the site is puzzles only) + MobileApplication,
+     the Android app on Google Play (28 Nov 2026, #178)
+   - the Organization names the Play listing and this repo in sameAs, and is also
+     "Daily Noodle puzzles", which sets it apart from Daily Noodles restaurants (#178)
    - a puzzle page:  Game (name, type, rules line, date, free to play)
    - game and news blocks (VideoGame, NewsArticle) remain for any such item, though
      news and games now live on their own sites
@@ -31,9 +34,18 @@ const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const ABOUT = COUNT + ' free daily puzzles in British English, new every morning: a mini crossword, word and logic grids, geography and number quizzes. No adverts, and no account needed to play.';
 const BLOCK = /\s*<script type="application\/ld\+json" data-dn="ld">[\s\S]*?<\/script>/g;
 
-const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: NAME, alternateName: 'Daily Noodle', url: ORIGIN + '/', logo: LOGO, email: 'contact@dailynoodle.co.uk',
-  founder: { '@type': 'Person', name: 'Alec' } };   // the maker, as named on About (28 Nov 2026)
+// The Android app's Play listing (SITE.md › Getting the app) and this public repo: the same maker elsewhere (#178).
+const PLAY = 'https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app';
+const REPO = 'https://github.com/alecldarlow-cell/dailynoodle';
+// Searching the name finds Daily Noodles restaurants; "puzzles" tells the two apart (#178).
+const ALT = ['Daily Noodle', 'Daily Noodle puzzles'];
+const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: NAME, alternateName: ALT, url: ORIGIN + '/', logo: LOGO, email: 'contact@dailynoodle.co.uk',
+  founder: { '@type': 'Person', name: 'Alec' },   // the maker, as named on About (28 Nov 2026)
+  sameAs: [PLAY, REPO] };
 const PUBLISHER = { '@id': ORIGIN + '/#org' };
+// The Android app, free, with the same puzzles (described on Home only).
+const APP = { '@type': 'MobileApplication', '@id': ORIGIN + '/#app', name: 'Daily Noodle', url: PLAY, description: "The Daily Noodle's free daily puzzles, on Android.",
+  operatingSystem: 'Android', applicationCategory: 'GameApplication', inLanguage: 'en-GB', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: PUBLISHER };
 const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : '');
 const live = (feed, it) => it && it.path && !it.badge && /^reports\/[\w.-]+\.html$/.test(it.path) && (!feed.today || !day(it.date) || it.date <= feed.today);
 const clean = o => { for (const k of Object.keys(o)) if (o[k] === '' || o[k] == null) delete o[k]; return o; };
@@ -41,10 +53,11 @@ const clean = o => { for (const k of Object.keys(o)) if (o[k] === '' || o[k] == 
 function home(today) {
   // The bare address is the Puzzles front page (22 Nov 2026: dailynoodle.co.uk is puzzles only).
   const graph = [
-    { '@type': 'WebSite', '@id': ORIGIN + '/#site', name: NAME, alternateName: 'Daily Noodle', url: ORIGIN + '/', description: ABOUT, inLanguage: 'en-GB', publisher: PUBLISHER },
+    { '@type': 'WebSite', '@id': ORIGIN + '/#site', name: NAME, alternateName: ALT, url: ORIGIN + '/', description: ABOUT, inLanguage: 'en-GB', publisher: PUBLISHER },
     ORG
   ];
   if (today && today.length) { const l = list("Today's daily puzzles", ORIGIN + '/', today); delete l['@context']; graph.push(l); }
+  graph.push(APP);
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 function list(name, url, items) {
