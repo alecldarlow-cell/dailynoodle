@@ -49,5 +49,73 @@ test('GUIDE-PAGES-05 the About page names every type page and makes no claim the
  assert.equal((about.match(/<h1\b/g)||[]).length,1);assert.ok(about.includes('<link rel="canonical" href="https://dailynoodle.co.uk/about.html">'));
  assert.doesNotMatch(about,/noindex|TODO|\[YOUR/);
  // the puzzles' green without being counted as a puzzles page; the list's rows and dividers run the full width
- assert.match(about,/<html lang="en" data-section="site">/);assert.match(about,/html:root\{--accent:var\(--puzzles\)/);   // front.css sets --accent on :root, which a bare html rule can't outrankassert.match(about,/\.doc ul\.nine\{[^}]*padding:0/);
+ assert.match(about,/<html lang="en" data-section="site">/);assert.match(about,/html:root\{--accent:var\(--puzzles\)/);   // front.css sets --accent on :root, which a bare html rule can't outrank
+ assert.match(about,/\.doc ul\.nine\{[^}]*padding:0/);   // was joined to the comment above, so it never ran (found in the #179 review)
+});
+// v2 (28 Nov 2026, issue #179): answer first, other names, common questions and one sourced fact.
+const words=s=>s.trim().split(/\s+/).length;
+const main=html=>html.slice(html.indexOf('<main'),html.indexOf('</main>'));
+test('GUIDE-PAGES-06 each page opens by saying what the puzzle is, in 25 words or fewer, before the rules',()=>{
+ for(const [type,p] of Object.entries(PAGES)){
+  const name=TYPES[type].name,html=page(GUIDE,type),body=main(html);
+  assert.ok(p.lede.startsWith(name+' is a free daily '),type+': "'+p.lede+'"');
+  assert.ok(words(p.lede)<=25,type+' first sentence is '+words(p.lede)+' words');
+  assert.equal((p.lede.match(/[.!?](\s|$)/g)||[]).length,1,type+' lede is one sentence');
+  const intro=body.indexOf('<p class="guide-intro">'+p.lede+'</p>');
+  assert.ok(intro>0&&intro<body.indexOf('<ol class="guide-rules">'),type+' says what it is before the rules');
+  // the same sentence leads the search snippet and the link preview
+  assert.ok(html.includes('<meta name="description" content="'+p.lede+' '),type);assert.ok(html.includes('<meta property="og:description" content="'+p.lede+'">'),type);
+ }
+});
+test('GUIDE-PAGES-07 an "Also called" line follows the first sentence, once, and the facts list no longer repeats it',()=>{
+ for(const [type,p] of Object.entries(PAGES)){
+  const body=main(page(GUIDE,type)),line='<p class="guide-aka">Also called: '+p.aka+'.</p>';
+  assert.equal(body.split('class="guide-aka"').length-1,1,type);
+  assert.ok(body.includes('<p class="guide-intro">'+p.lede+'</p>\n      '+line),type+' aka straight after the first sentence');
+  assert.match(p.aka,/^[a-z0-9×][^A-Z]*$/,type+' names are plain descriptions, lower case: no brand names');
+  assert.doesNotMatch(p.aka,/[™®©]|official/i,type);
+  assert.doesNotMatch(body,/Also known as/,type);
+ }
+});
+test('GUIDE-PAGES-08 six common questions, each answered in three sentences at most, with links that resolve from the site root',()=>{
+ for(const [type,p] of Object.entries(PAGES)){
+  const qa=require('../../guide-pages').faq(type),body=main(page(GUIDE,type)),name=TYPES[type].name;
+  assert.ok(qa.length>=4&&qa.length<=6,type+' has '+qa.length+' questions');
+  assert.equal(new Set(qa.map(([q])=>q)).size,qa.length,type+' repeats a question');
+  const faq=body.match(/<section class="guide-more guide-faq" aria-labelledby="faq-title">[\s\S]*?<\/section>/);
+  assert.ok(faq,type+' has no questions section');assert.equal((faq[0].match(/<h3>/g)||[]).length,qa.length);
+  for(const [q,a] of qa){
+   assert.match(q,/\?$/,type+' '+q);
+   assert.ok(faq[0].includes('<h3>'+q+'</h3>\n      <p>'+a+'</p>'),type+' '+q);
+   if(/^(Is|Can|Do|Does|Will)\b/.test(q))assert.match(a,/^(Yes|No)\b/,type+' '+q+': a yes-or-no question is answered yes or no first');
+   assert.ok(text(a).trim().split(/[.!?]\s+/).length<=3,type+' '+q+' answer is three sentences at most');
+   for(const [,href] of a.matchAll(/href="([^"]+)"/g))assert.match(href,/^(board|archive)\.html$|^https:\/\/play\.google\.com\/store\/apps\/details\?id=uk\.co\.dailynoodle\.app&amp;referrer=/,type+' '+href);
+  }
+  assert.ok(qa.some(([q])=>q==='Is '+name+' free?'),type);
+  assert.ok(qa.some(([q,a])=>q==='Is there a time limit?'&&/^(Yes|No)\b/.test(a)),type);
+  // the answers agree with the facts list
+  assert.ok(qa[0][1].includes('no adverts and no account needed'));assert.ok(qa[1][1].startsWith('Every day, overnight UK time'));
+ }
+ assert.match(require('../../guide-pages').faq('tangle')[2][1],/^Yes: ninety seconds/,'Tangle is the one with a clock that runs out');
+});
+test('GUIDE-PAGES-09 a fact from the genre\'s history only where there is a source, linked to it',()=>{
+ let sourced=0;
+ for(const [type,p] of Object.entries(PAGES)){
+  const body=main(page(GUIDE,type)),box=body.match(/<section class="guide-more guide-history"[\s\S]*?<\/section>/);
+  if(!p.history){assert.equal(box,null,type);continue;}
+  sourced++;assert.ok(box,type);
+  assert.match(p.history.src,/^https:\/\//,type);assert.ok(p.history.label.trim(),type);
+  assert.ok(box[0].includes('<p class="guide-source">Source: <a href="'+p.history.src+'">'+p.history.label+'</a></p>'),type);
+  assert.ok(words(p.history.text)<=45,type+' fact is short');
+ }
+ assert.ok(sourced>=5,'at least five of the nine carry a sourced fact');
+});
+test('GUIDE-PAGES-10 the page order: rules, Good to know, questions, history, then the onward links; nothing hash-linked',()=>{
+ for(const type of Object.keys(PAGES)){
+  const body=main(page(GUIDE,type)),at=s=>body.indexOf(s);
+  const order=['class="guide-rules"','id="facts-title"','id="faq-title"',...(PAGES[type].history?['id="history-title"']:[]),'class="guide-more guide-onward"'];
+  for(let i=1;i<order.length;i++)assert.ok(at(order[i-1])>=0&&at(order[i-1])<at(order[i]),type+': '+order[i-1]+' before '+order[i]);
+  assert.doesNotMatch(body,/href="#/);
+  assert.equal((body.match(/<h2\b/g)||[]).length,PAGES[type].history?3:2,type);
+ }
 });
