@@ -18,6 +18,9 @@ const path = require('path');
 
 const ORIGIN = 'https://dailynoodle.co.uk';
 const FRONT = [''];   // the bare address is the Puzzles front page (22 Nov 2026: puzzles only); puzzles.html names it as canonical
+// Other source pages listed when published (tools/seo-check.js expects the same ones):
+// About and the in-chat app's page (28 Nov 2026, #182).
+const PAGES = ['about.html', 'play-in-chat.html'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : '');
@@ -27,8 +30,8 @@ function entries(site) {
   const today = day(feed.today);
   const out = FRONT.map(p => ({ loc: ORIGIN + '/' + p, lastmod: today }));
   if (fs.existsSync(path.join(site, 'how-to-play.html'))) out.push({ loc: ORIGIN + '/how-to-play.html' });
-  // One guide page per puzzle type (tools/guide-pages.js) and the About page, when published.
-  for (const page of [...Object.keys(require('./guide-pages').PAGES).map(require('./guide-pages').rel), 'about.html'])
+  // One guide page per puzzle type (tools/guide-pages.js), About and the in-chat app's page, when published.
+  for (const page of [...Object.keys(require('./guide-pages').PAGES).map(require('./guide-pages').rel), ...PAGES])
     if (fs.existsSync(path.join(site, page))) out.push({ loc: ORIGIN + '/' + page });
   for (const it of feed.items || []) {
     if (!it || !it.path || it.badge || (today && day(it.date) > today)) continue;
@@ -50,5 +53,5 @@ function write(site) {
   return list.length;
 }
 
-module.exports = { write, entries };
+module.exports = { write, entries, PAGES };
 if (require.main === module) console.log(`sitemap: ${write(path.resolve(process.argv[2] || '_site'))} URL(s)`);
