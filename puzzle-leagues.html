@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-section="site">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
+   On every page load Android briefly brings its bars back, which changed these and made the page jump.
+   A value is taken up only once it has held for 0.7 s, and remembered per orientation for the next page. */
+(function(){try{
+  if(!window.__dnPinTest&&(!window.matchMedia||!matchMedia('(display-mode: fullscreen)').matches))return;   // __dnPinTest: tools/tests
+  var r=document.documentElement,K='dn-pin',saved={},cur=null,t=0;
+  var p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+  r.appendChild(p);
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  function key(){return innerWidth>innerHeight?'l':'p';}
+  function now(){var s=getComputedStyle(p);return {t:Math.round(parseFloat(s.height)||0),b:Math.round(parseFloat(s.paddingBottom)||0),h:innerHeight,w:innerWidth};}
+  function apply(v){r.style.setProperty('--dn-top',v.t+'px');r.style.setProperty('--dn-bot',v.b+'px');r.style.setProperty('--dn-vh',v.h+'px');}
+  var s0=saved[key()];cur=(s0&&s0.w===innerWidth)?s0:now();apply(cur);
+  function check(){clearTimeout(t);t=setTimeout(function(){var v=now();
+    if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w){cur=v;apply(v);}
+    saved[key()]=v;try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}},700);}
+  addEventListener('resize',check);if(window.visualViewport)visualViewport.addEventListener('resize',check);check();
+  setInterval(function(){if(document.hidden)return;var v=now();if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w)check();},1000);   // an inset can change without a resize
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
+<title>Daily puzzle leagues for family and friends | Daily Noodle</title>
+<meta name="description" content="Start a free, private league and play the same nine daily puzzles as your family or friends, with a table for every day. No sign-up, just a nickname.">
+<meta property="og:site_name" content="The Daily Noodle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily puzzle leagues for family and friends — The Daily Noodle">
+<meta property="og:description" content="Start a free, private league and play the same nine daily puzzles as your family or friends, with a table for every day. No sign-up, just a nickname.">
+<meta property="og:url" content="https://dailynoodle.co.uk/puzzle-leagues.html">
+<link rel="canonical" href="https://dailynoodle.co.uk/puzzle-leagues.html">
+<meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="front.css">
+<style>
+  /* The leagues page (#184): About's layout and the puzzles' green; data-section stays "site", as on About. */
+  html:root{--accent:var(--puzzles);--accent-soft:var(--puzzles-soft)}
+  .doc{padding:22px 0 8px}
+  .doc h1{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+  .doc .lede{color:var(--muted);margin-top:8px}
+  .doc h2{font-family:var(--display);font-weight:700;font-size:18px;margin-top:26px}
+  .doc h3{font-family:var(--display);font-weight:700;font-size:16px;margin-top:18px}
+  .doc p,.doc li{font-size:16px;margin-top:8px}
+  .doc h3+p{margin-top:4px}
+  .doc ul,.doc ol{padding-left:20px}
+  .doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .doc .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:12px;
+    background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+  .doc .eg{padding:10px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--paper)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mono" aria-hidden="true"><svg class="noodle" viewBox="292 220 462 600" width="18" height="23" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></svg></div>
+    <div class="word">Daily <b>Noodle</b></div>
+    <div class="kick">Leagues</div>
+  </header>
+
+
+  <main class="doc">
+    <h1>Daily puzzles with your family or friends</h1>
+    <p class="lede">A Daily Noodle league is a free, private daily leaderboard for your family or friends. You all play the same nine puzzles, and the league shows who did best on each one.</p>
+    <a class="go" href="board.html?from=leagues">Start or join a league</a>
+
+    <h2>How to start a league</h2>
+    <ol>
+      <li>Open <a href="board.html?from=leagues">Leagues</a> and tap <b>Start a league</b>. Give it a name and choose the nickname everyone will see. No sign-up, just a nickname.</li>
+      <li>Tap <b>Invite people</b> and share the link in your group chat. Anyone who taps it picks a nickname and joins. Or give them the league’s 8-letter code, which is in <b>League settings</b>, for <b>Join with a code</b>.</li>
+      <li>Play the day’s puzzles as usual. Each result goes on the league’s boards by itself, and so do the puzzles you’d already finished on that phone or browser.</li>
+    </ol>
+    <p>The nine are <a href="how-to-play/mini.html">Mini</a>, <a href="how-to-play/doku.html">Doku</a>, <a href="how-to-play/sweep.html">Sweep</a>, <a href="how-to-play/path.html">Path</a>, <a href="how-to-play/link.html">Link</a>, <a href="how-to-play/tangle.html">Tangle</a>, <a href="how-to-play/borders.html">Borders</a>, <a href="how-to-play/reckon.html">Reckon</a> and <a href="how-to-play/tally.html">Tally</a>: new every morning, and a few minutes each.</p>
+
+    <h2>How points work</h2>
+    <p>Each puzzle has its own board for the day. The quickest time comes first. On Link the fewest mistakes come first, and on Tangle, Borders and Reckon the highest score; between two equal results the quicker time wins, except on Tangle, where the same score is a tie. Only your first go at each puzzle counts, even a fail or a reveal.</p>
+    <p>The <b>All puzzles</b> table adds the nine together. Each puzzle you finish earns a point for every player in the league you beat on it, including anyone who failed it or revealed the answer. If nobody else played it, or everyone else who played it finished ahead of you, it scores nothing, and players who tie don’t beat each other.</p>
+    <p class="eg">Say four of you finish today’s Path. The quickest scores 3, the next 2, then 1, and the slowest none.</p>
+    <p>The table shows the day and the week, Monday to Sunday, ranked by points and then by puzzles finished.</p>
+
+    <h2>Records and honours</h2>
+    <p>A league keeps score over time too. Its Records page holds each puzzle’s league record, and honours for the longest and current streak, daily wins, weekly titles, perfect days, clean sweeps and puzzles finished. Tap any nickname to see that player’s card.</p>
+
+    <h2>Private, free and friendly</h2>
+    <ul>
+      <li><b>Free.</b> Leagues cost nothing, like the puzzles, and there are no adverts.</li>
+      <li><b>Private.</b> A league’s boards are shown only to its players. Anyone with its link or code can join, and can see its name and nicknames before they do, so share them only with people you’d show your results to.</li>
+      <li><b>Friendly.</b> Nicknames and league names follow the <a href="privacy.html#league-rules">league rules</a>. In League settings, players can hide someone from their boards on that phone or browser, anyone can report a name to us, and the league’s owner can remove players, rename the league, change its code or close it.</li>
+    </ul>
+    <p>What a league keeps, and who can see it, is on the <a href="privacy.html">privacy page</a>.</p>
+
+    <h2>On the app and the website</h2>
+    <p>Leagues are the same in the Daily Noodle app for Android and on the website, and results from both go on the boards. Sign in with the same email in each and your leagues come with you. With the app on an Android phone, a league’s invite link opens in the app.</p>
+    <p>On an iPhone, Safari, the home-screen app and links opened inside WhatsApp each keep their own leagues, so join where you play, or sign in with your email.</p>
+
+    <h2>Common questions</h2>
+    <h3>Does everyone need an account?</h3>
+    <p>No. A nickname is all it takes. Signing in with your email is optional: it keeps your leagues and results wherever you sign in.</p>
+    <h3>Can I be in more than one league?</h3>
+    <p>Yes: one for family and one for friends or work, say. To switch, tap the league’s name at the top of Leagues.</p>
+    <h3>What if someone misses a day?</h3>
+    <p>Nobody loses points for it. A puzzle someone hasn’t played doesn’t count for or against them.</p>
+    <h3>Can we look back at earlier days?</h3>
+    <p>Yes. Every board steps back through earlier days, and the All puzzles table shows that day’s week.</p>
+    <h3>Can I change my nickname?</h3>
+    <p>Yes, in League settings, for that league. Your results stay with you.</p>
+
+    <p><a href="puzzles.html?via=leagues">Play today’s puzzles ›</a></p>
+  </main>
+
+  <footer class="foot">
+    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a> · <a href="how-to-play.html">How to play</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>
+  </footer>
+</div>
+<script src="dn-track.js" defer></script>
+</body>
+</html>
