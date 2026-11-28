@@ -5,8 +5,9 @@
 // variable OPENAI_APPS_CHALLENGE, the token OpenAI's plugin portal shows for domain verification.
 // Build: `npm run build:worker` writes dist/worker.js, one file to deploy.
 import { createHandler } from './src/server.js';
+import { workerFetch } from './worker-fetch.js';
 
-const handle = createHandler({ fetch: (...args) => fetch(...args) });
+const handle = createHandler({ fetch: workerFetch() });
 
 export default {
   async fetch(req, env) {

@@ -51,3 +51,36 @@ test('WORKER-04 any path is the MCP endpoint; a plain GET describes the server',
   const robots = await worker.fetch(new Request('https://mcp.dailynoodle.co.uk/robots.txt'), {});
   assert.match(await robots.text(), /Disallow: \//);
 });
+
+// Workers' fetch throws on RequestInit fields it doesn't implement, which broke every tool call
+// on the first deploy (28 Nov 2026). This fake behaves like it.
+function workersLikeFetch(inner) {
+  return async (url, init = {}) => {
+    if ('credentials' in init) throw new Error("The 'credentials' field on 'RequestInitializerDict' is not implemented.");
+    if (init.redirect && !['follow', 'manual'].includes(init.redirect)) throw new TypeError(`Invalid redirect value, must be one of "follow" or "manual" ("${init.redirect}" will be implemented in the future)`);
+    return inner(url, init);
+  };
+}
+
+test('WORKER-05 tool calls work under Workers-style fetch rules, and redirects are still refused', async () => {
+  const saved = globalThis.fetch;
+  try {
+    globalThis.fetch = workersLikeFetch(fakeFetch());
+    const fresh = (await import(pathToFileURL(path.join(PKG, 'dist', 'worker.js')).href + '?w5=' + Date.now())).default;
+    const res = await fresh.fetch(new Request('https://mcp.dailynoodle.co.uk/', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_todays_puzzles', arguments: {} } }),
+    }), {});
+    assert.match(textOf(parseReply(await res.text()).result), /Daily Noodle puzzles for/);
+
+    const { workerFetch } = await import(pathToFileURL(path.join(PKG, 'worker-fetch.js')).href);
+    const seen = [];
+    const redirecting = workerFetch(workersLikeFetch(async (url, init) => { seen.push(init); return new Response(null, { status: 301, headers: { location: 'https://elsewhere.example/' } }); }));
+    await assert.rejects(redirecting('https://dailynoodle.co.uk/feed-lite.json', { method: 'GET', redirect: 'error', credentials: 'omit' }), /redirect refused \(301\)/);
+    assert.equal(seen[0].redirect, 'manual');
+    assert.ok(!('credentials' in seen[0]));
+  } finally {
+    globalThis.fetch = saved;
+  }
+});
