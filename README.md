@@ -6,8 +6,13 @@ you can always solve without guessing), Path (a number trail), Link (four hidden
 Tangle (a 90-second word grid), Borders (name the country from its outline), Reckon (estimate ten
 numbers) and Tally (a small calcudoku). Everyone gets the same puzzles each day, with streaks,
 an archive and private leagues for friends and family. No adverts, and no account needed to play.
-The site also carries sourced data journalism (Noodle News) and a room of quick browser games.
-There is an Android app, [Daily Noodle](https://github.com/alecldarlow-cell/Daily-noodle-app), in testing.
+The Android app, Daily Noodle, is on
+[Google Play](https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app)
+(source: [Daily-noodle-app](https://github.com/alecldarlow-cell/Daily-noodle-app)).
+Since 22 Nov 2026 this site is puzzles only: the news pieces and browser games have their own sites.
+
+Made in Norfolk by Alec, who designs and play-tests every puzzle type. The puzzles are made with
+the help of code and AI (Anthropic's Claude), and every one is checked automatically before it goes live.
 
 A static site on GitHub Pages, deployed from `main` by the Build feed workflow.
 
