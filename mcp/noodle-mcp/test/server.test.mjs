@@ -52,9 +52,16 @@ test('GIVEN tools/list THEN there are exactly three read-only tools with titles,
   }
   const play = tools.find((t) => t.name === 'play_puzzle');
   assert.deepEqual(play.inputSchema.required, ['type']);
-  assert.equal(play._meta.ui.resourceUri, 'ui://daily-noodle/player.html');
-  assert.equal(play._meta['ui/resourceUri'], 'ui://daily-noodle/player.html');
-  for (const t of tools.filter((x) => x.name !== 'play_puzzle')) assert.equal(t._meta, undefined);
+  // The list and the puzzle show the player view (the list as a card whose Play buttons call
+  // play_puzzle from the view); how_to_play is text only.
+  for (const name of ['play_puzzle', 'list_todays_puzzles']) {
+    const t = tools.find((x) => x.name === name);
+    assert.equal(t._meta.ui.resourceUri, 'ui://daily-noodle/player.html', name);
+    assert.equal(t._meta['ui/resourceUri'], 'ui://daily-noodle/player.html', name);
+    assert.deepEqual(t._meta.ui.visibility, ['model', 'app'], name);
+    assert.equal(t._meta['openai/widgetAccessible'], true, name);
+  }
+  assert.equal(tools.find((x) => x.name === 'how_to_play')._meta, undefined);
   await client.close();
 });
 

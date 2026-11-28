@@ -31,7 +31,7 @@
         "developerName": "Alec Darlow",
         "category": "Entertainment",
         "capabilities": [
-          "Lists the day's nine Daily Noodle puzzles, or any earlier day's, with a line about each",
+          "Shows the day's nine Daily Noodle puzzles, or any earlier day's, as a card with a Play button for each",
           "Opens a Daily Noodle puzzle to play in the chat, in the website's own player",
           "Explains the rules of each puzzle type, with a first tip"
         ],
@@ -57,7 +57,7 @@
               "description": "Lists today's puzzles.",
               "prompt": "What are today's Daily Noodle puzzles?",
               "tools_triggered": ["list_todays_puzzles"],
-              "expected_behavior": "Calls list_todays_puzzles with no date. Replies with today's date (UK time) and the nine puzzles in order (Mini, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally), each with its number, a one-line description and a link to dailynoodle.co.uk. No answers are given."
+              "expected_behavior": "Calls list_todays_puzzles with no date. Shows a card of today's nine puzzles (UK date) in order (Mini, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally), each with its picture, number, a one-line description and a Play button. Tapping Play opens that puzzle in the same card. No answers are given."
             },
             {
               "description": "Opens today's puzzle of one type in the player.",

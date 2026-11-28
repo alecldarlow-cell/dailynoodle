@@ -24,7 +24,7 @@ has moved to the new address.
 
 | Tool | Input | Returns |
 | --- | --- | --- |
-| `list_todays_puzzles` | `{ date? }` | The day's nine: name, house line, link |
+| `list_todays_puzzles` | `{ date? }` | The day's nine: name, house line, link. Shown in the same view as a card with the site's pictures (`assets/<type>-thumb.svg`); each Play button asks the host to call `play_puzzle` from the view (MCP Apps `tools/call`), else sends a chat message, else opens the page |
 | `play_puzzle` | `{ type, date? }` | The page to play, shown in the `ui://daily-noodle/player.html` view (no answers) |
 | `how_to_play` | `{ type }` | That type's rules from `how-to-play.html` |
 

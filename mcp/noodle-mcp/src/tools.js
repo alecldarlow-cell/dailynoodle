@@ -8,6 +8,10 @@ import { guideSection } from './guide.js';
 import { SiteError } from './site.js';
 
 export const UI_URI = 'ui://daily-noodle/player.html';
+// Both tools show the player view: the list as a card of the nine, a puzzle in the site's player.
+// The view may call play_puzzle itself (a Play button on the list card): `visibility` is the
+// MCP Apps way to allow that and `openai/widgetAccessible` is ChatGPT's (28 Nov 2026).
+const UI_LINK = { ui: { resourceUri: UI_URI, visibility: ['model', 'app'] }, 'ui/resourceUri': UI_URI, 'openai/widgetAccessible': true };
 
 const Type = z.enum(TYPES).describe('Which daily puzzle: ' + TYPES.join(', ') + '.');
 const DateArg = z.string()
@@ -27,13 +31,15 @@ export const definitions = {
   list_todays_puzzles: {
     title: "Today's Daily Noodle puzzles",
     description: "List the day's nine Daily Noodle puzzles (daily puzzles from dailynoodle.co.uk): " + TYPE_GUIDE +
-      ' Leave out date for today, or give a past date to list that day from the archive.',
+      ' Leave out date for today, or give a past date to list that day from the archive. ' +
+      'The list is shown as a card of the nine, each with the site\'s own picture and a Play button.',
     inputSchema: z.object({ date: DateArg.optional() }).strict(),
     outputSchema: z.object({
-      date: z.string(),
+      date: z.string(), today: z.boolean(),
       puzzles: z.array(z.object({ type: z.enum(TYPES), name: z.string(), blurb: z.string(), url: z.string() })),
     }),
     annotations: READ_ONLY,
+    _meta: UI_LINK,
   },
   play_puzzle: {
     title: 'Play a Daily Noodle puzzle',
@@ -46,7 +52,7 @@ export const definitions = {
       url: z.string(), guideUrl: z.string(), embeddable: z.boolean(),
     }),
     annotations: READ_ONLY,
-    _meta: { ui: { resourceUri: UI_URI }, 'ui/resourceUri': UI_URI },
+    _meta: UI_LINK,
   },
   how_to_play: {
     title: 'How to play a Daily Noodle puzzle',
@@ -65,12 +71,12 @@ const unreachable = (e) => fail(
 /** The set for a day: today's from puzzles-today.json, earlier days from feed-lite.json. */
 async function daySet(site, date) {
   const today = await site.today();
-  if (!date || date === today.today) return { date: today.today, items: today.items.map((it) => ({ ...it, json: true })) };
+  if (!date || date === today.today) return { date: today.today, today: today.today, items: today.items.map((it) => ({ ...it, json: true })) };
   if (date > today.today) return { date, future: true, today: today.today, items: [] };
   const feed = await site.feed();
   const items = feed.items.filter((it) => it.date === date)
     .map((it) => ({ type: it.type, name: it.headline, path: it.path, json: it.json }));
-  return { date, items, feed };
+  return { date, today: today.today, items, feed };
 }
 
 const order = (a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type);
@@ -87,10 +93,13 @@ export const handlers = {
       const first = (set.feed ? set.feed.items : []).map((x) => x.date).sort()[0];
       return fail(`There are no Daily Noodle puzzles for ${longDate(set.date)}.` + (first ? ` The archive starts on ${longDate(first)}.` : ''));
     }
-    const when = date ? longDate(set.date) : `today, ${longDate(set.date)}`;
+    const today = set.date === set.today;
+    const when = today ? `today, ${longDate(set.date)}` : longDate(set.date);
     const lines = puzzles.map((p) => `- ${p.name}: ${p.blurb}`);
-    return ok(`Daily Noodle puzzles for ${when}:\n${lines.join('\n')}\n\nAny of them can be played here in the chat with play_puzzle.`,
-      { date: set.date, puzzles });
+    return ok(`Daily Noodle puzzles for ${when}:\n${lines.join('\n')}\n\n` +
+      'Any of them can be played here in the chat with play_puzzle. Where the chat shows the card with this message, ' +
+      'the nine are already on it, each ready to play, so there is no need to list them again.',
+      { date: set.date, today, puzzles });
   },
 
   async play_puzzle({ type, date } = {}, site, { via } = {}) {
