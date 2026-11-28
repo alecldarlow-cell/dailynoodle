@@ -84,6 +84,11 @@ test('GIVEN resources/list and resources/read THEN the player is one ui:// MCP A
   assert.equal(UI_META.ui.csp.frameDomains, undefined, 'no remote frames');
   assert.deepEqual(UI_META.ui.permissions, { clipboardWrite: {} }, 'only copying a result line');
   assert.equal(UI_META.ui.prefersBorder, true);
+  // ChatGPT's own origin for the view rides in its alias only: no ui.domain, whose format each
+  // host sets for itself (Claude refuses a value it doesn't recognise).
+  assert.equal(UI_META.ui.domain, undefined, 'no ui.domain');
+  assert.equal(UI_META['openai/widgetDomain'], 'https://dailynoodle.co.uk');
+  assert.deepEqual(Object.keys(UI_META).sort(), ['openai/widgetDomain', 'ui']);
   await client.close();
 });
 
