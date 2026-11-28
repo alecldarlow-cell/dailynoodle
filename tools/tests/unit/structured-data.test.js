@@ -22,6 +22,7 @@ assert.deepEqual([...map.keys()],['index.html','puzzles.html','reports/tally.htm
  assert.equal(today.url,'https://dailynoodle.co.uk/');
  assert.deepEqual(today.itemListElement.map(e=>e.name),['Mini 122','Tally 15'],'the daily order, whatever the feed order');
  assert.match(map.get('index.html')['@graph'][0].description,/^Nine free daily puzzles/);
+ assert.deepEqual(map.get('index.html')['@graph'][1].founder,{'@type':'Person',name:'Alec'},'the maker named on About (28 Nov 2026)');
 });
 test('STRUCT-02 a puzzle is a free Game with its type and rules line; a game and a news piece keep their own words',()=>{
  const map=new Map(entries(FEED)),tally=map.get('reports/tally.html'),planes=map.get('reports/planes.html'),news=map.get('reports/news.html');

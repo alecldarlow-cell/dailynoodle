@@ -31,7 +31,8 @@ const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 const ABOUT = COUNT + ' free daily puzzles in British English, new every morning: a mini crossword, word and logic grids, geography and number quizzes. No adverts, and no account needed to play.';
 const BLOCK = /\s*<script type="application\/ld\+json" data-dn="ld">[\s\S]*?<\/script>/g;
 
-const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: NAME, alternateName: 'Daily Noodle', url: ORIGIN + '/', logo: LOGO, email: 'contact@dailynoodle.co.uk' };
+const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: NAME, alternateName: 'Daily Noodle', url: ORIGIN + '/', logo: LOGO, email: 'contact@dailynoodle.co.uk',
+  founder: { '@type': 'Person', name: 'Alec' } };   // the maker, as named on About (28 Nov 2026)
 const PUBLISHER = { '@id': ORIGIN + '/#org' };
 const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : '');
 const live = (feed, it) => it && it.path && !it.badge && /^reports\/[\w.-]+\.html$/.test(it.path) && (!feed.today || !day(it.date) || it.date <= feed.today);
