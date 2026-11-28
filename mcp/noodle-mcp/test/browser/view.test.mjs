@@ -19,32 +19,53 @@ async function puzzleReady(game, type) {
   await game.locator(sel).first().waitFor({ state: 'attached', timeout: 20000 });
 }
 
-for (const type of TYPES) {
-  test(`GIVEN today's ${type} WHEN the host sends play_puzzle's result THEN the site's own player runs in the view, with no tracker and nothing off-site`, async () => {
-    const result = await playResult(type);
-    const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type } });
-    try {
-      await puzzleReady(game, type);
-      assert.equal(await frame.locator('#name').textContent(), result.structuredContent.name);
-      // The page in the frame is the released page with only its data and engine scripts.
-      const scripts = await game.locator('script[src]').evaluateAll((s) => s.map((x) => x.getAttribute('src')));
-      assert.ok(scripts.every((s) => /^\.\.\/engines\/[a-z]+\.js$/.test(s)), scripts.join(','));
-      assert.ok(!scripts.includes('../dn-track.js'));
-      assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/');
-      assert.ok(await game.locator('body').evaluate(() => typeof window.DN_PUZZLE === 'object' && !!window.DN_PUZZLE.id));
-      await page.waitForTimeout(800);
-      assert.deepEqual(offHost(seen), [], 'nothing outside the site and its fonts');
-      assert.ok(!seen.some((u) => /supabase|dn-track\.js|dn-board\.js|dn-sync\.js|dn-app\.js/.test(u)), 'no tracker, leagues, sync or app promo');
-      assert.deepEqual(errors.filter((e) => !/favicon/.test(e)), []);
-      const sizes = await page.evaluate(() => window.__log.sizes);
-      assert.ok(sizes.length && sizes[sizes.length - 1] >= 700 && sizes[sizes.length - 1] <= 900, `size ${sizes}`);
-    } finally { await context.close(); }
-  });
+// Two kinds of host: one that allows the declared baseUriDomains, and one that ignores it
+// (base-uri 'self'), as Claude did on 28 Nov 2026: the page's <base> is refused there, so
+// every address must already be a full one or the engine never loads.
+const HOSTS = [
+  { label: 'a host that allows the <base>', baseSelf: false },
+  { label: "a host that refuses the <base> (base-uri 'self', like Claude)", baseSelf: true },
+];
+// The console line a refused <base> causes; expected, and harmless, on the second kind.
+const BASE_REFUSED = /base URI|base-uri/i;
+
+/** Nothing the frame asked for went to the chat's own host, apart from the view itself. */
+function toHost(seen, origin) {
+  return seen.filter((u) => u.startsWith(origin) && !/\/(host\.html|bridge\.js|view\.html)(\?|$)/.test(u.slice(origin.length)));
 }
 
-test('GIVEN today\'s Tally WHEN it is solved in the view THEN the finish sheet shows, and its links open through the host, never inside the chat', async () => {
+for (const kind of HOSTS) {
+  for (const type of TYPES) {
+    test(`GIVEN today's ${type} and ${kind.label} WHEN the host sends play_puzzle's result THEN the site's own player runs in the view, with no tracker and nothing off-site`, async () => {
+      const result = await playResult(type);
+      const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type }, baseSelf: kind.baseSelf });
+      try {
+        await puzzleReady(game, type);
+        assert.equal(await frame.locator('#name').textContent(), result.structuredContent.name);
+        // The page in the frame is the released page with only its data and engine scripts,
+        // the engine's address written out in full.
+        const scripts = await game.locator('script[src]').evaluateAll((s) => s.map((x) => x.getAttribute('src')));
+        assert.ok(scripts.length >= 1 && scripts.every((s) => /^https:\/\/dailynoodle\.co\.uk\/engines\/[a-z]+\.js$/.test(s)), scripts.join(','));
+        assert.ok(!scripts.some((s) => /dn-track/.test(s)));
+        // Its styles loaded: the engine's own stylesheet is in effect, not the browser's default.
+        assert.ok(await game.locator('body').evaluate(() => Array.prototype.some.call(document.styleSheets,
+          (sh) => /\/engines\/[a-z]+\.css$/.test(sh.href || ''))), 'engine stylesheet loaded');
+        assert.ok(await game.locator('body').evaluate(() => typeof window.DN_PUZZLE === 'object' && !!window.DN_PUZZLE.id));
+        await page.waitForTimeout(800);
+        assert.deepEqual(offHost(seen), [], 'nothing outside the site and its fonts');
+        assert.deepEqual(toHost(seen, host.origin), [], 'no relative address fell back to the chat host');
+        assert.ok(!seen.some((u) => /supabase|dn-track\.js|dn-board\.js|dn-sync\.js|dn-app\.js/.test(u)), 'no tracker, leagues, sync or app promo');
+        assert.deepEqual(errors.filter((e) => !/favicon/.test(e) && !(kind.baseSelf && BASE_REFUSED.test(e))), []);
+        const sizes = await page.evaluate(() => window.__log.sizes);
+        assert.ok(sizes.length && sizes[sizes.length - 1] >= 700 && sizes[sizes.length - 1] <= 900, `size ${sizes}`);
+      } finally { await context.close(); }
+    });
+  }
+}
+
+for (const kind of HOSTS) test(`GIVEN today's Tally and ${kind.label} WHEN it is solved in the view THEN the finish sheet shows, and its links open through the host, never inside the chat`, async () => {
   const result = await playResult('tally');
-  const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type: 'tally' } });
+  const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type: 'tally' }, baseSelf: kind.baseSelf });
   try {
     await puzzleReady(game, 'tally');
     await game.locator('#dnPlay').click();
@@ -60,12 +81,18 @@ test('GIVEN today\'s Tally WHEN it is solved in the view THEN the finish sheet s
     assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/how-to-play.html?via=finish#tally']);
     // The view and the puzzle are still where they were: nothing navigated.
     assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/');
+    assert.equal(await game.locator('#grid .cell').count(), sol.length);
+    // The finish sheet's own requests (house and finish code, the day's list, the next
+    // puzzle's icon) went to the site, never to the chat host.
+    assert.ok(seen.includes('https://dailynoodle.co.uk/engines/finish.js'), 'finish.js from the site');
+    assert.ok(seen.some((u) => u.startsWith('https://dailynoodle.co.uk/puzzles-today.json')), "the day's list from the site");
+    assert.deepEqual(toHost(seen, host.origin), []);
     await frame.locator('#open').click();
     await page.waitForFunction(() => window.__log.links.length > 1);
     assert.equal((await page.evaluate(() => window.__log.links))[1], result.structuredContent.url);
     assert.deepEqual(offHost(seen), []);
     assert.ok(!seen.some((u) => /supabase/.test(u)));
-    assert.deepEqual(errors, []);
+    assert.deepEqual(errors.filter((e) => !(kind.baseSelf && BASE_REFUSED.test(e))), []);
   } finally { await context.close(); }
 });
 

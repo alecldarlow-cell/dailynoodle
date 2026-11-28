@@ -58,7 +58,7 @@ bridge.onopenlink = async ({ url }) => { window.__log.links.push(url); return {}
 bridge.onrequestdisplaymode = async ({ mode }) => { window.__log.modes.push(mode); return { mode }; };
 window.__bridge = bridge;
 await bridge.connect(new PostMessageTransport(iframe.contentWindow, iframe.contentWindow));
-iframe.src = '/view.html';
+iframe.src = cfg.viewPath || '/view.html';
 </script></body></html>`;
 
 let bridgeJs;
@@ -80,7 +80,10 @@ export async function startHost() {
     if (u.pathname === '/host.html') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(HOST); }
     if (u.pathname === '/bridge.js') { res.writeHead(200, { 'content-type': 'text/javascript' }); return res.end(js); }
     if (u.pathname === '/view.html') {
-      res.writeHead(200, { 'content-type': 'text/html', 'content-security-policy': hostCsp() });
+      // ?base=self: a host that ignores baseUriDomains (base-uri 'self'), as Claude seemed to
+      // on 28 Nov 2026, so a <base> pointing at the site is refused inside the view.
+      const csp = u.searchParams.get('base') === 'self' ? hostCsp({ ...UI_META.ui.csp, baseUriDomains: [] }) : hostCsp();
+      res.writeHead(200, { 'content-type': 'text/html', 'content-security-policy': csp });
       return res.end(VIEW_HTML);
     }
     res.writeHead(404); res.end();
@@ -160,14 +163,14 @@ function loadPlaywright() {
  * Open the host with a tool result. Returns { page, frame (the view), game (the puzzle frame), seen, errors }.
  * @param {import('playwright').Browser} browser
  */
-export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme, slow, openLinks = true } = {}) {
+export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme, slow, openLinks = true, baseSelf = false } = {}) {
   const context = await browser.newContext({ viewport: { width: width + 80, height: 1000 }, deviceScaleFactor: scale, colorScheme: colorScheme || theme });
   const seen = await routeWorld(context, host.origin, { slow });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp, openLinks });
+  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp, openLinks, viewPath: baseSelf ? '/view.html?base=self' : '/view.html' });
   await page.goto(`${host.origin}/host.html`);
   await page.evaluate((w) => document.documentElement.style.setProperty('--w', w + 'px'), width);
   await page.waitForFunction(() => window.__log && window.__log.initialized, null, { timeout: 15000 });

@@ -217,8 +217,18 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   /* The released page, minus everything that isn't the puzzle: an allowlist, not a blocklist.
      Kept: its markup and styles, the one window.DN_PUZZLE data script and the one engine
      script. Everything the engine loads itself (house.js, finish.js, their CSS) comes from
-     the site through the <base> below. The frame is sandboxed without allow-same-origin, so
-     the page's code can't reach this view or the host bridge. */
+     the site. The frame is sandboxed without allow-same-origin, so the page's code can't
+     reach this view or the host bridge.
+     Addresses: every relative address in the page is written out in full here, and the
+     PRELUDE does the same for addresses the engines make as they run. A <base> alone isn't
+     enough: Claude ignores baseUriDomains (base-uri 'self', 28 Nov 2026), so the page's
+     "../engines/…" went to the chat's own sandbox host and nothing loaded. The <base> stays
+     for hosts that allow it, where both ways give the same addresses. */
+  var URL_ATTRS = ['src', 'href', 'xlink:href', 'poster'];
+  function absolute(raw) {
+    if (typeof raw !== 'string' || raw === '' || raw.charAt(0) === '#' || /^[a-z][a-z0-9+.-]*:/i.test(raw)) return raw;
+    try { return new URL(raw, SITE + '/reports/').href; } catch (e) { return raw; }
+  }
   function prepare(html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var engine = 0, data = 0;
@@ -233,6 +243,13 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       if (n.tagName === 'LINK' && /(^|\s)stylesheet(\s|$)/i.test(n.getAttribute('rel') || '') && STYLE_OK.test(n.getAttribute('href') || '')) return;
       n.remove();
     });
+    // Checked above in their written form; from here on every address is a full one.
+    Array.prototype.slice.call(doc.querySelectorAll('*')).forEach(function (n) {
+      URL_ATTRS.forEach(function (name) {
+        var raw = n.getAttribute(name);
+        if (raw !== null) { var full = absolute(raw); if (full !== raw) n.setAttribute(name, full); }
+      });
+    });
     var head = doc.head;
     var prelude = doc.createElement('script');
     prelude.textContent = PRELUDE;
@@ -245,6 +262,56 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   // Runs first inside the puzzle frame, before any of the page's markup or scripts.
   var PRELUDE = '(' + function () {
     window.dnApp = { finish: function () {} };              // no "Get the app" line in a chat
+    // Addresses the engines make as they run ("../engines/finish.js", "../assets/…",
+    // "../puzzles-today.json"…) are made full here, against the page's own folder on the site,
+    // so they never depend on the <base> (which a host may refuse; see prepare()).
+    // This function is copied into the frame as text, so it uses no names from the view.
+    var BASE = 'https://dailynoodle.co.uk/reports/';
+    var abs = function (u) {
+      if (typeof u !== 'string' || u === '' || u.charAt(0) === '#' || /^[a-z][a-z0-9+.-]*:/i.test(u)) return u;
+      try { return new URL(u, BASE).href; } catch (e) { return u; }
+    };
+    var absHtml = function (h) {
+      return typeof h !== 'string' ? h : h.replace(/(\s(?:xlink:)?(?:src|href|poster)\s*=\s*)(["'])([^"']*)\2/gi,
+        function (m, pre, q, u) { return pre + q + abs(u) + q; });
+    };
+    var wrap = function (obj, name, make) {
+      try { var d = Object.getOwnPropertyDescriptor(obj, name); if (d) Object.defineProperty(obj, name, make(d)); } catch (e) {}
+    };
+    var setter = function (fix) {
+      return function (d) {
+        return { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, fix(v)); } };
+      };
+    };
+    ['write', 'writeln'].forEach(function (k) {
+      var f = document[k];
+      document[k] = function () { return f.apply(document, Array.prototype.map.call(arguments, absHtml)); };
+    });
+    wrap(Element.prototype, 'innerHTML', setter(absHtml));
+    wrap(Element.prototype, 'outerHTML', setter(absHtml));
+    var iah = Element.prototype.insertAdjacentHTML;
+    Element.prototype.insertAdjacentHTML = function (pos, h) { return iah.call(this, pos, absHtml(h)); };
+    var sa = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function (name, value) {
+      return sa.call(this, name, /^(?:xlink:)?(?:src|href|poster)$/i.test(String(name)) ? abs(String(value)) : value);
+    };
+    var san = Element.prototype.setAttributeNS;
+    Element.prototype.setAttributeNS = function (ns, name, value) {
+      return san.call(this, ns, name, /^(?:xlink:)?href$/i.test(String(name)) ? abs(String(value)) : value);
+    };
+    [[HTMLImageElement, 'src'], [HTMLScriptElement, 'src'], [HTMLLinkElement, 'href'], [HTMLAnchorElement, 'href'],
+      [HTMLSourceElement, 'src'], [HTMLMediaElement, 'src']].forEach(function (p) {
+      if (p[0]) wrap(p[0].prototype, p[1], setter(abs));
+    });
+    if (window.fetch) {
+      var f0 = window.fetch;
+      window.fetch = function (input, init) { return f0.call(window, typeof input === 'string' ? abs(input) : input, init); };
+    }
+    var xo = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      var a = Array.prototype.slice.call(arguments); a[1] = typeof url === 'string' ? abs(url) : url;
+      return xo.apply(this, a);
+    };
     // Full screen isn't available inside the chat's frame (the view's own button asks the
     // host instead). Saying so up front stops Borders, Reckon and Tangle from asking for it,
     // which WebKit reports as a permission-policy error.
@@ -260,7 +327,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       var raw = a.getAttribute('href') || '';
       if (raw === '' || raw.charAt(0) === '#' || /^javascript:/i.test(raw)) return;
       e.preventDefault();
-      try { window.parent.postMessage({ dnPlayer: 'open', url: new URL(a.href, document.baseURI).href }, '*'); } catch (err) {}
+      try { window.parent.postMessage({ dnPlayer: 'open', url: abs(raw) }, '*'); } catch (err) {}
     }, true);
     // This frame has no storage of its own (no allow-same-origin): keep saves in memory.
     try { window.localStorage.getItem('dn'); } catch (e) {
