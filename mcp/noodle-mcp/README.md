@@ -106,6 +106,22 @@ has settled the quota question (ADR › Hosting).
 Settings › Connectors › Add custom connector, paste `https://mcp.dailynoodle.co.uk`, then ask
 "give me today's Daily Noodle Tally".
 
+## ChatGPT plugin (`chatgpt-plugin/`)
+
+The package OpenAI's plugin portal takes (platform.openai.com › Plugins › Upload): `plugin.json`
+(listing, review test cases, publication), `mcp.json` (this server at
+`https://mcp.dailynoodle.co.uk/`), the onboarding skill and the icons. `npm run build:plugin`
+zips it to `dist/daily-noodle-chatgpt-plugin.zip`. `test/plugin.test.mjs` checks the portal's
+limits: field lengths, HTTPS URLs, square icons, exactly 5 positive and 3 negative test cases,
+and positive cases that name real tools. Field names follow
+https://developers.openai.com/codex/submit-plugins (28 Nov 2026).
+
+Not in the package, by OpenAI's rules or because it's still to come: the demo video
+(`review.demo_recording_url`, add it before submitting), reviewer credentials (none needed: no
+sign-in) and the domain-verification token (the Worker's `OPENAI_APPS_CHALLENGE` variable). Run
+every test case in ChatGPT on the web and on a phone before submitting, as reviewers do. When a
+test case or the listing changes, bump `version` and upload the new ZIP to the same plugin.
+
 ## Screenshots
 
 `npm run screenshots` writes the listing screenshots to `toolchain/in-chat-app/screenshots/`.
