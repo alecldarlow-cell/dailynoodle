@@ -52,14 +52,29 @@ test('SEO/GUIDES: static guide buttons point directly to the published daily fil
 // One guide page per puzzle type and the About page (tools/guide-pages.js, 10 Nov 2026; SITE.md › Type guide pages and About).
 test('SEO/TYPE-PAGES: each puzzle type has its own readable guide page, linked both ways, and About opens them',async({phone},testInfo)=>{
  test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
- const {PAGES,rel}=require('../../guide-pages'),p=phone.p,types=Object.keys(PAGES);
- for(const width of [320,390]){
-  await p.setViewportSize({width,height:844});
+ test.setTimeout(180000);   // 36 page loads since v2 (two schemes), as SEO/CRAWLER-TEXT allows
+ const {PAGES,rel,faq}=require('../../guide-pages'),p=phone.p,types=Object.keys(PAGES);
+ // v2 (#179): light and dark, as the page follows the phone
+ for(const [scheme,width] of [['light',320],['light',390],['dark',320],['dark',390]]){
+  await p.emulateMedia({colorScheme:scheme});await p.setViewportSize({width,height:844});
   for(const type of types){
    await goto(phone,rel(type));
    await expect(p.locator('h1')).toHaveCount(1);await expect(p.locator('h1')).toHaveText(PAGES[type].h1);
    await expect(p.locator('#'+type+' ol li')).toHaveCount(3);
-   await expect(p.locator('.guide-facts div')).toHaveCount(PAGES[type].facts.length+3);
+   await expect(p.locator('.guide-facts div')).toHaveCount(PAGES[type].facts.length+2);   // "Also known as" moved up to the "Also called" line (#179)
+   // answer first, other names, the six questions and (where there is one) the sourced fact, all readable
+   await expect(p.locator('.guide-intro')).toHaveText(PAGES[type].lede);
+   await expect(p.locator('.guide-aka')).toHaveText('Also called: '+PAGES[type].aka+'.');
+   await expect(p.locator('.guide-faq h3')).toHaveCount(faq(type).length);
+   await expect(p.locator('.guide-history .guide-source a')).toHaveCount(PAGES[type].history?1:0);
+   // the new text is drawn, and its colour passes WCAG AA (4.5:1) on the page's own background
+   const ink=await p.evaluate(()=>{
+    const rgb=s=>(s.match(/[\d.]+/g)||[]).slice(0,3).map(Number),lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r+.7152*g+.0722*b;};
+    const back=el=>{for(;el;el=el.parentElement){const c=getComputedStyle(el).backgroundColor;if(!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return rgb(c);}return [255,255,255];};
+    return ['.guide-aka','.guide-faq h3','.guide-faq p','.guide-faq a','.guide-links a'].map(s=>{const el=document.querySelector(s),a=lum(rgb(getComputedStyle(el).color)),b=lum(back(el));
+     return [s,el.getBoundingClientRect().width>0,(Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5];});
+   });
+   for(const [s,drawn,contrast] of ink){expect(drawn,type+' '+scheme+' '+s).toBe(true);expect(contrast,type+' '+scheme+' '+s+' contrast').toBe(true);}
    await expect(p.locator('#guide-pills [aria-current="true"]')).toHaveCount(1);
    await expect(p.locator('#guide-pills [aria-current="true"]')).toHaveAttribute('href',rel(type));
    await expect(p.locator('link[rel="canonical"]')).toHaveAttribute('href','https://dailynoodle.co.uk/'+rel(type));
@@ -70,6 +85,8 @@ test('SEO/TYPE-PAGES: each puzzle type has its own readable guide page, linked b
   }
  }
  await p.evaluate(()=>document.fonts.ready);
+ await testInfo.attach('type-page-tally-dark',{body:await p.screenshot({fullPage:true,scale:'css'}),contentType:'image/png'});
+ await p.emulateMedia({colorScheme:'light'});await goto(phone,rel('tally'));await p.evaluate(()=>document.fonts.ready);
  await testInfo.attach('type-page-tally',{body:await p.screenshot({fullPage:true,scale:'css'}),contentType:'image/png'});
  // pills move between the nine pages; the full guide links to each page and back
  await p.locator('#guide-pills a',{hasText:'Mini'}).click();await p.waitForURL('**/'+rel('mini'));
