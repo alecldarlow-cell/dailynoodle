@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0114", band:"medium",
   groups:[
-    {rank:1, name:"Snooker balls",       members:["RED","BLACK","BLUE","PINK"]},
-    {rank:2, name:"On a football team",  members:["STRIKER","WINGER","FULL BACK","MIDFIELDER"]},
-    {rank:3, name:"EGG ___",             members:["CUP","TIMER","BOX","SHELL"]},
-    {rank:4, name:"Quidditch positions", members:["SEEKER","KEEPER","BEATER","CHASER"]}
+    {rank:1, name:"Snooker balls",             members:["RED","BLACK","BLUE","PINK"]},
+    {rank:2, name:"On a football team",        members:["STRIKER","WINGER","FULL BACK","MIDFIELDER"]},
+    {rank:3, name:"EGG ___",                   members:["CUP","TIMER","BOX","SHELL"]},
+    {rank:4, name:"A body part hides in each", members:["HEARSAY","FARMER","LEGEND","BROWNIE"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"KEEPER", not:"On a football team"},
-    {tile:"BEATER", not:"EGG ___"}
+    {tile:"BROWNIE",   not:"Snooker balls"},
+    {tile:"FULL BACK", not:"A body part hides in each"}
   ]
 };
 </script>

@@ -6,7 +6,7 @@ function fixture(t){
  fs.mkdirSync(path.join(site,'reports'));
  for(const file of ['index.html','puzzles.html','reports/path.html'])fs.writeFileSync(path.join(site,file),'<html><head><title>Original</title></head><body><p id="count"></p><ul id="feed"></ul></body></html>');
  fs.writeFileSync(path.join(site,'feed.json'),JSON.stringify({today:'2026-10-20',items:[{kind:'puzzle',type:'path',headline:'Path 94',date:'2026-10-20',read:'~3 min',path:'reports/path.html'}]}));
- require('../../puzzle-discovery').write(site);require('../../search-meta').write(site);require('../../structured-data').write(site);require('../../sitemap').write(site);
+ require('../../puzzle-discovery').write(site);require('../../search-meta').write(site);require('../../structured-data').write(site);require('../../crawler-text').write(site);require('../../sitemap').write(site);
  return site;
 }
 function edit(site,file,change){const p=path.join(site,file);fs.writeFileSync(p,change(fs.readFileSync(p,'utf8')));}
@@ -24,7 +24,13 @@ for(const [label,mutate,error] of [
  ['broken structured data',s=>edit(s,'index.html',h=>h.replace('data-dn="ld">{','data-dn="ld">{,')),/not valid JSON/],
  ['structured data for another page',s=>edit(s,'reports/path.html',h=>h.replace('"url":"https://dailynoodle.co.uk/reports/path.html"','"url":"https://dailynoodle.co.uk/reports/other.html"')),/does not describe/],
  ['duplicate structured data',s=>edit(s,'index.html',h=>h.replace('</head>','<script type="application/ld+json">{}</script></head>')),/duplicate structured data/],
- ['blocked robots',s=>edit(s,'robots.txt',h=>h+'\nDisallow: /\n'),/robots/]
+ ['blocked robots',s=>edit(s,'robots.txt',h=>h+'\nDisallow: /\n'),/robots/],
+ // the plain-text line for crawlers (tools/crawler-text.js, #177)
+ ['missing crawler line',s=>edit(s,'reports/path.html',h=>h.replace(/<p class="dn-about"[\s\S]*?<\/p>/,'')),/missing crawler line/],
+ ['duplicate crawler line',s=>edit(s,'reports/path.html',h=>h.replace(/(<p class="dn-about"[\s\S]*?<\/p>)/,'$1$1')),/duplicate crawler line/],
+ ['crawler line in the head',s=>edit(s,'reports/path.html',h=>h.replace('</head>','<meta data-dn="about"></head>')),/crawler line/],
+ ['crawler line for another puzzle',s=>edit(s,'reports/path.html',h=>h.replace('>Path 94, ','>Path 93, ')),/does not name the puzzle/],
+ ['crawler line without its type page link',s=>edit(s,'reports/path.html',h=>h.replace('href="../how-to-play/path.html"','href="../how-to-play.html"')),/type page/]
 ])test('SEO gate rejects '+label,t=>{const s=fixture(t);mutate(s);assert.throws(()=>check(s),error);});
 test('news keeps its editorial title and gets a missing description and clean canonical',t=>{
  const site=fixture(t),feed=JSON.parse(fs.readFileSync(path.join(site,'feed.json')));

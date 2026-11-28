@@ -1,0 +1,50 @@
+name: IndexNow ping
+
+# Tells Bing and the other IndexNow engines (Yandex, Naver, Seznam, Yep and others) which pages went
+# live or changed, straight after each successful release; see tools/indexnow.js and SITE.md › IndexNow.
+# Its own workflow by design (issue #176): it starts only once Build feed has finished, deployed and
+# passed its live check, so it can never fail, delay or block a deploy, the nightly release included.
+# Any problem is a warning in this run's log, the job is allowed to fail, and the next run tries again.
+on:
+  workflow_run:
+    workflows: [Build feed]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/indexnow.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # What the last run saw (sitemap addresses and page hashes), so only what changed is sent.
+      - name: Restore the last run's view of the site
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-state-
+      - name: Send what went live to IndexNow
+        run: node tools/indexnow.js --state .indexnow/state.json --send
+      - name: Keep this run's view for the next run
+        if: hashFiles('.indexnow/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow
+          key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}

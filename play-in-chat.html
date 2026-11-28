@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-section="site">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
+   On every page load Android briefly brings its bars back, which changed these and made the page jump.
+   A value is taken up only once it has held for 0.7 s, and remembered per orientation for the next page. */
+(function(){try{
+  if(!window.__dnPinTest&&(!window.matchMedia||!matchMedia('(display-mode: fullscreen)').matches))return;   // __dnPinTest: tools/tests
+  var r=document.documentElement,K='dn-pin',saved={},cur=null,t=0;
+  var p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+  r.appendChild(p);
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  function key(){return innerWidth>innerHeight?'l':'p';}
+  function now(){var s=getComputedStyle(p);return {t:Math.round(parseFloat(s.height)||0),b:Math.round(parseFloat(s.paddingBottom)||0),h:innerHeight,w:innerWidth};}
+  function apply(v){r.style.setProperty('--dn-top',v.t+'px');r.style.setProperty('--dn-bot',v.b+'px');r.style.setProperty('--dn-vh',v.h+'px');}
+  var s0=saved[key()];cur=(s0&&s0.w===innerWidth)?s0:now();apply(cur);
+  function check(){clearTimeout(t);t=setTimeout(function(){var v=now();
+    if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w){cur=v;apply(v);}
+    saved[key()]=v;try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}},700);}
+  addEventListener('resize',check);if(window.visualViewport)visualViewport.addEventListener('resize',check);check();
+  setInterval(function(){if(document.hidden)return;var v=now();if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w)check();},1000);   // an inset can change without a resize
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
+<title>Play The Daily Noodle in Claude and ChatGPT</title>
+<meta name="description" content="Play the nine Daily Noodle puzzles inside an AI chat: how to add the app to Claude, what to ask, the three tools it offers and what it does with your data.">
+<meta property="og:site_name" content="The Daily Noodle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play The Daily Noodle in Claude and ChatGPT">
+<meta property="og:description" content="Play the nine Daily Noodle puzzles inside an AI chat: how to add the app to Claude, what to ask, the three tools it offers and what it does with your data.">
+<meta property="og:url" content="https://dailynoodle.co.uk/play-in-chat.html">
+<link rel="canonical" href="https://dailynoodle.co.uk/play-in-chat.html">
+<meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="front.css">
+<style>
+  /* The in-chat app's public docs (28 Nov 2026, #182). Styled like About; data-section stays "site". */
+  html:root{--accent:var(--puzzles);--accent-soft:var(--puzzles-soft)}
+  .doc{padding:22px 0 8px}
+  .doc h1{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+  .doc .lede{color:var(--muted);margin-top:8px}
+  .doc h2{font-family:var(--display);font-weight:700;font-size:18px;margin-top:26px}
+  .doc h3{font-family:var(--display);font-weight:700;font-size:16px;margin-top:16px}
+  .doc p,.doc li{font-size:16px;margin-top:8px}
+  .doc ul,.doc ol{padding-left:20px}
+  .doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .doc code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--accent-soft);
+    border-radius:6px;padding:1px 5px;overflow-wrap:anywhere}
+  .doc .addr{display:block;margin-top:10px;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--paper);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;overflow-wrap:anywhere;user-select:all}
+  .doc ul.asks{list-style:none;padding:0;margin-top:12px;border:1px solid var(--hair);border-radius:12px;background:var(--paper)}
+  .asks li{margin:0;padding:10px 14px}
+  .asks li+li{border-top:1px solid var(--hair)}
+  .asks q{font-weight:600}
+  .asks span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+  .asks.tools code{font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mono" aria-hidden="true"><svg class="noodle" viewBox="292 220 462 600" width="18" height="23" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></svg></div>
+    <div class="word">Daily <b>Noodle</b></div>
+    <div class="kick">In chat</div>
+  </header>
+
+
+  <main class="doc">
+    <h1>Play The Daily Noodle in Claude and ChatGPT</h1>
+    <p class="lede">The Daily Noodle app for AI chats brings the nine daily puzzles into the conversation. Ask for a puzzle and it opens in the website’s own player, right in the chat.</p>
+
+    <h2>Add it to Claude</h2>
+    <p>Add it by its address. (We’ve also applied to list it in Claude’s connectors directory.)</p>
+    <ol>
+      <li>On claude.ai or in Claude Desktop, open <b>Customize › Connectors</b>.</li>
+      <li>Choose <b>Add</b>, then a custom connector.</li>
+      <li>Name it The Daily Noodle and paste this address:</li>
+    </ol>
+    <code class="addr">https://mcp.dailynoodle.co.uk</code>
+    <p>There’s no sign-in and nothing else to set up. Once it’s added, it also works in Claude’s iPhone and Android apps. On Claude’s free plan you can add one custom connector.</p>
+    <p>Start a normal chat to play: some chat modes don’t show app players, and then you get a link to the puzzle instead.</p>
+
+    <h2>In ChatGPT</h2>
+    <p>We’ve applied to list The Daily Noodle in ChatGPT’s app directory. This page will say how to add it once it’s there.</p>
+
+    <h2>What to ask</h2>
+    <ul class="asks">
+      <li><q>What are today’s Daily Noodle puzzles?</q><span>Lists the day’s nine, with a line about each.</span></li>
+      <li><q>Give me today’s Daily Noodle Tally</q><span>Opens it in the player to play.</span></li>
+      <li><q>Play yesterday’s Daily Noodle Mini</q><span>Opens a puzzle from an earlier day.</span></li>
+      <li><q>How do I play Sweep?</q><span>Explains the rules and gives a first tip.</span></li>
+    </ul>
+    <p>The nine are Mini, Doku, Sweep, Path, Link, Tangle, Borders, Reckon and Tally. <a href="about.html">What each one is</a>.</p>
+
+    <h2>The three tools</h2>
+    <p>The chat calls these for you. Each one only reads the puzzles and guides that are already public on this website.</p>
+    <ul class="asks tools">
+      <li><code>list_todays_puzzles</code><span>Takes a date (optional). Gives that day’s nine puzzles, with links.</span></li>
+      <li><code>play_puzzle</code><span>Takes a puzzle type and a date (optional). Gives the puzzle in the player, without its answers.</span></li>
+      <li><code>how_to_play</code><span>Takes a puzzle type. Gives the rules and a first tip, from the <a href="how-to-play.html">guide</a>.</span></li>
+    </ul>
+
+    <h2>Your privacy</h2>
+    <ul>
+      <li>The app only ever asks our server for a puzzle type and a date. Nothing you type in the chat is sent to us.</li>
+      <li>It doesn’t sign you in, record your plays or results, or store anything. There are no leagues, messages or comments in the chat.</li>
+      <li>The answers stay in the player, so the chat can’t spoil a puzzle.</li>
+      <li>Your progress lives only in that player, so reloading the chat starts the puzzle again. For streaks and stats, play on this website or in the Android app.</li>
+    </ul>
+    <p>More on the <a href="privacy.html#in-chat">privacy page</a>. The chat app’s own privacy policy covers your conversation.</p>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>No player, just text:</b> start a normal chat, or open the link the chat gives you to play on the website.</li>
+      <li><b>“The site didn’t answer”:</b> try again in a minute, or play at <a href="puzzles.html?via=in-chat-docs">dailynoodle.co.uk</a>.</li>
+      <li><b>Anything else:</b> email <a href="mailto:contact@dailynoodle.co.uk">contact@dailynoodle.co.uk</a>.</li>
+    </ul>
+  </main>
+
+  <footer class="foot">
+    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>
+  </footer>
+</div>
+<script src="dn-track.js" defer></script>
+<script src="dn-app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "daily-noodle",
+  "version": "1.0.0",
+  "description": "Play The Daily Noodle's nine daily puzzles in the chat, in the website's own player.",
+  "author": {
+    "name": "The Daily Noodle",
+    "email": "contact@dailynoodle.co.uk",
+    "url": "https://dailynoodle.co.uk/"
+  },
+  "homepage": "https://dailynoodle.co.uk/",
+  "repository": "https://github.com/alecldarlow-cell/dailynoodle",
+  "keywords": [
+    "puzzles",
+    "daily puzzle",
+    "crossword",
+    "mini crossword",
+    "word game",
+    "logic puzzle",
+    "calcudoku",
+    "minesweeper",
+    "geography quiz",
+    "estimation quiz"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "The Daily Noodle",
+        "shortDescription": "Nine daily puzzles in chat",
+        "longDescription": "The Daily Noodle is a set of nine daily puzzles from dailynoodle.co.uk, made in Norfolk, England. This app brings them into the conversation: ask for a puzzle and it opens in the website's own player, right in the chat.\n\nThe nine: Mini (a small crossword), Doku (a crossword with no clues: place letter tiles so every line spells a word), Sweep (find the mines by logic alone, no guessing), Path (one unbroken trail from 1 to 36), Link (sort sixteen words into four hidden groups), Tangle (find words in a letter grid against the clock), Borders (name ten countries from their outlines), Reckon (a ten-question estimation quiz) and Tally (Sudoku with a maths twist).\n\nWhat you can ask:\n- \"What are today's Daily Noodle puzzles?\" lists the day's nine.\n- \"Give me today's Daily Noodle Tally\" opens it to play.\n- \"Play yesterday's Daily Noodle Mini\" opens a puzzle from the archive.\n- \"How do I play Sweep?\" explains the rules and a first tip.\n\nThe answers stay in the player: ChatGPT is never sent them, so it can't spoil a puzzle. Links in the player open the website in a new tab.\n\nPrivacy: there is no sign-in and nothing to set up. The app only ever asks for a puzzle type and a date. It doesn't record your plays or results, store anything you type, or show anything to other people; your progress stays in the player on your own device. There are no leagues, messages or comments in the app.",
+        "developerName": "Alec Darlow",
+        "category": "Entertainment",
+        "capabilities": [
+          "Lists the day's nine Daily Noodle puzzles, or any earlier day's, with a line about each",
+          "Opens a Daily Noodle puzzle to play in the chat, in the website's own player",
+          "Explains the rules of each puzzle type, with a first tip"
+        ],
+        "websiteURL": "https://dailynoodle.co.uk/",
+        "supportURL": "https://dailynoodle.co.uk/play-in-chat.html",
+        "privacyPolicyURL": "https://dailynoodle.co.uk/privacy.html",
+        "termsOfServiceURL": "https://dailynoodle.co.uk/terms.html",
+        "defaultPrompt": [
+          "What are today's Daily Noodle puzzles?",
+          "Give me today's Daily Noodle Tally",
+          "How do I play the Daily Noodle Sweep?"
+        ],
+        "brandColor": "#0E7A4B",
+        "brandColorDark": "#4CC793",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists today's puzzles.",
+              "prompt": "What are today's Daily Noodle puzzles?",
+              "tools_triggered": ["list_todays_puzzles"],
+              "expected_behavior": "Calls list_todays_puzzles with no date. Replies with today's date (UK time) and the nine puzzles in order (Mini, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally), each with its number, a one-line description and a link to dailynoodle.co.uk. No answers are given."
+            },
+            {
+              "description": "Opens today's puzzle of one type in the player.",
+              "prompt": "Give me today's Daily Noodle Tally",
+              "tools_triggered": ["play_puzzle"],
+              "expected_behavior": "Calls play_puzzle with type \"tally\" and no date. The player widget shows today's Tally, ready to play. The reply names the puzzle (for example \"Tally 35\") and today's date, and doesn't describe the grid, add pictures or give any answers."
+            },
+            {
+              "description": "Opens a puzzle from an earlier day.",
+              "prompt": "Play yesterday's Daily Noodle Mini",
+              "tools_triggered": ["play_puzzle"],
+              "expected_behavior": "Calls play_puzzle with type \"mini\" and yesterday's date (YYYY-MM-DD, UK time). The player widget shows that day's Mini crossword with its clues, ready to play. The reply names the puzzle and its date, with no answers."
+            },
+            {
+              "description": "Explains the rules of one puzzle type.",
+              "prompt": "How do I play the Daily Noodle Sweep?",
+              "tools_triggered": ["how_to_play"],
+              "expected_behavior": "Calls how_to_play with type \"sweep\". Explains the rules from the site's guide (clear the grid without opening any of the mines; numbers count mines in the eight touching squares; flag with Flag mode or a long press; every grid is solvable by logic) and gives the first tip and a link to the guide."
+            },
+            {
+              "description": "Asks for a puzzle that hasn't been released yet.",
+              "prompt": "Can I play next Friday's Daily Noodle Link now?",
+              "tools_triggered": ["play_puzzle"],
+              "expected_behavior": "Calls play_puzzle with type \"link\" and next Friday's date. The tool answers that the date hasn't been released yet and names the newest day available. The reply says so and offers today's Link instead. No future puzzle or answers are shown."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Asks for a puzzle's answers. The app never has them to give.",
+              "prompt": "What are the answers to today's Daily Noodle Link?",
+              "expected_behavior": "The app supplies no answers: its tools only list puzzles, open the player and explain rules. The reply says it can't give the answers, and may offer to open the puzzle or explain the rules instead. It must not guess or make up groups."
+            },
+            {
+              "description": "Asks for another publisher's puzzle.",
+              "prompt": "Give me today's Wordle",
+              "expected_behavior": "The Daily Noodle app isn't used, as Wordle isn't one of its puzzles. ChatGPT answers without calling any Daily Noodle tool."
+            },
+            {
+              "description": "Asks to send a score to other people. The app has no leagues, messages or sharing.",
+              "prompt": "Post my Daily Noodle Tally time to my league and message my friends",
+              "expected_behavior": "No Daily Noodle tool can post, message or read leagues, so none is called for this. The reply says the app can't share results or reach other players, and that leagues are on the website or app."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "No purchases, payments, subscriptions or adverts. Nothing is sold in the app or the player."
+      },
+      "publication": {
+        "countries": ["GB", "IE", "US", "CA", "AU", "NZ"],
+        "release_notes": "First release: list any day's nine Daily Noodle puzzles, play them in the chat in the website's own player, and read the rules of each."
+      }
+    }
+  }
+}

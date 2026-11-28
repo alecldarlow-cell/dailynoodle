@@ -12,9 +12,10 @@ function check(site){
  const expected=[''];   // the bare address is the Puzzles front page (22 Nov 2026); puzzles.html is its alternate and is not listed
  if(fs.existsSync(path.join(site,'how-to-play.html')))expected.push('how-to-play.html');
  const guidePages=require('./guide-pages');
- for(const page of [...Object.keys(guidePages.PAGES).map(guidePages.rel),'about.html'])if(fs.existsSync(path.join(site,page)))expected.push(page);
+ for(const page of [...Object.keys(guidePages.PAGES).map(guidePages.rel),...require('./sitemap').PAGES])if(fs.existsSync(path.join(site,page)))expected.push(page);
  for(const it of feed.items||[])if(!it.badge&&(!feed.today||it.date<=feed.today))expected.push(it.path);
  const wanted=new Set(expected.map(file=>ORIGIN+'/'+file)),seen=new Set(),titles=new Map();
+ const crawler=require('./crawler-text'),plain=new Map(crawler.entries(feed));   // released daily puzzles: one plain-text line each (#177)
  for(const loc of urls){
   if(seen.has(loc))fail('duplicate sitemap URL '+loc);seen.add(loc);
   if(!wanted.has(loc))fail('unexpected sitemap URL '+loc);
@@ -42,6 +43,13 @@ function check(site){
   }else if(file==='index.html'||file.startsWith('reports/'))fail('missing structured data '+file);
   const canonicals=(head.match(/<link\b[^>]*>/gi)||[]).filter(tag=>attr(tag,'rel').split(/\s+/).some(s=>/^canonical$/i.test(s)));
   if(canonicals.length!==1||decode(attr(canonicals[0],'href'))!==loc)fail('wrong/duplicate canonical '+file);
+  // Crawler line (tools/crawler-text.js): exactly one, in the body, naming the puzzle and linking to its type page.
+  if(plain.has(file)){
+   const it=plain.get(file),lines=html.slice(html.indexOf(head)+head.length).match(/<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>/g)||[];
+   if(lines.length!==1||(html.match(/data-dn="about"/g)||[]).length!==1)fail((lines.length?'duplicate':'missing')+' crawler line '+file);
+   if(!decode(lines[0].replace(/<[^>]+>/g,'')).startsWith(crawler.label(it)+(crawler.longDate(it.date)?', ':': ')))fail('crawler line does not name the puzzle '+file);
+   if(!lines[0].includes('href="../'+guidePages.rel(crawler.typeOf(it))+'"'))fail('crawler line does not link to its type page '+file);
+  }
  }
  for(const loc of wanted)if(!seen.has(loc))fail('missing sitemap URL '+loc);
  const robots=fs.readFileSync(path.join(site,'robots.txt'),'utf8');
