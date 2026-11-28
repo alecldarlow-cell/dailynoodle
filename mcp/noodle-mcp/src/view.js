@@ -6,6 +6,7 @@ export const VIEW_HTML = String.raw`<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Daily Noodle</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap">
 <!--
   The Daily Noodle player for chat apps (MCP Apps view, ui://daily-noodle/player.html).
   It shows one released puzzle page from https://dailynoodle.co.uk with the site's own
@@ -25,14 +26,16 @@ export const VIEW_HTML = String.raw`<!doctype html>
 -->
 <style>
 :root{
-  --bg:#FCFCFB; --ink:#1B1D22; --muted:#5E636C; --line:#E4E3DE; --accent:#0E7A4B; --on-accent:#FFFFFF; --err:#A4262C;
+  --bg:#FCFCFB; --ink:#15171C; --muted:#5F636B; --faint:#6E737B; --line:#E6E6E2; --accent:#0E7A4B; --on-accent:#FFFFFF; --mono-ink:#FFFFFF; --err:#A4262C;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* The site's and the app's own type (front.css), for the card of the nine. */
+  --display:'Archivo','Helvetica Neue',Arial,sans-serif; --body:'Inter','Helvetica Neue',Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --on-accent:#0B1F16; --err:#F28B8B; color-scheme:dark; }
+  :root:not([data-theme="light"]){ --bg:#11131A; --ink:#ECEEF4; --muted:#A6ABBD; --faint:#80869A; --line:#2E3344; --accent:#4CC793; --on-accent:#0B0D12; --mono-ink:#11131A; --err:#F28B8B; color-scheme:dark; }
 }
-:root[data-theme="dark"]{ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --on-accent:#0B1F16; --err:#F28B8B; color-scheme:dark; }
+:root[data-theme="dark"]{ --bg:#11131A; --ink:#ECEEF4; --muted:#A6ABBD; --faint:#80869A; --line:#2E3344; --accent:#4CC793; --on-accent:#0B0D12; --mono-ink:#11131A; --err:#F28B8B; color-scheme:dark; }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font)}
 #bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:48px}
@@ -45,16 +48,35 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
 #stage{position:relative}
 #game{display:block;width:100%;height:720px;border:0;background:var(--bg)}
 #note{padding:28px 20px;text-align:center;color:var(--muted)}
-/* The day's nine (list_todays_puzzles), with the site's own pictures (assets/<type>-thumb.svg). */
-#list{list-style:none;margin:0;padding:4px 0}
-#list li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+/* The day's nine (list_todays_puzzles), drawn as the app's Today and the site's Puzzles page draw
+   them (front.css .mast, .count, .card; the app's PuzzleRow): masthead, then one card per puzzle
+   with its picture (assets/<type>-thumb.svg), headline, house line, the day and How to play. */
+#today{padding:0 16px 4px;font-family:var(--body)}
+#today .mast{display:flex;align-items:center;gap:11px;padding:14px 0 10px;border-bottom:2px solid var(--ink)}
+#today .mono{flex:none;width:30px;height:30px;background:var(--accent);color:var(--mono-ink);display:grid;place-content:center;border-radius:4px}
+#today .mono svg{display:block;width:18px;height:23px}
+#today .word{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em}
+#today .word b{color:var(--accent);font-weight:800}
+#today .kick{margin-left:auto;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right;line-height:1.5}
+#today .kick span{display:block}
+#today .count{margin:0;padding:8px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+#list{list-style:none;margin:0;padding:0}
+#list li{position:relative;border-bottom:1px solid var(--line)}
 #list li:last-child{border-bottom:0}
-#list img{flex:none;width:48px;height:48px;border-radius:12px;background:#EDEEF2}
-#list .txt{flex:1;min-width:0}
-#list .nm{font-weight:650}
-#list .bl{color:var(--muted);font-size:13px;line-height:1.35}
-#list button{flex:none;font:inherit;font-size:14px;font-weight:650;color:var(--on-accent);background:var(--accent);border:0;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
-#list button:disabled{opacity:.6;cursor:default}
+#list .card{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;width:100%;padding:20px 0;margin:0;
+  background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#list .card:hover .hl,#list .card:focus-visible .hl{color:var(--accent)}
+#list .card:disabled{opacity:.6;cursor:default}
+#list img{display:block;width:96px;height:96px}
+#list .col{display:flex;flex-direction:column;min-height:96px;min-width:0}
+#list .hl{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.22;letter-spacing:-.01em}
+#list .sf{margin-top:4px;font-size:14px;line-height:1.45;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#list .meta{margin-top:auto;padding:9px 88px 0 0;min-height:24px;display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--faint)}
+#list .guide{position:absolute;right:0;bottom:18px;min-height:24px;display:inline-flex;align-items:center;padding:2px 0 2px 8px;
+  font-size:12px;font-weight:600;line-height:1.6;color:var(--muted);text-decoration:none}
+#list .guide:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:560px){#today{padding:0 20px 4px}#list .card{grid-template-columns:120px 1fr;gap:18px}#list img{width:120px;height:120px}#list .hl{font-size:21px}}
 #note.err{color:var(--err)}
 #note a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -69,7 +91,15 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   <a id="open" href="https://dailynoodle.co.uk/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
 </div>
 <div id="stage">
-  <ul id="list" aria-label="Puzzles" hidden></ul>
+  <section id="today" hidden>
+    <header class="mast">
+      <div class="mono" aria-hidden="true"><svg viewBox="292 220 462 600" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></svg></div>
+      <div class="word">Daily <b>Noodle</b></div>
+      <div class="kick"><span id="kick1">Today</span><span id="kick2"></span></div>
+    </header>
+    <p class="count" id="count"></p>
+    <ul id="list" aria-label="Puzzles"></ul>
+  </section>
   <p id="note">Getting the puzzle…</p>
   <iframe id="game" title="Daily Noodle puzzle" sandbox="allow-scripts" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
 </div>
@@ -85,6 +115,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   var PROTOCOL = '2026-01-26';                              // MCP Apps spec version
   var $ = function (id) { return document.getElementById(id); };
   var frame = $('game'), note = $('note'), full = $('full'), open = $('open'), list = $('list'), back = $('back');
+  var bar = $('bar'), today = $('today');
   var ctx = {}, hostCaps = {}, ready = false, loadedPath = null;
   var TYPES = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
   var listed = null;                                        // the day's nine, when this view shows the card
@@ -141,7 +172,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   // Full screen is for a puzzle: the card of the nine doesn't offer it (it also leaves the bar room).
   function updateFull() {
     var modes = ctx.availableDisplayModes || [];
-    full.hidden = modes.indexOf('fullscreen') === -1 || !list.hidden;
+    full.hidden = modes.indexOf('fullscreen') === -1 || !today.hidden;
     full.textContent = ctx.displayMode === 'fullscreen' ? 'Exit full screen' : 'Full screen';
   }
   function frameHeight() {
@@ -195,7 +226,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       note.appendChild(a);
     }
     note.className = isError ? 'err' : '';
-    note.hidden = false; frame.hidden = true; list.hidden = true; back.hidden = !listed; updateFull(); sendSize();
+    note.hidden = false; frame.hidden = true; today.hidden = true; bar.hidden = false; back.hidden = !listed; updateFull(); sendSize();
   }
   function textOf(result) {
     var c = (result && result.content) || [];
@@ -215,7 +246,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     $('name').textContent = typeof sc.name === 'string' && sc.name ? sc.name : 'Daily Noodle';
     $('when').textContent = typeof sc.date === 'string' ? longDate(sc.date) : '';
     open.href = url;
-    list.hidden = true; back.hidden = !listed; updateFull();
+    today.hidden = true; bar.hidden = false; back.hidden = !listed; updateFull();
     if (sc.path === loadedPath) {                           // the same puzzle again: carry on where it was
       if (frame.hidden && frame.srcdoc) { note.hidden = true; frame.hidden = false; layout(); }
       return;
@@ -234,39 +265,52 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       .catch(function () { loadedPath = null; say("Couldn't load the puzzle just now.", true, url); });
   }
 
-  /* ---- the day's nine (list_todays_puzzles): a card with the site's pictures and Play ---- */
+  /* ---- the day's nine (list_todays_puzzles), as the app's Today ---- */
+  function shortDate(s) {
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!p) return '';
+    var w = new Date(Date.UTC(+p[1], +p[2] - 1, +p[3])).getUTCDay();
+    return WEEKDAYS[w].slice(0, 3) + ' ' + (+p[3]) + ' ' + MONTHS[+p[2] - 1].slice(0, 3);
+  }
   function showList(sc) {
     if (sc) {
       var items = sc.puzzles.filter(function (p) { return p && TYPES.indexOf(p.type) !== -1 && typeof p.name === 'string'; });
       if (!items.length || typeof sc.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sc.date)) { say("Couldn't show the puzzles just now.", true, SITE + '/'); return; }
       listed = { date: sc.date, today: sc.today === true, puzzles: items };
+      $('kick1').textContent = listed.today ? 'Today' : 'Archive';
+      $('kick2').textContent = shortDate(listed.date);
+      $('count').textContent = items.length + (items.length === 1 ? ' puzzle' : ' puzzles');
       list.textContent = '';
+      var when = listed.today ? 'Today' : shortDate(listed.date);
       items.forEach(function (p) {
-        var li = document.createElement('li');
-        var img = document.createElement('img');
-        img.alt = ''; img.width = 48; img.height = 48;
+        var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+        var li = el('li');
+        var card = el('button', 'card'); card.type = 'button';
+        card.setAttribute('aria-label', 'Play ' + p.name + ', ' + when);
+        var img = el('img'); img.alt = ''; img.width = 96; img.height = 96;
         img.src = SITE + '/assets/' + p.type + '-thumb.svg';
-        var txt = document.createElement('div'); txt.className = 'txt';
-        var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = p.name;
-        var bl = document.createElement('div'); bl.className = 'bl'; bl.textContent = typeof p.blurb === 'string' ? p.blurb : '';
-        txt.appendChild(nm); txt.appendChild(bl);
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Play';
-        b.setAttribute('aria-label', 'Play ' + p.name);
-        b.addEventListener('click', function () { play(p, b); });
-        li.appendChild(img); li.appendChild(txt); li.appendChild(b);
+        var col = el('span', 'col');
+        col.appendChild(el('span', 'hl', p.name));
+        if (typeof p.blurb === 'string' && p.blurb) col.appendChild(el('span', 'sf', p.blurb));
+        col.appendChild(el('span', 'meta', when));
+        card.appendChild(img); card.appendChild(col);
+        card.addEventListener('click', function () { play(p, card); });
+        // How to play: the card's sibling, so it never opens the puzzle (as the app and the site).
+        var guide = el('a', 'guide', 'How to play');
+        guide.href = SITE + '/how-to-play.html#' + p.type;
+        guide.setAttribute('aria-label', 'How to play ' + p.name.replace(/\s+\d+$/, ''));
+        guide.addEventListener('click', function (e) { e.preventDefault(); openLink(guide.href); });
+        li.appendChild(card); li.appendChild(guide);
         list.appendChild(li);
       });
     }
     if (!listed) return;
-    $('name').textContent = listed.today ? "Today's puzzles" : 'Daily Noodle puzzles';
-    $('when').textContent = longDate(listed.date);
     open.href = SITE + '/';
-    note.hidden = true; frame.hidden = true; back.hidden = true; list.hidden = false; updateFull(); sendSize();
+    bar.hidden = true; note.hidden = true; frame.hidden = true; back.hidden = true; today.hidden = false; updateFull(); sendSize();
   }
   back.addEventListener('click', function () { showList(); });
-  // Play opens the puzzle in this view: the host calls play_puzzle for us where it can. Otherwise
-  // the chat is asked for it in words, and failing that the page opens on the site.
-  function play(p, btn) {
+  // A tap on a card opens the puzzle in this view: the host calls play_puzzle for us where it can.
+  // Otherwise the chat is asked for it in words, and failing that the page opens on the site.
+  function play(p, card) {
     var args = listed.today ? { type: p.type } : { type: p.type, date: listed.date };
     var url = typeof p.url === 'string' ? p.url : SITE + '/';
     var askChat = function () {
@@ -276,12 +320,12 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
         .then(function (r) { if (r && r.isError) openLink(url); }, function () { openLink(url); });
     };
     if (!hostCaps.serverTools) { askChat(); return; }
-    btn.disabled = true; btn.textContent = 'Opening…';
+    card.disabled = true;
     request('tools/call', { name: 'play_puzzle', arguments: args }, 20000).then(function (r) {
-      btn.disabled = false; btn.textContent = 'Play';
+      card.disabled = false;
       if (r && !r.isError && r.structuredContent && typeof r.structuredContent.path === 'string') onResult(r);
       else askChat();
-    }, function () { btn.disabled = false; btn.textContent = 'Play'; askChat(); });
+    }, function () { card.disabled = false; askChat(); });
   }
 
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

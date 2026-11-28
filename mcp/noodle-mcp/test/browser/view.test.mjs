@@ -116,9 +116,21 @@ test("GIVEN list_todays_puzzles' result THEN the view shows the nine with the si
     const rows = frame.locator('#list li');
     await rows.first().waitFor({ timeout: 15000 });
     assert.equal(await rows.count(), 9);
-    assert.deepEqual(await frame.locator('#list .nm').allTextContents(), result.structuredContent.puzzles.map((p) => p.name));
-    assert.equal(await frame.locator('#name').textContent(), "Today's puzzles");
-    assert.equal(await frame.locator('#full').isVisible(), false, 'no Full screen on the card');
+    assert.deepEqual(await frame.locator('#list .hl').allTextContents(), result.structuredContent.puzzles.map((p) => p.name));
+    // As the app's Today: masthead with the day, a count, then the cards with the day and How to play.
+    assert.equal(await frame.locator('#kick1').textContent(), 'Today');
+    assert.match(await frame.locator('#kick2').textContent(), /^\w{3} \d{1,2} \w{3}$/);
+    assert.equal(await frame.locator('#count').textContent(), '9 puzzles');
+    assert.deepEqual(new Set(await frame.locator('#list .meta').allTextContents()), new Set(['Today']));
+    assert.equal(await frame.locator('#list .guide').count(), 9);
+    assert.equal(await frame.locator('#bar').isVisible(), false, 'the player bar (and Full screen) stays out of the card');
+    // The site's own type: Archivo for the headlines, as in the app.
+    assert.match(await frame.locator('#list .hl').first().evaluate((e) => getComputedStyle(e).fontFamily), /Archivo/);
+    // How to play opens the guide (through the host) and doesn't open the puzzle.
+    await frame.getByRole('link', { name: 'How to play Link' }).click();
+    await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/how-to-play.html?via=claude#link']);
+    assert.deepEqual(await page.evaluate(() => window.__log.calls), []);
     const imgs = frame.locator('#list img');
     assert.deepEqual(await imgs.evaluateAll((a) => a.map((i) => i.getAttribute('src'))), TYPES.map((t) => `https://dailynoodle.co.uk/assets/${t}-thumb.svg`));
     await page.waitForFunction(() => {
@@ -131,12 +143,13 @@ test("GIVEN list_todays_puzzles' result THEN the view shows the nine with the si
     await game.locator('#dnPlay').waitFor({ state: 'visible', timeout: 20000 });
     assert.deepEqual(await page.evaluate(() => window.__log.calls), [{ name: 'play_puzzle', arguments: { type: 'tally' } }]);
     assert.match(await frame.locator('#name').textContent(), /^Tally \d+$/);
-    assert.equal(await frame.locator('#list').isVisible(), false);
+    assert.equal(await frame.locator('#bar').isVisible(), true);
     assert.equal(await frame.locator('#full').isVisible(), true, 'Full screen is back for the puzzle');
+    assert.equal(await frame.locator('#today').isVisible(), false);
     // Back to the nine, and into the same puzzle again: it carries on where it was.
     await game.locator('#dnPlay').click();
     await frame.locator('#back').click();
-    assert.equal(await frame.locator('#list').isVisible(), true);
+    assert.equal(await frame.locator('#today').isVisible(), true);
     assert.equal(await frame.locator('#game').isVisible(), false);
     await frame.getByRole('button', { name: /^Play Tally/ }).click();
     await frame.locator('#game').waitFor({ state: 'visible', timeout: 15000 });
@@ -157,7 +170,8 @@ test("GIVEN an earlier day's card and a host that can't call tools for the view 
   let { context, page, frame } = await openHost(browser, host, { result, message: true });
   try {
     await frame.locator('#list li').first().waitFor({ timeout: 15000 });
-    assert.equal(await frame.locator('#name').textContent(), 'Daily Noodle puzzles');
+    assert.equal(await frame.locator('#kick1').textContent(), 'Archive');
+    assert.notEqual(await frame.locator('#list .meta').first().textContent(), 'Today');
     await frame.getByRole('button', { name: /^Play Sweep/ }).click();
     await page.waitForFunction(() => window.__log.messages.length > 0, null, { timeout: 5000 });
     const msg = (await page.evaluate(() => window.__log.messages))[0];
