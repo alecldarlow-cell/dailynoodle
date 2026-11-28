@@ -431,17 +431,53 @@
         }, function () { if (!isToday(todayList)) cb(null); });
     } catch (e) { if (!isToday(todayList)) cb(null); }
   }
+  /* A first day (28 Nov 2026, Alec's pick of mock B; SITE.md › First day: the Mini next): every finished
+     result in this browser is from today. Website only (not in the app's web view). */
+  function firstDay() {
+    if (window.__DN_APP === 2 || /[?&]via=app\b/.test(location.search)) return false;
+    var today = londonDate(), other = false;
+    ORDER.forEach(function (t) { var d = done(t); for (var id in d) { var day = d[id] && (d[id].d || d[id].on); if (day && day !== today) other = true; } });
+    ['digi-mini-streak', 'digi-doku-streak', 'digi-link-streak', 'digi-sweep-streak', 'digi-path-streak', 'digi-tally-streak', 'digi-tilt-streak', 'digi-redact-streak', 'digi-tumbler-streak', 'digi-cryptic-streak'].forEach(function (k) {
+      var s = read(k); if (s && Array.isArray(s.dates)) s.dates.forEach(function (d) { if (d !== today) other = true; });
+    });
+    return !other;
+  }
+  /* On a first day, while today's Mini isn't done: a short note above Play more, which points at the Mini,
+     and "See all N ›" under it. Players who stopped after one puzzle on their first day rarely came back
+     (claude/DAILY_NOODLE_COMMERCIAL_STRATEGY.md). Sent once a sheet: first_next_view, first_next_tap {act}. */
+  function firstNote(row, on, n) {
+    var intro = row.previousElementSibling, all = row.nextElementSibling;
+    if (!(intro && intro.classList.contains('fin-first'))) intro = null;
+    if (!(all && all.classList.contains('fin-first-all'))) all = null;
+    if (!on) { if (intro) intro.remove(); if (all) all.remove(); return; }
+    if (!intro) {
+      intro = el('div', 'fin-first', '<h2></h2><p>All free, fresh every morning. Try the Mini next: a 5×5 crossword that takes about a minute.</p>');
+      row.parentNode.insertBefore(intro, row);
+      all = el('a', 'fin-first-all'); all.href = '../puzzles.html';
+      row.parentNode.insertBefore(all, row.nextSibling);
+      all.addEventListener('click', function () { firstTrack('first_next_tap', { act: 'all' }); });
+      row.addEventListener('click', function () { if (row.previousElementSibling === intro) firstTrack('first_next_tap', { act: 'mini' }); });
+      firstTrack('first_next_view', { type: nextType });
+    }
+    intro.querySelector('h2').textContent = 'There are ' + n + ' new puzzles every day';
+    all.textContent = 'See all ' + n + ' \u203a';
+  }
+  function firstTrack(ev, x) { try { if (window.digi) { window.digi.track(ev, x); window.digi.flush(); } } catch (e) {} }
   function fillNext(row, type) {
     loadToday(function (j) {
       var main = row.querySelector('.fin-next-main'), sub = row.querySelector('.fin-next-sub');
       row.classList.remove('fin-next-done');
-      if (!j) { row.querySelector('.fin-next-ico').hidden = true; main.textContent = 'Today’s puzzles'; sub.textContent = '\u00a0'; row.href = '../puzzles.html'; return; }
+      if (!j) { firstNote(row, false); row.querySelector('.fin-next-ico').hidden = true; main.textContent = 'Today’s puzzles'; sub.textContent = '\u00a0'; row.href = '../puzzles.html'; return; }
       var items = j.items, playedN = 0, next = null, start = ORDER.indexOf(type);
       items.forEach(function (it) { if (done(it.type)[it.id]) playedN++; });
+      var mini = null; items.forEach(function (it) { if (!mini && it.type === 'mini' && !done('mini')[it.id]) mini = it; });
+      var first = !!mini && firstDay();
+      if (first) next = mini;
       for (var k = 1; k <= ORDER.length && !next; k++) {
         var t = ORDER[(start + k) % ORDER.length];
         items.forEach(function (it) { if (!next && it.type === t && !done(t)[it.id]) next = it; });
       }
+      firstNote(row, first, items.length);
       var ico = row.querySelector('.fin-next-ico'); ico.hidden = !next; if (next) ico.src = '../assets/' + next.type + '-thumb.svg';
       if (next) { main.textContent = 'Play ' + next.name; sub.textContent = playedN + ' of ' + items.length + ' done today'; row.href = '../' + next.path; }
       else {   // AF-019: once all are done, a quiet line to the archive instead of a button

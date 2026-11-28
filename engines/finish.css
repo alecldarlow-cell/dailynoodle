@@ -108,6 +108,10 @@ html.fin-shown body{overflow:hidden}
 /* PLAY MORE: a tonal button the same height as Share, its count under it */
 .fin-next-ico{position:absolute;left:12px;top:50%;width:32px;height:32px;transform:translateY(-50%)}
 .fin-next.fin-next-done .fin-next-ico{display:none}
+.fin-first{margin:18px 0 0}
+.fin-first h2{margin:0;font:700 18px/1.3 var(--f-sans);color:var(--f-ink)}
+.fin-first p{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--f-ink2)}
+.fin-first-all{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 0;color:var(--f-goInk)!important;font:600 15px/1.3 var(--f-sans);text-decoration:none}
 .fin-next{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;margin:10px 0 0;padding:8px 16px;border-radius:24px;background:var(--f-goT);color:var(--f-goInk)!important;text-decoration:none;font-weight:600;font-size:17px;text-align:center}
 .fin-next small{display:block;font-weight:400;font-size:13px;color:var(--f-ink2)}
 .fin-next:active{filter:brightness(.95)}
