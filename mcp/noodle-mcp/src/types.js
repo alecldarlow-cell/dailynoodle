@@ -57,5 +57,8 @@ export function shortDate(s) {
 }
 
 /** The page's public address. */
-export const pageUrl = (path) => `${SITE}/${path}`;
-export const guideUrl = (type) => `${SITE}/how-to-play.html#${type}`;
+// Links shown to people carry ?via=claude so the site's own tracker (dn-track.js viaTag)
+// counts arrivals from the chat (Alec, 28 Nov 2026). Never used for the server's own fetches.
+export const VIA = 'claude';
+export const pageUrl = (path) => `${SITE}/${path}?via=${VIA}`;
+export const guideUrl = (type) => `${SITE}/how-to-play.html?via=${VIA}#${type}`;

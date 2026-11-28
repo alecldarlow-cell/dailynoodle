@@ -63,6 +63,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
 (function () {
   'use strict';
   var SITE = 'https://dailynoodle.co.uk';
+  var VIA = 'claude';   // set from the host's name once known (28 Nov 2026)
   var PAGE_PATH = /^reports\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.html$/;
   var ENGINE = /^\.\.\/engines\/[a-z]+\.js$/;              // the page's one player script
   var DATA = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*window\.DN_PUZZLE\s*=\s*\{[\s\S]*\}\s*;?\s*$/;
@@ -158,6 +159,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   function openLink(url) {
     var u; try { u = new URL(url); } catch (e) { return; }
     if (u.origin !== SITE) return;                           // only the site's own pages
+    if (!u.searchParams.has('via')) u.searchParams.set('via', VIA);   // count arrivals from the chat (28 Nov 2026)
     if (hostCaps.openLinks) { request('ui/open-link', { url: u.href }).catch(function () {}); return; }   // the host's answer is final
     try { window.open(u.href, '_blank', 'noopener,noreferrer'); } catch (e) {}
   }
@@ -350,6 +352,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     protocolVersion: PROTOCOL,
   }, 15000).then(function (r) {
     hostCaps = (r && r.hostCapabilities) || {};
+    var hn = String((r && r.hostInfo && r.hostInfo.name) || '');
+    if (/chatgpt|openai/i.test(hn)) VIA = 'chatgpt';
     notify('ui/notifications/initialized', {});
     ready = true; lastH = 0;
     applyContext((r && r.hostContext) || {});

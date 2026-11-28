@@ -136,7 +136,7 @@ test('GIVEN an early website-only puzzle THEN the view offers the site instead o
     await frame.locator('#note a').waitFor();
     await frame.locator('#note a').click();
     await page.waitForFunction(() => window.__log.links.length > 0);
-    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/reports/2026-08-16-logic-sweep.html']);
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/reports/2026-08-16-logic-sweep.html?via=claude']);
   } finally { await context.close(); }
 });
 
@@ -167,7 +167,7 @@ test('GIVEN slow images (the puzzle frame has not loaded) WHEN a link in the puz
     // yet; a scripted click has the same default action (navigate) and proves the guard is up.
     await link.evaluate((a) => a.click());
     await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
-    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/puzzles.html']);
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/puzzles.html?via=claude']);
     assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/', 'still the puzzle');
     assert.ok(!seen.some((u) => u === 'https://dailynoodle.co.uk/puzzles.html'), 'the frame never fetched the link');
   } finally { await context.close(); }
