@@ -68,6 +68,8 @@ the Supabase connector does, so Deno resolves packages from `deno.json` and `den
 later redeploy can't quietly turn sign-in checks back on. As a last guard, `index.ts` answers 503
 to everything if it finds itself running in the app's project.
 
+**Deploying exactly a commit with the Supabase connector** (how it was redeployed on 28 Nov 2026): upload only `deno.json` and an `index.ts` that is this folder's `index.ts` with its one import changed to `https://raw.githubusercontent.com/alecldarlow-cell/dailynoodle/<full commit sha>/mcp/noodle-mcp/src/server.js`. Supabase bundles that commit's files when deploying (nothing is fetched from GitHub while serving), so the live code is byte for byte the commit's; check it by reading `ui://daily-noodle/player.html` through a connected client and comparing it with `src/view.js`. Push the commit first, and never point it at a branch name.
+
 Server URL: `https://<ref>.supabase.co/functions/v1/noodle-mcp`. A plain `GET` returns a short JSON
 description; MCP clients `POST` to the same URL. Keep the URL out of the public repo until Alec
 has settled the quota question (ADR › Hosting).
