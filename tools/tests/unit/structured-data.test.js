@@ -57,7 +57,7 @@ test('STRUCT-05 the organisation names its Play listing and repo, and Home descr
  assert.deepEqual(org.sameAs,[PLAY,REPO]);
  const apps=graph.filter(n=>n['@type']==='MobileApplication');
  assert.equal(apps.length,1);
- assert.deepEqual(apps[0],{'@type':'MobileApplication','@id':'https://dailynoodle.co.uk/#app',name:'Daily Noodle',url:PLAY,description:'Nine free daily puzzles from The Daily Noodle, on Android.',
+ assert.deepEqual(apps[0],{'@type':'MobileApplication','@id':'https://dailynoodle.co.uk/#app',name:'Daily Noodle',url:PLAY,description:"The Daily Noodle's free daily puzzles, on Android.",
   operatingSystem:'Android',applicationCategory:'GameApplication',inLanguage:'en-GB',offers:{'@type':'Offer',price:'0',priceCurrency:'GBP'},publisher:{'@id':'https://dailynoodle.co.uk/#org'}});
  // with no puzzles out yet today, Home still names the site, its maker and the app
  assert.deepEqual(entries({today:'2026-11-12',items:[]})[0][1]['@graph'].map(n=>n['@type']),['WebSite','Organization','MobileApplication']);
@@ -65,6 +65,7 @@ test('STRUCT-05 the organisation names its Play listing and repo, and Home descr
  const tally=map.get('reports/tally.html');
  assert.deepEqual(tally.publisher.sameAs,[PLAY,REPO]);assert.equal(tally.publisher['@id'],org['@id']);
  for(const [file,data] of map)if(file!=='index.html'&&file!=='puzzles.html')assert.doesNotMatch(JSON.stringify(data),/MobileApplication/,file);
- // only https addresses, and nothing in the block can close the script element
- for(const url of [...org.sameAs,apps[0].url])assert.match(url,/^https:\/\/[^\s<>"]+$/);
+ // the written block can't be closed early by anything in it, and reads back as the same data
+ const home=map.get('index.html'),html=updateHtml('<html><head><title>T</title></head><body></body></html>',home);
+ assert.ok(!serialise(home).includes('<'));assert.deepEqual(block(html),home);
 });

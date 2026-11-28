@@ -40,10 +40,11 @@ const REPO = 'https://github.com/alecldarlow-cell/dailynoodle';
 // Searching the name finds Daily Noodles restaurants; "puzzles" tells the two apart (#178).
 const ALT = ['Daily Noodle', 'Daily Noodle puzzles'];
 const ORG = { '@type': 'Organization', '@id': ORIGIN + '/#org', name: NAME, alternateName: ALT, url: ORIGIN + '/', logo: LOGO, email: 'contact@dailynoodle.co.uk',
-  founder: { '@type': 'Person', name: 'Alec' }, sameAs: [PLAY, REPO] };   // the maker, as named on About (28 Nov 2026)
+  founder: { '@type': 'Person', name: 'Alec' },   // the maker, as named on About (28 Nov 2026)
+  sameAs: [PLAY, REPO] };
 const PUBLISHER = { '@id': ORIGIN + '/#org' };
 // The Android app, free, with the same puzzles (described on Home only).
-const APP = { '@type': 'MobileApplication', '@id': ORIGIN + '/#app', name: 'Daily Noodle', url: PLAY, description: COUNT + ' free daily puzzles from The Daily Noodle, on Android.',
+const APP = { '@type': 'MobileApplication', '@id': ORIGIN + '/#app', name: 'Daily Noodle', url: PLAY, description: "The Daily Noodle's free daily puzzles, on Android.",
   operatingSystem: 'Android', applicationCategory: 'GameApplication', inLanguage: 'en-GB', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' }, publisher: PUBLISHER };
 const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : '');
 const live = (feed, it) => it && it.path && !it.badge && /^reports\/[\w.-]+\.html$/.test(it.path) && (!feed.today || !day(it.date) || it.date <= feed.today);
@@ -114,5 +115,5 @@ function write(out) {
   return count;
 }
 
-module.exports = { ABOUT, PLAY, REPO, entries, updateHtml, serialise, write, home, puzzle, game, article };
+module.exports = { ABOUT, entries, updateHtml, serialise, write, home, puzzle, game, article };
 if (require.main === module) write(path.resolve(process.argv[2] || '_site'));
