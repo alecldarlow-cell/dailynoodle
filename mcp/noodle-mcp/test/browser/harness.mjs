@@ -141,7 +141,19 @@ export async function playResult(type, date) {
 export function chromium() {
   const name = process.env.BROWSER || 'chromium';
   if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error(`BROWSER must be chromium, firefox or webkit, not ${name}`);
-  return require('playwright')[name];
+  return loadPlaywright()[name];
+}
+
+// This package's own playwright (CI installs it here), else a global one (NODE_PATH, as in
+// Claude's cloud sessions, whose browsers match it), and only then whatever the repo root has
+// (the site's test kit pins its own version, without these browsers).
+function loadPlaywright() {
+  const own = path.join(PKG, 'node_modules', 'playwright');
+  if (fs.existsSync(own)) return require(own);
+  for (const dir of (process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean)) {
+    if (fs.existsSync(path.join(dir, 'playwright'))) return require(path.join(dir, 'playwright'));
+  }
+  return require('playwright');
 }
 
 /**
