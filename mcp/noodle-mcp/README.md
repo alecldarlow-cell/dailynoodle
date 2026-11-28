@@ -42,7 +42,7 @@ in its **own** Supabase project `noodle-mcp`, never in `digi`.
 cd mcp/noodle-mcp
 npm ci --ignore-scripts
 npm test                 # unit + HTTP tests with the official MCP client (no network)
-npm run test:browser     # the view in Chromium inside a reference host (Playwright, AppBridge)
+npm run test:browser     # the view inside a reference host (Playwright + AppBridge); BROWSER=firefox|webkit
 DENO=/path/to/deno npm run test:deno   # the deployed files under Deno
 ```
 
@@ -53,12 +53,22 @@ the site's pinned `@fontsource` test packages when the root `npm ci` has run.
 
 ## Deploy (Supabase, project `noodle-mcp`, never `digi`)
 
-Deploy the files listed in `scripts/deno-smoke.mjs` (`DEPLOY_FILES`) as function `noodle-mcp`,
-entry `index.ts`, import map `deno.json`, **JWT verification off** (public, read-only, no sign-in).
-With the Supabase CLI: `supabase functions deploy noodle-mcp --project-ref <noodle-mcp ref> --no-verify-jwt`.
+Deploy the files listed in `scripts/deno-smoke.mjs` (`DEPLOY_FILES`: `index.ts`, `deno.json`,
+`deno.lock` and `src/*.js`) as function `noodle-mcp`, entry `index.ts`, **JWT verification off**
+(public, read-only, no sign-in). With the Supabase CLI, from this folder only:
+
+```sh
+cd mcp/noodle-mcp
+supabase functions deploy noodle-mcp --project-ref <noodle-mcp project ref>   # never gnehttjheoyutrfsvslq
+```
+
+`supabase/config.toml` here sets `verify_jwt = false`, the entry point and the import map, so a
+later redeploy can't quietly turn sign-in checks back on. As a last guard, `index.ts` answers 503
+to everything if it finds itself running in the app's project.
 
 Server URL: `https://<ref>.supabase.co/functions/v1/noodle-mcp`. A plain `GET` returns a short JSON
-description; MCP clients `POST` to the same URL.
+description; MCP clients `POST` to the same URL. Keep the URL out of the public repo until Alec
+has settled the quota question (ADR › Hosting).
 
 ## Try it in Claude
 

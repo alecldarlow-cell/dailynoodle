@@ -127,3 +127,52 @@ test('GIVEN the host is in dark mode WHEN the view opens THEN the view follows i
     assert.equal(await frame.locator('#full').textContent(), 'Exit full screen');
   } finally { await context.close(); }
 });
+
+test('GIVEN slow images (the puzzle frame has not loaded) WHEN a link in the puzzle is tapped THEN it still goes to the host, and the frame never navigates', async () => {
+  const result = await playResult('tally');
+  const { context, page, game, seen } = await openHost(browser, host, { result, args: { type: 'tally' }, slow: { page: true, match: /__slow\.svg$/, ms: 8000 } });
+  try {
+    await game.locator('#dnPlay').waitFor({ timeout: 15000 });
+    const link = game.locator('a.dn-back').first();
+    await link.waitFor({ state: 'attached' });
+    assert.notEqual(await game.locator('body').evaluate(() => document.readyState), 'complete', 'tapped before load');
+    // While the page is still loading the house style keeps it covered, so a real tap can't land
+    // yet; a scripted click has the same default action (navigate) and proves the guard is up.
+    await link.evaluate((a) => a.click());
+    await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/puzzles.html']);
+    assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/', 'still the puzzle');
+    assert.ok(!seen.some((u) => u === 'https://dailynoodle.co.uk/puzzles.html'), 'the frame never fetched the link');
+  } finally { await context.close(); }
+});
+
+test('GIVEN the puzzle frame WHEN its code tries to reach the view or the host bridge THEN it cannot', async () => {
+  const result = await playResult('link');
+  const { context, page, game } = await openHost(browser, host, { result, args: { type: 'link' } });
+  try {
+    await puzzleReady(game, 'link');
+    const reach = await game.locator('body').evaluate(() => {
+      let view = 'blocked'; try { view = String(window.parent.document.title); } catch (e) {}
+      let top = 'blocked'; try { top = String(window.top.document.title); } catch (e) {}
+      let store = 'none'; try { localStorage.setItem('k', 'v'); store = localStorage.getItem('k'); } catch (e) { store = 'threw'; }
+      // A forged bridge message straight to the host must be ignored by the host.
+      window.parent.parent.postMessage({ jsonrpc: '2.0', id: 99, method: 'ui/open-link', params: { url: 'https://dailynoodle.co.uk/forged' } }, '*');
+      // And the view only opens site links.
+      window.parent.postMessage({ dnPlayer: 'open', url: 'https://evil.example/x' }, '*');
+      return { view, top, store, origin: window.origin };
+    });
+    assert.deepEqual(reach, { view: 'blocked', top: 'blocked', store: 'v', origin: 'null' });
+    await page.waitForTimeout(500);
+    assert.deepEqual(await page.evaluate(() => window.__log.links), []);
+  } finally { await context.close(); }
+});
+
+test('GIVEN a host without openLinks WHEN the view starts THEN nothing is sent before the handshake', async () => {
+  const result = await playResult('path');
+  const { context, page, game } = await openHost(browser, host, { result, args: { type: 'path' }, openLinks: false });
+  try {
+    await puzzleReady(game, 'path');
+    await page.waitForTimeout(300);
+    assert.equal(await page.evaluate(() => window.__log.early || 0), 0, 'no size-changed before initialize');
+  } finally { await context.close(); }
+});

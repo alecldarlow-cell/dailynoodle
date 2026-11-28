@@ -1,0 +1,10 @@
+# Supabase CLI settings for the in-chat app's own project (issue #182). Run the CLI from
+# mcp/noodle-mcp only, always with --project-ref set to the noodle-mcp project. This file
+# lives here, not at the repo root, so it can never be linked to the app's project ("digi").
+project_id = "noodle-mcp"
+
+[functions.noodle-mcp]
+# Public and read-only, no sign-in: kept off on every deploy, not just the first.
+verify_jwt = false
+entrypoint = "../index.ts"
+import_map = "../deno.json"

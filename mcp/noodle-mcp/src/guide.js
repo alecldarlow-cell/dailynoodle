@@ -35,7 +35,9 @@ export function guideSection(html, type) {
     .replace(/<script\b[\s\S]*?<\/script>/gi, '')
     .replace(/<style\b[\s\S]*?<\/style>/gi, '')
     .replace(/<h2\b[\s\S]*?<\/h2>/gi, '')
-    .replace(/<a\b[^>]*class="[^"]*guide-play[^"]*"[\s\S]*?<\/a>/gi, '');
+    .replace(/<a\b[^>]*class="[^"]*guide-play[^"]*"[\s\S]*?<\/a>/gi, '')
+    // tools/guide-pages.js adds a "More about <Type> ›" link line at build time
+    .replace(/<p\b[^>]*class="[^"]*guide-links[^"]*"[\s\S]*?<\/p>/gi, '');
 
   const blocks = [];
   const re = /<(ol|ul)\b[^>]*>([\s\S]*?)<\/\1>|<(p|h3|h4|figcaption)\b[^>]*>([\s\S]*?)<\/\3>/gi;

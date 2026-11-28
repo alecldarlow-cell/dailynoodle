@@ -1,13 +1,16 @@
 name: In-chat app server
 
 # Tests for the in-chat Daily Noodle MCP server (mcp/noodle-mcp, issue #182). It is not part of
-# the website: this workflow only runs on pull requests that change mcp/** (or by hand), only
-# reads the repo, and never builds, deploys or publishes anything.
+# the website: this workflow runs on pull requests that change mcp/**, weekly (the server reads
+# the live site's files and engines, so a site change can break it), or by hand. It only reads
+# the repo and never builds, deploys or publishes anything.
 on:
   pull_request:
     paths:
       - 'mcp/**'
       - '.github/workflows/mcp-server.yml'
+  schedule:
+    - cron: '23 6 * * 1'   # Mondays, after the night's release
   workflow_dispatch:
 
 permissions:
@@ -29,15 +32,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.9.6
       - run: npm ci --ignore-scripts
       - name: Server tests (tools, inputs, HTTP)
         run: npm test
-      - name: Site fonts for the browser test
-        working-directory: .
+      - name: The deployed files under Deno (the Edge Functions runtime)
+        run: npm run test:deno
+
+  player:
+    # The player view in a reference MCP Apps host. Chromium must pass; Firefox and WebKit
+    # (Safari, the Claude iPhone app) are reported but don't fail the run yet.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: ${{ matrix.browser != 'chromium' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Site files and fonts the test serves
         run: npm ci --ignore-scripts
-      - name: Playwright and Chromium for the browser test
+      - name: Server package
+        working-directory: mcp/noodle-mcp
         run: |
+          npm ci --ignore-scripts
           npm install --no-save --ignore-scripts playwright@1.63.0
-          npx playwright install --with-deps chromium
-      - name: Player view in a reference host (browser)
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Player view (${{ matrix.browser }})
+        working-directory: mcp/noodle-mcp
+        env:
+          BROWSER: ${{ matrix.browser }}
         run: npm run test:browser

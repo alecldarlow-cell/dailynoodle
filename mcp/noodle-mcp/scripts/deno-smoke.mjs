@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { siteFiles } from '../test/helpers.mjs';
 
-export const DEPLOY_FILES = ['index.ts', 'deno.json', 'src/server.js', 'src/tools.js', 'src/site.js', 'src/guide.js', 'src/types.js', 'src/view.js'];
+export const DEPLOY_FILES = ['index.ts', 'deno.json', 'deno.lock', 'src/server.js', 'src/tools.js', 'src/site.js', 'src/guide.js', 'src/types.js', 'src/view.js'];
 
 const PKG = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -47,6 +47,17 @@ const get = await handle(new Request('https://x.supabase.co/functions/v1/noodle-
 check(get.status === 200 && (await get.json()).server === 'daily-noodle', 'GET');
 `;
 
+// index.ts itself: serves normally in its own project, and refuses to serve in the app's.
+const ENTRY = `
+const port = Number(Deno.args[0]);
+const real = Deno.serve; let served;
+Deno.serve = (h) => { served = h; return { finished: Promise.resolve(), shutdown() {} }; };
+await import('./index.ts');
+Deno.serve = real;
+const res = await served(new Request('http://localhost/'));
+console.log(res.status);
+`;
+
 function deno() {
   if (process.env.DENO) return process.env.DENO;
   const r = spawnSync('deno', ['--version']);
@@ -63,14 +74,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   fs.writeFileSync(path.join(dir, 'site-files.json'), JSON.stringify(siteFiles()));
   fs.writeFileSync(path.join(dir, 'smoke.ts'), SMOKE);
+  fs.writeFileSync(path.join(dir, 'entry.ts'), ENTRY);
   const bin = deno();
   const env = { ...process.env, DENO_NO_UPDATE_CHECK: '1' };
   if (fs.existsSync('/root/.ccr/ca-bundle.crt') && !env.DENO_CERT) env.DENO_CERT = '/root/.ccr/ca-bundle.crt';
   const opts = { cwd: dir, stdio: 'inherit', env };
   // Type-check the entry point as Supabase will load it, then run the smoke test.
-  let r = spawnSync(bin, ['check', '--config', 'deno.json', 'index.ts'], opts);
+  let r = spawnSync(bin, ['check', '--config', 'deno.json', '--frozen', 'index.ts'], opts);
   if (r.status !== 0) process.exit(r.status || 1);
-  r = spawnSync(bin, ['run', '--config', 'deno.json', '--allow-read=.', 'smoke.ts'], opts);
+  r = spawnSync(bin, ['run', '--config', 'deno.json', '--frozen', '--allow-read=.', 'smoke.ts'], opts);
+  if (r.status !== 0) process.exit(r.status || 1);
+  for (const [url, want] of [['https://abcdefghijklmnopqrst.supabase.co', '200'], ['https://gnehttjheoyutrfsvslq.supabase.co', '503']]) {
+    const e = spawnSync(bin, ['run', '--config', 'deno.json', '--frozen', '--allow-read=.', '--allow-env=SUPABASE_URL', 'entry.ts', '0'],
+      { ...opts, stdio: ['ignore', 'pipe', 'inherit'], env: { ...env, SUPABASE_URL: url } });
+    const got = String(e.stdout).trim().split('\n').pop();
+    if (got !== want) { console.error(`FAIL index.ts with SUPABASE_URL=${url}: ${got}, wanted ${want}`); process.exit(1); }
+    console.log(`ok index.ts answers ${want} when SUPABASE_URL is ${url}`);
+  }
   fs.rmSync(dir, { recursive: true, force: true });
-  process.exit(r.status ?? 1);
+  process.exit(0);
 }
