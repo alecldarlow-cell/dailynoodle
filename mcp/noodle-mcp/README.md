@@ -113,7 +113,8 @@ The package OpenAI's plugin portal takes (platform.openai.com › Plugins › Up
 `https://mcp.dailynoodle.co.uk/`), the onboarding skill and the icons. `npm run build:plugin`
 zips it to `dist/daily-noodle-chatgpt-plugin.zip`. `developerName` is Alec Darlow, the identity verified on OpenAI's platform (28 Nov 2026); it must match it. `test/plugin.test.mjs` checks the portal's
 limits: field lengths, HTTPS URLs, square icons, exactly 5 positive and 3 negative test cases,
-and positive cases that name real tools. Field names follow
+and positive cases that name real tools (`tools_triggered` is one string, comma-separated for
+several tools: the portal refuses an array). Field names follow
 https://developers.openai.com/codex/submit-plugins (28 Nov 2026).
 
 Not in the package, by OpenAI's rules or because it's still to come: the demo video

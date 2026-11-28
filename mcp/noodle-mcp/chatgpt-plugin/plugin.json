@@ -56,31 +56,31 @@
             {
               "description": "Lists today's puzzles.",
               "prompt": "What are today's Daily Noodle puzzles?",
-              "tools_triggered": ["list_todays_puzzles"],
+              "tools_triggered": "list_todays_puzzles",
               "expected_behavior": "Calls list_todays_puzzles with no date. Shows a card of today's nine puzzles (UK date) in order (Mini, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally), each with its picture, number, a one-line description and a Play button. Tapping Play opens that puzzle in the same card. No answers are given."
             },
             {
               "description": "Opens today's puzzle of one type in the player.",
               "prompt": "Give me today's Daily Noodle Tally",
-              "tools_triggered": ["play_puzzle"],
+              "tools_triggered": "play_puzzle",
               "expected_behavior": "Calls play_puzzle with type \"tally\" and no date. The player widget shows today's Tally, ready to play. The reply names the puzzle (for example \"Tally 35\") and today's date, and doesn't describe the grid, add pictures or give any answers."
             },
             {
               "description": "Opens a puzzle from an earlier day.",
               "prompt": "Play yesterday's Daily Noodle Mini",
-              "tools_triggered": ["play_puzzle"],
+              "tools_triggered": "play_puzzle",
               "expected_behavior": "Calls play_puzzle with type \"mini\" and yesterday's date (YYYY-MM-DD, UK time). The player widget shows that day's Mini crossword with its clues, ready to play. The reply names the puzzle and its date, with no answers."
             },
             {
               "description": "Explains the rules of one puzzle type.",
               "prompt": "How do I play the Daily Noodle Sweep?",
-              "tools_triggered": ["how_to_play"],
+              "tools_triggered": "how_to_play",
               "expected_behavior": "Calls how_to_play with type \"sweep\". Explains the rules from the site's guide (clear the grid without opening any of the mines; numbers count mines in the eight touching squares; flag with Flag mode or a long press; every grid is solvable by logic) and gives the first tip and a link to the guide."
             },
             {
               "description": "Asks for a puzzle that hasn't been released yet.",
               "prompt": "Can I play next Friday's Daily Noodle Link now?",
-              "tools_triggered": ["play_puzzle"],
+              "tools_triggered": "play_puzzle",
               "expected_behavior": "Calls play_puzzle with type \"link\" and next Friday's date. The tool answers that the date hasn't been released yet and names the newest day available. The reply says so and offers today's Link instead. No future puzzle or answers are shown."
             }
           ],

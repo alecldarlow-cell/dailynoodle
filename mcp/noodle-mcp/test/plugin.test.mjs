@@ -71,12 +71,15 @@ test('PLUGIN-04 exactly five positive and three negative test cases; positive on
   assert.equal(positive.length, 5);
   assert.equal(negative.length, 3);
   const listed = (await harness().rpc('tools/list')).result.tools.map((t) => t.name);
+  // tools_triggered is one string, several tools comma-separated: the portal refuses an array
+  // ("Input should be a valid string", first upload, 28 Nov 2026).
+  const named = (c) => c.tools_triggered.split(',').map((t) => t.trim());
   for (const c of positive) {
     for (const k of ['description', 'prompt', 'expected_behavior']) assert.ok(c[k] && c[k].trim(), k);
-    assert.ok(Array.isArray(c.tools_triggered) && c.tools_triggered.length, c.prompt);
-    for (const t of c.tools_triggered) assert.ok(listed.includes(t), `${t} is a server tool`);
+    assert.equal(typeof c.tools_triggered, 'string', c.prompt);
+    for (const t of named(c)) assert.ok(listed.includes(t), `${t} is a server tool`);
   }
-  assert.deepEqual([...new Set(positive.flatMap((c) => c.tools_triggered))].sort(), [...listed].sort(), 'every tool is exercised');
+  assert.deepEqual([...new Set(positive.flatMap(named))].sort(), [...listed].sort(), 'every tool is exercised');
   for (const c of negative) for (const k of ['description', 'prompt', 'expected_behavior']) assert.ok(c[k] && c[k].trim(), k);
   assert.equal(oa.review.commerce, false);
 });
