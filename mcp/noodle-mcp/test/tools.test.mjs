@@ -143,3 +143,19 @@ test('GIVEN the site is unreachable WHEN any tool is called THEN it answers with
     }
   }
 });
+
+test('TOOLS-VIA links say ?via=chatgpt when the call comes from ChatGPT (openai/ keys in _meta), ?via=claude otherwise', async () => {
+  const h = harness();
+  const fromChatGPT = { 'openai/locale': 'en-GB', 'openai/userAgent': 'ChatGPT/1.0 (iOS)' };
+  const play = (await h.rpc('tools/call', { name: 'play_puzzle', arguments: { type: 'tally' }, _meta: fromChatGPT })).result;
+  assert.match(play.structuredContent.url, /\?via=chatgpt$/);
+  assert.match(play.structuredContent.guideUrl, /\?via=chatgpt#tally$/);
+  assert.doesNotMatch(textOf(play), /via=claude/);
+  const list = (await h.rpc('tools/call', { name: 'list_todays_puzzles', arguments: {}, _meta: fromChatGPT })).result;
+  assert.ok(list.structuredContent.puzzles.every((p) => p.url.endsWith('?via=chatgpt')));
+  const guide = (await h.rpc('tools/call', { name: 'how_to_play', arguments: { type: 'sweep' }, _meta: fromChatGPT })).result;
+  assert.match(guide.structuredContent.url, /\?via=chatgpt#sweep$/);
+  // Claude, or a client that sends other _meta (a progress token), keeps the default.
+  const other = (await h.rpc('tools/call', { name: 'play_puzzle', arguments: { type: 'tally' }, _meta: { progressToken: 7 } })).result;
+  assert.match(other.structuredContent.url, /\?via=claude$/);
+});
