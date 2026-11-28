@@ -11,7 +11,11 @@
 // A "decoy" is a traps[] entry: {tile, not} = a tile that looks like it belongs to group `not`.
 // Famous closed sets that players proved were a way in (won 78-90%). Checked by eye before adding:
 // Wombles (60%) and TV Gladiators (25%) were closed sets but not famous enough.
-const CLOSED_SETS = new Set(["santa's reindeer", 'spice girls', 'the wind in the willows']);
+// Alec, 28 Nov 2026: also Classic Monopoly tokens, Thomas the Tank Engine characters, Dad's Army
+// characters and In The Twelve Days of Christmas (not Quidditch positions).
+const CLOSED_SETS = new Set(["santa's reindeer", 'spice girls', 'the wind in the willows',
+  'classic monopoly tokens', 'thomas the tank engine characters', "dad's army characters",
+  'in the twelve days of christmas']);
 
 function linkQuality(p, closed = CLOSED_SETS) {
   const groups = [...p.groups].sort((a, b) => a.rank - b.rank);

@@ -1,5 +1,62 @@
 [
  {
+  "serial": 114,
+  "band": "medium",
+  "r4kind": "hidden",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Snooker balls",
+    "members": [
+     "RED",
+     "BLACK",
+     "BLUE",
+     "PINK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "On a football team",
+    "members": [
+     "STRIKER",
+     "WINGER",
+     "FULL BACK",
+     "MIDFIELDER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "EGG ___",
+    "members": [
+     "CUP",
+     "TIMER",
+     "BOX",
+     "SHELL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A body part hides in each",
+    "members": [
+     "HEARSAY",
+     "FARMER",
+     "LEGEND",
+     "BROWNIE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "BROWNIE",
+    "not": "Snooker balls"
+   },
+   {
+    "tile": "FULL BACK",
+    "not": "A body part hides in each"
+   }
+  ]
+ },
+ {
   "serial": 116,
   "band": "medium",
   "r4kind": "fill",
