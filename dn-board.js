@@ -573,7 +573,17 @@
     'padding:8px 12px;border-radius:999px}.nn-board-link:hover{text-decoration:underline}' +
     '.nn-board-link svg{width:20px;height:20px}' +
     '.nn-board-wrap{text-align:center}' +
-    '.nn-moment{margin:10px 0 0;font:700 15px/1.35 Inter,system-ui,sans-serif;color:inherit}';
+    '.nn-moment{margin:10px 0 0;font:700 15px/1.35 Inter,system-ui,sans-serif;color:inherit}' +
+    /* the league offer card (4. below): the finish sheet's own colours, light and dark */
+    '.nn-offer{margin:4px 0 0;padding:16px;border-radius:16px;background:var(--f-goT,#E4F4EB);color:var(--f-ink,#15171C);text-align:left}' +
+    '.nn-offer-h{display:flex;align-items:center;gap:10px}.nn-offer-h svg{width:22px;height:22px;flex:none;color:var(--f-go,#0E7A4B)}' +
+    '.nn-offer h2{margin:0;font:700 18px/1.3 var(--f-sans,Archivo,system-ui,sans-serif)}' +
+    '.nn-offer p{margin:10px 0 0;font:400 14px/1.45 var(--f-sans,Archivo,system-ui,sans-serif)}' +
+    '.nn-offer-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}' +
+    '.nn-offer-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--f-go,#0E7A4B);' +
+    'color:var(--f-onGo,#fff)!important;font:600 15px/1 var(--f-sans,Archivo,system-ui,sans-serif);text-decoration:none}' +
+    '.nn-offer-no{min-height:44px;padding:0 10px;border:0;background:none;color:var(--f-ink2,#5F636B);font:600 15px/1 var(--f-sans,Archivo,system-ui,sans-serif);cursor:pointer}' +
+    '.nn-offer-join{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 -8px;color:var(--f-goInk,#0B5E39)!important;font:600 13px/1.3 var(--f-sans,Archivo,system-ui,sans-serif);text-decoration:none}';
   function ordinal(n) { var v = n % 100; return n + ((v >= 11 && v <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
   function rankText(d, name) {
     var me = null; (d && d.ranked || []).forEach(function (r) { if (r.me && !me) me = r; });
@@ -613,7 +623,7 @@
     }
     var w = document.createElement('div'); w.className = 'nn-board-wrap'; w.appendChild(a);
     var slot = box.querySelector('.fin-board-slot');   // the shared finish sheet (engines/finish.js) has a place for it
-    if (slot) { slot.appendChild(w); showMoment(box); if (L) fillRank(a); return; }
+    if (slot) { slot.appendChild(w); showMoment(box); if (L) fillRank(a); else if (fresh) offer(box); return; }
     var share = box.querySelector('#winShare, #shareBtn, #shareAgain');
     var host = (share && share.parentNode) || box.querySelector('.modalbtns') || box.querySelector('.modalcard') || box;
     if (share && host === share.parentNode && host.classList && host.classList.contains('modalbtns')) {
@@ -646,6 +656,67 @@
       slot.insertBefore(p, slot.firstChild);
     }, function () { momentShown = false; });
   }
+  /* 4. The league offer (28 Nov 2026, Alec's go-ahead after mocks; SITE.md › League offer). A player in no
+     league on this browser, with results on 3 or more different days, sees a card in the finish slot after a
+     fresh finish (dn:puzzle_end; never on a reopened result) in place of the small "Start a league with
+     friends ›" line: "Play with your family?" for 3–6 days played, "<N> days of puzzles. Bring your people
+     in?" from 7 (their past results go on the board when they join: backfill). Asked at most twice: once,
+     then once more 30 or more days later; never after a tap on Start or Join. Not now puts the small line
+     back. Never inside the app's web view (the app has its own). Kept: noodle-leagueoffer-v1 =
+     {a: [ms of each ask], t: ms of a tap} (new key). Sent (only when the tracker records):
+     league_offer_view, league_offer_tap {act: start|join}, league_offer_dismiss, each with {days: 3-6|7+, n}. */
+  var OFFER = 'noodle-leagueoffer-v1', MONTH = 30 * 864e5, fresh = false;
+  function offerState() { try { var o = JSON.parse(localStorage.getItem(OFFER)); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function offerSave(o) { try { localStorage.setItem(OFFER, JSON.stringify(o)); } catch (e) {} }
+  function playDays() {   // distinct days in this browser's puzzle saves (ids and results carry ISO dates), as dn-app.js
+    var seen = {}, n = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!/^digi-[a-z]+-v1$/.test(k)) continue;
+        var m = (localStorage.getItem(k) || '').match(/20\d\d-\d\d-\d\d/g) || [];
+        for (var j = 0; j < m.length; j++) if (!seen[m[j]]) { seen[m[j]] = 1; n++; }
+      }
+    } catch (e) {}
+    return n;
+  }
+  function inAppView() { return window.__DN_APP === 2 || /[?&]via=app\b/.test(location.search); }
+  function offerDue(now) {
+    if (inAny() || inAppView()) return false;
+    var o = offerState(), asks = Array.isArray(o.a) ? o.a : [];
+    if (o.t || asks.length >= 2 || (asks.length === 1 && now - asks[0] < MONTH)) return false;
+    return playDays() >= 3;
+  }
+  function offerTrack(ev, x) { try { if (window.digi) { window.digi.track(ev, x); window.digi.flush(); } } catch (e) {} }
+  function offer(box) {
+    var slot = box && box.querySelector('.fin-board-slot'), w = slot && slot.querySelector('.nn-board-wrap');
+    if (!w || slot.querySelector('.nn-offer') || !offerDue(Date.now())) return;
+    var n = playDays(), long = n >= 7, o = offerState(), asks = Array.isArray(o.a) ? o.a : [];
+    asks.push(Date.now()); o.a = asks; offerSave(o);
+    var x = { days: long ? '7+' : '3-6', n: asks.length };
+    var c = document.createElement('section'); c.className = 'nn-offer'; c.setAttribute('aria-label', 'Start a league');
+    c.innerHTML = '<div class="nn-offer-h">' + TROPHY + '<h2></h2></div><p></p>' +
+      '<div class="nn-offer-acts"><a class="nn-offer-go" href="../board.html?from=offer&amp;go=start">Start a league</a>' +
+      '<button type="button" class="nn-offer-no">Not now</button></div>' +
+      '<a class="nn-offer-join" href="../board.html?from=offer&amp;go=code">Got a league link from someone? Join instead ›</a>';
+    c.querySelector('h2').textContent = long ? n + ' days of puzzles. Bring your people in?' : 'Play with your family?';
+    c.querySelector('p').textContent = long
+      ? 'Start a league for family or friends and see who’s quickest each day. Your past results go on the board too. No sign-up, just a nickname.'
+      : 'Start a league and you all play the same puzzles, with a table each day. No sign-up, just a nickname.';
+    function took(act) { var s = offerState(); s.t = Date.now(); offerSave(s); offerTrack('league_offer_tap', { act: act, days: x.days, n: x.n }); }
+    c.querySelector('.nn-offer-go').addEventListener('click', function () { took('start'); });
+    c.querySelector('.nn-offer-join').addEventListener('click', function () { took('join'); });
+    c.querySelector('.nn-offer-no').addEventListener('click', function () {
+      c.remove(); w.hidden = false; offerTrack('league_offer_dismiss', x);
+    });
+    w.hidden = true; slot.appendChild(c);
+    offerTrack('league_offer_view', x);
+  }
+  document.addEventListener('dn:puzzle_end', function () {
+    fresh = true;
+    offer(document.getElementById('winModal') || document.getElementById('modal'));
+  });
+
   function watch() {
     var box = document.getElementById('winModal') || document.getElementById('modal');
     if (!box || !('MutationObserver' in window)) return;
