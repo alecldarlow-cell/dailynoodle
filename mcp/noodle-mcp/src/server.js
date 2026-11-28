@@ -27,6 +27,11 @@ export const UI_META = {
     permissions: { clipboardWrite: {} },
     prefersBorder: true,
   },
+  // ChatGPT asks every plugin with UI for its own origin for the view (OpenAI's reference,
+  // read 28 Nov 2026: "required when submitting a plugin with UI; must be unique per plugin").
+  // It goes in ChatGPT's alias, not in ui.domain: each host has its own ui.domain format and
+  // Claude refuses one it doesn't recognise, while hosts ignore keys meant for others.
+  'openai/widgetDomain': SITE,
 };
 
 const INSTRUCTIONS = 'The Daily Noodle: nine free daily puzzles from dailynoodle.co.uk. ' +
