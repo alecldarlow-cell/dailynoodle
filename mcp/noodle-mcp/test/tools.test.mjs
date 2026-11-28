@@ -1,0 +1,123 @@
+// The three tools, called the way a chat app calls them (tools/call over the real HTTP
+// handler), against a stand-in for the public site built from this repo's own files.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { harness, textOf, TODAY, REPO, feedLite } from './helpers.mjs';
+import { TYPES } from '../src/types.js';
+
+const call = (h, name, args) => h.rpc('tools/call', { name, arguments: args }).then((r) => r.result);
+const yesterday = (() => {
+  const dates = [...new Set(feedLite().items.map((i) => i.date))].filter((d) => d < TODAY.today).sort();
+  return dates[dates.length - 1];
+})();
+
+test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no date THEN it lists the nine in the daily order', async () => {
+  const h = harness();
+  const r = await call(h, 'list_todays_puzzles', {});
+  assert.equal(r.isError, undefined);
+  assert.equal(r.structuredContent.date, TODAY.today);
+  assert.deepEqual(r.structuredContent.puzzles.map((p) => p.type), TYPES);
+  for (const p of r.structuredContent.puzzles) {
+    const src = TODAY.items.find((i) => i.type === p.type);
+    assert.equal(p.name, src.name);
+    assert.equal(p.url, `https://dailynoodle.co.uk/${src.path}`);
+    assert.ok(p.blurb.length > 20);
+  }
+  assert.match(textOf(r), /Daily Noodle puzzles for today/);
+  assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/puzzles-today.json']);
+});
+
+test('GIVEN a past date WHEN list_todays_puzzles is called with it THEN it lists that day from the archive', async () => {
+  const h = harness();
+  const r = await call(h, 'list_todays_puzzles', { date: yesterday });
+  assert.equal(r.structuredContent.date, yesterday);
+  const expected = feedLite().items.filter((i) => i.date === yesterday && TYPES.includes(i.type)).map((i) => i.path).sort();
+  assert.deepEqual(r.structuredContent.puzzles.map((p) => p.url.replace('https://dailynoodle.co.uk/', '')).sort(), expected);
+});
+
+test('GIVEN a date after the newest release WHEN listing or playing THEN it says it has not been released, and fetches nothing else', async () => {
+  const h = harness();
+  const future = `${Number(TODAY.today.slice(0, 4)) + 1}${TODAY.today.slice(4)}`;
+  for (const [name, args] of [['list_todays_puzzles', { date: future }], ['play_puzzle', { type: 'mini', date: future }]]) {
+    const r = await call(h, name, args);
+    assert.equal(r.isError, true, name);
+    assert.match(textOf(r), /hasn't been released/);
+  }
+  assert.ok(h.fetch.calls.every((c) => c.url === 'https://dailynoodle.co.uk/puzzles-today.json'));
+});
+
+test('GIVEN a date before the archive starts WHEN listing THEN it says there are none', async () => {
+  const r = await call(harness(), 'list_todays_puzzles', { date: '2026-01-05' });
+  assert.equal(r.isError, true);
+  assert.match(textOf(r), /no Daily Noodle puzzles/);
+});
+
+for (const type of TYPES) {
+  test(`GIVEN today's ${type} WHEN play_puzzle is called THEN it names that page for the player and never sends the answer`, async () => {
+    const h = harness();
+    const r = await call(h, 'play_puzzle', { type });
+    const src = TODAY.items.find((i) => i.type === type);
+    assert.equal(r.isError, undefined);
+    assert.deepEqual(r.structuredContent, {
+      type, name: src.name, date: TODAY.today, path: src.path,
+      url: `https://dailynoodle.co.uk/${src.path}`, guideUrl: `https://dailynoodle.co.uk/how-to-play.html#${type}`, embeddable: true,
+    });
+    // The puzzle's data (answers included) stays out of what the model sees.
+    const page = fs.readFileSync(path.join(REPO, src.path), 'utf8');
+    const data = /window\.DN_PUZZLE\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(page)[1];
+    const out = JSON.stringify(r);
+    for (const m of data.matchAll(/(?:sol|answer|answers|words|a)\s*:\s*"([^"]{6,})"/g)) assert.ok(!out.includes(m[1]), `leaked ${m[1]}`);
+    assert.ok(!out.includes('DN_PUZZLE'));
+  });
+}
+
+test('GIVEN a past date WHEN play_puzzle is called THEN it opens that day\'s puzzle of the type', async () => {
+  const r = await call(harness(), 'play_puzzle', { type: 'mini', date: yesterday });
+  const src = feedLite().items.find((i) => i.date === yesterday && i.type === 'mini');
+  assert.equal(r.structuredContent.path, src.path);
+  assert.equal(r.structuredContent.date, yesterday);
+  assert.equal(r.structuredContent.embeddable, true);
+});
+
+test('GIVEN a day before a type existed WHEN play_puzzle is called THEN it says when that type started', async () => {
+  const r = await call(harness(), 'play_puzzle', { type: 'tally', date: '2026-08-16' });
+  assert.equal(r.isError, true);
+  assert.match(textOf(r), /no Tally for Sunday 16 August 2026\. The first Tally was on/);
+});
+
+test('GIVEN one of the earliest self-contained pages WHEN play_puzzle is called THEN it is marked as website-only', async () => {
+  const r = await call(harness(), 'play_puzzle', { type: 'sweep', date: '2026-08-16' });
+  assert.equal(r.isError, undefined);
+  assert.equal(r.structuredContent.embeddable, false);
+  assert.equal(r.structuredContent.path, 'reports/2026-08-16-logic-sweep.html');
+  assert.match(textOf(r), /plays only on the website/);
+});
+
+for (const type of TYPES) {
+  test(`GIVEN the site's guide WHEN how_to_play is called for ${type} THEN it returns that type's rules from the guide`, async () => {
+    const h = harness();
+    const r = await call(h, 'how_to_play', { type });
+    assert.equal(r.isError, undefined);
+    const html = fs.readFileSync(path.join(REPO, 'how-to-play.html'), 'utf8');
+    const section = new RegExp(`<section[^>]*id="${type}"[\\s\\S]*?</section>`).exec(html)[0];
+    const intro = /<p class="guide-intro">([\s\S]*?)<\/p>/.exec(section)[1].replace(/<[^>]+>/g, '');
+    assert.ok(r.structuredContent.guide.includes(intro.trim()), 'intro');
+    assert.match(r.structuredContent.guide, /^1\. /m);
+    assert.equal(r.structuredContent.url, `https://dailynoodle.co.uk/how-to-play.html#${type}`);
+    assert.ok(!/Play today/.test(r.structuredContent.guide), 'the play link is left out');
+    assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/how-to-play.html']);
+  });
+}
+
+test('GIVEN the site is unreachable WHEN any tool is called THEN it answers with a friendly error, not a crash', async () => {
+  for (const opts of [{ fail: true }, { status: 503 }, { files: { '/puzzles-today.json': 'not json', '/how-to-play.html': '<p>nothing</p>', '/feed-lite.json': '{' } }]) {
+    const h = harness(opts);
+    for (const [name, args] of [['list_todays_puzzles', {}], ['play_puzzle', { type: 'link' }], ['how_to_play', { type: 'link' }], ['play_puzzle', { type: 'link', date: '2026-10-01' }]]) {
+      const r = await call(h, name, args);
+      assert.equal(r.isError, true, `${name} ${JSON.stringify(opts).slice(0, 40)}`);
+      assert.match(textOf(r), /dailynoodle\.co\.uk/);
+    }
+  }
+});

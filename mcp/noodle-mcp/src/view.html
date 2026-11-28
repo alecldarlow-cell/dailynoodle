@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Daily Noodle</title>
+<!--
+  The Daily Noodle player for chat apps (MCP Apps view, ui://daily-noodle/player.html).
+  It shows one released puzzle page from https://dailynoodle.co.uk with the site's own
+  player (engines/<type>.js), inside a nested frame, so play is exactly as on the website.
+
+  Kept out on purpose (issue #182 safety and hard rules):
+  - dn-track.js and every other script except the page's puzzle data and its engine: no
+    events reach the site's database (no play tracking in this version), no leagues, no sync.
+  - The "Get the app" line (window.dnApp is a no-op here).
+  - Navigation inside the chat: links open in a new browser tab through the host.
+  The host's Content Security Policy (declared by the server) allows only the site and its
+  two font hosts, so nothing else can be reached even by mistake.
+-->
+<style>
+:root{
+  --bg:#FCFCFB; --ink:#1B1D22; --muted:#5E636C; --line:#E4E3DE; --accent:#0E7A4B; --err:#A4262C;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --err:#F28B8B; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --err:#F28B8B; color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font)}
+#bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:48px}
+#bar svg{flex:none;width:28px;height:28px}
+#who{flex:1;min-width:0}
+#name{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#when{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar button,#bar a{flex:none;font:inherit;font-size:13px;color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#bar button:hover,#bar a:hover{border-color:var(--accent)}
+#stage{position:relative}
+#game{display:block;width:100%;height:720px;border:0;background:var(--bg)}
+#note{padding:28px 20px;text-align:center;color:var(--muted)}
+#note.err{color:var(--err)}
+#note a{color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="bar">
+  <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#0E7A4B"/><g transform="translate(256 256) scale(0.65) translate(-523 -520)"><path d="M352 760 L352 360 A80 80 0 0 1 512 360 L512 680 A80 80 0 0 0 672 680 L672 298" fill="none" stroke="#FFFFFF" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></g></svg>
+  <div id="who"><div id="name">Daily Noodle</div><div id="when">Getting the puzzle…</div></div>
+  <button id="full" type="button" hidden>Full screen</button>
+  <a id="open" href="https://dailynoodle.co.uk/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
+</div>
+<div id="stage">
+  <p id="note">Getting the puzzle…</p>
+  <iframe id="game" title="Daily Noodle puzzle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+</div>
+<script>
+(function () {
+  'use strict';
+  var SITE = 'https://dailynoodle.co.uk';
+  var PAGE_PATH = /^reports\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.html$/;
+  var ENGINE = /^\.\.\/engines\/[a-z]+\.js$/;              // the page's one player script
+  var DATA = /^\s*(?:\/\*[\s\S]*?\*\/\s*|\/\/[^\n]*\n\s*)*window\.DN_PUZZLE\s*=\s*\{[\s\S]*\}\s*;?\s*$/;
+  var STYLE_OK = /^(?:\.\.\/engines\/[a-z]+\.css|https:\/\/fonts\.googleapis\.com\/css2\?[^"'<>\s]*)$/;
+  var PROTOCOL = '2026-01-26';                              // MCP Apps spec version
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('game'), note = $('note'), full = $('full'), open = $('open');
+  var ctx = {}, loadedPath = null;
+
+  /* ---- MCP Apps bridge: JSON-RPC 2.0 over postMessage with the host (window.parent) ---- */
+  var nextId = 1, waiting = {};
+  function post(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
+  function request(method, params) {
+    var id = nextId++;
+    post({ jsonrpc: '2.0', id: id, method: method, params: params || {} });
+    return new Promise(function (resolve, reject) {
+      waiting[id] = { resolve: resolve, reject: reject };
+      setTimeout(function () { if (waiting[id]) { delete waiting[id]; reject(new Error('timeout')); } }, 15000);
+    });
+  }
+  function notify(method, params) { post({ jsonrpc: '2.0', method: method, params: params || {} }); }
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent) return;                 // only the host may talk to us
+    var m = e.data;
+    if (!m || typeof m !== 'object' || m.jsonrpc !== '2.0') return;
+    if (m.method === undefined && m.id !== undefined && waiting[m.id]) {
+      var w = waiting[m.id]; delete waiting[m.id];
+      if (m.error) w.reject(new Error(m.error.message || 'error')); else w.resolve(m.result);
+      return;
+    }
+    if (typeof m.method !== 'string') return;
+    if (m.id !== undefined) {                               // a request from the host
+      if (m.method === 'ui/resource-teardown' || m.method === 'ping') post({ jsonrpc: '2.0', id: m.id, result: {} });
+      else post({ jsonrpc: '2.0', id: m.id, error: { code: -32601, message: 'Method not found' } });
+      return;
+    }
+    if (m.method === 'ui/notifications/tool-result') onResult(m.params || {});
+    else if (m.method === 'ui/notifications/host-context-changed') applyContext(m.params || {});
+    else if (m.method === 'ui/notifications/tool-cancelled') { if (!loadedPath) say('The puzzle was cancelled.', false); }
+  });
+
+  /* ---- host context: theme, display mode, size ---- */
+  function applyContext(c) {
+    for (var k in c) if (Object.prototype.hasOwnProperty.call(c, k)) ctx[k] = c[k];
+    if (ctx.theme === 'light' || ctx.theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', ctx.theme);
+      frame.style.colorScheme = ctx.theme;                   // the puzzle page follows it where the browser supports it
+    }
+    var modes = ctx.availableDisplayModes || [];
+    full.hidden = modes.indexOf('fullscreen') === -1;
+    full.textContent = ctx.displayMode === 'fullscreen' ? 'Exit full screen' : 'Full screen';
+    layout();
+  }
+  function frameHeight() {
+    var bar = $('bar').offsetHeight;
+    var cd = ctx.containerDimensions || {};
+    if (ctx.displayMode === 'fullscreen') return Math.max(360, (cd.height || window.innerHeight) - bar);
+    var max = cd.height || cd.maxHeight;
+    var h = 720;
+    if (max && max - bar < h) h = Math.max(420, max - bar);
+    return h;
+  }
+  function layout() { frame.style.height = frameHeight() + 'px'; sendSize(); }
+  var sizePending = false, lastH = 0;
+  function sendSize() {
+    if (sizePending) return; sizePending = true;
+    requestAnimationFrame(function () {
+      sizePending = false;
+      var el = document.documentElement, prev = el.style.height;
+      el.style.height = 'max-content';
+      var h = Math.ceil(el.getBoundingClientRect().height);
+      el.style.height = prev;
+      if (h !== lastH) { lastH = h; notify('ui/notifications/size-changed', { height: h }); }
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(sendSize).observe(document.body);
+  full.addEventListener('click', function () {
+    var mode = ctx.displayMode === 'fullscreen' ? 'inline' : 'fullscreen';
+    request('ui/request-display-mode', { mode: mode }).then(function (r) {
+      if (r && r.mode) applyContext({ displayMode: r.mode });
+    }, function () {});
+  });
+
+  /* ---- links never navigate inside the chat: the host opens them in a new tab ---- */
+  function openLink(url) {
+    request('ui/open-link', { url: url }).catch(function () {
+      try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (e) {}
+    });
+  }
+  open.addEventListener('click', function (e) { e.preventDefault(); openLink(open.href); });
+  function guardLinks(doc) {
+    doc.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var raw = a.getAttribute('href') || '';
+      if (raw === '' || raw.charAt(0) === '#' || /^javascript:/i.test(raw)) return;   // in-page controls
+      e.preventDefault();
+      var u; try { u = new URL(a.href); } catch (err) { return; }
+      if (u.protocol === 'https:') openLink(u.href);
+    }, true);
+  }
+
+  /* ---- the puzzle ---- */
+  function say(text, isError, link) {
+    note.textContent = text;
+    if (link) {
+      note.appendChild(document.createTextNode(' '));
+      var a = document.createElement('a'); a.href = link; a.textContent = 'Play it on dailynoodle.co.uk ↗';
+      a.addEventListener('click', function (e) { e.preventDefault(); openLink(link); });
+      note.appendChild(a);
+    }
+    note.className = isError ? 'err' : '';
+    note.hidden = false; frame.hidden = true; sendSize();
+  }
+  function textOf(result) {
+    var c = (result && result.content) || [];
+    for (var i = 0; i < c.length; i++) if (c[i] && c[i].type === 'text' && typeof c[i].text === 'string') return c[i].text;
+    return '';
+  }
+  function onResult(result) {
+    if (result.isError) { say(textOf(result) || 'The puzzle could not be opened.', true); return; }
+    var sc = result.structuredContent;
+    if (!sc || typeof sc.path !== 'string' || !PAGE_PATH.test(sc.path)) { say('The puzzle could not be opened.', true); return; }
+    if (sc.path === loadedPath) return;
+    var url = SITE + '/' + sc.path;
+    $('name').textContent = typeof sc.name === 'string' && sc.name ? sc.name : 'Daily Noodle';
+    $('when').textContent = typeof sc.date === 'string' ? longDate(sc.date) : '';
+    open.href = url;
+    if (sc.embeddable === false) { say('This early puzzle plays only on the website.', false, url); return; }
+    loadedPath = sc.path;
+    say('Getting the puzzle…', false);
+    fetch(url, { credentials: 'omit', cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.text(); })
+      .then(function (html) {
+        var page = prepare(html);
+        if (!page) throw new Error('not a puzzle page');
+        frame.onload = function () {
+          var d = null; try { d = frame.contentDocument; } catch (e) {}
+          if (d) guardLinks(d);
+        };
+        frame.srcdoc = page;
+        note.hidden = true; frame.hidden = false; layout();
+      })
+      .catch(function () { loadedPath = null; say("Couldn't load the puzzle just now.", true, url); });
+  }
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longDate(s) {
+    var p = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!p) return '';
+    var w = new Date(Date.UTC(+p[1], +p[2] - 1, +p[3])).getUTCDay();
+    return WEEKDAYS[w] + ' ' + (+p[3]) + ' ' + MONTHS[+p[2] - 1] + ' ' + p[1];
+  }
+
+  /* The released page, minus everything that isn't the puzzle: an allowlist, not a blocklist.
+     Kept: its markup and styles, the one window.DN_PUZZLE data script and the one engine
+     script. Everything the engine loads itself (house.js, finish.js, their CSS) comes from
+     the site through the <base> below. */
+  function prepare(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var engine = 0, data = 0;
+    Array.prototype.slice.call(doc.querySelectorAll('script')).forEach(function (s) {
+      var src = s.getAttribute('src');
+      if (src !== null) { if (ENGINE.test(src) && !engine) { engine++; return; } s.remove(); return; }
+      if ((!s.type || /^(text|application)\/javascript$/i.test(s.type)) && DATA.test(s.textContent) && !data) { data++; return; }
+      s.remove();
+    });
+    if (engine !== 1 || data !== 1) return null;
+    Array.prototype.slice.call(doc.querySelectorAll('base,meta[http-equiv],iframe,frame,object,embed,link')).forEach(function (n) {
+      if (n.tagName === 'LINK' && /(^|\s)stylesheet(\s|$)/i.test(n.getAttribute('rel') || '') && STYLE_OK.test(n.getAttribute('href') || '')) return;
+      n.remove();
+    });
+    var head = doc.head;
+    var prelude = doc.createElement('script');
+    prelude.textContent = PRELUDE;
+    head.insertBefore(prelude, head.firstChild);
+    var base = doc.createElement('base');
+    base.setAttribute('href', SITE + '/reports/');
+    head.insertBefore(base, head.firstChild);
+    return '<!doctype html>\n' + doc.documentElement.outerHTML;
+  }
+  // Runs first inside the puzzle frame.
+  var PRELUDE = '(' + function () {
+    window.dnApp = { finish: function () {} };              // no "Get the app" line in a chat
+    try { window.localStorage.getItem('dn'); } catch (e) {  // a host without storage: keep saves in memory
+      var mem = function () {
+        var m = {};
+        return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
+          setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; },
+          clear: function () { m = {}; }, key: function (i) { return Object.keys(m)[i] || null; },
+          get length() { return Object.keys(m).length; } };
+      };
+      try { Object.defineProperty(window, 'localStorage', { value: mem(), configurable: true }); } catch (e2) {}
+      try { Object.defineProperty(window, 'sessionStorage', { value: mem(), configurable: true }); } catch (e3) {}
+    }
+  }.toString() + ')();';
+
+  /* ---- start: the MCP Apps handshake ---- */
+  request('ui/initialize', {
+    appInfo: { name: 'daily-noodle-player', version: '1.0.0' },
+    appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] },
+    protocolVersion: PROTOCOL,
+  }).then(function (r) {
+    applyContext((r && r.hostContext) || {});
+    notify('ui/notifications/initialized', {});
+  }, function () {
+    say('This chat app could not start the puzzle player.', true, SITE + '/');
+  });
+  layout();
+})();
+</script>
+</body>
+</html>

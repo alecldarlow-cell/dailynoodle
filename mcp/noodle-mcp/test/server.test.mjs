@@ -1,0 +1,139 @@
+// The server as a chat app sees it: the official MCP client over streamable HTTP, plus the
+// raw HTTP edges (GET, OPTIONS, bad bodies). No network: the handler is called directly.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { harness, parseReply, textOf, TODAY } from './helpers.mjs';
+import { TYPES } from '../src/types.js';
+import { VIEW_HTML } from '../src/view.js';
+import { UI_META, UI_MIME } from '../src/server.js';
+
+const URL_ = 'https://example.supabase.co/functions/v1/noodle-mcp';
+
+async function connect(h) {
+  const client = new Client({ name: 'test-client', version: '1.0.0' });
+  const transport = new StreamableHTTPClientTransport(new URL(URL_), {
+    fetch: (url, init) => h.handle(new Request(url, init)),
+  });
+  await client.connect(transport);
+  return client;
+}
+
+test('GIVEN the official MCP client WHEN it connects THEN it sees the Daily Noodle server with tools and resources, no session', async () => {
+  const h = harness();
+  const client = await connect(h);
+  const info = client.getServerVersion();
+  assert.equal(info.name, 'daily-noodle');
+  assert.equal(info.title, 'The Daily Noodle');
+  const caps = client.getServerCapabilities();
+  assert.ok(caps.tools && caps.resources);
+  assert.equal(caps.prompts, undefined);
+  assert.equal(caps.logging, undefined);
+  await client.close();
+});
+
+test('GIVEN tools/list THEN there are exactly three read-only tools with titles, strict inputs and only type/date fields', async () => {
+  const client = await connect(harness());
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map((t) => t.name).sort(), ['how_to_play', 'list_todays_puzzles', 'play_puzzle']);
+  for (const t of tools) {
+    assert.ok(t.title && t.title.length <= 60, t.name);
+    assert.ok(t.description.length > 50);
+    assert.deepEqual(t.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+    assert.equal(t.inputSchema.type, 'object');
+    assert.equal(t.inputSchema.additionalProperties, false, t.name);
+    for (const [k, v] of Object.entries(t.inputSchema.properties || {})) {
+      assert.ok(['type', 'date'].includes(k), `${t.name}.${k}`);
+      if (k === 'type') assert.deepEqual(v.enum, TYPES);
+      if (k === 'date') assert.equal(v.pattern, '^\\d{4}-\\d{2}-\\d{2}$');
+    }
+    assert.ok(t.outputSchema, t.name);
+  }
+  const play = tools.find((t) => t.name === 'play_puzzle');
+  assert.deepEqual(play.inputSchema.required, ['type']);
+  assert.equal(play._meta.ui.resourceUri, 'ui://daily-noodle/player.html');
+  assert.equal(play._meta['ui/resourceUri'], 'ui://daily-noodle/player.html');
+  for (const t of tools.filter((x) => x.name !== 'play_puzzle')) assert.equal(t._meta, undefined);
+  await client.close();
+});
+
+test('GIVEN resources/list and resources/read THEN the player is one ui:// MCP App with the minimal CSP', async () => {
+  const client = await connect(harness());
+  const { resources } = await client.listResources();
+  assert.equal(resources.length, 1);
+  assert.equal(resources[0].uri, 'ui://daily-noodle/player.html');
+  assert.equal(resources[0].mimeType, 'text/html;profile=mcp-app');
+  const { contents } = await client.readResource({ uri: 'ui://daily-noodle/player.html' });
+  assert.equal(contents.length, 1);
+  assert.equal(contents[0].mimeType, UI_MIME);
+  assert.equal(contents[0].text, VIEW_HTML);
+  assert.deepEqual(contents[0]._meta, UI_META);
+  assert.deepEqual(UI_META.ui.csp, {
+    connectDomains: ['https://dailynoodle.co.uk'],
+    resourceDomains: ['https://dailynoodle.co.uk', 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'],
+    baseUriDomains: ['https://dailynoodle.co.uk'],
+  });
+  assert.equal(UI_META.ui.csp.frameDomains, undefined, 'no remote frames');
+  await client.close();
+});
+
+test('GIVEN the official client WHEN it calls each tool THEN each answers with text and structured content', async () => {
+  const client = await connect(harness());
+  const list = await client.callTool({ name: 'list_todays_puzzles', arguments: {} });
+  assert.equal(list.structuredContent.puzzles.length, 9);
+  const play = await client.callTool({ name: 'play_puzzle', arguments: { type: 'tally' } });
+  assert.equal(play.structuredContent.type, 'tally');
+  assert.equal(play.structuredContent.date, TODAY.today);
+  const how = await client.callTool({ name: 'how_to_play', arguments: { type: 'tally' } });
+  assert.match(textOf(how), /How to play Tally/);
+  const bad = await client.callTool({ name: 'play_puzzle', arguments: { type: 'chat' } });
+  assert.equal(bad.isError, true);
+  await client.close();
+});
+
+test('GIVEN the view THEN it reaches only the site, never the app backend, and keeps the tracker out', () => {
+  assert.ok(!/supabase/i.test(VIEW_HTML.replace(/<!--[\s\S]*?-->/g, '')), 'no backend address in the code');
+  assert.ok(!/gnehttjheoyutrfsvslq/.test(VIEW_HTML));
+  const hosts = new Set([...VIEW_HTML.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]));
+  for (const host of hosts) assert.ok(['dailynoodle.co.uk', 'fonts.googleapis.com'].includes(host), host);
+  assert.match(VIEW_HTML, /var ENGINE = \/\^\\\.\\\.\\\/engines\\\/\[a-z\]\+\\\.js\$\//, 'only ../engines/<type>.js is kept');
+  assert.ok(!/localStorage\.setItem\(/.test(VIEW_HTML.replace(/setItem: function/g, '')), 'the view itself stores nothing');
+});
+
+test('GIVEN a plain GET THEN it describes the server; OPTIONS answers CORS; other methods are refused', async () => {
+  const h = harness();
+  const get = await h.handle(new Request(URL_));
+  assert.equal(get.status, 200);
+  const body = await get.json();
+  assert.equal(body.server, 'daily-noodle');
+  assert.deepEqual(body.tools.sort(), ['how_to_play', 'list_todays_puzzles', 'play_puzzle']);
+  assert.equal(get.headers.get('access-control-allow-origin'), '*');
+  const opt = await h.handle(new Request(URL_, { method: 'OPTIONS' }));
+  assert.equal(opt.status, 204);
+  assert.match(opt.headers.get('access-control-allow-headers'), /mcp-protocol-version/);
+  const sse = await h.handle(new Request(URL_, { headers: { accept: 'text/event-stream' } }));
+  assert.equal(sse.status, 405);
+  for (const method of ['PUT', 'PATCH']) assert.equal((await h.handle(new Request(URL_, { method, body: '{}' }))).status, 405, method);
+  assert.equal(h.fetch.calls.length, 0);
+});
+
+test('GIVEN malformed or oversized bodies THEN they are refused with HTTP errors and nothing is fetched', async () => {
+  const h = harness();
+  assert.equal((await h.post('{not json')).status, 400);
+  assert.equal((await h.post(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }), { 'content-type': 'text/plain' })).status, 415);
+  const big = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'play_puzzle', arguments: { type: 'mini', pad: 'x'.repeat(70 * 1024) } } });
+  assert.equal((await h.post(big)).status, 413);
+  assert.equal(h.fetch.calls.length, 0);
+});
+
+test('GIVEN 2025-era clients without a session WHEN they post each request on its own THEN every request is served (stateless)', async () => {
+  for (const pv of ['2025-03-26', '2025-06-18', '2025-11-25']) {
+    const h = harness();
+    const init = await h.post({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: pv, capabilities: {}, clientInfo: { name: 'c', version: '1' } } }, { 'mcp-protocol-version': pv });
+    assert.equal(init.status, 200, pv);
+    assert.equal(init.headers.get('mcp-session-id'), null, 'no session');
+    assert.equal(parseReply(await init.text()).result.protocolVersion, pv);
+    const call = parseReply(await (await h.post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'play_puzzle', arguments: { type: 'path' } } }, { 'mcp-protocol-version': pv })).text());
+    assert.equal(call.result.structuredContent.type, 'path', pv);
+  }
+});

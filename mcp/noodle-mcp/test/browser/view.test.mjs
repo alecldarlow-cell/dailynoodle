@@ -1,0 +1,129 @@
+// The player view in a real browser, inside a reference MCP Apps host (see harness.mjs).
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { startHost, openHost, playResult, chromium } from './harness.mjs';
+import { TYPES } from '../../src/types.js';
+
+let browser, host;
+before(async () => { browser = await chromium().launch(); host = await startHost(); });
+after(async () => { await browser?.close(); await host?.close(); });
+
+// Hosts the view may reach (anything else is refused by the harness and must never be tried).
+const ALLOWED = /^(https:\/\/dailynoodle\.co\.uk\/|https:\/\/fonts\.(googleapis|gstatic)\.com\/|http:\/\/127\.0\.0\.1:\d+\/|data:|about:)/;
+
+function offHost(seen) { return seen.filter((u) => !ALLOWED.test(u)); }
+
+async function puzzleReady(game, type) {
+  // Every engine page has an element the engine fills in; wait until the engine has run.
+  const sel = { tangle: '#playCard, #grid', borders: '#playCard, #home', reckon: '#playCard, #home' }[type] || '#dnPlay, .dn-start-card';
+  await game.locator(sel).first().waitFor({ state: 'attached', timeout: 20000 });
+}
+
+for (const type of TYPES) {
+  test(`GIVEN today's ${type} WHEN the host sends play_puzzle's result THEN the site's own player runs in the view, with no tracker and nothing off-site`, async () => {
+    const result = await playResult(type);
+    const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type } });
+    try {
+      await puzzleReady(game, type);
+      assert.equal(await frame.locator('#name').textContent(), result.structuredContent.name);
+      // The page in the frame is the released page with only its data and engine scripts.
+      const scripts = await game.locator('script[src]').evaluateAll((s) => s.map((x) => x.getAttribute('src')));
+      assert.ok(scripts.every((s) => /^\.\.\/engines\/[a-z]+\.js$/.test(s)), scripts.join(','));
+      assert.ok(!scripts.includes('../dn-track.js'));
+      assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/');
+      assert.ok(await game.locator('body').evaluate(() => typeof window.DN_PUZZLE === 'object' && !!window.DN_PUZZLE.id));
+      await page.waitForTimeout(800);
+      assert.deepEqual(offHost(seen), [], 'nothing outside the site and its fonts');
+      assert.ok(!seen.some((u) => /supabase|dn-track\.js|dn-board\.js|dn-sync\.js|dn-app\.js/.test(u)), 'no tracker, leagues, sync or app promo');
+      assert.deepEqual(errors.filter((e) => !/favicon/.test(e)), []);
+      const sizes = await page.evaluate(() => window.__log.sizes);
+      assert.ok(sizes.length && sizes[sizes.length - 1] >= 700 && sizes[sizes.length - 1] <= 900, `size ${sizes}`);
+    } finally { await context.close(); }
+  });
+}
+
+test('GIVEN today\'s Tally WHEN it is solved in the view THEN the finish sheet shows, and its links open through the host, never inside the chat', async () => {
+  const result = await playResult('tally');
+  const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, args: { type: 'tally' } });
+  try {
+    await puzzleReady(game, 'tally');
+    await game.locator('#dnPlay').click();
+    const sol = await game.locator('body').evaluate(() => window.DN_PUZZLE.sol);
+    for (let i = 0; i < sol.length; i++) {
+      await game.locator('#grid .cell').nth(i).click();
+      await page.keyboard.press(sol[i]);
+    }
+    const how = game.locator('.fin-how');
+    await how.waitFor({ state: 'visible', timeout: 15000 });
+    await how.click();
+    await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/how-to-play.html?via=finish#tally']);
+    // The view and the puzzle are still where they were: nothing navigated.
+    assert.equal(await game.locator('base').getAttribute('href'), 'https://dailynoodle.co.uk/reports/');
+    await frame.locator('#open').click();
+    await page.waitForFunction(() => window.__log.links.length > 1);
+    assert.equal((await page.evaluate(() => window.__log.links))[1], result.structuredContent.url);
+    assert.deepEqual(offHost(seen), []);
+    assert.ok(!seen.some((u) => /supabase/.test(u)));
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('GIVEN a host that gives the view no storage (opaque origin) WHEN a puzzle opens THEN it still plays', async () => {
+  const result = await playResult('mini');
+  const { context, game, errors } = await openHost(browser, host, { result, args: { type: 'mini' }, sandbox: 'allow-scripts' });
+  try {
+    await puzzleReady(game, 'mini');
+    await game.locator('#dnPlay').click();
+    await game.locator('.cell, #grid *').first().waitFor({ timeout: 10000 });
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('GIVEN an error result WHEN the host sends it THEN the view shows the message and loads nothing', async () => {
+  const result = { content: [{ type: 'text', text: "There's no Tally for Sunday 16 August 2026." }], isError: true };
+  const { context, frame, seen } = await openHost(browser, host, { result });
+  try {
+    await frame.locator('#note.err').waitFor();
+    assert.match(await frame.locator('#note').textContent(), /no Tally for Sunday 16 August 2026/);
+    assert.equal(await frame.locator('#game').isHidden(), true);
+    assert.ok(!seen.some((u) => u.startsWith('https://dailynoodle.co.uk/')));
+  } finally { await context.close(); }
+});
+
+test('GIVEN a result naming a page off the site or outside reports/ THEN the view refuses it', async () => {
+  for (const p of ['../dn-track.js', 'https://evil.example/x.html', 'reports/../sw.js', 'reports/2026-11-28-x.html?x=1']) {
+    const result = { content: [{ type: 'text', text: 'x' }], structuredContent: { type: 'mini', name: 'Mini', date: '2026-11-28', path: p, url: 'x', guideUrl: 'x', embeddable: true } };
+    const { context, frame, seen } = await openHost(browser, host, { result });
+    try {
+      await frame.locator('#note.err').waitFor();
+      assert.ok(!seen.some((u) => u.startsWith('https://dailynoodle.co.uk/') || u.includes('evil')), p);
+    } finally { await context.close(); }
+  }
+});
+
+test('GIVEN an early website-only puzzle THEN the view offers the site instead of loading it', async () => {
+  const result = await playResult('sweep', '2026-08-16');
+  const { context, frame, page } = await openHost(browser, host, { result, args: { type: 'sweep', date: '2026-08-16' } });
+  try {
+    await frame.locator('#note a').waitFor();
+    await frame.locator('#note a').click();
+    await page.waitForFunction(() => window.__log.links.length > 0);
+    assert.deepEqual(await page.evaluate(() => window.__log.links), ['https://dailynoodle.co.uk/reports/2026-08-16-logic-sweep.html']);
+  } finally { await context.close(); }
+});
+
+test('GIVEN the host is in dark mode WHEN the view opens THEN the view follows it, and Full screen asks the host', async () => {
+  const result = await playResult('link');
+  const { context, page, frame, game } = await openHost(browser, host, { result, args: { type: 'link' }, theme: 'dark', colorScheme: 'light' });
+  try {
+    await puzzleReady(game, 'link');
+    assert.equal(await frame.locator('html').getAttribute('data-theme'), 'dark');
+    const bg = await frame.locator('body').evaluate((b) => getComputedStyle(b).backgroundColor);
+    assert.equal(bg, 'rgb(17, 19, 26)');
+    await frame.locator('#full').click();
+    await page.waitForFunction(() => window.__log.modes.length > 0);
+    assert.deepEqual(await page.evaluate(() => window.__log.modes), ['fullscreen']);
+    assert.equal(await frame.locator('#full').textContent(), 'Exit full screen');
+  } finally { await context.close(); }
+});
