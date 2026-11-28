@@ -29,6 +29,7 @@ test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no 
     assert.ok(p.blurb.length > 20);
   }
   assert.match(textOf(r), /Daily Noodle puzzles for today/);
+  assert.equal(r.structuredContent.today, true, 'the card says "today" and its Play buttons send no date');
   assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/puzzles-today.json']);
 });
 
@@ -36,6 +37,9 @@ test('GIVEN a past date WHEN list_todays_puzzles is called with it THEN it lists
   const h = harness();
   const r = await call(h, 'list_todays_puzzles', { date: yesterday });
   assert.equal(r.structuredContent.date, yesterday);
+  assert.equal(r.structuredContent.today, false);
+  // Today's date given explicitly still counts as today.
+  assert.equal((await call(harness(), 'list_todays_puzzles', { date: TODAY.today })).structuredContent.today, true);
   const expected = feedLite().items.filter((i) => i.date === yesterday && TYPES.includes(i.type)).map((i) => i.path).sort();
   assert.deepEqual(r.structuredContent.puzzles.map((p) => p.url.replace('https://dailynoodle.co.uk/', '').replace('?via=claude', '')).sort(), expected);
 });

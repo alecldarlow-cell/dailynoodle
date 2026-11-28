@@ -43,9 +43,10 @@ import { AppBridge, PostMessageTransport } from '/bridge.js';
 const cfg = window.__CFG;
 const iframe = document.getElementById('app');
 iframe.setAttribute('sandbox', cfg.sandbox);
-window.__log = { initialized: false, sizes: [], links: [], modes: [], errors: [] };
+window.__log = { initialized: false, sizes: [], links: [], modes: [], errors: [], calls: [], messages: [] };
 const bridge = new AppBridge(null, { name: 'test-host', version: '1.0.0' },
-  Object.assign({ sandbox: { csp: cfg.csp } }, cfg.openLinks ? { openLinks: {} } : {}),
+  Object.assign({ sandbox: { csp: cfg.csp } }, cfg.openLinks ? { openLinks: {} } : {},
+    cfg.serverTools ? { serverTools: {} } : {}, cfg.message ? { message: { text: {} } } : {}),
   { hostContext: { theme: cfg.theme, displayMode: 'inline', availableDisplayModes: ['inline', 'fullscreen'],
     containerDimensions: { maxHeight: 900 }, platform: 'web', locale: 'en-GB' } });
 bridge.oninitialized = async () => {
@@ -56,6 +57,9 @@ bridge.oninitialized = async () => {
 bridge.onsizechange = ({ height }) => { if (!window.__log.initialized) window.__log.early = (window.__log.early || 0) + 1; window.__log.sizes.push(height); if (height) iframe.style.height = height + 'px'; };
 bridge.onopenlink = async ({ url }) => { window.__log.links.push(url); return {}; };
 bridge.onrequestdisplaymode = async ({ mode }) => { window.__log.modes.push(mode); return { mode }; };
+// Tool calls from the view go to the real server code (exposed by the test as window.__callTool).
+bridge.oncalltool = async (params) => { window.__log.calls.push(params); return window.__callTool(params); };
+bridge.onmessage = async (params) => { window.__log.messages.push(params); return {}; };
 window.__bridge = bridge;
 await bridge.connect(new PostMessageTransport(iframe.contentWindow, iframe.contentWindow));
 iframe.src = cfg.viewPath || '/view.html';
@@ -133,6 +137,12 @@ export async function routeWorld(context, hostOrigin, { slow } = {}) {
   return seen;
 }
 
+/** list_todays_puzzles's real result (for a date), from the real server code. */
+export async function listResult(date) {
+  const r = await harness().rpc('tools/call', { name: 'list_todays_puzzles', arguments: date ? { date } : {} });
+  return r.result;
+}
+
 /** play_puzzle's real result for a type (and date), from the real server code. */
 export async function playResult(type, date) {
   const h = harness();
@@ -163,14 +173,15 @@ function loadPlaywright() {
  * Open the host with a tool result. Returns { page, frame (the view), game (the puzzle frame), seen, errors }.
  * @param {import('playwright').Browser} browser
  */
-export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme, slow, openLinks = true, baseSelf = false } = {}) {
+export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme, slow, openLinks = true, baseSelf = false, serverTools = false, message = false } = {}) {
   const context = await browser.newContext({ viewport: { width: width + 80, height: 1000 }, deviceScaleFactor: scale, colorScheme: colorScheme || theme });
   const seen = await routeWorld(context, host.origin, { slow });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp, openLinks, viewPath: baseSelf ? '/view.html?base=self' : '/view.html' });
+  await page.exposeFunction('__callTool', async (params) => (await harness().rpc('tools/call', params)).result);
+  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp, openLinks, serverTools, message, viewPath: baseSelf ? '/view.html?base=self' : '/view.html' });
   await page.goto(`${host.origin}/host.html`);
   await page.evaluate((w) => document.documentElement.style.setProperty('--w', w + 'px'), width);
   await page.waitForFunction(() => window.__log && window.__log.initialized, null, { timeout: 15000 });

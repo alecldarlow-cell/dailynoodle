@@ -1,7 +1,7 @@
 // The player view in a real browser, inside a reference MCP Apps host (see harness.mjs).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startHost, openHost, playResult, chromium } from './harness.mjs';
+import { startHost, openHost, playResult, listResult, chromium } from './harness.mjs';
 import { TYPES } from '../../src/types.js';
 
 let browser, host;
@@ -105,6 +105,72 @@ test("GIVEN today's Link in the view THEN its start card shows Play but not the 
     assert.equal(await game.locator('.dn-start-stats').count(), 1, 'the engine still drew them');
     assert.equal(await game.locator('.dn-start-stats').isVisible(), false);
     assert.equal(await game.locator('.dn-back-text').isVisible(), false);
+  } finally { await context.close(); }
+});
+
+// The day's nine as a card (28 Nov 2026, Alec: "Why doesn't it use our images?").
+test("GIVEN list_todays_puzzles' result THEN the view shows the nine with the site's own pictures, and Play opens the puzzle in the same view and back again", async () => {
+  const result = await listResult();
+  const { context, page, frame, game, seen, errors } = await openHost(browser, host, { result, serverTools: true });
+  try {
+    const rows = frame.locator('#list li');
+    await rows.first().waitFor({ timeout: 15000 });
+    assert.equal(await rows.count(), 9);
+    assert.deepEqual(await frame.locator('#list .nm').allTextContents(), result.structuredContent.puzzles.map((p) => p.name));
+    assert.equal(await frame.locator('#name').textContent(), "Today's puzzles");
+    assert.equal(await frame.locator('#full').isVisible(), false, 'no Full screen on the card');
+    const imgs = frame.locator('#list img');
+    assert.deepEqual(await imgs.evaluateAll((a) => a.map((i) => i.getAttribute('src'))), TYPES.map((t) => `https://dailynoodle.co.uk/assets/${t}-thumb.svg`));
+    await page.waitForFunction(() => {
+      const v = document.getElementById('app').contentDocument;
+      return v && Array.prototype.every.call(v.querySelectorAll('#list img'), (i) => i.complete && i.naturalWidth > 0);
+    }, null, { timeout: 10000 });
+    // Play on Tally: the host is asked to call play_puzzle (today's, so no date), and the view
+    // turns into the player.
+    await frame.getByRole('button', { name: /^Play Tally/ }).click();
+    await game.locator('#dnPlay').waitFor({ state: 'visible', timeout: 20000 });
+    assert.deepEqual(await page.evaluate(() => window.__log.calls), [{ name: 'play_puzzle', arguments: { type: 'tally' } }]);
+    assert.match(await frame.locator('#name').textContent(), /^Tally \d+$/);
+    assert.equal(await frame.locator('#list').isVisible(), false);
+    assert.equal(await frame.locator('#full').isVisible(), true, 'Full screen is back for the puzzle');
+    // Back to the nine, and into the same puzzle again: it carries on where it was.
+    await game.locator('#dnPlay').click();
+    await frame.locator('#back').click();
+    assert.equal(await frame.locator('#list').isVisible(), true);
+    assert.equal(await frame.locator('#game').isVisible(), false);
+    await frame.getByRole('button', { name: /^Play Tally/ }).click();
+    await frame.locator('#game').waitFor({ state: 'visible', timeout: 15000 });
+    assert.equal(await game.locator('#dnPlay').isVisible(), false, 'the started puzzle, not a fresh start card');
+    assert.equal((await page.evaluate(() => window.__log.calls)).length, 2);
+    await page.waitForTimeout(500);
+    assert.deepEqual(offHost(seen), [], 'nothing outside the site and its fonts');
+    assert.deepEqual(errors.filter((e) => !/favicon/.test(e)), []);
+  } finally { await context.close(); }
+});
+
+test("GIVEN an earlier day's card and a host that can't call tools for the view THEN Play asks the chat in words, or else opens the page on the site", async () => {
+  const today = (await listResult()).structuredContent.date;
+  const yesterday = new Date(Date.parse(today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+  const result = await listResult(yesterday);
+  assert.equal(result.structuredContent.today, false);
+  const sweep = result.structuredContent.puzzles.find((p) => p.type === 'sweep');
+  let { context, page, frame } = await openHost(browser, host, { result, message: true });
+  try {
+    await frame.locator('#list li').first().waitFor({ timeout: 15000 });
+    assert.equal(await frame.locator('#name').textContent(), 'Daily Noodle puzzles');
+    await frame.getByRole('button', { name: /^Play Sweep/ }).click();
+    await page.waitForFunction(() => window.__log.messages.length > 0, null, { timeout: 5000 });
+    const msg = (await page.evaluate(() => window.__log.messages))[0];
+    assert.equal(msg.role, 'user');
+    assert.match(msg.content[0].text, new RegExp(`^Let's play the Daily Noodle ${sweep.name} from \\w+day \\d+ \\w+ \\d{4}\\.$`));
+    assert.deepEqual(await page.evaluate(() => window.__log.calls), []);
+  } finally { await context.close(); }
+  ({ context, page, frame } = await openHost(browser, host, { result }));
+  try {
+    await frame.locator('#list li').first().waitFor({ timeout: 15000 });
+    await frame.getByRole('button', { name: /^Play Sweep/ }).click();
+    await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
+    assert.deepEqual(await page.evaluate(() => window.__log.links), [sweep.url]);
   } finally { await context.close(); }
 });
 

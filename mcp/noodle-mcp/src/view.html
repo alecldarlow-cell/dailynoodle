@@ -9,6 +9,8 @@
   The Daily Noodle player for chat apps (MCP Apps view, ui://daily-noodle/player.html).
   It shows one released puzzle page from https://dailynoodle.co.uk with the site's own
   player (engines/<type>.js), inside a nested frame, so play is exactly as on the website.
+  For list_todays_puzzles it shows the day's nine as a card, each with the site's own picture
+  and a Play button that opens the puzzle in this same view (28 Nov 2026).
 
   Kept out on purpose (issue #182 safety and hard rules):
   - dn-track.js and every other script except the page's puzzle data and its engine: no
@@ -22,14 +24,14 @@
 -->
 <style>
 :root{
-  --bg:#FCFCFB; --ink:#1B1D22; --muted:#5E636C; --line:#E4E3DE; --accent:#0E7A4B; --err:#A4262C;
+  --bg:#FCFCFB; --ink:#1B1D22; --muted:#5E636C; --line:#E4E3DE; --accent:#0E7A4B; --on-accent:#FFFFFF; --err:#A4262C;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --err:#F28B8B; color-scheme:dark; }
+  :root:not([data-theme="light"]){ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --on-accent:#0B1F16; --err:#F28B8B; color-scheme:dark; }
 }
-:root[data-theme="dark"]{ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --err:#F28B8B; color-scheme:dark; }
+:root[data-theme="dark"]{ --bg:#11131A; --ink:#ECEDEF; --muted:#A2A7B1; --line:#2A2E38; --accent:#4CC38A; --on-accent:#0B1F16; --err:#F28B8B; color-scheme:dark; }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4 var(--font)}
 #bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:48px}
@@ -42,6 +44,16 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
 #stage{position:relative}
 #game{display:block;width:100%;height:720px;border:0;background:var(--bg)}
 #note{padding:28px 20px;text-align:center;color:var(--muted)}
+/* The day's nine (list_todays_puzzles), with the site's own pictures (assets/<type>-thumb.svg). */
+#list{list-style:none;margin:0;padding:4px 0}
+#list li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
+#list li:last-child{border-bottom:0}
+#list img{flex:none;width:48px;height:48px;border-radius:12px;background:#EDEEF2}
+#list .txt{flex:1;min-width:0}
+#list .nm{font-weight:650}
+#list .bl{color:var(--muted);font-size:13px;line-height:1.35}
+#list button{flex:none;font:inherit;font-size:14px;font-weight:650;color:var(--on-accent);background:var(--accent);border:0;border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
+#list button:disabled{opacity:.6;cursor:default}
 #note.err{color:var(--err)}
 #note a{color:var(--accent)}
 [hidden]{display:none!important}
@@ -51,10 +63,12 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
 <div id="bar">
   <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="96" fill="#0E7A4B"/><g transform="translate(256 256) scale(0.65) translate(-523 -520)"><path d="M352 760 L352 360 A80 80 0 0 1 512 360 L512 680 A80 80 0 0 0 672 680 L672 298" fill="none" stroke="#FFFFFF" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></g></svg>
   <div id="who"><div id="name">Daily Noodle</div><div id="when">Getting the puzzle…</div></div>
+  <button id="back" type="button" hidden>← All nine</button>
   <button id="full" type="button" hidden>Full screen</button>
   <a id="open" href="https://dailynoodle.co.uk/" target="_blank" rel="noopener noreferrer">Open site ↗</a>
 </div>
 <div id="stage">
+  <ul id="list" aria-label="Puzzles" hidden></ul>
   <p id="note">Getting the puzzle…</p>
   <iframe id="game" title="Daily Noodle puzzle" sandbox="allow-scripts" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
 </div>
@@ -69,8 +83,10 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   var STYLE_OK = /^(?:\.\.\/engines\/[a-z]+\.css|https:\/\/fonts\.googleapis\.com\/css2\?[^"'<>\s]*)$/;
   var PROTOCOL = '2026-01-26';                              // MCP Apps spec version
   var $ = function (id) { return document.getElementById(id); };
-  var frame = $('game'), note = $('note'), full = $('full'), open = $('open');
+  var frame = $('game'), note = $('note'), full = $('full'), open = $('open'), list = $('list'), back = $('back');
   var ctx = {}, hostCaps = {}, ready = false, loadedPath = null;
+  var TYPES = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
+  var listed = null;                                        // the day's nine, when this view shows the card
 
   /* ---- MCP Apps bridge: JSON-RPC 2.0 over postMessage with the host (window.parent) ---- */
   var nextId = 1, waiting = {};
@@ -118,10 +134,14 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       document.documentElement.setAttribute('data-theme', ctx.theme);
       frame.style.colorScheme = ctx.theme;                   // the puzzle page follows it where the browser supports it
     }
-    var modes = ctx.availableDisplayModes || [];
-    full.hidden = modes.indexOf('fullscreen') === -1;
-    full.textContent = ctx.displayMode === 'fullscreen' ? 'Exit full screen' : 'Full screen';
+    updateFull();
     layout();
+  }
+  // Full screen is for a puzzle: the card of the nine doesn't offer it (it also leaves the bar room).
+  function updateFull() {
+    var modes = ctx.availableDisplayModes || [];
+    full.hidden = modes.indexOf('fullscreen') === -1 || !list.hidden;
+    full.textContent = ctx.displayMode === 'fullscreen' ? 'Exit full screen' : 'Full screen';
   }
   function frameHeight() {
     var bar = $('bar').offsetHeight;
@@ -174,7 +194,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       note.appendChild(a);
     }
     note.className = isError ? 'err' : '';
-    note.hidden = false; frame.hidden = true; sendSize();
+    note.hidden = false; frame.hidden = true; list.hidden = true; back.hidden = !listed; updateFull(); sendSize();
   }
   function textOf(result) {
     var c = (result && result.content) || [];
@@ -188,12 +208,17 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       return;
     }
     var sc = result.structuredContent;
+    if (sc && Array.isArray(sc.puzzles)) { showList(sc); return; }
     if (!sc || typeof sc.path !== 'string' || !PAGE_PATH.test(sc.path)) { say('That puzzle could not be opened.', true); return; }
-    if (sc.path === loadedPath) return;
     var url = SITE + '/' + sc.path;
     $('name').textContent = typeof sc.name === 'string' && sc.name ? sc.name : 'Daily Noodle';
     $('when').textContent = typeof sc.date === 'string' ? longDate(sc.date) : '';
     open.href = url;
+    list.hidden = true; back.hidden = !listed; updateFull();
+    if (sc.path === loadedPath) {                           // the same puzzle again: carry on where it was
+      if (frame.hidden && frame.srcdoc) { note.hidden = true; frame.hidden = false; layout(); }
+      return;
+    }
     if (sc.embeddable === false) { say('This early puzzle plays only on the website.', false, url); return; }
     loadedPath = sc.path;
     say('Getting the puzzle…', false);
@@ -207,6 +232,57 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       })
       .catch(function () { loadedPath = null; say("Couldn't load the puzzle just now.", true, url); });
   }
+
+  /* ---- the day's nine (list_todays_puzzles): a card with the site's pictures and Play ---- */
+  function showList(sc) {
+    if (sc) {
+      var items = sc.puzzles.filter(function (p) { return p && TYPES.indexOf(p.type) !== -1 && typeof p.name === 'string'; });
+      if (!items.length || typeof sc.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sc.date)) { say("Couldn't show the puzzles just now.", true, SITE + '/'); return; }
+      listed = { date: sc.date, today: sc.today === true, puzzles: items };
+      list.textContent = '';
+      items.forEach(function (p) {
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.alt = ''; img.width = 48; img.height = 48;
+        img.src = SITE + '/assets/' + p.type + '-thumb.svg';
+        var txt = document.createElement('div'); txt.className = 'txt';
+        var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = p.name;
+        var bl = document.createElement('div'); bl.className = 'bl'; bl.textContent = typeof p.blurb === 'string' ? p.blurb : '';
+        txt.appendChild(nm); txt.appendChild(bl);
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Play';
+        b.setAttribute('aria-label', 'Play ' + p.name);
+        b.addEventListener('click', function () { play(p, b); });
+        li.appendChild(img); li.appendChild(txt); li.appendChild(b);
+        list.appendChild(li);
+      });
+    }
+    if (!listed) return;
+    $('name').textContent = listed.today ? "Today's puzzles" : 'Daily Noodle puzzles';
+    $('when').textContent = longDate(listed.date);
+    open.href = SITE + '/';
+    note.hidden = true; frame.hidden = true; back.hidden = true; list.hidden = false; updateFull(); sendSize();
+  }
+  back.addEventListener('click', function () { showList(); });
+  // Play opens the puzzle in this view: the host calls play_puzzle for us where it can. Otherwise
+  // the chat is asked for it in words, and failing that the page opens on the site.
+  function play(p, btn) {
+    var args = listed.today ? { type: p.type } : { type: p.type, date: listed.date };
+    var url = typeof p.url === 'string' ? p.url : SITE + '/';
+    var askChat = function () {
+      if (!hostCaps.message) { openLink(url); return; }
+      var text = "Let's play the Daily Noodle " + p.name + (listed.today ? '' : ' from ' + longDate(listed.date)) + '.';
+      request('ui/message', { role: 'user', content: [{ type: 'text', text: text }] }, 15000)
+        .then(function (r) { if (r && r.isError) openLink(url); }, function () { openLink(url); });
+    };
+    if (!hostCaps.serverTools) { askChat(); return; }
+    btn.disabled = true; btn.textContent = 'Opening…';
+    request('tools/call', { name: 'play_puzzle', arguments: args }, 20000).then(function (r) {
+      btn.disabled = false; btn.textContent = 'Play';
+      if (r && !r.isError && r.structuredContent && typeof r.structuredContent.path === 'string') onResult(r);
+      else askChat();
+    }, function () { btn.disabled = false; btn.textContent = 'Play'; askChat(); });
+  }
+
   var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function longDate(s) {
