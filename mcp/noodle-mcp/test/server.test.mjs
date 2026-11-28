@@ -74,6 +74,8 @@ test('GIVEN resources/list and resources/read THEN the player is one ui:// MCP A
     baseUriDomains: ['https://dailynoodle.co.uk'],
   });
   assert.equal(UI_META.ui.csp.frameDomains, undefined, 'no remote frames');
+  assert.deepEqual(UI_META.ui.permissions, { clipboardWrite: {} }, 'only copying a result line');
+  assert.equal(UI_META.ui.prefersBorder, true);
   await client.close();
 });
 
@@ -114,6 +116,7 @@ test('GIVEN a plain GET THEN it describes the server; OPTIONS answers CORS; othe
   const sse = await h.handle(new Request(URL_, { headers: { accept: 'text/event-stream' } }));
   assert.equal(sse.status, 405);
   for (const method of ['PUT', 'PATCH']) assert.equal((await h.handle(new Request(URL_, { method, body: '{}' }))).status, 405, method);
+  assert.equal((await h.handle(new Request(URL_, { method: 'DELETE' }))).status, 405, 'no sessions to delete');
   assert.equal(h.fetch.calls.length, 0);
 });
 

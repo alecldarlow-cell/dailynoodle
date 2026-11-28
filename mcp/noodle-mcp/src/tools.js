@@ -83,7 +83,10 @@ export const handlers = {
     const seen = new Set();
     const puzzles = set.items.filter((it) => !seen.has(it.type) && seen.add(it.type)).sort(order)
       .map((it) => ({ type: it.type, name: it.name || NAMES[it.type], blurb: LINES[it.type], url: pageUrl(it.path) }));
-    if (!puzzles.length) return fail(`There are no Daily Noodle puzzles for ${longDate(set.date)}. The archive starts in July 2026.`);
+    if (!puzzles.length) {
+      const first = (set.feed ? set.feed.items : []).map((x) => x.date).sort()[0];
+      return fail(`There are no Daily Noodle puzzles for ${longDate(set.date)}.` + (first ? ` The archive starts on ${longDate(first)}.` : ''));
+    }
     const when = date ? longDate(set.date) : `today, ${longDate(set.date)}`;
     const lines = puzzles.map((p) => `- ${p.name}: ${p.blurb}`);
     return ok(`Daily Noodle puzzles for ${when}:\n${lines.join('\n')}\n\nAny of them can be played here in the chat with play_puzzle.`,

@@ -14,7 +14,9 @@
   - dn-track.js and every other script except the page's puzzle data and its engine: no
     events reach the site's database (no play tracking in this version), no leagues, no sync.
   - The "Get the app" line (window.dnApp is a no-op here).
-  - Navigation inside the chat: links open in a new browser tab through the host.
+  - Navigation inside the chat: site links open in a new browser tab through the host.
+  - Access to this view: the puzzle frame is sandboxed without allow-same-origin, so the
+    page's code can't touch this view or the host bridge (its saves are kept in memory).
   The host's Content Security Policy (declared by the server) allows only the site and its
   two font hosts, so nothing else can be reached even by mistake.
 -->
@@ -54,7 +56,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
 </div>
 <div id="stage">
   <p id="note">Getting the puzzle…</p>
-  <iframe id="game" title="Daily Noodle puzzle" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" hidden></iframe>
+  <iframe id="game" title="Daily Noodle puzzle" sandbox="allow-scripts" allow="clipboard-write" referrerpolicy="no-referrer" hidden></iframe>
 </div>
 <script>
 (function () {
@@ -67,23 +69,29 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   var PROTOCOL = '2026-01-26';                              // MCP Apps spec version
   var $ = function (id) { return document.getElementById(id); };
   var frame = $('game'), note = $('note'), full = $('full'), open = $('open');
-  var ctx = {}, loadedPath = null;
+  var ctx = {}, hostCaps = {}, ready = false, loadedPath = null;
 
   /* ---- MCP Apps bridge: JSON-RPC 2.0 over postMessage with the host (window.parent) ---- */
   var nextId = 1, waiting = {};
   function post(msg) { try { window.parent.postMessage(msg, '*'); } catch (e) {} }
-  function request(method, params) {
+  function request(method, params, timeoutMs) {
     var id = nextId++;
     post({ jsonrpc: '2.0', id: id, method: method, params: params || {} });
     return new Promise(function (resolve, reject) {
       waiting[id] = { resolve: resolve, reject: reject };
-      setTimeout(function () { if (waiting[id]) { delete waiting[id]; reject(new Error('timeout')); } }, 15000);
+      if (timeoutMs) setTimeout(function () { if (waiting[id]) { delete waiting[id]; reject(new Error('timeout')); } }, timeoutMs);
     });
   }
   function notify(method, params) { post({ jsonrpc: '2.0', method: method, params: params || {} }); }
 
   window.addEventListener('message', function (e) {
-    if (e.source !== window.parent) return;                 // only the host may talk to us
+    // The puzzle frame may only ask for a site link to be opened (see PRELUDE).
+    if (e.source && e.source === frame.contentWindow) {
+      var d = e.data;
+      if (d && d.dnPlayer === 'open' && typeof d.url === 'string') openLink(d.url);
+      return;
+    }
+    if (e.source !== window.parent) return;                 // otherwise only the host may talk to us
     var m = e.data;
     if (!m || typeof m !== 'object' || m.jsonrpc !== '2.0') return;
     if (m.method === undefined && m.id !== undefined && waiting[m.id]) {
@@ -126,7 +134,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   function layout() { frame.style.height = frameHeight() + 'px'; sendSize(); }
   var sizePending = false, lastH = 0;
   function sendSize() {
-    if (sizePending) return; sizePending = true;
+    if (!ready || sizePending) return;                      // nothing goes to the host before the handshake
+    sizePending = true;
     requestAnimationFrame(function () {
       sizePending = false;
       var el = document.documentElement, prev = el.style.height;
@@ -139,29 +148,19 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   if (window.ResizeObserver) new ResizeObserver(sendSize).observe(document.body);
   full.addEventListener('click', function () {
     var mode = ctx.displayMode === 'fullscreen' ? 'inline' : 'fullscreen';
-    request('ui/request-display-mode', { mode: mode }).then(function (r) {
+    request('ui/request-display-mode', { mode: mode }, 15000).then(function (r) {
       if (r && r.mode) applyContext({ displayMode: r.mode });
     }, function () {});
   });
 
-  /* ---- links never navigate inside the chat: the host opens them in a new tab ---- */
+  /* ---- links never navigate inside the chat: the host opens site links in a new tab ---- */
   function openLink(url) {
-    request('ui/open-link', { url: url }).catch(function () {
-      try { window.open(url, '_blank', 'noopener,noreferrer'); } catch (e) {}
-    });
+    var u; try { u = new URL(url); } catch (e) { return; }
+    if (u.origin !== SITE) return;                           // only the site's own pages
+    if (hostCaps.openLinks) { request('ui/open-link', { url: u.href }).catch(function () {}); return; }   // the host's answer is final
+    try { window.open(u.href, '_blank', 'noopener,noreferrer'); } catch (e) {}
   }
   open.addEventListener('click', function (e) { e.preventDefault(); openLink(open.href); });
-  function guardLinks(doc) {
-    doc.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var raw = a.getAttribute('href') || '';
-      if (raw === '' || raw.charAt(0) === '#' || /^javascript:/i.test(raw)) return;   // in-page controls
-      e.preventDefault();
-      var u; try { u = new URL(a.href); } catch (err) { return; }
-      if (u.protocol === 'https:') openLink(u.href);
-    }, true);
-  }
 
   /* ---- the puzzle ---- */
   function say(text, isError, link) {
@@ -181,9 +180,13 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     return '';
   }
   function onResult(result) {
-    if (result.isError) { say(textOf(result) || 'The puzzle could not be opened.', true); return; }
+    if (result.isError) {
+      var t = textOf(result);
+      say(t && !/^Input validation error/.test(t) ? t : 'That puzzle could not be opened.', true);
+      return;
+    }
     var sc = result.structuredContent;
-    if (!sc || typeof sc.path !== 'string' || !PAGE_PATH.test(sc.path)) { say('The puzzle could not be opened.', true); return; }
+    if (!sc || typeof sc.path !== 'string' || !PAGE_PATH.test(sc.path)) { say('That puzzle could not be opened.', true); return; }
     if (sc.path === loadedPath) return;
     var url = SITE + '/' + sc.path;
     $('name').textContent = typeof sc.name === 'string' && sc.name ? sc.name : 'Daily Noodle';
@@ -197,10 +200,6 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       .then(function (html) {
         var page = prepare(html);
         if (!page) throw new Error('not a puzzle page');
-        frame.onload = function () {
-          var d = null; try { d = frame.contentDocument; } catch (e) {}
-          if (d) guardLinks(d);
-        };
         frame.srcdoc = page;
         note.hidden = true; frame.hidden = false; layout();
       })
@@ -217,7 +216,8 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   /* The released page, minus everything that isn't the puzzle: an allowlist, not a blocklist.
      Kept: its markup and styles, the one window.DN_PUZZLE data script and the one engine
      script. Everything the engine loads itself (house.js, finish.js, their CSS) comes from
-     the site through the <base> below. */
+     the site through the <base> below. The frame is sandboxed without allow-same-origin, so
+     the page's code can't reach this view or the host bridge. */
   function prepare(html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var engine = 0, data = 0;
@@ -241,10 +241,21 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     head.insertBefore(base, head.firstChild);
     return '<!doctype html>\n' + doc.documentElement.outerHTML;
   }
-  // Runs first inside the puzzle frame.
+  // Runs first inside the puzzle frame, before any of the page's markup or scripts.
   var PRELUDE = '(' + function () {
     window.dnApp = { finish: function () {} };              // no "Get the app" line in a chat
-    try { window.localStorage.getItem('dn'); } catch (e) {  // a host without storage: keep saves in memory
+    // Links never navigate this frame: from the first byte, a tap on a site link is handed to
+    // the view, which asks the host to open it in a new tab. In-page controls are left alone.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var raw = a.getAttribute('href') || '';
+      if (raw === '' || raw.charAt(0) === '#' || /^javascript:/i.test(raw)) return;
+      e.preventDefault();
+      try { window.parent.postMessage({ dnPlayer: 'open', url: new URL(a.href, document.baseURI).href }, '*'); } catch (err) {}
+    }, true);
+    // This frame has no storage of its own (no allow-same-origin): keep saves in memory.
+    try { window.localStorage.getItem('dn'); } catch (e) {
       var mem = function () {
         var m = {};
         return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; },
@@ -262,9 +273,11 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     appInfo: { name: 'daily-noodle-player', version: '1.0.0' },
     appCapabilities: { availableDisplayModes: ['inline', 'fullscreen'] },
     protocolVersion: PROTOCOL,
-  }).then(function (r) {
-    applyContext((r && r.hostContext) || {});
+  }, 15000).then(function (r) {
+    hostCaps = (r && r.hostCapabilities) || {};
     notify('ui/notifications/initialized', {});
+    ready = true; lastH = 0;
+    applyContext((r && r.hostContext) || {});
   }, function () {
     say('This chat app could not start the puzzle player.', true, SITE + '/');
   });

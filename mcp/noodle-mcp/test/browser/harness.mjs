@@ -45,7 +45,7 @@ const iframe = document.getElementById('app');
 iframe.setAttribute('sandbox', cfg.sandbox);
 window.__log = { initialized: false, sizes: [], links: [], modes: [], errors: [] };
 const bridge = new AppBridge(null, { name: 'test-host', version: '1.0.0' },
-  { openLinks: {}, sandbox: { csp: cfg.csp } },
+  Object.assign({ sandbox: { csp: cfg.csp } }, cfg.openLinks ? { openLinks: {} } : {}),
   { hostContext: { theme: cfg.theme, displayMode: 'inline', availableDisplayModes: ['inline', 'fullscreen'],
     containerDimensions: { maxHeight: 900 }, platform: 'web', locale: 'en-GB' } });
 bridge.oninitialized = async () => {
@@ -53,7 +53,7 @@ bridge.oninitialized = async () => {
   await bridge.sendToolInput({ arguments: cfg.args });
   await bridge.sendToolResult(cfg.result);
 };
-bridge.onsizechange = ({ height }) => { window.__log.sizes.push(height); if (height) iframe.style.height = height + 'px'; };
+bridge.onsizechange = ({ height }) => { if (!window.__log.initialized) window.__log.early = (window.__log.early || 0) + 1; window.__log.sizes.push(height); if (height) iframe.style.height = height + 'px'; };
 bridge.onopenlink = async ({ url }) => { window.__log.links.push(url); return {}; };
 bridge.onrequestdisplaymode = async ({ mode }) => { window.__log.modes.push(mode); return { mode }; };
 window.__bridge = bridge;
@@ -94,20 +94,29 @@ const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'te
 let fonts = null;
 try { fonts = require(path.join(REPO, 'tools', 'tests', 'fonts.js')); fonts.file('archivo/archivo-latin-400-normal.woff2'); } catch { fonts = null; }
 
-/** Answer the site and font hosts locally; refuse and record everything else. */
-export async function routeWorld(context, hostOrigin) {
+/** Answer the site and font hosts locally; refuse and record everything else.
+    `slow` = { match: RegExp, ms } holds matching requests back (e.g. images, so the puzzle
+    frame's load event hasn't fired yet). */
+export async function routeWorld(context, hostOrigin, { slow } = {}) {
   const seen = [];
   context.on('request', (r) => seen.push(r.url()));
   await context.route('**/*', async (route) => {
     const u = new URL(route.request().url());
     if (u.origin === hostOrigin) return route.continue();
+    if (slow && slow.match.test(u.href)) await new Promise((r) => setTimeout(r, slow.ms));
+    if (slow && u.href === 'https://dailynoodle.co.uk/assets/__slow.svg') {
+      return route.fulfill({ status: 200, headers: { 'content-type': 'image/svg+xml' }, body: '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>' });
+    }
     if (u.origin === 'https://dailynoodle.co.uk') {
       const rel = decodeURIComponent(u.pathname).replace(/^\/+/, '') || 'index.html';
       const file = path.resolve(SITE_DIR, rel);
       if (!file.startsWith(SITE_DIR + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
         return route.fulfill({ status: 404, headers: { 'access-control-allow-origin': '*' }, body: 'Not found' });
       }
-      return route.fulfill({ status: 200, headers: { 'content-type': MIME[path.extname(file).slice(1)] || 'application/octet-stream', 'access-control-allow-origin': '*' }, body: fs.readFileSync(file) });
+      let body = fs.readFileSync(file);
+      // A slow image on the page keeps its frame from reaching "load" (see `slow`).
+      if (slow && slow.page && /^reports\/.*\.html$/.test(rel)) body = Buffer.from(String(body).replace('</body>', '<img alt="" src="../assets/__slow.svg"></body>'));
+      return route.fulfill({ status: 200, headers: { 'content-type': MIME[path.extname(file).slice(1)] || 'application/octet-stream', 'access-control-allow-origin': '*' }, body });
     }
     if (u.origin === 'https://fonts.googleapis.com') {
       const css = fonts ? fonts.css().replace(/url\('\/__fonts\//g, "url('https://fonts.gstatic.com/__fonts/") : '';
@@ -128,22 +137,25 @@ export async function playResult(type, date) {
   return r.result;
 }
 
+/** The browser engine to test in: BROWSER=chromium (default), firefox or webkit. */
 export function chromium() {
-  return require('playwright').chromium;
+  const name = process.env.BROWSER || 'chromium';
+  if (!['chromium', 'firefox', 'webkit'].includes(name)) throw new Error(`BROWSER must be chromium, firefox or webkit, not ${name}`);
+  return require('playwright')[name];
 }
 
 /**
  * Open the host with a tool result. Returns { page, frame (the view), game (the puzzle frame), seen, errors }.
  * @param {import('playwright').Browser} browser
  */
-export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme } = {}) {
+export async function openHost(browser, host, { result, args = {}, theme = 'light', sandbox = 'allow-scripts allow-same-origin', width = 760, scale = 1, colorScheme, slow, openLinks = true } = {}) {
   const context = await browser.newContext({ viewport: { width: width + 80, height: 1000 }, deviceScaleFactor: scale, colorScheme: colorScheme || theme });
-  const seen = await routeWorld(context, host.origin);
+  const seen = await routeWorld(context, host.origin, { slow });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp });
+  await page.addInitScript((cfg) => { window.__CFG = cfg; }, { result, args, theme, sandbox, csp: UI_META.ui.csp, openLinks });
   await page.goto(`${host.origin}/host.html`);
   await page.evaluate((w) => document.documentElement.style.setProperty('--w', w + 'px'), width);
   await page.waitForFunction(() => window.__log && window.__log.initialized, null, { timeout: 15000 });

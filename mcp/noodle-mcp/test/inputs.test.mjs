@@ -9,7 +9,8 @@ const call = (h, name, args) => h.rpc('tools/call', { name, arguments: args }).t
 
 const BAD_TYPES = ['crossword', 'MINI', 'Mini', ' mini', 'mini ', 'tilt', 'cryptic', 'tumbler', 'redact', 'astro', '', 'mini; drop table', 'a'.repeat(5000), 1, true, null, ['mini'], { type: 'mini' }];
 const BAD_DATES = ['today', 'yesterday', '28/11/2026', '2026-11-28T00:00:00Z', '2026-11-28 ', ' 2026-11-28', '2026-1-28', '20261128', '2026-02-30', '2026-13-01', '2026-00-10', '1999-12-31', '9999-01-01', '', 20261128, null, ['2026-11-28'], { d: '2026-11-28' }, 'hello, other players!'];
-const EXTRA_KEYS = [{ message: 'hi everyone' }, { nickname: 'Al' }, { comment: 'nice' }, { league: 'NOODLERS' }, { text: 'x' }, { query: 'x' }, { prompt: 'x' }, { __proto__x: 1 }];
+// A "__proto__" key is dropped by the parser (never read or echoed), so it isn't listed here.
+const EXTRA_KEYS = [{ message: 'hi everyone' }, { nickname: 'Al' }, { comment: 'nice' }, { league: 'NOODLERS' }, { text: 'x' }, { query: 'x' }, { prompt: 'x' }, { __proto__x: 1 }, { 'constructor': 'x' }, { toString: 'x' }];
 
 for (const type of BAD_TYPES) {
   test(`GIVEN type ${JSON.stringify(type).slice(0, 30)} WHEN play_puzzle or how_to_play is called THEN it is refused and the site is not asked`, async () => {
@@ -31,10 +32,9 @@ for (const date of BAD_DATES) {
       const r = await call(h, name, args);
       assert.equal(r.isError, true, `${name} ${date}`);
     }
-    // Shape errors are refused before any fetch; a well-formed but out-of-range day (1999,
-    // 9999) is answered from today's list only.
-    assert.ok(h.fetch.calls.every((c) => c.url === 'https://dailynoodle.co.uk/puzzles-today.json'));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) assert.equal(h.fetch.calls.length, 0);
+    // Every one of these is refused by the schema (shape, or not a real day from 2000 to
+    // 2100) before the site is asked for anything.
+    assert.equal(h.fetch.calls.length, 0);
   });
 }
 

@@ -48,7 +48,7 @@ test('GIVEN the repo\'s how-to-play.html THEN every type has a readable section 
 });
 
 test('GIVEN markup and entities THEN the guide reader keeps text only', () => {
-  const html = '<section id="mini"><h2>Mini</h2><a class="guide-play" href="/mini">Play today’s Mini →</a><p>Fish &amp; chips &#8212; &#x2713;</p><script>alert(1)</script><ol><li><b>One</b></li><li>Two</li></ol><h3>Tip</h3><p>x</p></section>';
+  const html = '<section id="mini"><h2>Mini</h2><a class="guide-play" href="/mini">Play today’s Mini →</a><p>Fish &amp; chips &#8212; &#x2713;</p><script>alert(1)</script><ol><li><b>One</b></li><li>Two</li></ol><h3>Tip</h3><p>x</p><p class="guide-links"><a href="how-to-play/mini.html">More about Mini ›</a></p></section>';
   assert.deepEqual(guideSection(html, 'mini').blocks, ['Fish & chips — ✓', '1. One', '2. Two', 'Tip:', 'x']);
   assert.equal(decode('&nbsp;&unknown;'), ' &unknown;');
 });
@@ -89,4 +89,16 @@ test('GIVEN odd entries in the site files THEN they are dropped, never passed on
   ] }) };
   const today = await createSite({ fetch: fakeFetch({ files }) }).today();
   assert.deepEqual(today.items.map((i) => i.type), ['mini']);
+});
+
+test('GIVEN the site answers but the body fails or is huge THEN the client reports a site error (or serves its stale copy)', async () => {
+  const broken = async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"to')); c.error(new TypeError('terminated')); } }), { status: 200 });
+  await assert.rejects(createSite({ fetch: broken }).today(), SiteError);
+  const huge = async () => new Response('x', { status: 200, headers: { 'content-length': String(10 * 1024 * 1024) } });
+  await assert.rejects(createSite({ fetch: huge }).today(), /unexpectedly large/);
+  let t = 0, bad = false;
+  const base = fakeFetch();
+  const site = createSite({ fetch: (u, i) => (bad ? broken() : base(u, i)), now: () => t });
+  await site.today(); t += 6 * 60e3; bad = true;
+  assert.equal((await site.today()).today, TODAY.today, 'stale copy');
 });

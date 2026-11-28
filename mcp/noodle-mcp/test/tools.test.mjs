@@ -5,7 +5,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { harness, textOf, TODAY, REPO, feedLite } from './helpers.mjs';
-import { TYPES } from '../src/types.js';
+import { createRequire } from 'node:module';
+import { TYPES, LINES } from '../src/types.js';
+
+const require = createRequire(import.meta.url);
 
 const call = (h, name, args) => h.rpc('tools/call', { name, arguments: args }).then((r) => r.result);
 const yesterday = (() => {
@@ -51,11 +54,30 @@ test('GIVEN a date after the newest release WHEN listing or playing THEN it says
 test('GIVEN a date before the archive starts WHEN listing THEN it says there are none', async () => {
   const r = await call(harness(), 'list_todays_puzzles', { date: '2026-01-05' });
   assert.equal(r.isError, true);
-  assert.match(textOf(r), /no Daily Noodle puzzles/);
+  assert.match(textOf(r), /no Daily Noodle puzzles for Monday 5 January 2026\. The archive starts on Friday 10 July 2026\./);
 });
 
+// Every string in a puzzle's data (answers, words, clues, options, countries…), read the way
+// tools/puzzle-json.js reads it, except its id/type/band labels.
+function puzzleStrings(rel) {
+  const { parseDnPuzzle } = require(path.join(REPO, 'tools', 'puzzle-json.js'));
+  const data = parseDnPuzzle(fs.readFileSync(path.join(REPO, rel), 'utf8'), rel);
+  const out = new Set();
+  (function walk(v, key) {
+    if (typeof v === 'string') { if (!['id', 'type', 'band', 'date'].includes(key) && v.trim().length >= 4) out.add(v.trim().toLowerCase()); }
+    else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
+  })(data, '');
+  return [...out];
+}
+
+// Words the tools always say whatever the puzzle (type names, house lines, URL words): a puzzle
+// whose answer is "SWEEP" or "MINI" can't be told apart from them, so they are not checked.
+const VOCAB = new Set([...TYPES, ...Object.values(LINES).join(' ').toLowerCase().match(/[a-z']+/g),
+  'daily', 'noodle', 'today', 'crossword', 'logic', 'word', 'geo', 'quiz', 'reports', 'html', 'https', 'play', 'puzzles', 'rules']);
+
 for (const type of TYPES) {
-  test(`GIVEN today's ${type} WHEN play_puzzle is called THEN it names that page for the player and never sends the answer`, async () => {
+  test(`GIVEN today's ${type} WHEN play_puzzle and list_todays_puzzles are called THEN they name the page for the player and send none of the puzzle's data`, async () => {
     const h = harness();
     const r = await call(h, 'play_puzzle', { type });
     const src = TODAY.items.find((i) => i.type === type);
@@ -64,12 +86,12 @@ for (const type of TYPES) {
       type, name: src.name, date: TODAY.today, path: src.path,
       url: `https://dailynoodle.co.uk/${src.path}`, guideUrl: `https://dailynoodle.co.uk/how-to-play.html#${type}`, embeddable: true,
     });
-    // The puzzle's data (answers included) stays out of what the model sees.
-    const page = fs.readFileSync(path.join(REPO, src.path), 'utf8');
-    const data = /window\.DN_PUZZLE\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(page)[1];
-    const out = JSON.stringify(r);
-    for (const m of data.matchAll(/(?:sol|answer|answers|words|a)\s*:\s*"([^"]{6,})"/g)) assert.ok(!out.includes(m[1]), `leaked ${m[1]}`);
-    assert.ok(!out.includes('DN_PUZZLE'));
+    const list = await call(h, 'list_todays_puzzles', {});
+    const out = (JSON.stringify(r) + JSON.stringify(list)).toLowerCase();
+    const strings = puzzleStrings(src.path);
+    for (const x of strings) if (!VOCAB.has(x)) assert.ok(!out.includes(x), `leaked ${x}`);
+    // The server never even fetches the page (so number-only puzzles like Sweep can't leak either).
+    assert.ok(h.fetch.calls.every((c) => !c.url.includes('/reports/')));
   });
 }
 

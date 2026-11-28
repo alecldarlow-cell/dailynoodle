@@ -44,8 +44,17 @@ export function createSite({ fetch: doFetch = globalThis.fetch, now = Date.now, 
       if (hit) return hit.value;
       throw new SiteError(`the site answered ${res.status} for ${FILES[key]}`);
     }
-    const text = await res.text();
-    if (text.length > MAX_BYTES) throw new SiteError(`${FILES[key]} is unexpectedly large`);
+    let text;
+    try {
+      const declared = Number(res.headers.get('content-length') || 0);
+      if (declared > MAX_BYTES) throw new SiteError(`${FILES[key]} is unexpectedly large`);
+      const bytes = await res.arrayBuffer();
+      if (bytes.byteLength > MAX_BYTES) throw new SiteError(`${FILES[key]} is unexpectedly large`);
+      text = new TextDecoder().decode(bytes);
+    } catch (e) {
+      if (hit) return hit.value;
+      throw e instanceof SiteError ? e : new SiteError(`the site's answer was cut short (${e && e.name === 'TimeoutError' ? 'timed out' : 'read error'})`);
+    }
     const value = parse(text);
     cache.set(key, { at: now(), value });
     return value;

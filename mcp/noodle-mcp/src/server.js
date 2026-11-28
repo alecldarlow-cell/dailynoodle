@@ -23,6 +23,8 @@ export const UI_META = {
       resourceDomains: [SITE, 'https://fonts.googleapis.com', 'https://fonts.gstatic.com'],
       baseUriDomains: [SITE],
     },
+    // The finish sheet's Share copies the player's own result line, as on the website.
+    permissions: { clipboardWrite: {} },
     prefersBorder: true,
   },
 };
@@ -76,6 +78,7 @@ export function createHandler(deps = {}) {
   const site = deps.site || createSite({ fetch: deps.fetch, now: deps.now });
   const mcp = createMcpHandler(() => buildServer(site), {
     maxRequestBodySize: 64 * 1024,     // the largest real request is a few hundred bytes
+    maxSubscriptions: 8,               // the server never publishes change events
     onerror: deps.onerror || ((e) => console.error('noodle-mcp:', e && e.message)),
   });
   return async function handle(req) {
@@ -88,7 +91,7 @@ export function createHandler(deps = {}) {
         tools: Object.keys(definitions), site: SITE, guide: `${SITE}/how-to-play.html`, privacy: `${SITE}/privacy.html`,
       }, { headers: { 'cache-control': 'no-store' } }));
     }
-    if (req.method !== 'GET' && req.method !== 'POST' && req.method !== 'DELETE') {
+    if (req.method !== 'GET' && req.method !== 'POST') {   // stateless: no sessions to DELETE
       return withCors(new Response('Method not allowed', { status: 405, headers: { allow: 'GET, POST, OPTIONS' } }));
     }
     return withCors(await mcp.fetch(req));
