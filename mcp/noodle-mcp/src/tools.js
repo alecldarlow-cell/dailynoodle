@@ -26,7 +26,7 @@ const TYPE_GUIDE = 'mini (a small crossword), doku (a crossword with no clues: p
 export const definitions = {
   list_todays_puzzles: {
     title: "Today's Daily Noodle puzzles",
-    description: "List the day's nine Daily Noodle puzzles (free daily puzzles from dailynoodle.co.uk): " + TYPE_GUIDE +
+    description: "List the day's nine Daily Noodle puzzles (daily puzzles from dailynoodle.co.uk): " + TYPE_GUIDE +
       ' Leave out date for today, or give a past date to list that day from the archive.',
     inputSchema: z.object({ date: DateArg.optional() }).strict(),
     outputSchema: z.object({
@@ -112,7 +112,8 @@ export const handlers = {
       return ok(`${name} (${when}) is one of the earliest puzzles and plays only on the website: ${url}`, sc);
     }
     return ok(`${name} (${when}) is ready to play in the player shown with this message. ${LINES[type]} ` +
-      `Rules: ${guideUrl(type)}. If the player doesn't appear, it can be played at ${url}`, sc);
+      `Rules: ${guideUrl(type)}. If the player doesn't appear, it can be played at ${url}. ` +
+      'Show nothing else of the puzzle: no pictures, grids or answers.', sc);
   },
 
   async how_to_play({ type } = {}, site) {
