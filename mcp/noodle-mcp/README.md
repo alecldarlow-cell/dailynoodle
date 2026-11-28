@@ -111,7 +111,7 @@ Settings › Connectors › Add custom connector, paste `https://mcp.dailynoodle
 The package OpenAI's plugin portal takes (platform.openai.com › Plugins › Upload): `plugin.json`
 (listing, review test cases, publication), `mcp.json` (this server at
 `https://mcp.dailynoodle.co.uk/`), the onboarding skill and the icons. `npm run build:plugin`
-zips it to `dist/daily-noodle-chatgpt-plugin.zip`. `test/plugin.test.mjs` checks the portal's
+zips it to `dist/daily-noodle-chatgpt-plugin.zip`. `developerName` is Alec Darlow, the identity verified on OpenAI's platform (28 Nov 2026); it must match it. `test/plugin.test.mjs` checks the portal's
 limits: field lengths, HTTPS URLs, square icons, exactly 5 positive and 3 negative test cases,
 and positive cases that name real tools. Field names follow
 https://developers.openai.com/codex/submit-plugins (28 Nov 2026).
