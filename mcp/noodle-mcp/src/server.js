@@ -41,7 +41,12 @@ export function buildServer(site) {
       name: 'daily-noodle', title: 'The Daily Noodle', version: VERSION, websiteUrl: SITE,
       icons: [{ src: `${SITE}/icons/icon-192.png`, mimeType: 'image/png', sizes: ['192x192'] }],
     },
-    { instructions: INSTRUCTIONS },
+    {
+      instructions: INSTRUCTIONS,
+      // The lists never change while a client is connected: no change notifications, so
+      // clients have no reason to hold a listen stream open (each would be a long invocation).
+      capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
+    },
   );
   for (const [name, def] of Object.entries(definitions)) {
     server.registerTool(name, def, (args) => handlers[name](args, site));

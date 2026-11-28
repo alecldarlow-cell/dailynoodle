@@ -62,6 +62,8 @@ cd mcp/noodle-mcp
 supabase functions deploy noodle-mcp --project-ref <noodle-mcp project ref>   # never gnehttjheoyutrfsvslq
 ```
 
+Deploy from a clean checkout (no `node_modules` in this folder), or deploy just `DEPLOY_FILES` as
+the Supabase connector does, so Deno resolves packages from `deno.json` and `deno.lock` only.
 `supabase/config.toml` here sets `verify_jwt = false`, the entry point and the import map, so a
 later redeploy can't quietly turn sign-in checks back on. As a last guard, `index.ts` answers 503
 to everything if it finds itself running in the app's project.
