@@ -25,7 +25,7 @@ test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no 
   for (const p of r.structuredContent.puzzles) {
     const src = TODAY.items.find((i) => i.type === p.type);
     assert.equal(p.name, src.name);
-    assert.equal(p.url, `https://dailynoodle.co.uk/${src.path}`);
+    assert.equal(p.url, `https://dailynoodle.co.uk/${src.path}?via=claude`, 'links to the site carry ?via=claude (28 Nov 2026)');
     assert.ok(p.blurb.length > 20);
   }
   assert.match(textOf(r), /Daily Noodle puzzles for today/);
@@ -37,7 +37,7 @@ test('GIVEN a past date WHEN list_todays_puzzles is called with it THEN it lists
   const r = await call(h, 'list_todays_puzzles', { date: yesterday });
   assert.equal(r.structuredContent.date, yesterday);
   const expected = feedLite().items.filter((i) => i.date === yesterday && TYPES.includes(i.type)).map((i) => i.path).sort();
-  assert.deepEqual(r.structuredContent.puzzles.map((p) => p.url.replace('https://dailynoodle.co.uk/', '')).sort(), expected);
+  assert.deepEqual(r.structuredContent.puzzles.map((p) => p.url.replace('https://dailynoodle.co.uk/', '').replace('?via=claude', '')).sort(), expected);
 });
 
 test('GIVEN a date after the newest release WHEN listing or playing THEN it says it has not been released, and fetches nothing else', async () => {
@@ -84,7 +84,7 @@ for (const type of TYPES) {
     assert.equal(r.isError, undefined);
     assert.deepEqual(r.structuredContent, {
       type, name: src.name, date: TODAY.today, path: src.path,
-      url: `https://dailynoodle.co.uk/${src.path}`, guideUrl: `https://dailynoodle.co.uk/how-to-play.html#${type}`, embeddable: true,
+      url: `https://dailynoodle.co.uk/${src.path}?via=claude`, guideUrl: `https://dailynoodle.co.uk/how-to-play.html?via=claude#${type}`, embeddable: true,
     });
     const list = await call(h, 'list_todays_puzzles', {});
     const out = (JSON.stringify(r) + JSON.stringify(list)).toLowerCase();
@@ -127,7 +127,7 @@ for (const type of TYPES) {
     const intro = /<p class="guide-intro">([\s\S]*?)<\/p>/.exec(section)[1].replace(/<[^>]+>/g, '');
     assert.ok(r.structuredContent.guide.includes(intro.trim()), 'intro');
     assert.match(r.structuredContent.guide, /^1\. /m);
-    assert.equal(r.structuredContent.url, `https://dailynoodle.co.uk/how-to-play.html#${type}`);
+    assert.equal(r.structuredContent.url, `https://dailynoodle.co.uk/how-to-play.html?via=claude#${type}`);
     assert.ok(!/Play today/.test(r.structuredContent.guide), 'the play link is left out');
     assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/how-to-play.html']);
   });
