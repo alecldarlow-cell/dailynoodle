@@ -1,0 +1,135 @@
+{
+  "_note": "Test fixture for tools/noodle-numbers.js: invented figures, never published.",
+  "version": 1,
+  "months": [
+    {
+      "month": "2026-10",
+      "types": {
+        "mini": {
+          "plays": 402,
+          "players": 48,
+          "median_secs": 118,
+          "gold_pct": 14.2
+        },
+        "doku": {
+          "plays": 233,
+          "players": 31,
+          "median_secs": 341,
+          "gold_pct": 2.1
+        },
+        "sweep": {
+          "plays": 260,
+          "players": 33,
+          "median_secs": 74,
+          "gold_pct": 9.6
+        },
+        "path": {
+          "plays": 281,
+          "players": 35,
+          "median_secs": 52,
+          "gold_pct": 11.0
+        },
+        "link": {
+          "plays": 330,
+          "players": 41,
+          "median_secs": 166,
+          "gold_pct": 7.4
+        },
+        "tangle": {
+          "plays": 298,
+          "players": 37,
+          "median_score": 31,
+          "gold_pct": 18.5
+        },
+        "borders": {
+          "plays": 244,
+          "players": 30,
+          "median_score": 7,
+          "gold_pct": 12.3
+        },
+        "reckon": {
+          "plays": 229,
+          "players": 29,
+          "median_score": 584,
+          "gold_pct": 8.0
+        }
+      }
+    },
+    {
+      "month": "2026-11",
+      "types": {
+        "mini": {
+          "plays": 512,
+          "players": 64,
+          "median_secs": 102,
+          "gold_pct": 16.4
+        },
+        "doku": {
+          "plays": 287,
+          "players": 37,
+          "median_secs": 318,
+          "gold_pct": 2.8
+        },
+        "sweep": {
+          "plays": 301,
+          "players": 39,
+          "median_secs": 69,
+          "gold_pct": 10.9
+        },
+        "path": {
+          "plays": 344,
+          "players": 43,
+          "median_secs": 48,
+          "gold_pct": 12.5
+        },
+        "link": {
+          "plays": 403,
+          "players": 50,
+          "median_secs": 151,
+          "gold_pct": 8.1
+        },
+        "tangle": {
+          "plays": 366,
+          "players": 46,
+          "median_score": 34,
+          "gold_pct": 21.0
+        },
+        "borders": {
+          "plays": 290,
+          "players": 36,
+          "median_score": 8,
+          "gold_pct": 13.4
+        },
+        "reckon": {
+          "plays": 270,
+          "players": 34,
+          "median_score": 612,
+          "gold_pct": 9.3
+        },
+        "tally": {
+          "plays": 198,
+          "players": 26,
+          "median_secs": 96,
+          "gold_pct": 19.7
+        }
+      },
+      "facts": [
+        {
+          "label": "Quickest Path of the month",
+          "value": "0:31",
+          "line": "The median for Path 119 on 14 November, from 44 solves.",
+          "plays": 44,
+          "players": 44,
+          "path": "reports/2026-11-14-logic-path-0119.html"
+        },
+        {
+          "label": "Hardest Link to finish",
+          "value": "52%",
+          "line": "Link 98 on 14 November: 52% of the 61 players who started it found all four groups.",
+          "plays": 61,
+          "players": 61
+        }
+      ]
+    }
+  ]
+}

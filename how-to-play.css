@@ -52,6 +52,10 @@
 .guide-faq p,.guide-history p{font-size:15px;color:var(--muted)}
 .guide-faq a,.guide-history a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .guide-source{font-size:14px;margin-top:8px}
+/* the type's median from Noodle numbers (tools/guide-pages.js, #183): only on the type pages, and only once there are figures */
+.guide-numbers{font-size:15px;color:var(--muted);margin:0 0 14px}
+.guide-numbers b{color:var(--ink)}
+.guide-numbers a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .guide-onward{padding-top:10px}
 /* Cryptic's "Learn the clue types" (Lab, 12 Nov 2026): one example per type */
 .guide-types{margin:0;display:grid;gap:4px 0}

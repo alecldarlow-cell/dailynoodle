@@ -106,6 +106,38 @@ test('SEO/TYPE-PAGES: each puzzle type has its own readable guide page, linked b
  await p.locator('.nine a').last().click();await p.waitForURL('**/'+rel(types[types.length-1]));
  expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
 });
+// Noodle numbers (tools/noodle-numbers.js, #183; SITE.md › Noodle numbers): no page, and nothing pointing at one, until
+// data/noodle-numbers.json has a month; then the published page reads well at 320 and 390 px in light and dark, is in the
+// sitemap, About links to it once and every link on it opens. The fixture-drawn page is checked in noodle-numbers.spec.js.
+test('SEO/NUMBERS: the numbers page is published only with figures, and then reads well and links both ways',async({phone})=>{
+ test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
+ test.setTimeout(120000);
+ const at=f=>path.join(H.REPO,f),has=f=>fs.existsSync(at(f)),read=f=>fs.readFileSync(at(f),'utf8');
+ const N=require('../../noodle-numbers'),{rel}=require('../../guide-pages'),m=N.model(N.read(ROOT));
+ const sitemap=read('sitemap.xml'),about=read('about.html');
+ if(!m){
+  expect(has('numbers.html')).toBe(false);expect(sitemap).not.toContain('numbers.html');
+  expect(about).not.toContain('numbers.html');expect(read(rel('mini'))).not.toContain('numbers.html');
+  return;
+ }
+ expect(sitemap).toContain('<loc>https://dailynoodle.co.uk/numbers.html</loc>');
+ expect(about.split('href="numbers.html"').length-1).toBe(1);
+ const p=phone.p;
+ for(const [scheme,width] of [['light',320],['light',390],['dark',320],['dark',390]]){
+  await p.emulateMedia({colorScheme:scheme});await p.setViewportSize({width,height:844});
+  await goto(phone,'numbers.html');
+  await expect(p.locator('h1')).toHaveCount(1);
+  await expect(p.locator('main > .nums-wrap tbody tr')).toHaveCount(m.months[0].types.length);
+  // no sideways scroll (the table's own fit at every width the schema allows is NUMBERS-WEB-03's job, on invented figures)
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),scheme+' '+width).toBe(true);
+ }
+ for(const href of await p.locator('main a, footer a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))){
+  if(/^(mailto:|https:\/\/)/.test(href))continue;
+  expect(has(href.split(/[?#]/)[0]),href).toBe(true);
+ }
+ await goto(phone,'about.html');await p.locator('a[href="numbers.html"]').click();await p.waitForURL('**/numbers.html');
+ expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
+});
 // The plain-text line for crawlers (tools/crawler-text.js, #177; SITE.md › Plain text for crawlers): on today's daily
 // pages and two old self-contained ones it changes nothing a player sees or tabs to. Each page is drawn as published, and with the pass undone
 // (the line taken out; #pid, #modalsub and the footer as in reports/), at 320 and 390 px in light and dark, and the two
