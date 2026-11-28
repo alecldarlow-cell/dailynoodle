@@ -11,7 +11,9 @@
    words or fewer) and an "Also called" line with the genre's other names, then
    after the rules a short "Good to know" list, six common questions, one
    sourced fact from the genre's history where there is a good one, and links on
-   to the archive, the full guide and About. The pill row links the nine pages to
+   to the archive, the full guide and About. When the build has published Noodle numbers
+   (tools/noodle-numbers.js, #183), Good to know ends with the type's median from the
+   newest month and the footer links to that page. The pill row links the nine pages to
    each other. Only the generated pages change: how-to-play.html, which the app
    and the in-chat app read, is not edited.
 
@@ -125,8 +127,11 @@ function section(guide, type) {
   if (!m) throw new Error('guide-pages: how-to-play.html has no section for ' + type);
   return m[0];
 }
-function page(guide, type) {
+/* numbers: the Noodle numbers the build published (tools/noodle-numbers.js write(), #183), or null. With them, Good to
+   know ends with the type's median from the newest month and the footer links to the page; without, nothing changes. */
+function page(guide, type, numbers = null) {
   const meta = PAGES[type], name = TYPES[type].name, url = ORIGIN + '/' + rel(type);
+  const median = numbers ? require('./noodle-numbers').median(numbers, type) : null;
   const head = guide.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i);
   const mast = guide.match(/<header class="mast">[\s\S]*?<\/header>/);
   if (!head || !mast) throw new Error('guide-pages: how-to-play.html has lost its head or masthead');   // no section row since 22 Nov 2026
@@ -161,13 +166,16 @@ function page(guide, type) {
     + '  <nav class="controls" aria-label="Puzzle guides">\n'
     + '    <div class="chips" id="guide-pills" role="group" aria-label="Puzzle type">\n' + chips + '\n    </div>\n  </nav>\n\n'
     + '  <main id="guide-content">\n    ' + solo + '\n'
-    + '    <section class="guide-more" aria-labelledby="facts-title">\n      <h2 id="facts-title">Good to know</h2>\n      <dl class="guide-facts">\n' + facts + '\n      </dl>\n    </section>\n'
+    + '    <section class="guide-more" aria-labelledby="facts-title">\n      <h2 id="facts-title">Good to know</h2>\n      <dl class="guide-facts">\n' + facts + '\n      </dl>\n'
+    + (median ? '      <p class="guide-numbers">' + esc(median.label) + ': <b>' + esc(median.value) + '</b>, from ' + median.plays.toLocaleString('en-GB')
+      + ' finished plays. <a href="numbers.html">More Noodle numbers</a></p>\n' : '')
+    + '    </section>\n'
     + '    <section class="guide-more guide-faq" aria-labelledby="faq-title">\n      <h2 id="faq-title">Common questions</h2>\n' + questions + '\n    </section>\n'
     + history
     + '    <nav class="guide-more guide-onward" aria-label="More puzzles">\n'
     + '      <p class="guide-links"><a href="archive.html">Every past ' + name + ' in the archive ›</a></p>\n'
     + '      <p class="guide-links"><a href="how-to-play.html">How to play every puzzle ›</a></p>\n    </nav>\n  </main>\n\n'
-    + '  <footer class="foot">\n    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>\n  </footer>\n</div>\n'
+    + '  <footer class="foot">\n    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a>' + (numbers ? ' · <a href="numbers.html">Noodle numbers</a>' : '') + ' · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>\n  </footer>\n</div>\n'
     + '<script src="dn-track.js" defer></script>\n</body>\n</html>\n';
 }
 /* The built copy of the full guide: one link from each section to its own page. */
@@ -179,12 +187,12 @@ function linkGuide(guide) {
   }
   return out;
 }
-function write(out) {
+function write(out, numbers = null) {
   const file = path.join(out, 'how-to-play.html');
   if (!fs.existsSync(file)) return 0;
   const guide = fs.readFileSync(file, 'utf8').replace(/\s*<p class="guide-links"><a href="how-to-play\/[a-z]+\.html">[^<]*<\/a><\/p>/g, '');
   fs.mkdirSync(path.join(out, DIR), { recursive: true });
-  for (const type of Object.keys(PAGES)) fs.writeFileSync(path.join(out, rel(type)), page(guide, type));
+  for (const type of Object.keys(PAGES)) fs.writeFileSync(path.join(out, rel(type)), page(guide, type, numbers));
   fs.writeFileSync(file, linkGuide(guide));
   console.log('guide-pages: ' + Object.keys(PAGES).length + ' type pages written to ' + DIR + '/');
   return Object.keys(PAGES).length;
