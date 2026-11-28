@@ -57,8 +57,14 @@ export function shortDate(s) {
 }
 
 /** The page's public address. */
-// Links shown to people carry ?via=claude so the site's own tracker (dn-track.js viaTag)
-// counts arrivals from the chat (Alec, 28 Nov 2026). Never used for the server's own fetches.
+// Links shown to people carry ?via=claude, or ?via=chatgpt in ChatGPT, so the site's own tracker
+// (dn-track.js viaTag) counts arrivals from each chat (Alec, 28 Nov 2026). Never used for the
+// server's own fetches.
 export const VIA = 'claude';
-export const pageUrl = (path) => `${SITE}/${path}?via=${VIA}`;
-export const guideUrl = (type) => `${SITE}/how-to-play.html?via=${VIA}#${type}`;
+/** Which chat sent a tool call: ChatGPT adds `openai/…` keys (locale, user agent) to the request's
+ *  _meta. Anything else counts as Claude, the default. */
+export function viaFor(meta) {
+  return meta && typeof meta === 'object' && Object.keys(meta).some((k) => k.startsWith('openai/')) ? 'chatgpt' : VIA;
+}
+export const pageUrl = (path, via = VIA) => `${SITE}/${path}?via=${via}`;
+export const guideUrl = (type, via = VIA) => `${SITE}/how-to-play.html?via=${via}#${type}`;

@@ -8,7 +8,7 @@ import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
 import { definitions, handlers, UI_URI } from './tools.js';
 import { createSite } from './site.js';
 import { VIEW_HTML } from './view.js';
-import { SITE } from './types.js';
+import { SITE, viaFor } from './types.js';
 
 export const VERSION = '1.0.0';
 export const UI_MIME = 'text/html;profile=mcp-app';
@@ -51,7 +51,8 @@ export function buildServer(site) {
     },
   );
   for (const [name, def] of Object.entries(definitions)) {
-    server.registerTool(name, def, (args) => handlers[name](args, site));
+    // The request's _meta says which chat is calling (viaFor), for the links' ?via= tag only.
+    server.registerTool(name, def, (args, extra) => handlers[name](args, site, { via: viaFor(extra && extra.mcpReq && extra.mcpReq._meta) }));
   }
   server.registerResource('Daily Noodle player', UI_URI, {
     title: 'Daily Noodle player',

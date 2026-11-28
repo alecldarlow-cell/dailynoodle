@@ -76,13 +76,13 @@ async function daySet(site, date) {
 const order = (a, b) => TYPES.indexOf(a.type) - TYPES.indexOf(b.type);
 
 export const handlers = {
-  async list_todays_puzzles({ date } = {}, site) {
+  async list_todays_puzzles({ date } = {}, site, { via } = {}) {
     let set;
     try { set = await daySet(site, date); } catch (e) { if (e instanceof SiteError) return unreachable(e); throw e; }
     if (set.future) return fail(`${longDate(set.date)} hasn't been released yet. The newest puzzles are from ${longDate(set.today)}; each day's set usually appears by 5 am UK time.`);
     const seen = new Set();
     const puzzles = set.items.filter((it) => !seen.has(it.type) && seen.add(it.type)).sort(order)
-      .map((it) => ({ type: it.type, name: it.name || NAMES[it.type], blurb: LINES[it.type], url: pageUrl(it.path) }));
+      .map((it) => ({ type: it.type, name: it.name || NAMES[it.type], blurb: LINES[it.type], url: pageUrl(it.path, via) }));
     if (!puzzles.length) {
       const first = (set.feed ? set.feed.items : []).map((x) => x.date).sort()[0];
       return fail(`There are no Daily Noodle puzzles for ${longDate(set.date)}.` + (first ? ` The archive starts on ${longDate(first)}.` : ''));
@@ -93,7 +93,7 @@ export const handlers = {
       { date: set.date, puzzles });
   },
 
-  async play_puzzle({ type, date } = {}, site) {
+  async play_puzzle({ type, date } = {}, site, { via } = {}) {
     let set;
     try { set = await daySet(site, date); } catch (e) { if (e instanceof SiteError) return unreachable(e); throw e; }
     if (set.future) return fail(`${longDate(set.date)} hasn't been released yet, so there's no ${NAMES[type]} for it. The newest is from ${longDate(set.today)}.`);
@@ -104,23 +104,23 @@ export const handlers = {
     }
     if (!PAGE_PATH.test(it.path)) return fail(`That puzzle can't be opened here. Play it at ${SITE}/`);
     const name = it.name || NAMES[type];
-    const url = pageUrl(it.path);
+    const url = pageUrl(it.path, via);
     const embeddable = it.json !== null; // the 39 oldest pages predate the shared players
-    const sc = { type, name, date: set.date, path: it.path, url, guideUrl: guideUrl(type), embeddable };
+    const sc = { type, name, date: set.date, path: it.path, url, guideUrl: guideUrl(type, via), embeddable };
     const when = date ? shortDate(set.date) : `today, ${shortDate(set.date)}`;
     if (!embeddable) {
       return ok(`${name} (${when}) is one of the earliest puzzles and plays only on the website: ${url}`, sc);
     }
     return ok(`${name} (${when}) is ready to play in the player shown with this message. ${LINES[type]} ` +
-      `Rules: ${guideUrl(type)}. If the player doesn't appear, it can be played at ${url}. ` +
+      `Rules: ${guideUrl(type, via)}. If the player doesn't appear, it can be played at ${url}. ` +
       'Show nothing else of the puzzle: no pictures, grids or answers.', sc);
   },
 
-  async how_to_play({ type } = {}, site) {
+  async how_to_play({ type } = {}, site, { via } = {}) {
     let html;
     try { html = await site.guide(); } catch (e) { if (e instanceof SiteError) return unreachable(e); throw e; }
     const s = guideSection(html, type);
-    const url = guideUrl(type);
+    const url = guideUrl(type, via);
     if (!s) return fail(`The guide for ${NAMES[type]} couldn't be read just now. It's at ${url}`);
     const guide = s.blocks.join('\n');
     return ok(`How to play ${NAMES[type]}\n\n${guide}\n\nFull guide: ${url}`, { type, name: NAMES[type], guide, url });
