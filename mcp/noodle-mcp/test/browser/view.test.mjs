@@ -96,6 +96,18 @@ for (const kind of HOSTS) test(`GIVEN today's Tally and ${kind.label} WHEN it is
   } finally { await context.close(); }
 });
 
+test("GIVEN today's Link in the view THEN its start card shows Play but not the site's back link or its always-zero counts", async () => {
+  const result = await playResult('link');
+  const { context, game } = await openHost(browser, host, { result, args: { type: 'link' } });
+  try {
+    await puzzleReady(game, 'link');
+    await game.locator('#dnPlay').waitFor({ state: 'visible', timeout: 15000 });
+    assert.equal(await game.locator('.dn-start-stats').count(), 1, 'the engine still drew them');
+    assert.equal(await game.locator('.dn-start-stats').isVisible(), false);
+    assert.equal(await game.locator('.dn-back-text').isVisible(), false);
+  } finally { await context.close(); }
+});
+
 test('GIVEN a host that gives the view no storage (opaque origin) WHEN a puzzle opens THEN it still plays', async () => {
   const result = await playResult('mini');
   const { context, game, errors } = await openHost(browser, host, { result, args: { type: 'mini' }, sandbox: 'allow-scripts' });

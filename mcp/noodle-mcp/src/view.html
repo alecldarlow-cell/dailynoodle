@@ -258,6 +258,12 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     var base = doc.createElement('base');
     base.setAttribute('href', SITE + '/reports/');
     head.insertBefore(base, head.firstChild);
+    // In a chat the start card's "← Puzzles" link and its streak and played counts mean
+    // nothing (progress isn't kept between chats, so they always read 0). Alec's ChatGPT
+    // recording, 28 Nov 2026.
+    var chat = doc.createElement('style');
+    chat.textContent = '.dn-back-text,.dn-start-stats{display:none!important}';
+    head.appendChild(chat);
     return '<!doctype html>\n' + doc.documentElement.outerHTML;
   }
   // Runs first inside the puzzle frame, before any of the page's markup or scripts.
