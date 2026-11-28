@@ -12,7 +12,8 @@
     "test": "node scripts/build-view.mjs --check && node --test test/*.test.mjs",
     "test:browser": "node --test --test-concurrency=1 test/browser/*.test.mjs",
     "test:deno": "node scripts/deno-smoke.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "build:worker": "node scripts/build-worker.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
