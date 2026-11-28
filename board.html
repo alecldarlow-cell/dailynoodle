@@ -240,7 +240,7 @@
   </footer>
 </div>
 <script src="dn-sync.js?v=2026-11-07"></script>
-<script src="dn-board.js?v=2026-10-25"></script>
+<script src="dn-board.js?v=2026-11-28"></script>
 <script>
 (function () {
   var NB = window.noodleBoard, TYPES = NB.TYPES;
@@ -319,7 +319,7 @@
   function syncUrl() {
     var u = new URL(location.href);
     u.searchParams.set('p', S.type); u.searchParams.set('d', S.date);
-    u.searchParams.delete('join'); u.searchParams.delete('from'); u.searchParams.delete('v');
+    u.searchParams.delete('join'); u.searchParams.delete('from'); u.searchParams.delete('v'); u.searchParams.delete('go');
     try { history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
   }
 
@@ -968,6 +968,10 @@
           'Ask for a new link.</p></div>';
       });
     }
+    /* the finish sheet's league offer (28 Nov 2026, SITE.md › League offer): go=start opens Start a league,
+       go=code opens Join a league; board_create then records from: offer */
+    if (Q.get('go') === 'start') { S.startFrom = 'offer'; return startForm(); }
+    if (Q.get('go') === 'code') return codeForm();
     NB.inAny() ? loadBoard() : intro();
   });
 
