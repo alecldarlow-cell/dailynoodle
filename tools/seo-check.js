@@ -12,7 +12,7 @@ function check(site){
  const expected=[''];   // the bare address is the Puzzles front page (22 Nov 2026); puzzles.html is its alternate and is not listed
  if(fs.existsSync(path.join(site,'how-to-play.html')))expected.push('how-to-play.html');
  const guidePages=require('./guide-pages');
- for(const page of [...Object.keys(guidePages.PAGES).map(guidePages.rel),'about.html'])if(fs.existsSync(path.join(site,page)))expected.push(page);
+ for(const page of [...Object.keys(guidePages.PAGES).map(guidePages.rel),...require('./sitemap').PAGES])if(fs.existsSync(path.join(site,page)))expected.push(page);
  for(const it of feed.items||[])if(!it.badge&&(!feed.today||it.date<=feed.today))expected.push(it.path);
  const wanted=new Set(expected.map(file=>ORIGIN+'/'+file)),seen=new Set(),titles=new Map();
  const crawler=require('./crawler-text'),plain=new Map(crawler.entries(feed));   // released daily puzzles: one plain-text line each (#177)
