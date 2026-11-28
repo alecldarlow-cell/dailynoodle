@@ -26,7 +26,8 @@ test('GIVEN the official MCP client WHEN it connects THEN it sees the Daily Nood
   assert.equal(info.name, 'daily-noodle');
   assert.equal(info.title, 'The Daily Noodle');
   const caps = client.getServerCapabilities();
-  assert.ok(caps.tools && caps.resources);
+  assert.deepEqual(caps.tools, { listChanged: false });
+  assert.deepEqual(caps.resources, { listChanged: false });
   assert.equal(caps.prompts, undefined);
   assert.equal(caps.logging, undefined);
   await client.close();
