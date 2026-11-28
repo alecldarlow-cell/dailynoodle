@@ -10,6 +10,7 @@
   "scripts": {
     "build:view": "node scripts/build-view.mjs",
     "test": "node scripts/build-view.mjs --check && node --test test/*.test.mjs",
+    "build:plugin": "node scripts/build-plugin.mjs",
     "test:browser": "node --test --test-concurrency=1 test/browser/*.test.mjs",
     "test:deno": "node scripts/deno-smoke.mjs",
     "screenshots": "node scripts/screenshots.mjs"
