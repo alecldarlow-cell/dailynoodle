@@ -24,6 +24,7 @@
                    Sweep, Path and Link use dnLabel(id), Tally "Tally " + number
         #modalsub  (Path, Tally) the serial in it becomes the same label; the
                    engine rewrites the whole line on load, before the box can open
+                   (Path with the label, Tally with its id: "DP·TALLY·0035 · MEDIUM")
         <footer>   the build note ("THE DIGI MINI · SHELL v4 · … code, not eye")
                    is emptied; every engine's CSS hides footer (display:none), and
                    the element stays, so nothing that looks for it changes
@@ -32,10 +33,11 @@
    Never changed: <head> (search-meta and structured-data own it), the puzzle
    data script, element ids, puzzle ids, paths, storage keys, share text and
    anything on Lab, held-back, news or game pages. A second run gives the same
-   bytes. Gate: tools/seo-check.js (one line per released daily, linking to an
-   existing type page). Tests: unit CRAWLER-01..08, build.js (the only body
-   changes are these), browser SEO/CRAWLER-TEXT in artifact.spec.js (today's
-   pages look and read exactly as before once loaded).
+   bytes. Gate: tools/seo-check.js (one line per released daily, naming the
+   puzzle and linking to its type page; the type pages themselves are checked
+   there too). Tests: unit CRAWLER-01..08, build.js (the only body changes are
+   these), browser SEO/CRAWLER-TEXT in artifact.spec.js (today's pages and two
+   old ones look and read exactly as before once loaded).
 
    Usage: node tools/crawler-text.js [siteDir]   (default _site)
 */

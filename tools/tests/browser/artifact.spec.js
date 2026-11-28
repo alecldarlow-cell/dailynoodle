@@ -90,15 +90,18 @@ test('SEO/TYPE-PAGES: each puzzle type has its own readable guide page, linked b
  expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
 });
 // The plain-text line for crawlers (tools/crawler-text.js, #177; SITE.md › Plain text for crawlers): on today's daily
-// pages it changes nothing a player sees, reads or tabs to. Each page is drawn as published, and with the pass undone
+// pages and two old self-contained ones it changes nothing a player sees or tabs to. Each page is drawn as published, and with the pass undone
 // (the line taken out; #pid, #modalsub and the footer as in reports/), at 320 and 390 px in light and dark, and the two
 // must match pixel for pixel; once loaded, the players' own text must match too.
 test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they did before the crawler line',async({browser},testInfo)=>{
  test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
  test.setTimeout(300000);
  const feed=JSON.parse(fs.readFileSync(path.join(H.REPO,'feed.json'),'utf8'));
- const today=require('../../crawler-text').entries(feed).filter(([,it])=>it.date===feed.today).map(([file])=>file);
- expect(today.length).toBe(9);
+ const lined=new Map(require('../../crawler-text').entries(feed)),today=[...lined].filter(([,it])=>it.date===feed.today).map(([file])=>file);
+ expect(today.length).toBe(Object.keys(require('../../search-meta').TYPES).length);
+ // and two of the 39 old self-contained pages (their own players, no engine): they get the line only
+ const pages=[...today,...['reports/DP-SWEEP-2026-07-17.html','reports/digi-path-0002.html'].filter(file=>lined.has(file))];
+ expect(pages.length).toBe(today.length+2);
  const LINE=/<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>/,STATIC=[/(<span id="pid">)([^<]*)/,/(<div class="sub" id="modalsub">)([^<]*)/,/(<footer>)([^<]*)/];
  const look=async(file,html,width,scheme)=>{
   const ctx=await H.newPhone(browser,{width,height:844,scheme,reduced:true}),p=await ctx.newPage(),errors=[];
@@ -106,7 +109,8 @@ test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they
   await ctx.addInitScript(()=>{let s=177;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;});
   await ctx.route('https://dailynoodle.co.uk/'+file,r=>r.fulfill({status:200,contentType:'text/html',body:html}));
   p.on('pageerror',e=>errors.push(e.message));
-  await p.clock.install({time:new Date(feed.today+'T12:00:00Z')});
+  // a paused clock: the drawings are compared pixel for pixel, so a running timer must read the same in both
+  await p.clock.install({time:new Date(feed.today+'T12:00:00Z')});await p.clock.pauseAt(new Date(feed.today+'T12:00:01Z'));
   await p.goto('https://dailynoodle.co.uk/'+file);await H.wait(p,1500);await p.evaluate(()=>document.fonts.ready);
   const still=()=>p.screenshot({fullPage:true,animations:'disabled',caret:'hide'});
   const shots=[await still()];   // the start screen
@@ -125,7 +129,7 @@ test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they
   await ctx.close();
   return {shots,facts,errors};
  };
- for(const file of today){
+ for(const file of pages){
   const built=fs.readFileSync(path.join(H.REPO,file),'utf8'),source=fs.readFileSync(path.join(ROOT,file),'utf8');
   let before=built.replace(LINE,'');
   for(const re of STATIC){const was=source.match(re);if(was)before=before.replace(re,(m,open)=>open+was[2]);}
@@ -137,8 +141,8 @@ test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they
    expect(now.facts.about.tab,at).toBe(-1);expect(now.facts.tabbedIn,at+': Tab never lands in the line').toBe(false);
    expect(fs.existsSync(path.join(H.REPO,'reports',now.facts.about.href)),at+' '+now.facts.about.href).toBe(true);
    expect(now.facts.wide,at+': no sideways scroll').toBe(false);
-   // the six grid types open on the house start screen; Tangle, Borders and Reckon start on their own page
-   expect(now.facts.screens,at+': the start screen and the board').toBe(/-(mini|doku|sweep|path|link|tally)[-.]/.test(file)?2:1);
+   // the six grid types' engines open on the house start screen; Tangle, Borders, Reckon and the old pages start on their own page
+   expect(now.facts.screens,at+': the start screen and the board').toBe(/<script src="\.\.\/engines\/(mini|doku|sweep|path|link|tally)\.js">/.test(built)?2:1);
    const {about,...read}=now.facts,{about:none,...was}=then.facts;
    expect(read,at+': the players\' text once loaded').toEqual(was);
    now.shots.forEach((shot,i)=>expect.soft(shot.equals(then.shots[i]),at+', '+['start screen','board'][i]+': drawn pixel for pixel as before').toBe(true));

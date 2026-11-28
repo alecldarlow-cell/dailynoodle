@@ -83,12 +83,15 @@ test('CRAWLER-07 the #pid label is exactly what the engines write: their own cod
  assert.match(fs.readFileSync(path.join(ROOT,'engines/tally.js'),'utf8'),/\$\("pid"\)\.textContent="Tally "\+parseInt\(String\(PUZZLE\.id\)\.split\("·"\)\.pop\(\),10\);/,'Tally writes "Tally " + its number');
  const feed=JSON.parse(fs.readFileSync(path.join(ROOT,'feed.json'),'utf8'));let checked=0;
  for(const [file,it] of entries(feed)){
-  if(!['mini','doku','sweep','path','link','tally'].includes(it.type)||!it.id)continue;
-  const html=fs.readFileSync(path.join(ROOT,file),'utf8'),headline=(html.match(/<meta\s+name="dn:headline"\s+content="([^"]*)"/)||[])[1]||'';
-  const want=it.type==='tally'?'Tally '+parseInt(String(it.id).split('·').pop(),10):engine(it.id,headline);
-  assert.equal(engineLabel(it.type,it.id,headline),want,file);checked++;
+  const html=fs.readFileSync(path.join(ROOT,file),'utf8');
+  if(!new RegExp('<script src="\\.\\./engines/(mini|doku|sweep|path|link|tally)\\.js">').test(html))continue;
+  // the id the engine reads (window.DN_PUZZLE, found here as the test harness finds it) and the first dn:headline
+  const id=(html.match(/\bid\s*:\s*"(DP·[A-Z]+·[0-9-]+)"/)||[])[1],headline=(html.match(/<meta\s+name="dn:headline"\s+content="([^"]*)"/)||[])[1]||'';
+  const want=it.type==='tally'?'Tally '+parseInt(String(id).split('·').pop(),10):engine(id,headline);
+  const served=(updateHtml(html,it).match(/<span id="pid">([^<]*)<\/span>/)||[])[1];
+  assert.equal(served,want,file);checked++;
  }
- assert.ok(checked>500,'checked '+checked+' released pages');
+ assert.ok(checked>600,'checked '+checked+' released engine pages');
  assert.equal(dnLabel('DP·SWEEP·2026-11-28','Sweep 0135'),engine('DP·SWEEP·2026-11-28','Sweep 0135'));
 });
 test('CRAWLER-08 write() touches released pages only, and every label is the number the search title uses',t=>{

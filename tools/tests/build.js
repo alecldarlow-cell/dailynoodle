@@ -41,6 +41,7 @@ function build(out=path.join(ROOT,'_site')){
   for(const file of ['tools','toolchain','package.json','package-lock.json','playwright.config.js','registry.json','published.json'])assert.ok(!fs.existsSync(path.join(site,file)),'Private tooling deployed: '+file);
   // Inspect every emitted search tag and prove metadata never changes playable content.
   const searchPages=require('../search-meta').entries(feed),titles=new Set();
+  const crawler=require('../crawler-text'),lined=new Map(crawler.entries(feed));
   for(const [file,meta] of searchPages){
    const published=fs.readFileSync(path.join(site,file),'utf8'),source=fs.readFileSync(path.join(stage,file),'utf8');
    const head=published.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)[0];
@@ -49,11 +50,22 @@ function build(out=path.join(ROOT,'_site')){
    assert.equal((head.match(/<link\s+rel="canonical"/gi)||[]).length,1,file+' canonical');
    assert.ok(head.includes('href="'+meta.canonical+'"'),file+' canonical URL');
    assert.ok(!titles.has(meta.title),'Reused search title: '+meta.title);titles.add(meta.title);
-   // Puzzle bodies are the source's, apart from the crawler line and the static text of #pid, #modalsub and <footer>,
-   // which the players overwrite on load or hide (tools/crawler-text.js, #177). Both hubs carry the crawlable cards.
-   const body=s=>s.slice(s.indexOf('</head>')).replace(/<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>/,'')
-    .replace(/(<span id="pid">)[^<]*/,'$1').replace(/(<div class="sub" id="modalsub">)[^<]*/,'$1').replace(/(<footer>)[^<]*/,'$1');
-   if(file!=='puzzles.html'&&file!=='index.html')assert.equal(body(published),body(source),file+' body changed');
+   const after=s=>s.slice(s.indexOf('</head>'));
+   // both hubs carry the crawlable cards (index.html is puzzles.html's copy, 22 Nov 2026), so their bodies differ by design
+   if(file!=='puzzles.html'&&file!=='index.html'&&!lined.has(file))assert.equal(after(published),after(source),file+' body changed');
+   else if(lined.has(file)){
+    // A released daily (tools/crawler-text.js, #177): the crawler line straight after <body>; besides it, only the static text
+    // of #pid, #modalsub and <footer>, which the players overwrite on load or hide, may differ, and only in these ways.
+    const it=lined.get(file),line=published.match(/<body\b[^>]*>(<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>)/);
+    assert.ok(line,file+': crawler line straight after <body>');
+    const PID=/<span id="pid">([^<]*)/,SUB=/<div class="sub" id="modalsub">([^<]*)/,FOOT=/<footer>([^<]*)/,text=(s,re)=>(s.match(re)||[])[1];
+    const pid=text(published,PID),id=(source.match(/\bid\s*:\s*"(DP·[A-Z]+·[0-9-]+)"/)||[])[1],headline=(source.match(/<meta\s+name="dn:headline"\s+content="([^"]*)"/)||[])[1];
+    if(pid!==text(source,PID))assert.equal(pid,crawler.engineLabel(it.type,id,headline),file+' #pid is the label the engine writes');
+    if(text(published,SUB)!==text(source,SUB))assert.equal(text(published,SUB),text(source,SUB).replace(/DP·[A-Z]+·[0-9-]+/g,pid),file+' #modalsub');
+    if(text(published,FOOT)!==text(source,FOOT)){assert.equal(text(published,FOOT),'',file+' footer');assert.ok(['mini','doku','sweep','path','link','tangle','borders','tally'].includes(it.type),file+' footer of a type whose CSS hides it');}
+    const body=s=>after(s).replace(line[1],'').replace(PID,'<span id="pid">').replace(SUB,'<div class="sub" id="modalsub">').replace(FOOT,'<footer>');
+    assert.equal(body(published),body(source),file+' body changed');
+   }
    assert.deepEqual(published.match(/<meta\b[^>]*\b(?:name="dn:|property="og:)[^>]*>/g),source.match(/<meta\b[^>]*\b(?:name="dn:|property="og:)[^>]*>/g),file+' card/social metadata changed');
   }
   for(const it of feed.items.filter(it=>it.kind==='puzzle'&&it.type)){assert.equal(it.thumb,'assets/'+it.type+'-thumb.svg','One fixed icon per type: '+it.path);assert.ok(fs.existsSync(path.join(site,it.thumb)),it.thumb);}
