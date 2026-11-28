@@ -1,6 +1,6 @@
 -- =========================================================================
 -- Delete my account, from inside the app (28 Nov 2026; app issue #188, Alec's go-ahead 27 Nov 2026).
--- Migration name: account_delete. NOT YET APPLIED: run it on a Supabase branch (or a restored copy) of live
+-- Migration name: account_delete. APPLIED TO LIVE 28 Nov 2026 (Alec's approval; see SITE.md › Delete my account). Planned: a Supabase branch (or a restored copy) of live
 -- data first, with toolchain/sql/checks/account-delete-preflight.sql before and after, then take a backup and
 -- apply to live (see the site PR for the restore steps).
 --
