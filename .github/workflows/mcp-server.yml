@@ -1,0 +1,43 @@
+name: In-chat app server
+
+# Tests for the in-chat Daily Noodle MCP server (mcp/noodle-mcp, issue #182). It is not part of
+# the website: this workflow only runs on pull requests that change mcp/** (or by hand), only
+# reads the repo, and never builds, deploys or publishes anything.
+on:
+  pull_request:
+    paths:
+      - 'mcp/**'
+      - '.github/workflows/mcp-server.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-server-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: mcp/noodle-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Server tests (tools, inputs, HTTP)
+        run: npm test
+      - name: Site fonts for the browser test
+        working-directory: .
+        run: npm ci --ignore-scripts
+      - name: Playwright and Chromium for the browser test
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Player view in a reference host (browser)
+        run: npm run test:browser

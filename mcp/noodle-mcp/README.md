@@ -1,0 +1,70 @@
+# noodle-mcp: The Daily Noodle in chat apps
+
+A public, read-only, stateless remote MCP server (streamable HTTP, no sign-in) with an MCP Apps
+player view, so people can play the day's Daily Noodle puzzles inside Claude (and later ChatGPT).
+Issue #182; design and decisions in `toolchain/adr/2026-11-28-in-chat-app.md`.
+
+**Not part of the website.** `tools/build-site.js` never publishes `mcp/`, and nothing here is
+loaded by the site, the app or their tests. It runs as the Supabase Edge Function `noodle-mcp`
+in its **own** Supabase project `noodle-mcp`, never in `digi`.
+
+## Rules it keeps (issue #182)
+
+- **No communication between players.** Tools take only `type` (one of the nine daily types) and an
+  optional `date` (`YYYY-MM-DD`). Inputs are strict: any other key or value is refused. Nothing is
+  stored, logged or shown to anyone else.
+- **Read-only.** The server only `GET`s three public files on https://dailynoodle.co.uk
+  (`puzzles-today.json`, `feed-lite.json`, `how-to-play.html`). No database, no secrets.
+- **No tracking in this version.** The player view strips `dn-track.js` and every script except the
+  page's puzzle data and its engine; its CSP allows only the site and the two Google Fonts hosts.
+
+## Tools
+
+| Tool | Input | Returns |
+| --- | --- | --- |
+| `list_todays_puzzles` | `{ date? }` | The day's nine: name, house line, link |
+| `play_puzzle` | `{ type, date? }` | The page to play, shown in the `ui://daily-noodle/player.html` view (no answers) |
+| `how_to_play` | `{ type }` | That type's rules from `how-to-play.html` |
+
+## Files
+
+- `index.ts`: the Edge Function entry (`Deno.serve`).
+- `src/server.js`: the MCP server (SDK v2 `createMcpHandler`), CORS, a plain `GET` description.
+- `src/tools.js`: tool definitions (zod) and handlers. `src/site.js`: the read-only site client.
+  `src/guide.js`: plain text from the guide. `src/types.js`: the nine types and dates.
+- `src/view.html`: the player view (edit this). `src/view.js` is generated from it:
+  `npm run build:view` (the tests fail if it is stale).
+- `deno.json`: the import map Supabase uses (same pinned versions as `package.json`).
+
+## Test
+
+```sh
+cd mcp/noodle-mcp
+npm ci --ignore-scripts
+npm test                 # unit + HTTP tests with the official MCP client (no network)
+npm run test:browser     # the view in Chromium inside a reference host (Playwright, AppBridge)
+DENO=/path/to/deno npm run test:deno   # the deployed files under Deno
+```
+
+The browser test needs `playwright` resolvable (preinstalled in Claude's cloud sessions; in CI the
+workflow installs it). It serves https://dailynoodle.co.uk from this repo's own files
+(`SITE_DIR=<folder>` to use a built `_site/` instead) and refuses every other host. Fonts come from
+the site's pinned `@fontsource` test packages when the root `npm ci` has run.
+
+## Deploy (Supabase, project `noodle-mcp`, never `digi`)
+
+Deploy the files listed in `scripts/deno-smoke.mjs` (`DEPLOY_FILES`) as function `noodle-mcp`,
+entry `index.ts`, import map `deno.json`, **JWT verification off** (public, read-only, no sign-in).
+With the Supabase CLI: `supabase functions deploy noodle-mcp --project-ref <noodle-mcp ref> --no-verify-jwt`.
+
+Server URL: `https://<ref>.supabase.co/functions/v1/noodle-mcp`. A plain `GET` returns a short JSON
+description; MCP clients `POST` to the same URL.
+
+## Try it in Claude
+
+Settings › Connectors › Add custom connector, paste the server URL, then ask
+"give me today's Daily Noodle Tally".
+
+## Screenshots
+
+`npm run screenshots` writes the listing screenshots to `toolchain/in-chat-app/screenshots/`.
