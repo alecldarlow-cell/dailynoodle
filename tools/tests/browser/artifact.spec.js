@@ -89,3 +89,61 @@ test('SEO/TYPE-PAGES: each puzzle type has its own readable guide page, linked b
  await p.locator('.nine a').last().click();await p.waitForURL('**/'+rel(types[types.length-1]));
  expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
 });
+// The plain-text line for crawlers (tools/crawler-text.js, #177; SITE.md › Plain text for crawlers): on today's daily
+// pages it changes nothing a player sees, reads or tabs to. Each page is drawn as published, and with the pass undone
+// (the line taken out; #pid, #modalsub and the footer as in reports/), at 320 and 390 px in light and dark, and the two
+// must match pixel for pixel; once loaded, the players' own text must match too.
+test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they did before the crawler line',async({browser},testInfo)=>{
+ test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
+ test.setTimeout(300000);
+ const feed=JSON.parse(fs.readFileSync(path.join(H.REPO,'feed.json'),'utf8'));
+ const today=require('../../crawler-text').entries(feed).filter(([,it])=>it.date===feed.today).map(([file])=>file);
+ expect(today.length).toBe(9);
+ const LINE=/<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>/,STATIC=[/(<span id="pid">)([^<]*)/,/(<div class="sub" id="modalsub">)([^<]*)/,/(<footer>)([^<]*)/];
+ const look=async(file,html,width,scheme)=>{
+  const ctx=await H.newPhone(browser,{width,height:844,scheme,reduced:true}),p=await ctx.newPage(),errors=[];
+  // the same "random" numbers for both drawings, so a shuffled board lands the same way
+  await ctx.addInitScript(()=>{let s=177;Math.random=()=>(s=(s*16807)%2147483647)/2147483647;});
+  await ctx.route('https://dailynoodle.co.uk/'+file,r=>r.fulfill({status:200,contentType:'text/html',body:html}));
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.clock.install({time:new Date(feed.today+'T12:00:00Z')});
+  await p.goto('https://dailynoodle.co.uk/'+file);await H.wait(p,1500);await p.evaluate(()=>document.fonts.ready);
+  const still=()=>p.screenshot({fullPage:true,animations:'disabled',caret:'hide'});
+  const shots=[await still()];   // the start screen
+  // Tab from the top of the page (in both drawings, so they stay alike), then back out
+  await p.keyboard.press('Tab');const tabbedIn=await p.evaluate(()=>{const a=document.activeElement,i=!!(a&&a.closest('.dn-about'));if(a&&a.blur)a.blur();return i;});
+  // then the board itself, where #pid lives
+  if(await p.locator('#dnPlay').count()){await p.click('#dnPlay');await H.wait(p,800);await p.mouse.move(1,1);shots.push(await still());}
+  const facts=await p.evaluate(()=>{
+   const line=document.querySelector('.dn-about'),box=line&&line.getBoundingClientRect();
+   const about=line?{w:box.width,h:box.height,tab:line.querySelector('a').tabIndex,href:line.querySelector('a').getAttribute('href')}:null;
+   if(line)line.style.display='none';
+   const text=id=>{const el=document.getElementById(id);return el?el.textContent:null;};
+   return {about,text:document.body.innerText.replace(/\s+/g,' ').trim(),pid:text('pid'),modalsub:text('modalsub'),winSub:text('winSub'),wide:document.documentElement.scrollWidth>innerWidth};
+  });
+  facts.tabbedIn=tabbedIn;facts.screens=shots.length;
+  await ctx.close();
+  return {shots,facts,errors};
+ };
+ for(const file of today){
+  const built=fs.readFileSync(path.join(H.REPO,file),'utf8'),source=fs.readFileSync(path.join(ROOT,file),'utf8');
+  let before=built.replace(LINE,'');
+  for(const re of STATIC){const was=source.match(re);if(was)before=before.replace(re,(m,open)=>open+was[2]);}
+  for(const [width,scheme] of [[320,'light'],[390,'light'],[320,'dark'],[390,'dark']]){
+   const now=await look(file,built,width,scheme),then=await look(file,before,width,scheme),at=file+' at '+width+' px, '+scheme;
+   expect(now.errors,at).toEqual([]);expect(then.errors,at).toEqual([]);
+   expect(now.facts.about,at).not.toBeNull();
+   expect(now.facts.about.w<=1&&now.facts.about.h<=1,at+': the line is visually hidden').toBe(true);
+   expect(now.facts.about.tab,at).toBe(-1);expect(now.facts.tabbedIn,at+': Tab never lands in the line').toBe(false);
+   expect(fs.existsSync(path.join(H.REPO,'reports',now.facts.about.href)),at+' '+now.facts.about.href).toBe(true);
+   expect(now.facts.wide,at+': no sideways scroll').toBe(false);
+   // the six grid types open on the house start screen; Tangle, Borders and Reckon start on their own page
+   expect(now.facts.screens,at+': the start screen and the board').toBe(/-(mini|doku|sweep|path|link|tally)[-.]/.test(file)?2:1);
+   const {about,...read}=now.facts,{about:none,...was}=then.facts;
+   expect(read,at+': the players\' text once loaded').toEqual(was);
+   now.shots.forEach((shot,i)=>expect.soft(shot.equals(then.shots[i]),at+', '+['start screen','board'][i]+': drawn pixel for pixel as before').toBe(true));
+   if(now.shots.some((shot,i)=>!shot.equals(then.shots[i])))for(const [name,{shots}] of [['published',now],['before',then]])
+    for(const [i,shot] of shots.entries())await testInfo.attach(file+'-'+width+'-'+scheme+'-'+i+'-'+name,{body:shot,contentType:'image/png'});
+  }
+ }
+});

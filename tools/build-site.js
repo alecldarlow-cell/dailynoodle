@@ -94,6 +94,8 @@ require('./search-meta').write(OUT);
 require('./puzzle-json').write(OUT);
 // Structured data (JSON-LD) on released pages, head only; after puzzle-json so the app's data is read from untouched pages.
 require('./structured-data').write(OUT);
+// A plain-text line for crawlers on released daily puzzle pages, and no build notes in their static text; see tools/crawler-text.js.
+require('./crawler-text').write(OUT);
 // sitemap.xml + robots.txt from what was actually published; see tools/sitemap.js.
 require('./sitemap').write(OUT);
 // The IndexNow key file (<key>.txt at the root), which lets the IndexNow workflow tell Bing and others

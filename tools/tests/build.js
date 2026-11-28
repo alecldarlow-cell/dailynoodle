@@ -49,8 +49,11 @@ function build(out=path.join(ROOT,'_site')){
    assert.equal((head.match(/<link\s+rel="canonical"/gi)||[]).length,1,file+' canonical');
    assert.ok(head.includes('href="'+meta.canonical+'"'),file+' canonical URL');
    assert.ok(!titles.has(meta.title),'Reused search title: '+meta.title);titles.add(meta.title);
-   if(file!=='puzzles.html'&&file!=='index.html')assert.equal(published.slice(   // both hubs carry the crawlable cards (index.html is puzzles.html's copy, 22 Nov 2026)
-    published.indexOf('</head>')),source.slice(source.indexOf('</head>')),file+' body changed');
+   // Puzzle bodies are the source's, apart from the crawler line and the static text of #pid, #modalsub and <footer>,
+   // which the players overwrite on load or hide (tools/crawler-text.js, #177). Both hubs carry the crawlable cards.
+   const body=s=>s.slice(s.indexOf('</head>')).replace(/<p class="dn-about" data-dn="about"[^>]*>[\s\S]*?<\/p>/,'')
+    .replace(/(<span id="pid">)[^<]*/,'$1').replace(/(<div class="sub" id="modalsub">)[^<]*/,'$1').replace(/(<footer>)[^<]*/,'$1');
+   if(file!=='puzzles.html'&&file!=='index.html')assert.equal(body(published),body(source),file+' body changed');
    assert.deepEqual(published.match(/<meta\b[^>]*\b(?:name="dn:|property="og:)[^>]*>/g),source.match(/<meta\b[^>]*\b(?:name="dn:|property="og:)[^>]*>/g),file+' card/social metadata changed');
   }
   for(const it of feed.items.filter(it=>it.kind==='puzzle'&&it.type)){assert.equal(it.thumb,'assets/'+it.type+'-thumb.svg','One fixed icon per type: '+it.path);assert.ok(fs.existsSync(path.join(site,it.thumb)),it.thumb);}
