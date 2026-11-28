@@ -244,6 +244,13 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
   // Runs first inside the puzzle frame, before any of the page's markup or scripts.
   var PRELUDE = '(' + function () {
     window.dnApp = { finish: function () {} };              // no "Get the app" line in a chat
+    // Full screen isn't available inside the chat's frame (the view's own button asks the
+    // host instead). Saying so up front stops Borders, Reckon and Tangle from asking for it,
+    // which WebKit reports as a permission-policy error.
+    try {
+      Object.defineProperty(document, 'fullscreenEnabled', { value: false, configurable: true });
+      Object.defineProperty(document, 'webkitFullscreenEnabled', { value: false, configurable: true });
+    } catch (e) {}
     // Links never navigate this frame: from the first byte, a tap on a site link is handed to
     // the view, which asks the host to open it in a new tab. In-page controls are left alone.
     document.addEventListener('click', function (e) {
