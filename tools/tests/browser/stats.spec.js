@@ -82,9 +82,9 @@ test('STATS-WEB-05: GIVEN a small phone in dark mode WHEN stats open THEN stats_
 });
 
 test('FEATURES-01: GIVEN features.json switches archive and stats off WHEN the pages open THEN their links hide and the pages go to Puzzles',async({phone})=>{
- // As published: two on/off switches (stats off since 6 Nov 2026, Alec).
+ // As published: three on/off switches (stats off since 6 Nov 2026, Alec; signInCode, read only by the app, on since 28 Nov 2026, Alec).
  const pub=require('../../../features.json');
- expect(Object.keys(pub).sort()).toEqual(['archive','stats']);
+ expect(Object.keys(pub).sort()).toEqual(['archive','signInCode','stats']);
  for(const v of Object.values(pub))expect(typeof v).toBe('boolean');
  await phone.ctx.route('**/features.json',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({archive:false,stats:false})}));
  await phone.ctx.addInitScript(m=>localStorage.setItem('digi-mini-v1',JSON.stringify({v:1,done:{[m]:{s:40,d:'2026-10-18'}}})),minis[0].id);
