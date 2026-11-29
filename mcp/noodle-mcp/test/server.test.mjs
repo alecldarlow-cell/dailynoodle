@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { harness, parseReply, textOf, TODAY } from './helpers.mjs';
+import { harness, parseReply, textOf, TODAY, feedLite } from './helpers.mjs';
 import { TYPES } from '../src/types.js';
 import { VIEW_HTML } from '../src/view.js';
 import { UI_META, UI_MIME } from '../src/server.js';
@@ -156,4 +156,50 @@ test('GIVEN 2025-era clients without a session WHEN they post each request on it
     const call = parseReply(await (await h.post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'play_puzzle', arguments: { type: 'path' } } }, { 'mcp-protocol-version': pv })).text());
     assert.equal(call.result.structuredContent.type, 'path', pv);
   }
+});
+
+// OUTPUT-SCHEMAS (29 Nov 2026). Chat apps keep the output schema they first saw and reject any result
+// with a field it didn't have: after `today` was added to the list's result on 28 Nov 2026, Claude refused
+// every list_todays_puzzles call ("Structured content does not match the tool's output schema: data must
+// NOT have additional properties") until the field went back out. So the schemas are frozen here as they
+// were first published (phase 1, 28 Nov 2026), and every result must fit them exactly. Anything new goes
+// in the result's _meta, which isn't checked against the schema.
+const FIRST = {
+  list_todays_puzzles: { date: 'string', puzzles: [{ type: 'string', name: 'string', blurb: 'string', url: 'string' }] },
+  play_puzzle: { type: 'string', name: 'string', date: 'string', path: 'string', url: 'string', guideUrl: 'string', embeddable: 'boolean' },
+  how_to_play: { type: 'string', name: 'string', guide: 'string', url: 'string' },
+};
+/** The schema's shape in FIRST's terms, so a change to any field, nested or not, shows up. */
+function shapeOf(schema) {
+  if (schema.type === 'array') return [shapeOf(schema.items)];
+  if (schema.type === 'object') {
+    assert.equal(schema.additionalProperties, false, 'objects stay strict');
+    assert.deepEqual([...schema.required].sort(), Object.keys(schema.properties).sort(), 'every field required, none optional');
+    return Object.fromEntries(Object.entries(schema.properties).map(([k, v]) => [k, shapeOf(v)]));
+  }
+  return schema.type;
+}
+/** Does a value fit a FIRST shape exactly: no field missing, none extra, every type right? */
+function fits(value, shape, at = 'result') {
+  if (Array.isArray(shape)) { assert.ok(Array.isArray(value), at + ' is a list'); value.forEach((v, i) => fits(v, shape[0], `${at}[${i}]`)); return; }
+  if (typeof shape === 'object') {
+    assert.ok(value && typeof value === 'object' && !Array.isArray(value), at + ' is an object');
+    assert.deepEqual(Object.keys(value).sort(), Object.keys(shape).sort(), at + ' has exactly the first-published fields');
+    for (const k of Object.keys(shape)) fits(value[k], shape[k], at + '.' + k);
+    return;
+  }
+  assert.equal(typeof value, shape, at);
+}
+test('OUTPUT-SCHEMAS: the output schemas are exactly as first published, and every result fits them with no extra field', async () => {
+  const client = await connect(harness());
+  const { tools } = await client.listTools();
+  for (const t of tools) assert.deepEqual(shapeOf(t.outputSchema), FIRST[t.name], t.name + ': an output schema must never change (see the note above)');
+  const past = [...new Set(feedLite().items.map((i) => i.date))].filter((d) => d < TODAY.today).sort().pop();
+  for (const [name, args] of [['list_todays_puzzles', {}], ['list_todays_puzzles', { date: past }], ['play_puzzle', { type: 'mini' }],
+    ['play_puzzle', { type: 'tally', date: past }], ['how_to_play', { type: 'sweep' }]]) {
+    const r = await client.callTool({ name, arguments: args });
+    assert.equal(r.isError, undefined, name);
+    fits(r.structuredContent, FIRST[name], name);
+  }
+  await client.close();
 });
