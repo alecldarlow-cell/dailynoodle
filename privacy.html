@@ -163,13 +163,17 @@
     <p>On a Supabase database in London. Detailed records are kept for 13 months, then reduced to daily totals.
       The app's crash and save notes are deleted after 90 days. If you sign in, your email address and the synced
       copy of your results are kept until you delete them or ask us to.</p>
+    <p id="backups">A backup copy of the database is made every day and kept privately on GitHub, so nothing is lost if the
+      database fails: each day's copy for 14 days, and one a week for 90 days. Backups never include passwords or login tokens.</p>
 
     <h2>Services that help us</h2>
     <p>A few services do work for us. Each sees only what it needs to do that work:</p>
     <ul>
       <li>Supabase keeps the database described above, in London.</li>
       <li>Resend sends the sign-in emails. It is based in the US, so your email address may be handled there.</li>
-      <li>GitHub Pages serves the website. Like any web host, it sees your network address so it can deliver the pages.</li>
+      <li>GitHub Pages serves the website. Like any web host, it sees your network address so it can deliver the pages.
+        GitHub also stores our private database backups (see <a href="#backups">Where it is kept</a>). It is based in the US,
+        so those copies may be held there.</li>
       <li>Google Fonts supplies the website's fonts, so Google also sees your network address when a page loads them.</li>
       <li>Cloudflare forwards the emails you send to our contact address.</li>
     </ul>
@@ -202,6 +206,8 @@
       <li>Anything else, including your email address or account if you don't have the app, or your league nicknames and results: email
         <a href="mailto:contact@dailynoodle.co.uk?subject=Delete%20my%20Daily%20Noodle%20data">contact@dailynoodle.co.uk</a> from the address you sign in
         with, or give your league and nickname. You don't need the app installed. We delete it and confirm within 30 days.</li>
+      <li>Backups: whatever you delete also leaves our backup copies within 90 days, as each copy expires. If we ever have to
+        restore the database from a backup, we delete again anything you had already deleted or asked us to.</li>
     </ul>
 
     <h2 id="credits">Credits and licences</h2>
@@ -225,7 +231,7 @@
     <p>If you have a complaint about how we use your data, email us. We'll reply within 30 days to say we've received it,
       then look into it and tell you what we've done. You can also complain to the
       <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
-    <p style="color:var(--faint);font-size:13px;margin-top:22px">Last updated 8 November 2026.</p>
+    <p style="color:var(--faint);font-size:13px;margin-top:22px">Last updated 29 November 2026.</p>
   </main>
 
 </div>
