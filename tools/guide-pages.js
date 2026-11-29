@@ -11,7 +11,8 @@
    words or fewer) and an "Also called" line with the genre's other names, then
    after the rules a short "Good to know" list, six common questions, one
    sourced fact from the genre's history where there is a good one, and links on
-   to the archive, the full guide and About. When the build has published Noodle numbers
+   to the archive, the full guide and About (the footer also links the leagues page,
+   puzzle-leagues.html, since 28 Nov 2026, #184). When the build has published Noodle numbers
    (tools/noodle-numbers.js, #183), Good to know ends with the type's median from the
    newest month and the footer links to that page. The pill row links the nine pages to
    each other. Only the generated pages change: how-to-play.html, which the app
@@ -175,7 +176,7 @@ function page(guide, type, numbers = null) {
     + '    <nav class="guide-more guide-onward" aria-label="More puzzles">\n'
     + '      <p class="guide-links"><a href="archive.html">Every past ' + name + ' in the archive ›</a></p>\n'
     + '      <p class="guide-links"><a href="how-to-play.html">How to play every puzzle ›</a></p>\n    </nav>\n  </main>\n\n'
-    + '  <footer class="foot">\n    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a>' + (numbers ? ' · <a href="numbers.html">Noodle numbers</a>' : '') + ' · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>\n  </footer>\n</div>\n'
+    + '  <footer class="foot">\n    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="puzzle-leagues.html">Leagues for family and friends</a> · <a href="about.html">About</a>' + (numbers ? ' · <a href="numbers.html">Noodle numbers</a>' : '') + ' · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>\n  </footer>\n</div>\n'
     + '<script src="dn-track.js" defer></script>\n</body>\n</html>\n';
 }
 /* The built copy of the full guide: one link from each section to its own page. */
