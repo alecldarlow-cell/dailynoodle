@@ -138,6 +138,48 @@ test('SEO/NUMBERS: the numbers page is published only with figures, and then rea
  await goto(phone,'about.html');await p.locator('a[href="numbers.html"]').click();await p.waitForURL('**/numbers.html');
  expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
 });
+// The comparison page, free-daily-puzzles.html (#180; SITE.md › Comparison page): it reads at phone widths in both
+// schemes, its table fits, its text passes AA, and About, a type page and its own links lead where they should.
+test('SEO/COMPARE-PAGE: the comparison page reads at 320 and 390 px in light and dark, and About and the type pages lead to it',async({phone},testInfo)=>{
+ test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
+ test.setTimeout(90000);
+ const {rel}=require('../../guide-pages'),p=phone.p,FILE='free-daily-puzzles.html',logged=[];
+ p.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))logged.push(m.text());});   // blocked test hosts aside
+ for(const [scheme,width] of [['light',320],['light',390],['dark',320],['dark',390]]){
+  await p.emulateMedia({colorScheme:scheme});await p.setViewportSize({width,height:844});
+  await goto(phone,FILE);
+  await expect(p.locator('h1')).toHaveCount(1);await expect(p.locator('h1')).toHaveText('Free daily puzzles in British English');
+  await expect(p.locator('link[rel="canonical"]')).toHaveAttribute('href','https://dailynoodle.co.uk/'+FILE);
+  await expect(p.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(p.locator('script[type="application/ld+json"]')).toHaveCount(1);
+  await expect(p.locator('table.vs tbody tr')).toHaveCount(5);
+  // no sideways scroll, and the table fits its column rather than running off the screen
+  expect(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),scheme+' '+width).toBe(true);
+  expect(await p.locator('table.vs').evaluate(t=>t.getBoundingClientRect().right<=t.parentElement.getBoundingClientRect().right+1),scheme+' '+width+' table fits').toBe(true);
+  // every kind of text is drawn and passes WCAG AA (4.5:1) on its own background
+  const ink=await p.evaluate(()=>{
+   const rgb=s=>(s.match(/[\d.]+/g)||[]).slice(0,3).map(Number),lum=c=>{const [r,g,b]=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*r+.7152*g+.0722*b;};
+   const back=el=>{for(;el;el=el.parentElement){const c=getComputedStyle(el).backgroundColor;if(!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return rgb(c);}return [255,255,255];};
+   return ['h1','.lede','.go','.doc li','.doc li a','.vs caption','.vs thead th','.vs tbody th','.vs tbody td','.checked','.src a','.foot a'].map(s=>{const el=document.querySelector(s),a=lum(rgb(getComputedStyle(el).color)),b=lum(back(el));
+    return [s,el.getBoundingClientRect().width>0,(Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5];});
+  });
+  for(const [s,drawn,contrast] of ink){expect(drawn,scheme+' '+width+' '+s).toBe(true);expect(contrast,scheme+' '+width+' '+s+' contrast').toBe(true);}
+  expect((await p.locator('.go').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await p.evaluate(()=>document.fonts.ready);
+  if(width===390)await testInfo.attach('compare-page-'+scheme,{body:await p.screenshot({fullPage:true,scale:'css'}),contentType:'image/png'});
+  // no word is broken to fit: with breaking switched off (after the screenshot), nothing runs out of its cell
+  expect(await p.locator('table.vs').evaluate(t=>{const cells=[...t.querySelectorAll('th,td')];cells.forEach(c=>{c.style.overflowWrap='normal';c.style.wordBreak='normal';});return cells.filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.textContent);}),scheme+' '+width+' no word runs out of its cell').toEqual([]);
+ }
+ // its links lead on: a pair to its type page, whose onward links lead back; About leads here; Play opens today's puzzles
+ await p.emulateMedia({colorScheme:'light'});
+ await p.locator('li',{hasText:'Connections?'}).getByRole('link',{name:'Link',exact:true}).click();await p.waitForURL('**/'+rel('link'));
+ await p.locator('nav.guide-onward').getByRole('link',{name:'Compared with NYT Games ›',exact:true}).click();await p.waitForURL('**/'+FILE);
+ await goto(phone,'about.html');
+ await p.getByRole('link',{name:'How The Daily Noodle compares with NYT Games ›'}).click();await p.waitForURL('**/'+FILE);
+ await p.clock.setSystemTime(new Date(JSON.parse(fs.readFileSync(path.join(H.REPO,'puzzles-today.json'))).today+'T12:00:00Z'));   // today's set, as BUILD/FRONT
+ await p.getByRole('link',{name:'Play today’s puzzles'}).click();await p.waitForURL('**/puzzles.html?via=compare');
+ expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);expect(logged).toEqual([]);
+});
 // The plain-text line for crawlers (tools/crawler-text.js, #177; SITE.md › Plain text for crawlers): on today's daily
 // pages and two old self-contained ones it changes nothing a player sees or tabs to. Each page is drawn as published, and with the pass undone
 // (the line taken out; #pid, #modalsub and the footer as in reports/), at 320 and 390 px in light and dark, and the two

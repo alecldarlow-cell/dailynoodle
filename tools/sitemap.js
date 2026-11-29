@@ -19,9 +19,9 @@ const path = require('path');
 const ORIGIN = 'https://dailynoodle.co.uk';
 const FRONT = [''];   // the bare address is the Puzzles front page (22 Nov 2026: puzzles only); puzzles.html names it as canonical
 // Other source pages listed when published (tools/seo-check.js expects the same ones):
-// About, the in-chat app's page (28 Nov 2026, #182), Noodle numbers (#183; generated only when there is a month to show)
-// and the leagues page (28 Nov 2026, #184).
-const PAGES = ['about.html', 'play-in-chat.html', 'numbers.html', 'puzzle-leagues.html'];
+// About, the in-chat app's page (28 Nov 2026, #182), Noodle numbers (#183; generated only when there is a month to show),
+// the leagues page (28 Nov 2026, #184) and the comparison page (28 Nov 2026, #180).
+const PAGES = ['about.html', 'play-in-chat.html', 'numbers.html', 'puzzle-leagues.html', 'free-daily-puzzles.html'];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const day = s => (/^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? s : '');

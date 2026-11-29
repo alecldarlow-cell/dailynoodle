@@ -13,8 +13,10 @@
    - the Organization names the Play listing and this repo in sameAs, and is also
      "Daily Noodle puzzles", which sets it apart from Daily Noodles restaurants (#178)
    - a puzzle page:  Game (name, type, rules line, date, free to play)
-   - a source page about the site (SELF; the leagues page, puzzle-leagues.html, 28 Nov 2026, #184):
-     WebPage about the site, its name and description read from the page itself
+   - source pages about the site (SELF): the leagues page, puzzle-leagues.html (28 Nov 2026, #184),
+     and the comparison page, free-daily-puzzles.html (28 Nov 2026, #180): WebPage about the site,
+     its name and description read from the page itself, and lastReviewed where the page dates its
+     facts (the comparison page's <time class="checked">, the day its facts about NYT Games were checked)
    - game and news blocks (VideoGame, NewsArticle) remain for any such item, though
      news and games now live on their own sites
 
@@ -85,17 +87,20 @@ function article(it) {
     isAccessibleForFree: true, image: IMAGE, author: { '@type': 'Organization', name: 'Noodle News data desk', url: ORIGIN + '/' }, publisher: { ...ORG } });
 }
 
-/* Source pages about the site, each described from its own <h1> and description, so the block can
-   never disagree with what the page says (the SEO gate requires a block on each one that is published). */
-const SELF = ['puzzle-leagues.html'];
+/* Source pages about the site, each described from its own <h1>, description and (where it has one)
+   checked date, so the block can never disagree with what the page says (the SEO gate requires a block
+   on each one that is published). */
+const SELF = ['puzzle-leagues.html', 'free-daily-puzzles.html'];
+const COMPARE = 'free-daily-puzzles.html';   // the comparison page (#180)
 const decodeEntities = s => String(s).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function selfPage(file, html) {
   const pick = re => decodeEntities(((html.match(re) || [])[1] || '').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
   const url = ORIGIN + '/' + file;
   return clean({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', url, name: pick(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i),
-    description: pick(/<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"/i), inLanguage: 'en-GB',
+    description: pick(/<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"/i), inLanguage: 'en-GB', lastReviewed: day(pick(/<time class="checked" datetime="([^"]*)"/i)),
     about: { '@id': ORIGIN + '/#org' }, publisher: { ...ORG }, isPartOf: { '@type': 'WebSite', '@id': ORIGIN + '/#site', name: NAME, url: ORIGIN + '/' } });
 }
+const compare = html => selfPage(COMPARE, html);
 
 /* Every page that gets a block, as [file, data]. */
 function entries(feed) {
@@ -134,5 +139,5 @@ function write(out) {
   return count;
 }
 
-module.exports = { ABOUT, SELF, entries, updateHtml, serialise, write, home, puzzle, game, article, selfPage };
+module.exports = { ABOUT, SELF, COMPARE, entries, updateHtml, serialise, write, home, puzzle, game, article, selfPage, compare };
 if (require.main === module) write(path.resolve(process.argv[2] || '_site'));

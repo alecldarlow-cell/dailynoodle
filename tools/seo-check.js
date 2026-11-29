@@ -34,7 +34,7 @@ function check(site){
   const descriptions=tags.filter(tag=>/^description$/i.test(attr(tag,'name')));
   if(descriptions.length!==1||!decode(attr(descriptions[0],'content')).trim())fail('missing/duplicate description '+file);
   // Structured data: at most one block, valid JSON, naming this page; required on Home, the pages structured-data.js
-  // describes from themselves (the leagues page, #184) and every feed item.
+  // describes from themselves (the leagues page, #184, and the comparison page, #180) and every feed item.
   const blocks=Array.from(head.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi));
   if(blocks.length>1)fail('duplicate structured data '+file);
   if(blocks.length){

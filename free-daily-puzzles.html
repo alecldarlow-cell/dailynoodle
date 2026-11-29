@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-section="site">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
+   On every page load Android briefly brings its bars back, which changed these and made the page jump.
+   A value is taken up only once it has held for 0.7 s, and remembered per orientation for the next page. */
+(function(){try{
+  if(!window.__dnPinTest&&(!window.matchMedia||!matchMedia('(display-mode: fullscreen)').matches))return;   // __dnPinTest: tools/tests
+  var r=document.documentElement,K='dn-pin',saved={},cur=null,t=0;
+  var p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+  r.appendChild(p);
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  function key(){return innerWidth>innerHeight?'l':'p';}
+  function now(){var s=getComputedStyle(p);return {t:Math.round(parseFloat(s.height)||0),b:Math.round(parseFloat(s.paddingBottom)||0),h:innerHeight,w:innerWidth};}
+  function apply(v){r.style.setProperty('--dn-top',v.t+'px');r.style.setProperty('--dn-bot',v.b+'px');r.style.setProperty('--dn-vh',v.h+'px');}
+  var s0=saved[key()];cur=(s0&&s0.w===innerWidth)?s0:now();apply(cur);
+  function check(){clearTimeout(t);t=setTimeout(function(){var v=now();
+    if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w){cur=v;apply(v);}
+    saved[key()]=v;try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}},700);}
+  addEventListener('resize',check);if(window.visualViewport)visualViewport.addEventListener('resize',check);check();
+  setInterval(function(){if(document.hidden)return;var v=now();if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w)check();},1000);   // an inset can change without a resize
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
+<title>Free daily puzzles in British English vs NYT Games | Daily Noodle</title>
+<meta name="description" content="Nine free daily puzzles in British English, with no adverts and no account needed. How The Daily Noodle compares with NYT Games, and what to try if you like Connections or the Mini.">
+<meta property="og:site_name" content="The Daily Noodle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free daily puzzles in British English — The Daily Noodle">
+<meta property="og:description" content="Nine free daily puzzles in British English, with no adverts and no account needed. How The Daily Noodle compares with NYT Games, and what to try if you like Connections or the Mini.">
+<meta property="og:url" content="https://dailynoodle.co.uk/free-daily-puzzles.html">
+<link rel="canonical" href="https://dailynoodle.co.uk/free-daily-puzzles.html">
+<meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="front.css">
+<style>
+  /* The comparison page (#180): About's layout and the puzzles' green; data-section stays "site", as on About. */
+  html:root{--accent:var(--puzzles);--accent-soft:var(--puzzles-soft)}
+  .doc{padding:22px 0 8px}
+  .doc h1{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+  .doc .lede{color:var(--muted);margin-top:8px}
+  .doc h2{font-family:var(--display);font-weight:700;font-size:18px;margin-top:26px}
+  .doc p,.doc li{font-size:16px;margin-top:8px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .doc .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:12px;
+    background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none}
+  .vs{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:14px;line-height:1.4;
+    border:1px solid var(--hair);border-radius:12px;background:var(--paper)}
+  .vs caption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:6px}
+  .vs th,.vs td{text-align:left;vertical-align:top;padding:9px 7px}
+  .vs thead th{font-family:var(--display);font-weight:700}
+  .vs tbody th{font-weight:600}
+  .vs tbody tr>*{border-top:1px solid var(--hair)}
+  .doc .src,.doc .checked{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mono" aria-hidden="true"><svg class="noodle" viewBox="292 220 462 600" width="18" height="23" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></svg></div>
+    <div class="word">Daily <b>Noodle</b></div>
+    <div class="kick">Free daily puzzles</div>
+  </header>
+
+
+  <main class="doc">
+    <h1>Free daily puzzles in British English</h1>
+    <p class="lede">The Daily Noodle is a free set of nine daily puzzles in British English. Every puzzle, today’s and every past one, is free to play, with no adverts and no account needed.</p>
+    <a class="go" href="puzzles.html?via=compare">Play today’s puzzles</a>
+
+    <h2>What you get</h2>
+    <ul>
+      <li><b>Nine puzzles a day,</b> each taking a few minutes: <a href="how-to-play/mini.html">Mini</a>, <a href="how-to-play/doku.html">Doku</a>, <a href="how-to-play/sweep.html">Sweep</a>, <a href="how-to-play/path.html">Path</a>, <a href="how-to-play/link.html">Link</a>, <a href="how-to-play/tangle.html">Tangle</a>, <a href="how-to-play/borders.html">Borders</a>, <a href="how-to-play/reckon.html">Reckon</a> and <a href="how-to-play/tally.html">Tally</a>.</li>
+      <li><b>Free, all of it.</b> No subscription, no paid tier and no locked puzzles. The archive of past days is free too.</li>
+      <li><b>No adverts and no account.</b> Sign in with your email only if you want your results on every device.</li>
+      <li><b>British English.</b> Spellings, clues and general knowledge are written for players in the UK.</li>
+      <li><b>Leagues.</b> A private daily table for family or friends, for each puzzle and for all nine together.</li>
+      <li><b>Fair.</b> Doku, Sweep, Path and Tally have one answer each and never need a guess.</li>
+    </ul>
+
+    <h2>How it compares with NYT Games</h2>
+    <p>NYT Games is The New York Times’ set of puzzles and games. Going by its own pages, this is how the two differ.</p>
+    <table class="vs">
+      <caption>The Daily Noodle and NYT Games, side by side</caption>
+      <thead>
+        <tr><td></td><th scope="col">The Daily Noodle</th><th scope="col">NYT Games</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Puzzles</th><td>Nine a day, each a few minutes</td><td>More than a dozen games and puzzles, among them the Crossword, Wordle, Connections and Spelling Bee</td></tr>
+        <tr><th scope="row">Cost</th><td>All free</td><td>Eight free without a subscription (Spelling Bee in part only); the rest need a subscription that includes Games</td></tr>
+        <tr><th scope="row">Past puzzles</th><td>Free, in the archive</td><td>Over 10,000, for subscribers</td></tr>
+        <tr><th scope="row">Account</th><td>Not needed; sign in to keep your results on every device</td><td>Log in to play across devices; otherwise progress stays on the device</td></tr>
+        <tr><th scope="row">With friends</th><td>Private leagues, on all nine puzzles</td><td>Follow friends’ daily scores in Wordle, Connections, Spelling Bee and the Mini, in the app</td></tr>
+      </tbody>
+    </table>
+    <p>NYT’s help centre lists these as free without a subscription: Wordle, Connections, Connections Sports Edition, Strands, Pips, Sudoku, Crossplay and Spelling Bee (limited access). The Crossword, the Midi, the Mini, Letter Boxed, Tiles and the archive of past puzzles come with a subscription that includes Games, such as New York Times Games or All Access.</p>
+    <p class="checked">Checked on <time class="checked" datetime="2026-11-28">28 November 2026</time> against NYT’s help centre and its App Store listing; it may have changed since.</p>
+    <p class="src">Sources: <a href="https://help.nytimes.com/360011158491-New-York-Times-Games/360052272251-New-York-Times-Games-Subscription">New York Times Games Subscription</a>, The New York Times Help Center; <a href="https://apps.apple.com/gb/app/nyt-games-wordle-crossword/id307569751">NYT Games: Wordle &amp; Crossword</a>, App Store (UK).</p>
+    <p>The Daily Noodle is independent. It is not made by, affiliated with or endorsed by The New York Times. NYT Games and the names of its games are used here only to say what they are.</p>
+
+    <h2>If you like these, try…</h2>
+    <ul>
+      <li><b>Connections?</b> Try <a href="how-to-play/link.html">Link</a>: sort sixteen words into four hidden groups of four before you make four mistakes.</li>
+      <li><b>The Mini?</b> Try our <a href="how-to-play/mini.html">Mini</a>: a five by five crossword with clues across and down, in British spelling.</li>
+      <li><b>Sudoku?</b> Try <a href="how-to-play/tally.html">Tally</a>: fill a four by four grid with 1 to 4, each once in every row and column, so every outlined cage makes its number.</li>
+      <li><b>Spelling Bee?</b> Try <a href="how-to-play/tangle.html">Tangle</a>, a quicker word hunt: find as many words as you can in a four by four letter grid in ninety seconds.</li>
+    </ul>
+    <p>There is nothing here like Wordle, and no full-size crossword: every puzzle is a short one.</p>
+
+  </main>
+
+  <footer class="foot">
+    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a> · <a href="how-to-play.html">How to play</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>
+  </footer>
+</div>
+<script src="dn-track.js" defer></script>
+</body>
+</html>
