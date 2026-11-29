@@ -57,6 +57,15 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Keep the live database out of reach (WebKit and Firefox, #222)
+        # Chromium is launched unable to resolve *.supabase.co (NO_LIVE_DB in tools/tests/harness.js);
+        # WebKit and Firefox only had newPhone()'s *.supabase.invalid rewrite, and a nightly run on
+        # 28 Nov 2026 still put exit-only readers into the live stats. Block the name for the whole
+        # runner, then prove it no longer resolves.
+        run: |
+          echo '0.0.0.0 gnehttjheoyutrfsvslq.supabase.co' | sudo tee -a /etc/hosts
+          if curl -sS --max-time 5 -o /dev/null https://gnehttjheoyutrfsvslq.supabase.co/; then echo '::error::the live database is reachable from this test runner'; exit 1; fi
+          echo 'live database unreachable from this runner'
       - name: Browser contracts
         env:
           DN_CROSS_BROWSER: '1'
@@ -89,6 +98,15 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps webkit
+      - name: Keep the live database out of reach (WebKit and Firefox, #222)
+        # Chromium is launched unable to resolve *.supabase.co (NO_LIVE_DB in tools/tests/harness.js);
+        # WebKit and Firefox only had newPhone()'s *.supabase.invalid rewrite, and a nightly run on
+        # 28 Nov 2026 still put exit-only readers into the live stats. Block the name for the whole
+        # runner, then prove it no longer resolves.
+        run: |
+          echo '0.0.0.0 gnehttjheoyutrfsvslq.supabase.co' | sudo tee -a /etc/hosts
+          if curl -sS --max-time 5 -o /dev/null https://gnehttjheoyutrfsvslq.supabase.co/; then echo '::error::the live database is reachable from this test runner'; exit 1; fi
+          echo 'live database unreachable from this runner'
       - name: Puzzle suite in WebKit (all nine types to the finish screen)
         env:
           DN_TEST_GROUP: webkit-puzzles
