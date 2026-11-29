@@ -11,3 +11,10 @@ On 22 Nov 2026 Noodle Games moved to its own site and repo (games.dailynoodle.co
 These are copies of the game pages as they were at the split; they are not published.
 The live games are in the games repo. When Ballpark's bank or Yarn's levels change there,
 copy the page here too (and the reverse for a fix made here), so the two stay in step.
+
+Also here (not a game page):
+
+- `redact-tangle-words.json`: the daily Tangle's 3–7 letter common and rarer words as they were
+  on 29 Nov 2026, before 150 forthcoming Tangle boards were rebuilt for the dead-tile rule.
+  `tools/redact.js` reads its answer pool and alternative-solution words from this frozen copy
+  instead of the live Tangle pages, so every Redact page still regenerates from its seed.
