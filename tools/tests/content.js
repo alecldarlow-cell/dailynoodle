@@ -48,6 +48,7 @@ try {
   const {G:link}=require('../build-link-batch'),{G:pg,grade}=require('../build-path-batch'),sweep=require('../build-sweep-batch');
   const {broadAlts}=require('../doku-broad-check'),reckon=require('../build-reckon-batch'),tally=require('../tally'),tilt=require('../tilt'),redact=require('../redact'),tumbler=require('../tumbler'),cryptic=require('../cryptic');
   const {tangleQuality}=require('../tangle-quality');   // dead-tile rule (Alec, 28 Nov 2026; boards rebuilt 29 Nov)
+  const dokuGrade=require('../doku-grade');   // Doku rule: no trial and error, and the letter cap (Alec, 28 Nov 2026; stock fixed 29 Nov, #216/#227)
   const veto=require('../word-veto'),banned=new Set([...veto.BLOCKED,...veto.SENSITIVE,...veto.VETO]);
   const gates={};
   for(const type of ['mini','doku']) {
@@ -73,7 +74,8 @@ try {
       assert.ok(p.clues&&Object.keys(p.clues).length,'Missing clues '+file);
     }else if(file.includes('logic-doku')){gate=gates.doku.validateLexi(p);assert.equal(broadAlts(p),0,'Unintended second Doku answer: '+file);
       // 24 Oct 2026: no blocked or vetoed word in any run (tools/word-veto.js); earlier Dokus were never screened
-      if(day>='2026-10-27'){const bad=gates.doku.findSlots(p.grid.map(r=>r.map(c=>String(c).toLowerCase()))).map(s=>s.cells.map(([r,c])=>String(p.grid[r][c]).toLowerCase()).join('')).filter(w=>banned.has(w));assert.ok(!bad.length,'Doku holds vetoed words ('+bad.join(', ')+'): '+file);}}
+      if(day>='2026-10-27'){const bad=gates.doku.findSlots(p.grid.map(r=>r.map(c=>String(c).toLowerCase()))).map(s=>s.cells.map(([r,c])=>String(p.grid[r][c]).toLowerCase()).join('')).filter(w=>banned.has(w));assert.ok(!bad.length,'Doku holds vetoed words ('+bad.join(', ')+'): '+file);}
+      if(day>='2026-12-02'){const g=dokuGrade.grade(p);assert.ok(!dokuGrade.breaks(p.band,g),'Doku breaks its band rule (bank '+g.bank+(dokuGrade.CAP[p.band]!=null?', cap '+dokuGrade.CAP[p.band]:'')+', stalls '+g.stalls+(g.t1only?', T1-only':'')+'): '+file);}}
     else if(file.includes('logic-path')){gate=pg.validatePath(p);if(day>='2026-11-01')assert.deepEqual(grade(p).breaks,[],'Path quality '+file);}
     else if(file.includes('logic-sweep')){const r=sweep.evalPuzzle(p.mines,p.start);gate=r.v;if(day>='2026-11-01')assert.ok(r.fl.pass,'Sweep difficulty floor '+file);}
     else if(file.includes('word-link'))gate=link.validateLink(p);
