@@ -32,6 +32,14 @@
   [
    299,
    347
+  ],
+  [
+   137,
+   137
+  ],
+  [
+   141,
+   180
   ]
  ],
  "plan": [
@@ -88,6 +96,60 @@
    ],
    "status": "done",
    "note": "seam check only: R6 and theme spacing across every batch boundary; fix by swapping forthcoming puzzles; then the final report. Done 28 Oct 2026: R6 had no breaks over 75-347 (seams included). Theme spacing: 75-134 had no theme tags, so they were tagged (themes added to link-075-081, 082-101, 102-134 records) and the whole run checked as one sequence. Fixed by 9 swaps of forthcoming puzzles (18 serials, all 83+; no puzzle rewritten; holiday pins kept): 100/103 both hidden fish, 3 days apart (103 to 295); 101/102 young and baby animals on consecutive days (102 to 343); 296/302 painters 6 days apart, 213/215 Greek myths 2 days apart (215 Alice/myths to 296, painter anagram to 215); 93/94 transport and 94/97 card games (94 to 231); 89/90 birds (90 to 169); 103/105 bathroom (with 103); 117/121 dances (121 to 189); 98/104/111 boats (104 to 315); 113/119 islands (119 to 101); 298/301 birds (298 to 319). Swaps: 90-169, 94-231, 101-119, 102-343, 103-295, 104-315, 121-189, 215-296, 298-319. Left as is: 76/78 fruit and 77/82 shoes (released or too close to edit), 132/139 Christmas (seasonal, deliberate), 129/137 rivers, 129/138 birds, 131/140 countries, 292/300 dogs (8-9 days, loose). Gate, smoke test (all 18), registry comparison and content --all passed."
+  },
+  {
+   "run": 7,
+   "range": [
+    137,
+    137
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 29 Nov 2026: Link 137 rewritten (23 Dec: 'Add a letter to the front for a nativity word' ANGER/TABLE/TAR/OLD; traps TABLE -> Furniture, RIB -> rank 4 via CRIB; Poets and Cuts of beef clean). 4 candidates drafted, all passed the cold solve; Christmas homophones (fair and good) and SECRET ___ (flat) to reserves; the snowman/vessel reversal went to 145. Cold solve of Links 117 and 123 (#200): both fair and good, single solution (123 at the easy end); kept as they are."
+  },
+  {
+   "run": 8,
+   "range": [
+    141,
+    180
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 29 Nov 2026, the same night as run 7: 40 published, 39 rewritten, 177 kept (passes R8/R9, cold solve fair and good). Every one has two traps. Pins: 146 New Year's Day (FIRST ___ with an At New Year group), 170 Burns Night (Things you can address: HAGGIS, with Scottish food and drink). 45 drafted (39 + 6 spares). Dropped at the editor's check: Things you can surf and Things you can strike, each written by two drafters (one of each kept, 179 and 142); hidden trees (PLANE/TEAK repeat 143's tree anagrams); two spares (two LEOs; KING twice). Fixed at the editor's check: sports-kit homophones TEA -> BALE (159 has the TEE/tea pun), LONG ON -> SLIP, IRIS -> DAHLIA (Iris is a Greek goddess, 171), CROWD -> NATION (170), FINE PRINT -> PALM (161), 175's weights group -> ROLLING ___ (STONE as a weight twice with 149), 163's Seats -> In a park (shared 3 with 179's Seats). Failed cold solve and dropped: Lose the first letter for things at school (CHUNK/HUNK against SLAB/LAB, second solution), Add a letter to the front for shopping words (TILL/PRICE/AISLE/CASH not found). Fixed after the cold solve: 178's Conjunctions clashed by name with 145's; now Conifers with PINE -> SPINE, re-solved clean. Spares used: vegetable add-a-letter (167), ___ TRIP (162), European city anagrams (180); reserve used: ___BACK (158, removed from reserves.json). Kept though flat: 173 ___ TABLE, 163 period-of-time add-a-letter. Kinds: fill 10, anagram 7 (with 177), hidden 6, other 5, homophone 5, letter 5, reversal 2; R6 checked over 128-196 on the live pages. Seam note for run 9: toolchain/link-batches still holds the old records for every re-edited serial (link-135-174, link-175-214, ...), and link-order.js counts them all, so 'before' double counts; this run ordered with a scratch copy fed one record per serial matched to the live page. Watch for run 9: 187 'Lose the last letter for a music genre' (ROCKY, FOLKS) is 7 days after 180's Kinds of music (FOLK, ROCK); 181 Joints is 3 days after 178's body-part rank 4; 182 hidden vegetables vs 167 vegetable add-a-letter."
+  },
+  {
+   "run": 9,
+   "range": [
+    181,
+    220
+   ],
+   "status": "todo",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226)"
+  },
+  {
+   "run": 10,
+   "range": [
+    221,
+    260
+   ],
+   "status": "todo",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226)"
+  },
+  {
+   "run": 11,
+   "range": [
+    261,
+    300
+   ],
+   "status": "todo",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226)"
+  },
+  {
+   "run": 12,
+   "range": [
+    301,
+    347
+   ],
+   "status": "todo",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226)"
   }
  ]
 }

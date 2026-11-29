@@ -128,66 +128,6 @@
   "note": "flat; label fixed to Animal collective nouns"
  },
  {
-  "serial": 114,
-  "band": "medium",
-  "r4kind": "fill",
-  "shape": "C",
-  "groups": [
-   {
-    "rank": 1,
-    "name": "Fish",
-    "members": [
-     "COD",
-     "HADDOCK",
-     "TROUT",
-     "PIKE"
-    ]
-   },
-   {
-    "rank": 2,
-    "name": "Baking spices",
-    "members": [
-     "GINGER",
-     "ALLSPICE",
-     "NUTMEG",
-     "CINNAMON"
-    ]
-   },
-   {
-    "rank": 3,
-    "name": "In the armoury",
-    "members": [
-     "SWORD",
-     "DAGGER",
-     "SPEAR",
-     "MACE"
-    ]
-   },
-   {
-    "rank": 4,
-    "name": "___BACK",
-    "members": [
-     "HUNCH",
-     "PIGGY",
-     "FLASH",
-     "PAPER"
-    ]
-   }
-  ],
-  "traps": [
-   {
-    "tile": "PIKE",
-    "not": "In the armoury"
-   },
-   {
-    "tile": "MACE",
-    "not": "Baking spices"
-   }
-  ],
-  "cold": "flat; hard group by elimination",
-  "note": "flat; ___BACK by elimination"
- },
- {
   "serial": 121,
   "band": "medium",
   "r4kind": "fill",
@@ -913,5 +853,135 @@
    }
   ],
   "note": "run 5 spare, not cold-solved; homophone (FAIRY/ferry, HANDSOME/hansom): keep 7+ days from other sound-alikes"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "disney",
+   "charisma",
+   "mountains",
+   "christmas sound-alikes"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Disney princesses",
+    "members": [
+     "ARIEL",
+     "BELLE",
+     "JASMINE",
+     "AURORA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Charisma",
+    "members": [
+     "CHARM",
+     "ALLURE",
+     "MAGNETISM",
+     "APPEAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "British mountains",
+    "members": [
+     "BEN NEVIS",
+     "SNOWDON",
+     "SCAFELL",
+     "HELVELLYN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like Christmas words",
+    "members": [
+     "SLAY",
+     "CLAUSE",
+     "PRESENCE",
+     "YOU'LL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PRESENCE",
+    "not": "Charisma"
+   },
+   {
+    "tile": "BELLE",
+    "not": "Sound like Christmas words"
+   }
+  ],
+  "note": "run 7 candidate for 137, passed cold solve (fair and good); Christmas only (Sound like Christmas words); its Disney princesses/BELLE trap is also in live 152, so use 60+ days from it; keep the mountains label generic (SCAFELL is not Scafell Pike)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "emergency services",
+   "fans",
+   "winter sports",
+   "secrets"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Emergency services",
+    "members": [
+     "POLICE",
+     "FIRE",
+     "AMBULANCE",
+     "COASTGUARD"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fan",
+    "members": [
+     "BUFF",
+     "DEVOTEE",
+     "FOLLOWER",
+     "ENTHUSIAST"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Winter Olympic sports",
+    "members": [
+     "CURLING",
+     "LUGE",
+     "BOBSLEIGH",
+     "SKELETON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "SECRET ___",
+    "members": [
+     "SANTA",
+     "ADMIRER",
+     "WEAPON",
+     "GARDEN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ADMIRER",
+    "not": "Fan"
+   },
+   {
+    "tile": "POLICE",
+    "not": "SECRET ___"
+   }
+  ],
+  "note": "run 7 candidate for 137, passed cold solve but flat (stock fill-in, easy decoys); SECRET SANTA makes it a December puzzle"
  }
 ]

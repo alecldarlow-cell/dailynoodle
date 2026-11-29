@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0149">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-01-04">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0149">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-01-04-word-link-0149.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0149", band:"medium",
   groups:[
-    {rank:1, name:"Famous bears",             members:["SOOTY","YOGI","PUDSEY","BUNGLE"]},
-    {rank:2, name:"London railway termini",   members:["EUSTON","MARYLEBONE","ST PANCRAS","PADDINGTON"]},
-    {rank:3, name:"FULL ___",                 members:["STOP","MOON","HOUSE","MARKS"]},
-    {rank:4, name:"London Underground lines", members:["CIRCLE","VICTORIA","JUBILEE","CENTRAL"]}
+    {rank:1, name:"Imperial weights",                         members:["OUNCE","POUND","STONE","DRAM"]},
+    {rank:2, name:"Give in",                                  members:["YIELD","SUBMIT","RELENT","CONCEDE"]},
+    {rank:3, name:"Coastal features",                         members:["CLIFF","HEADLAND","STACK","CAVE"]},
+    {rank:4, name:"Add a letter to the end for a music word", members:["TEMP","DUE","BAN","TON"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"CIRCLE",     not:"FULL ___"},
-    {tile:"VICTORIA",   not:"London railway termini"},
-    {tile:"PADDINGTON", not:"Famous bears"}
+    {tile:"TON",  not:"Imperial weights"},
+    {tile:"CAVE", not:"Give in"}
   ]
 };
 </script>

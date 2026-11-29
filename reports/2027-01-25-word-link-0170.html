@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0170">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-01-25">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0170">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-01-25-word-link-0170.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0170", band:"medium",
   groups:[
-    {rank:1, name:"Hairdos",                         members:["PERM","CROP","MOHICAN","PONYTAIL"]},
-    {rank:2, name:"___ PARK",                        members:["HYDE","CAR","THEME","SAFARI"]},
-    {rank:3, name:"At a Burns supper",               members:["HAGGIS","NEEPS","TATTIES","WHISKY"]},
-    {rank:4, name:"A Scottish island hides in each", members:["MULLET","JURASSIC","WARRANT","TRIBUTE"]}
+    {rank:1, name:"A business",              members:["OUTFIT","ENTERPRISE","VENTURE","CONCERN"]},
+    {rank:2, name:"Scottish food and drink", members:["NEEPS","TATTIES","SHORTBREAD","WHISKY"]},
+    {rank:3, name:"Knots",                   members:["REEF","BOWLINE","SHEEPSHANK","HALF HITCH"]},
+    {rank:4, name:"Things you can address",  members:["HAGGIS","ENVELOPE","NATION","ISSUE"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"MULLET",   not:"Hairdos"},
-    {tile:"JURASSIC", not:"___ PARK"},
-    {tile:"WHISKY",   not:"A Scottish island hides in each"}
+    {tile:"HAGGIS",  not:"Scottish food and drink"},
+    {tile:"CONCERN", not:"Things you can address"}
   ]
 };
 </script>
