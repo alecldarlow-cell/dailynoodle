@@ -721,9 +721,10 @@
       var how = el('a', 'fin-how', esc('How to play ' + NAME[cfg.type]) + ' \u203a');
       how.href = '../how-to-play.html?via=finish#' + cfg.type; foot.appendChild(how);
     }
-    // Get the app (15 Nov 2026, SITE.md › Getting the app): after a solve in an Android browser,
-    // ../dn-app.js decides (returning players only, not in the app, not after Not now) and adds the line
-    if (solved && !cfg.lab && window.__DN_APP !== 2 && /Android/.test(navigator.userAgent || '')) getApp(foot);
+    // Get the app (15 Nov 2026, SITE.md › Getting the app): after a solve in an Android browser (or an
+    // iPhone's, 29 Nov 2026), ../dn-app.js decides (returning players only, not in the app, not after
+    // Not now, and an iPhone only once the app is on the App Store) and adds the line
+    if (solved && !cfg.lab && window.__DN_APP !== 2 && /Android|iPhone|iPod/.test(navigator.userAgent || '')) getApp(foot);
     f.appendChild(foot);
 
     (cfg.keep || []).forEach(function (id) { var e = $(id); if (e) keep.appendChild(e); });
