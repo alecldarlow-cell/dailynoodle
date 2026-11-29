@@ -48,12 +48,11 @@ function lists() {
   const docu = require('./doku-check-words.json'), add = require('./mini-word-additions.json').words;
   const main = {}, wide = {};
   for (let L = 3; L <= 7; L++) { main[L] = new Set(); wide[L] = new Set(); }
-  for (const f of fs.readdirSync(path.join(ROOT, 'reports')).filter(f => /-word-tangle-\d+\.html$/.test(f))) {
-    const m = fs.readFileSync(path.join(ROOT, 'reports', f), 'utf8').match(/main:(\[[^\]]*\]).*?bonus:(\[[^\]]*\])/);
-    if (!m) continue;
-    for (const w of JSON.parse(m[1])) { const x = String(w).toLowerCase(); if (x.length >= 3 && x.length <= 7 && /^[a-z]+$/.test(x)) { main[x.length].add(x); wide[x.length].add(x); } }
-    for (const w of JSON.parse(m[2])) { const x = String(w).toLowerCase(); if (x.length >= 3 && x.length <= 7 && /^[a-z]+$/.test(x)) wide[x.length].add(x); }
-  }
+  // Tangle's words, frozen on 29 Nov 2026 as they were before the Tangle dead-tile rebuild (tools/data/redact-tangle-words.json),
+  // so every Redact page still regenerates from its seed whatever later happens to Tangle boards.
+  const TW = require('./data/redact-tangle-words.json');
+  for (const x of TW.main) { main[x.length].add(x); wide[x.length].add(x); }
+  for (const x of TW.bonus) wide[x.length].add(x);
   const answers = {};
   for (let L = 3; L <= 7; L++) {
     if (L <= 5) for (const w of [...Object.keys(W[L]), ...(docu[L] || []), ...(add[L] || [])]) if (/^[a-z]+$/.test(w) && w.length === L) wide[L].add(w);

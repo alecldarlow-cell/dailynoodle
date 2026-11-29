@@ -47,6 +47,7 @@ try {
   console.log('Registry: no new errors; '+errors.length+' exact archive exceptions ('+perm+' accepted history, '+(debt.length-perm)+' dated; see test-results/registry.log).');
   const {G:link}=require('../build-link-batch'),{G:pg,grade}=require('../build-path-batch'),sweep=require('../build-sweep-batch');
   const {broadAlts}=require('../doku-broad-check'),reckon=require('../build-reckon-batch'),tally=require('../tally'),tilt=require('../tilt'),redact=require('../redact'),tumbler=require('../tumbler'),cryptic=require('../cryptic');
+  const {tangleQuality}=require('../tangle-quality');   // dead-tile rule (Alec, 28 Nov 2026; boards rebuilt 29 Nov)
   const veto=require('../word-veto'),banned=new Set([...veto.BLOCKED,...veto.SENSITIVE,...veto.VETO]);
   const gates={};
   for(const type of ['mini','doku']) {
@@ -76,7 +77,7 @@ try {
     else if(file.includes('logic-path')){gate=pg.validatePath(p);if(day>='2026-11-01')assert.deepEqual(grade(p).breaks,[],'Path quality '+file);}
     else if(file.includes('logic-sweep')){const r=sweep.evalPuzzle(p.mines,p.start);gate=r.v;if(day>='2026-11-01')assert.ok(r.fl.pass,'Sweep difficulty floor '+file);}
     else if(file.includes('word-link'))gate=link.validateLink(p);
-    else if(file.includes('word-tangle')){assert.equal(p.tiles.length,16,file);assert.ok(p.main.includes(p.star),file);assert.equal(new Set(p.main).size,p.main.length,file);gate={pass:true};}
+    else if(file.includes('word-tangle')){assert.equal(p.tiles.length,16,file);assert.ok(p.main.includes(p.star),file);assert.equal(new Set(p.main).size,p.main.length,file);if(day>='2026-11-30'){const q=tangleQuality(p);assert.ok(q.ok,'Tangle dead tiles ('+q.reasons.join('; ')+'): '+file);}gate={pass:true};}
     else if(file.includes('quiz-reckon')){const errs=reckon.gateDay(p);assert.equal(p.date,day,file);gate={pass:!errs.length,checks:errs};}
     else if(file.includes('logic-tally')){const errs=tally.check(p);const g=errs.length?null:tally.grade(p);if(g&&g.pairs)errs.push('needs a naked pair');gate={pass:!errs.length,checks:errs};}   // Tally (Lab, 3 Nov 2026): tools/tally.js, no guess ever
     else if(file.includes('word-cryptic')){const errs=cryptic.check(p);gate={pass:!errs.length,checks:errs};}   // Cryptic (Lab, 12 Nov 2026): tools/cryptic.js; build-cryptic-batch.js --check gates the bank and ledger
