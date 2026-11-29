@@ -29,9 +29,9 @@ test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no 
     assert.ok(p.blurb.length > 20);
   }
   assert.match(textOf(r), /Daily Noodle puzzles for today/);
-  // "today" rides in _meta, never structuredContent, whose fields must not change (OUTPUT-SCHEMAS in server.test.mjs)
+  // "today" is in structuredContent, as in the live schema (OUTPUT-SCHEMAS in server.test.mjs), and in _meta too
   assert.equal(r._meta['daily-noodle/today'], true, 'the card says "today" and its Play buttons send no date');
-  assert.equal('today' in r.structuredContent, false);
+  assert.equal(r.structuredContent.today, true);
   assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/puzzles-today.json']);
 });
 

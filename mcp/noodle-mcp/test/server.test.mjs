@@ -158,14 +158,14 @@ test('GIVEN 2025-era clients without a session WHEN they post each request on it
   }
 });
 
-// OUTPUT-SCHEMAS (29 Nov 2026). Chat apps keep the output schema they first saw and reject any result
-// with a field it didn't have: after `today` was added to the list's result on 28 Nov 2026, Claude refused
-// every list_todays_puzzles call ("Structured content does not match the tool's output schema: data must
-// NOT have additional properties") until the field went back out. So the schemas are frozen here as they
-// were first published (phase 1, 28 Nov 2026), and every result must fit them exactly. Anything new goes
-// in the result's _meta, which isn't checked against the schema.
+// OUTPUT-SCHEMAS (29 Nov 2026). Chat apps may keep the output schema they first saw and reject a result
+// that doesn't fit it (on 28 Nov a Claude session refused list results after `today` was added). So the
+// schemas are frozen here as they are LIVE (Worker and Supabase copy since the 28–29 Nov 2026 deploys,
+// commit 7ec4674b5): the Claude directory and ChatGPT's review have seen these, with `today` required on
+// the list (#224; #220 had taken it out, which would have broken them). Every result must fit them
+// exactly. Anything new goes in the result's _meta, which isn't checked against the schema.
 const FIRST = {
-  list_todays_puzzles: { date: 'string', puzzles: [{ type: 'string', name: 'string', blurb: 'string', url: 'string' }] },
+  list_todays_puzzles: { date: 'string', today: 'boolean', puzzles: [{ type: 'string', name: 'string', blurb: 'string', url: 'string' }] },
   play_puzzle: { type: 'string', name: 'string', date: 'string', path: 'string', url: 'string', guideUrl: 'string', embeddable: 'boolean' },
   how_to_play: { type: 'string', name: 'string', guide: 'string', url: 'string' },
 };
@@ -193,7 +193,7 @@ function fits(value, shape, at = 'result') {
 test('OUTPUT-SCHEMAS: the output schemas are exactly as first published, and every result fits them with no extra field', async () => {
   const client = await connect(harness());
   const { tools } = await client.listTools();
-  for (const t of tools) assert.deepEqual(shapeOf(t.outputSchema), FIRST[t.name], t.name + ': an output schema must never change (see the note above)');
+  for (const t of tools) assert.deepEqual(shapeOf(t.outputSchema), FIRST[t.name], t.name + ': an output schema must never change from the live one (see the note above)');
   const past = [...new Set(feedLite().items.map((i) => i.date))].filter((d) => d < TODAY.today).sort().pop();
   for (const [name, args] of [['list_todays_puzzles', {}], ['list_todays_puzzles', { date: past }], ['play_puzzle', { type: 'mini' }],
     ['play_puzzle', { type: 'tally', date: past }], ['how_to_play', { type: 'sweep' }]]) {
