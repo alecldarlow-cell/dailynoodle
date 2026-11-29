@@ -239,7 +239,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
       return;
     }
     var sc = result.structuredContent;
-    if (sc && Array.isArray(sc.puzzles)) { showList(sc); return; }
+    if (sc && Array.isArray(sc.puzzles)) { showList(sc, result._meta); return; }
     if (!sc || typeof sc.path !== 'string' || !PAGE_PATH.test(sc.path)) { say('That puzzle could not be opened.', true); return; }
     var url = SITE + '/' + sc.path;
     $('name').textContent = typeof sc.name === 'string' && sc.name ? sc.name : 'Daily Noodle';
@@ -270,11 +270,23 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:15px/1.4
     var w = new Date(Date.UTC(+p[1], +p[2] - 1, +p[3])).getUTCDay();
     return WEEKDAYS[w].slice(0, 3) + ' ' + (+p[3]) + ' ' + MONTHS[+p[2] - 1].slice(0, 3);
   }
-  function showList(sc) {
+  // Today's London date, as YYYY-MM-DD, for a host that doesn't pass the result's _meta on.
+  function londonToday() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return ''; }
+  }
+  // Whether the list is today's: the server says so in the result's _meta (daily-noodle/today; not
+  // in structuredContent, whose fields must never change), else the view works it out from the date.
+  function isToday(sc, meta) {
+    if (meta && typeof meta['daily-noodle/today'] === 'boolean') return meta['daily-noodle/today'];
+    if (typeof sc.today === 'boolean') return sc.today;
+    return sc.date === londonToday();
+  }
+  function showList(sc, meta) {
     if (sc) {
       var items = sc.puzzles.filter(function (p) { return p && TYPES.indexOf(p.type) !== -1 && typeof p.name === 'string'; });
       if (!items.length || typeof sc.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sc.date)) { say("Couldn't show the puzzles just now.", true, SITE + '/'); return; }
-      listed = { date: sc.date, today: sc.today === true, puzzles: items };
+      listed = { date: sc.date, today: isToday(sc, meta), puzzles: items };
       $('kick1').textContent = listed.today ? 'Today' : 'Archive';
       $('kick2').textContent = shortDate(listed.date);
       $('count').textContent = items.length + (items.length === 1 ? ' puzzle' : ' puzzles');

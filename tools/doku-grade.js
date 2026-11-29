@@ -10,6 +10,12 @@
      hard          NO stall (8 Nov 2026: the one-stall hards took players
                    4-6 minutes, about 4x a medium, and a quarter gave up;
                    hard now comes from deduction work, never a forced guess).
+   Letter cap (Alec, 28 Nov 2026, puzzle quality review): at most 13 letters
+   to place (the bank) on a medium and 15 on a hard; easy has no cap. The
+   number of letters drove solve time (r = 0.86); on the Dokus played 16 Oct
+   to 27 Nov, mediums over the cap finished 77% (median about 3:15) against
+   89% (about 1:05) within it, and hards 64% (about 4:50) against 82%
+   (about 3:10).
 
    The solver knows the engine word list plus tools/doku-check-words.json (an
    everyday British vocabulary), and repeats these techniques until the grid is
@@ -26,13 +32,16 @@
    allowed) and carries on, counting stalls.
 
    Usage (run from the repo root):
-     node tools/doku-grade.js --check [--from YYYY-MM-DD] [--all]
+     node tools/doku-grade.js --check [--from YYYY-MM-DD] [--through YYYY-MM-DD] [--all]
          list forthcoming Dokus that break the rule; exit 1 if any do.
          --all prints every Doku's grade, not just the failures.
-     node tools/doku-grade.js --fix [--from YYYY-MM-DD] [--dry]
+     node tools/doku-grade.js --fix [--from YYYY-MM-DD] [--through YYYY-MM-DD] [--dry]
          repair failing Dokus IN PLACE by re-choosing which squares are locked
          (grid, words, file, id, date and band unchanged; locked count kept
-         within the band's density, the same count preferred). Every fix must
+         within the band's density, the same count preferred; a Doku over the
+         letter cap gets just enough extra locks to meet it, within the
+         engine gate's density tolerance, or is reported stuck: it then needs
+         a new grid, tools/pinwheel-regen.js --plan --only FILE). Every fix must
          pass the engine gate (validateLexi) and the broad second-fill check
          (tools/doku-broad-check.js broadAlts === 0). Only the `locked` line,
          the `bank` line and the two counts in dn:standfirst / og:description
@@ -56,6 +65,7 @@
      const { grade, ruleOK } = require("./doku-grade.js");
      grade(pz)        -> { t1only, stalls, moves: {t1, t2, t3, stall} }
      ruleOK(pz)       -> true when the Doku meets the rule for its band
+     CAP              -> { medium: 13, hard: 15 }, the most letters to place
 */
 "use strict";
 const fs = require("fs"), path = require("path"), vm = require("vm");
@@ -201,13 +211,17 @@ function solve(pz, opts = {}) {
 function grade(pz) {
   const t1 = solve(pz, { t1only: true });
   const full = solve(pz);
-  return { t1only: t1.solved, stalls: full.moves.stall, moves: full.moves, firstStall: full.firstStall, t1min: t1.solved ? t1.t1min : 0 };
+  return { t1only: t1.solved, stalls: full.moves.stall, moves: full.moves, firstStall: full.firstStall, t1min: t1.solved ? t1.t1min : 0,
+    bank: pz.bank.length };
 }
 // The rule (Alec, 19 Oct 2026; hard tightened 8 Nov 2026). medium: at most one
 // stall. hard: no stall. easy: at least one crossing deduction (not T1 alone);
 // and no band may need trial and error, so an easy one with 2+ stalls breaks it
 // too (none did when this was written).
-const breaks = (band, g) => g.stalls > (band === "hard" ? 0 : 1) || (band === "easy" && g.t1only);
+// Letter cap (Alec, 28 Nov 2026): at most this many letters to place; easy has none.
+const CAP = Object.freeze({ medium: 13, hard: 15 });
+const overCap = (band, g) => CAP[band] != null && g.bank > CAP[band];
+const breaks = (band, g) => g.stalls > (band === "hard" ? 0 : 1) || (band === "easy" && g.t1only) || overCap(band, g);
 function ruleOK(pz) { try { return !breaks(pz.band, grade(pz)); } catch (e) { return false; } }
 // What new or repaired locks must also do (--fix, pinwheel-regen.js lockFor):
 // an easy one needs no stall at all; a medium or hard one starts with a way in
@@ -236,7 +250,7 @@ function shapeOK(grid, locked) {
   return ![lm, cm].some(m => spins(m) || nearSwastika(m));
 }
 
-module.exports = { grade, ruleOK, breaks, fits, fitsOK, shapeOK, solve };
+module.exports = { grade, ruleOK, breaks, fits, fitsOK, shapeOK, solve, CAP, overCap };
 if (require.main !== module) return;
 
 /* ---- CLI ---- */
@@ -282,8 +296,9 @@ const blurbs = s => [...s.matchAll(BLURB_RE)].map(m => m[2]);
 const pzOf = p => ({ grid: p.grid, band: p.band, locked: p.locked, bank: p.bank });
 
 /* ---- scan ---- */
-const from = val("--from") || londonDay(3);
-const files = fs.readdirSync(REPORTS).filter(f => /^\d{4}-\d{2}-\d{2}-logic-doku-\d+\.html$/.test(f) && f.slice(0, 10) >= from).sort();
+const from = val("--from") || londonDay(3), through = val("--through") || "9999-12-31";
+if (from < londonDay(3) && has("--fix")) { console.error("--fix never edits today or the next two days (--from must be " + londonDay(3) + " or later)"); process.exit(2); }
+const files = fs.readdirSync(REPORTS).filter(f => /^\d{4}-\d{2}-\d{2}-logic-doku-\d+\.html$/.test(f) && f.slice(0, 10) >= from && f.slice(0, 10) <= through).sort();
 const rows = [];
 for (const f of files) {
   const p = parsePage(path.join(REPORTS, f)); if (!p) continue;
@@ -299,13 +314,13 @@ const tally = rs => {
   }
   return t;
 };
-const line = r => [r.f.slice(0, 10), r.p.id, r.p.band, "locks " + r.p.locked.length, r.g.t1only ? "T1-only" : "needs T2/T3", "stalls " + r.g.stalls,
+const line = r => [r.f.slice(0, 10), r.p.id, r.p.band, "locks " + r.p.locked.length, "bank " + r.p.bank.length + (overCap(r.p.band, r.g) ? " (over " + CAP[r.p.band] + ")" : ""), r.g.t1only ? "T1-only" : "needs T2/T3", "stalls " + r.g.stalls,
   "t1/t2/t3 " + r.g.moves.t1 + "/" + r.g.moves.t2 + "/" + r.g.moves.t3].join("  ");
 
 if (has("--check")) {
   for (const r of rows) if (r.bad || has("--all")) console.log((r.bad ? "BREAKS  " : "ok      ") + line(r));
   const t = tally(rows);
-  console.log(JSON.stringify({ checked: rows.length, from, breaking: rows.filter(r => r.bad).length, bands: t }));
+  console.log(JSON.stringify({ checked: rows.length, from, through, breaking: rows.filter(r => r.bad).length, overCap: rows.filter(r => overCap(r.p.band, r.g)).length, bands: t }));
   process.exit(rows.some(r => r.bad) ? 1 : 0);
 }
 
@@ -358,7 +373,8 @@ console.error("usage: --check | --fix (see header)"); process.exit(2);
    Search outward from the page's own locks: first the same number of locks with
    one, two, then three moved (beam search, guided by how close each try is to
    the rule), then one lock more or fewer (inside the band's own density first,
-   then the gate's +0.06 tolerance). If that finds nothing and the grid is small
+   then the gate's +0.06 tolerance; over the letter cap, just enough locks added
+   to meet it, then one more). If that finds nothing and the grid is small
    enough, every lock set of each allowed size is tried. A medium or hard fix
    must also give a way in (the first move is a deduction, not a stall); only if
    no lock set does is that dropped. Among the tries that meet the rule at the
@@ -376,6 +392,9 @@ function repairWith(p, wayIn) {
   const [lo, hi] = GATE.DENSITY[p.band];
   const gateMin = Math.max(1, Math.ceil((lo - 0.001) * fill - 1e-9)), gateMax = Math.min(fill - 1, Math.floor((hi + 0.06) * fill + 1e-9));
   const strictMin = Math.ceil(lo * fill - 1e-9), strictMax = Math.floor(hi * fill + 1e-9);
+  // letter cap (28 Nov 2026): the fewest locks that leave at most CAP[band] letters to place
+  const need = CAP[p.band] != null ? Math.max(0, fill - CAP[p.band]) : 0;
+  if (need > gateMax) return null;   // the cap can't be met inside the engine gate's density: needs a new grid
   const key = S => S.slice().sort((a, b) => a - b).join(",");
   const cache = new Map();
   // build the page's locked list + bank for a set of locked squares, keeping order where it can
@@ -449,19 +468,24 @@ function repairWith(p, wayIn) {
   }
   const inGate = n => n >= gateMin && n <= gateMax;
   // 1. same count: up to three locks moved, then (small grids) every set of that size
-  if (inGate(n0)) {
+  if (inGate(n0) && n0 >= need) {
     const got = beam([O], 3, 10, new Set([key(O)]));
     if (got) return label(got.e, got.d + " lock" + (got.d > 1 ? "s" : "") + " moved");
     const f = full(n0);
     if (f) return label(f, "full search, " + moved(f.S) + " moved");
   }
-  // 2. one lock more or fewer (within the band's own density first), then with up to two moved, then every set
-  const want = p.band === "easy" ? [-1, +1] : [+1, -1];
-  const deltas = want.map(d => ({ d, n: n0 + d })).filter(x => inGate(x.n))
-    .sort((a, b) => ((a.n < strictMin || a.n > strictMax) - (b.n < strictMin || b.n > strictMax)));
+  // 2. one lock more or fewer (within the band's own density first), then with up to two moved, then every set.
+  //    Over the letter cap: just enough locks added to meet it (then one more), never fewer.
+  const want = n0 < need ? [need - n0, need - n0 + 1] : p.band === "easy" ? [-1, +1] : [+1, -1];
+  const deltas = want.map(d => ({ d, n: n0 + d })).filter(x => inGate(x.n) && x.n >= need)
+    .sort((a, b) => n0 < need ? a.n - b.n : ((a.n < strictMin || a.n > strictMax) - (b.n < strictMin || b.n > strictMax)));
+  const addSets = k => { const free = []; for (let y = 0; y < fill; y++) if (!O.includes(y)) free.push(y);
+    const out = []; (function rec(s, cur) { if (cur.length === k) { out.push([...O, ...cur]); return; }
+      for (let i = s; i < free.length && out.length < 5000; i++) { cur.push(free[i]); rec(i + 1, cur); cur.pop(); } })(0, []);
+    return out; };
   for (const { d, n } of deltas) {
-    const start = [], what = d > 0 ? "1 lock added" : "1 lock removed";
-    if (d > 0) { for (let y = 0; y < fill; y++) if (!O.includes(y)) start.push([...O, y]); }
+    const start = [], what = d > 0 ? d + " lock" + (d > 1 ? "s" : "") + " added" : "1 lock removed";
+    if (d > 0) start.push(...addSets(d));
     else for (let a = 0; a < O.length; a++) start.push(O.filter((_, j) => j !== a));
     const got0 = pick(start);
     if (got0) return label(got0, what);

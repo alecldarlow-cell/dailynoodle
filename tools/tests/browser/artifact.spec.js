@@ -242,3 +242,27 @@ test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they
   }
  }
 });
+// The leagues page, puzzle-leagues.html (#184; SITE.md › Leagues page), as published: one structured-data block naming
+// it, in the sitemap, About and the type pages' footers lead to it, and its links to the nine type pages open. How it
+// reads at 320 and 390 px in light and dark is LEAGUES-WEB-01 (puzzle-leagues.spec.js), on the source page.
+test('SEO/LEAGUES-PAGE: the published leagues page is described for search, in the sitemap, and linked both ways',async({phone})=>{
+ test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
+ test.setTimeout(90000);
+ const {rel}=require('../../guide-pages'),p=phone.p,FILE='puzzle-leagues.html',URL_='https://dailynoodle.co.uk/'+FILE;
+ expect(fs.readFileSync(path.join(H.REPO,'sitemap.xml'),'utf8').split('<loc>'+URL_+'</loc>').length-1).toBe(1);
+ await goto(phone,FILE);
+ const ld=await p.locator('script[type="application/ld+json"]').allTextContents();
+ expect(ld.length).toBe(1);const data=JSON.parse(ld[0]);
+ expect(data['@type']).toBe('WebPage');expect(data.url).toBe(URL_);expect(data.name).toBe(await p.locator('h1').textContent());
+ // a type page's footer leads here, and the page's own link to that type leads back
+ await goto(phone,rel('path'));
+ await p.locator('footer').getByRole('link',{name:'Leagues for family and friends',exact:true}).click();await p.waitForURL('**/'+FILE);
+ await p.locator('main').getByRole('link',{name:'Path',exact:true}).click();await p.waitForURL('**/'+rel('path'));
+ await goto(phone,FILE);
+ for(const href of await p.locator('main a, footer a').evaluateAll(es=>es.map(e=>e.getAttribute('href')))){
+  if(/^(mailto:|https:\/\/)/.test(href))continue;
+  expect(fs.existsSync(path.join(H.REPO,href.split(/[?#]/)[0])),href).toBe(true);
+ }
+ await goto(phone,'about.html');await p.getByRole('link',{name:'How leagues work'}).click();await p.waitForURL('**/'+FILE);
+ expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
+});

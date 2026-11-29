@@ -165,7 +165,7 @@ test("GIVEN an earlier day's card and a host that can't call tools for the view 
   const today = (await listResult()).structuredContent.date;
   const yesterday = new Date(Date.parse(today + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
   const result = await listResult(yesterday);
-  assert.equal(result.structuredContent.today, false);
+  assert.equal(result._meta['daily-noodle/today'], false);
   const sweep = result.structuredContent.puzzles.find((p) => p.type === 'sweep');
   let { context, page, frame } = await openHost(browser, host, { result, message: true });
   try {
@@ -186,6 +186,22 @@ test("GIVEN an earlier day's card and a host that can't call tools for the view 
     await page.waitForFunction(() => window.__log.links.length > 0, null, { timeout: 5000 });
     assert.deepEqual(await page.evaluate(() => window.__log.links), [sweep.url]);
   } finally { await context.close(); }
+});
+
+// The list says whether it's today's in the result's _meta, not structuredContent, whose fields must never
+// change (29 Nov 2026: Claude refused the list once `today` was added there; OUTPUT-SCHEMAS). A host that passes
+// no _meta on still gets the right card: the view works it out from the date, by the London calendar.
+test("GIVEN a list result with no _meta THEN the card still says Today for today's London date and Archive for an earlier one", async () => {
+  const london = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const base = await listResult();
+  for (const [date, kick] of [[london, 'Today'], ['2026-11-01', 'Archive']]) {
+    const result = { content: base.content, structuredContent: { ...base.structuredContent, date } };
+    const { context, frame } = await openHost(browser, host, { result });
+    try {
+      await frame.locator('#list li').first().waitFor({ timeout: 15000 });
+      assert.equal(await frame.locator('#kick1').textContent(), kick, date);
+    } finally { await context.close(); }
+  }
 });
 
 test('GIVEN a host that gives the view no storage (opaque origin) WHEN a puzzle opens THEN it still plays', async () => {
