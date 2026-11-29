@@ -676,8 +676,8 @@
                   'and open it in Safari or the home-screen app, wherever you play, so your results reach the board.</p>' : '') +
            '<div class="acts">' + (IOS ? '<button class="btn go" data-act="key">Send me my link</button>' : '') +
            '<button class="btn alt" data-go="start" data-from="joined">Start another league</button></div>' +
-           /* Android browsers only (dn-app.js decides and fills the link; 15 Nov 2026, SITE.md › Getting the app) */
-           '<p class="tip" data-getapp="joined" hidden>Playing on Android? <a>Get the Daily Noodle app</a>. Sign in with the same email ' +
+           /* Android browsers only, and iPhones once the app is on the App Store (dn-app.js decides and fills the link; 15 Nov 2026, SITE.md › Getting the app) */
+           '<p class="tip" data-getapp="joined" hidden>Playing on <span data-getapp-os>Android</span>? <a>Get the Daily Noodle app</a>. Sign in with the same email ' +
            '<a href="account.html?via=joined">here</a> and in the app, and ' + esc(L.name) + ' comes with you.</p></div>';
       S.joined = 0;
     } else if (S.moved) {

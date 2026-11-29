@@ -66,7 +66,7 @@
   .nine a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;color:var(--ink);text-decoration:none}
   .nine b{font-family:var(--display);flex:0 0 68px}
   .nine span{color:var(--muted);font-size:14px}
-  .doc .play-badge{display:inline-block;line-height:0}.doc .play-badge img{display:block;width:162px;height:48px}.doc .tm{margin-top:28px;font-size:12px;color:var(--faint)}
+  .doc .play-badge{display:inline-block;line-height:0;margin-right:12px}.doc .play-badge[hidden]{display:none}.doc .play-badge img{display:block;width:auto;height:48px}.doc .tm{margin-top:28px;font-size:12px;color:var(--faint)}
 </style>
 </head>
 <body>
@@ -110,8 +110,9 @@
 
 
     <h2>On your phone</h2>
-    <p>The Daily Noodle works in any browser, and you can add it to your home screen. An Android app, Daily Noodle, is <a data-getapp="about" href="https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app">on Google Play</a>.</p>
-    <p><a class="play-badge" data-getapp="about-badge" data-getapp-hide hidden href="https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app"><img src="assets/google-play-badge.png" width="162" height="48" alt="Get it on Google Play"></a></p>
+    <p>The Daily Noodle works in any browser, and you can add it to your home screen. An Android app, Daily Noodle, is <a data-getapp="about" data-getapp-store="play" href="https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app">on Google Play</a>.</p>
+    <p><a class="play-badge" data-getapp="about-badge-ios" data-getapp-store="ios" data-getapp-hide hidden href="https://dailynoodle.co.uk/about.html"><img data-src="assets/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
+      <a class="play-badge" data-getapp="about-badge" data-getapp-store="play" data-getapp-hide hidden href="https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app"><img src="assets/google-play-badge.png" width="162" height="48" alt="Get it on Google Play"></a></p>
 
     <h2>In AI chats</h2>
     <p>You can also play inside Claude, with ChatGPT to follow: <a href="play-in-chat.html">how to add The Daily Noodle to a chat</a>.</p>
@@ -122,6 +123,7 @@
     <h2>Contact</h2>
     <p>Questions, corrections and ideas are welcome at <a href="mailto:contact@dailynoodle.co.uk">contact@dailynoodle.co.uk</a>. How visits are counted, and how to switch that off, is on the <a href="privacy.html">privacy page</a>; the rules for using the puzzles are in the <a href="terms.html">terms of use</a>.</p>
     <p class="tm">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="tm" data-getapp-note="ios" hidden>App Store and the App Store logo are trademarks of Apple Inc.</p>
   </main>
 
   <footer class="foot">
