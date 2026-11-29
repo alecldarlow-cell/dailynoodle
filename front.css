@@ -122,6 +122,11 @@
   .search::placeholder{color:var(--faint)}
   .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;-webkit-overflow-scrolling:touch;
     scrollbar-width:none}
+  /* 44px to the finger, 34px to the eye (#230, 29 Nov 2026): the row scrolls, so it clips; 5px
+     under the pills (3px given back below) leaves room for the taller hit area */
+  .chips{padding-bottom:5px;margin-bottom:-3px}
+  .chips .chip{position:relative}
+  .chips .chip::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
   .chips::-webkit-scrollbar{display:none}
   .chips[hidden]{display:none}
   .chip{white-space:nowrap;font-weight:600;font-size:12.5px;padding:6px 12px;border:1px solid var(--hair);

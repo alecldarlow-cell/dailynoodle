@@ -61,6 +61,9 @@ main{position:relative;display:flex;flex-direction:column;align-items:center;gap
 .cluebar{flex:1;display:flex;align-items:center;font-family:var(--sans);font-size:15px;padding:8px 14px;
   background:var(--card);border:1.5px solid var(--ink);border-radius:10px;min-height:48px;cursor:pointer}
 .cluebar b{font-family:var(--mono);color:var(--brand);margin-right:8px;white-space:nowrap}
+/* dark: --brand on the card is 2.6:1; the lighter house blue is 6.7:1 (#230, 29 Nov 2026) */
+@media (prefers-color-scheme:dark){html.dn-house:not([data-theme="light"]) .cluebar b{color:var(--brand-deep)}}
+html.dn-house[data-theme="dark"] .cluebar b{color:var(--brand-deep)}
 .alltoggle{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
   background:none;border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
 .alltoggle:hover{color:var(--ink);background:#e3e6ee}
