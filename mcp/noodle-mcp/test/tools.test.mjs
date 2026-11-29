@@ -29,9 +29,9 @@ test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no 
     assert.ok(p.blurb.length > 20);
   }
   assert.match(textOf(r), /Daily Noodle puzzles for today/);
-  // "today" rides in _meta, never structuredContent, whose fields must not change (OUTPUT-SCHEMAS in server.test.mjs)
+  // "today" is in structuredContent, as in the live schema (OUTPUT-SCHEMAS in server.test.mjs), and in _meta too
   assert.equal(r._meta['daily-noodle/today'], true, 'the card says "today" and its Play buttons send no date');
-  assert.equal('today' in r.structuredContent, false);
+  assert.equal(r.structuredContent.today, true);
   assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/puzzles-today.json']);
 });
 
@@ -95,7 +95,9 @@ for (const type of TYPES) {
     const list = await call(h, 'list_todays_puzzles', {});
     const out = (JSON.stringify(r) + JSON.stringify(list)).toLowerCase();
     const strings = puzzleStrings(src.path);
-    for (const x of strings) if (!VOCAB.has(x)) assert.ok(!out.includes(x), `leaked ${x}`);
+    // Whole words only: a Link word like PORT must not match inside "reports/" in every URL.
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const x of strings) if (!VOCAB.has(x)) assert.ok(!new RegExp(`(^|[^a-z0-9])${esc(x)}($|[^a-z0-9])`).test(out), `leaked ${x}`);
     // The server never even fetches the page (so number-only puzzles like Sweep can't leak either).
     assert.ok(h.fetch.calls.every((c) => !c.url.includes('/reports/')));
   });

@@ -188,14 +188,15 @@ test("GIVEN an earlier day's card and a host that can't call tools for the view 
   } finally { await context.close(); }
 });
 
-// The list says whether it's today's in the result's _meta, not structuredContent, whose fields must never
-// change (29 Nov 2026: Claude refused the list once `today` was added there; OUTPUT-SCHEMAS). A host that passes
-// no _meta on still gets the right card: the view works it out from the date, by the London calendar.
+// The list says whether it's today's in the result's _meta and in structuredContent's `today` (kept, as live,
+// 29 Nov 2026, #224). A host that passes neither on still gets the right card: the view works it out from the
+// date, by the London calendar. So this result drops both, and keeps the rest of the real list.
 test("GIVEN a list result with no _meta THEN the card still says Today for today's London date and Archive for an earlier one", async () => {
   const london = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const base = await listResult();
+  const { today, ...rest } = base.structuredContent;
   for (const [date, kick] of [[london, 'Today'], ['2026-11-01', 'Archive']]) {
-    const result = { content: base.content, structuredContent: { ...base.structuredContent, date } };
+    const result = { content: base.content, structuredContent: { ...rest, date } };
     const { context, frame } = await openHost(browser, host, { result });
     try {
       await frame.locator('#list li').first().waitFor({ timeout: 15000 });

@@ -19,11 +19,11 @@ has moved to the new address.
   (`puzzles-today.json`, `feed-lite.json`, `how-to-play.html`). No database, no secrets.
 - **No tracking in this version.** The player view strips `dn-track.js` and every script except the
   page's puzzle data and its engine; its CSP allows only the site and the two Google Fonts hosts.
-- **Output schemas never change.** Chat apps keep the output schema they first saw and reject a
-  result with any field it didn't have: when `today` was added to the list's result on 28 Nov 2026,
-  Claude refused every `list_todays_puzzles` call ("data must NOT have additional properties"). New
-  data goes in the result's `_meta` (the list's `daily-noodle/today`), which isn't checked against the
-  schema. `OUTPUT-SCHEMAS` in `test/server.test.mjs` holds the schemas as first published.
+- **Output schemas never change.** Chat apps may keep the output schema they first saw and reject a
+  result that doesn't fit it. The schemas are frozen as they are live (the 28–29 Nov 2026 deploys,
+  commit 7ec4674b5), `today` included on the list (#224). New data goes in the result's `_meta` (the
+  list's `daily-noodle/today`, sent as well as `today`), which isn't checked against the schema.
+  `OUTPUT-SCHEMAS` in `test/server.test.mjs` holds the live schemas.
 
 ## Tools
 

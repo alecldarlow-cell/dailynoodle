@@ -34,12 +34,13 @@ export const definitions = {
       ' Leave out date for today, or give a past date to list that day from the archive. ' +
       'The list is shown as a card of the nine, each with the site\'s own picture and a Play button.',
     inputSchema: z.object({ date: DateArg.optional() }).strict(),
-    // Never change an outputSchema's fields. Chat apps keep the schema they first saw and reject a
-    // result with a field it didn't have: after `today` was added on 28 Nov 2026, Claude refused
-    // every list ("data must NOT have additional properties"). Anything new goes in the result's
-    // _meta, which isn't checked against the schema (TODAY_META below). Test: OUTPUT-SCHEMAS.
+    // Never change an outputSchema's fields. Chat apps may keep the schema they first saw and reject a
+    // result that doesn't fit it. This is the schema live since 28–29 Nov 2026 (Worker and Supabase
+    // copy, commit 7ec4674b5), `today` included and required: the Claude directory and ChatGPT's review
+    // have seen it. Taking `today` out (#220) would break them, so it stays (#224). Anything new goes in
+    // the result's _meta, which isn't checked against the schema (TODAY_META below). Test: OUTPUT-SCHEMAS.
     outputSchema: z.object({
-      date: z.string(),
+      date: z.string(), today: z.boolean(),
       puzzles: z.array(z.object({ type: z.enum(TYPES), name: z.string(), blurb: z.string(), url: z.string() })),
     }),
     annotations: READ_ONLY,
@@ -108,7 +109,7 @@ export const handlers = {
     return ok(`Daily Noodle puzzles for ${when}:\n${lines.join('\n')}\n\n` +
       'Any of them can be played here in the chat with play_puzzle. Where the chat shows the card with this message, ' +
       'the nine are already on it, each ready to play, so there is no need to list them again.',
-      { date: set.date, puzzles }, { [TODAY_META]: today });
+      { date: set.date, today, puzzles }, { [TODAY_META]: today });
   },
 
   async play_puzzle({ type, date } = {}, site, { via } = {}) {
