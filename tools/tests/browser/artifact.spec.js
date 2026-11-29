@@ -170,10 +170,10 @@ test('SEO/COMPARE-PAGE: the comparison page reads at 320 and 390 px in light and
   // no word is broken to fit: with breaking switched off (after the screenshot), nothing runs out of its cell
   expect(await p.locator('table.vs').evaluate(t=>{const cells=[...t.querySelectorAll('th,td')];cells.forEach(c=>{c.style.overflowWrap='normal';c.style.wordBreak='normal';});return cells.filter(c=>c.scrollWidth>c.clientWidth+1).map(c=>c.textContent);}),scheme+' '+width+' no word runs out of its cell').toEqual([]);
  }
- // its links lead on: a pair to its type page, whose footer leads back; About leads here; Play opens today's puzzles
+ // its links lead on: a pair to its type page, whose onward links lead back; About leads here; Play opens today's puzzles
  await p.emulateMedia({colorScheme:'light'});
  await p.locator('li',{hasText:'Connections?'}).getByRole('link',{name:'Link',exact:true}).click();await p.waitForURL('**/'+rel('link'));
- await p.locator('footer').getByRole('link',{name:'Compared with NYT Games',exact:true}).click();await p.waitForURL('**/'+FILE);
+ await p.locator('nav.guide-onward').getByRole('link',{name:'Compared with NYT Games ›',exact:true}).click();await p.waitForURL('**/'+FILE);
  await goto(phone,'about.html');
  await p.getByRole('link',{name:'How The Daily Noodle compares with NYT Games ›'}).click();await p.waitForURL('**/'+FILE);
  await p.clock.setSystemTime(new Date(JSON.parse(fs.readFileSync(path.join(H.REPO,'puzzles-today.json'))).today+'T12:00:00Z'));   // today's set, as BUILD/FRONT

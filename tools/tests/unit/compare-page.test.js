@@ -79,7 +79,11 @@ test('COMPARE-03 every "If you like… try" pair leads to a real type page, and 
 test('COMPARE-04 About and every type page link to it, and it is in the sitemap and the SEO gate',t=>{
  assert.ok(fs.readFileSync(path.join(ROOT,'about.html'),'utf8').includes('<a href="'+FILE+'">'));
  const guide=fs.readFileSync(path.join(ROOT,'how-to-play.html'),'utf8');
- for(const type of Object.keys(PAGES)){const foot=page(guide,type).match(/<footer class="foot">[\s\S]*?<\/footer>/)[0];assert.ok(foot.includes('<a href="'+FILE+'">Compared with NYT Games</a>'),type);}
+ for(const type of Object.keys(PAGES)){   // an onward link at the end of main, not a footer link (a longer footer wraps onto the leagues link's tap target)
+  const html=page(guide,type),onward=html.match(/<nav class="guide-more guide-onward"[\s\S]*?<\/nav>/)[0];
+  assert.ok(onward.includes('<p class="guide-links"><a href="'+FILE+'">Compared with NYT Games ›</a></p>'),type);
+  assert.doesNotMatch(html.match(/<footer class="foot">[\s\S]*?<\/footer>/)[0],new RegExp(FILE),type+' footer unchanged');
+ }
  // a built site with the page: listed once, and the gate accepts it with its structured data and refuses it without
  const site=fs.mkdtempSync(path.join(os.tmpdir(),'compare-'));t.after(()=>fs.rmSync(site,{recursive:true,force:true}));
  fs.mkdirSync(path.join(site,'reports'));
