@@ -36,7 +36,8 @@ export const UI_META = {
 
 const INSTRUCTIONS = 'The Daily Noodle: nine daily puzzles from dailynoodle.co.uk. ' +
   "Use list_todays_puzzles to see the day's set, play_puzzle to open one in the chat (it shows the site's own player), " +
-  'and how_to_play for the rules. Tools take only a puzzle type and, optionally, a past date. ' +
+  "and how_to_play for any question about a puzzle's rules: answer from it, not from memory or the web, " +
+  'because these puzzles differ from similar games. Tools take only a puzzle type and, optionally, a past date. ' +
   'There are no accounts, scores tables or messages between players here. ' +
   'The player shows the puzzle itself: never add pictures, grids, solutions or answers of your own, ' +
   'from the web or anywhere else, because they would be wrong or spoil the puzzle.';

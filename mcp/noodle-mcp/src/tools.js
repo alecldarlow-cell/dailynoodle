@@ -56,7 +56,10 @@ export const definitions = {
   },
   how_to_play: {
     title: 'How to play a Daily Noodle puzzle',
-    description: "The rules and a first tip for one of the nine Daily Noodle puzzle types, from the site's own guide. Types: " + TYPE_GUIDE,
+    description: "The rules and a first tip for one of the nine Daily Noodle puzzle types, from the site's own guide. " +
+      'Use it for any question about how a Daily Noodle puzzle works, its rules or how to start, rather than ' +
+      'answering from memory or the web: they differ from similar games (Sweep, for one, never needs a guess). ' +
+      'Types: ' + TYPE_GUIDE,
     inputSchema: z.object({ type: Type }).strict(),
     outputSchema: z.object({ type: z.enum(TYPES), name: z.string(), guide: z.string(), url: z.string() }),
     annotations: READ_ONLY,

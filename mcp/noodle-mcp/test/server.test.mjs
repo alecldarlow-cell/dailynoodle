@@ -62,6 +62,10 @@ test('GIVEN tools/list THEN there are exactly three read-only tools with titles,
     assert.equal(t._meta['openai/widgetAccessible'], true, name);
   }
   assert.equal(tools.find((x) => x.name === 'how_to_play')._meta, undefined);
+  // ChatGPT answered a rules question from memory, with a web picture of ordinary Minesweeper,
+  // when the plugin wasn't picked (28 Nov 2026): how_to_play claims every rules question.
+  assert.match(tools.find((x) => x.name === 'how_to_play').description, /any question about how a Daily Noodle puzzle works/);
+  assert.match(client.getInstructions(), /how_to_play for any question about a puzzle's rules/);
   await client.close();
 });
 
