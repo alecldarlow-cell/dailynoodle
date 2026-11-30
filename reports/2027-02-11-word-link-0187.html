@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0187", band:"medium",
   groups:[
-    {rank:1, name:"Religious leaders",                      members:["BISHOP","RABBI","IMAM","VICAR"]},
-    {rank:2, name:"Family members, informally",             members:["NAN","GRAMPS","SIS","BRO"]},
-    {rank:3, name:"___ ROAD",                               members:["ABBEY","OPEN","SLIP","TOLL"]},
-    {rank:4, name:"Lose the last letter for a music genre", members:["ROCKY","FOLKS","POPE","JAZZY"]}
+    {rank:1, name:"Invent",           members:["DEVISE","CONCOCT","DREAM UP","HATCH"]},
+    {rank:2, name:"Referee's kit",    members:["WHISTLE","NOTEBOOK","COIN","CARD"]},
+    {rank:3, name:"Royal Navy ranks", members:["CAPTAIN","COMMODORE","COMMANDER","MIDSHIPMAN"]},
+    {rank:4, name:"RED ___",          members:["SQUIRREL","SETTER","ADMIRAL","HERRING"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,9 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"POPE",  not:"Religious leaders"},
-    {tile:"ROCKY", not:"___ ROAD"},
-    {tile:"FOLKS", not:"Family members, informally"}
+    {tile:"COIN",    not:"Invent"},
+    {tile:"CARD",    not:"RED ___"},
+    {tile:"ADMIRAL", not:"Royal Navy ranks"}
   ]
 };
 </script>

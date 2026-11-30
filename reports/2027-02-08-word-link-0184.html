@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0184">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-02-08">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0184">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-02-08-word-link-0184.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0184", band:"medium",
   groups:[
-    {rank:1, name:"Question words",                  members:["WHO","WHY","WHEN","WHERE"]},
-    {rank:2, name:"Feels sore",                      members:["ACHES","STINGS","THROBS","SMARTS"]},
-    {rank:3, name:"DOCTOR ___",                      members:["NO","ZHIVAGO","DOLITTLE","FOSTER"]},
-    {rank:4, name:"Sound like units of measurement", members:["WHAT","HURTS","NOT","BITE"]}
+    {rank:1, name:"Household chores", members:["DUSTING","HOOVERING","IRONING","WASHING-UP"]},
+    {rank:2, name:"Cold-shoulder",    members:["BLANK","SHUN","IGNORE","FREEZE OUT"]},
+    {rank:3, name:"GOOGLE ___",       members:["MAPS","EARTH","DOCS","TRANSLATE"]},
+    {rank:4, name:"Backwards, food",  members:["MADE","KEEL","STUN","SNUB"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"WHAT",  not:"Question words"},
-    {tile:"HURTS", not:"Feels sore"},
-    {tile:"WHO",   not:"DOCTOR ___"}
+    {tile:"SNUB", not:"Cold-shoulder"},
+    {tile:"MAPS", not:"Backwards, food"}
   ]
 };
 </script>

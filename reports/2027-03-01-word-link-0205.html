@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0205">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-03-01">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0205">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-03-01-word-link-0205.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0205", band:"medium",
   groups:[
-    {rank:1, name:"Times of day",               members:["DAWN","NOON","MIDNIGHT","TWILIGHT"]},
-    {rank:2, name:"Mean person",                members:["MISER","SCROOGE","TIGHTWAD","CHEAPSKATE"]},
-    {rank:3, name:"Famous battles",             members:["HASTINGS","WATERLOO","BOSWORTH","CULLODEN"]},
-    {rank:4, name:"A Welsh town hides in each", members:["BALACLAVA","SKINFLINT","DUSK","BENEATH"]}
+    {rank:1, name:"Legendary beasts", members:["UNICORN","GRIFFIN","PHOENIX","KRAKEN"]},
+    {rank:2, name:"Vocal ranges",     members:["SOPRANO","CONTRALTO","BARITONE","BASS"]},
+    {rank:3, name:"Darts words",      members:["OCHE","TREBLE","BULLSEYE","CHECKOUT"]},
+    {rank:4, name:"WELSH ___",        members:["CORGI","DRESSER","DRAGON","CAKES"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"DUSK",      not:"Times of day"},
-    {tile:"SKINFLINT", not:"Mean person"},
-    {tile:"BALACLAVA", not:"Famous battles"}
+    {tile:"DRAGON", not:"Legendary beasts"},
+    {tile:"TREBLE", not:"Vocal ranges"}
   ]
 };
 </script>

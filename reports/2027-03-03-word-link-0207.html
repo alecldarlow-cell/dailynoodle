@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0207">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-03-03">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0207">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-03-03-word-link-0207.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0207", band:"medium",
   groups:[
-    {rank:1, name:"Put right",              members:["MEND","FIX","RESTORE","PATCH"]},
-    {rank:2, name:"Pieces of land",         members:["PLOT","FIELD","PADDOCK","MEADOW"]},
-    {rank:3, name:"Hibernate in winter",    members:["HEDGEHOGS","DORMICE","BATS","TORTOISES"]},
-    {rank:4, name:"Rearrange for a weapon", members:["REPAIR","PEARS","BEARS","WORDS"]}
+    {rank:1, name:"Happy",                                           members:["CHEERFUL","CONTENT","CHUFFED","ELATED"]},
+    {rank:2, name:"Holiday accommodation",                           members:["CHALET","CARAVAN","HOSTEL","LODGE"]},
+    {rank:3, name:"Animal homes",                                    members:["SETT","DREY","EYRIE","WARREN"]},
+    {rank:4, name:"Add a letter to the end for a landscape feature", members:["GLAD","HEAT","MARS","COPS"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"REPAIR", not:"Put right"},
-    {tile:"BEARS",  not:"Hibernate in winter"},
-    {tile:"PATCH",  not:"Pieces of land"}
+    {tile:"GLAD",  not:"Happy"},
+    {tile:"LODGE", not:"Animal homes"}
   ]
 };
 </script>

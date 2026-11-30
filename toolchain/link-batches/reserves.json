@@ -983,5 +983,397 @@
    }
   ],
   "note": "run 7 candidate for 137, passed cold solve but flat (stock fill-in, easy decoys); SECRET SANTA makes it a December puzzle"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "strictness",
+   "ships",
+   "skating",
+   "cars"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Strict",
+    "members": [
+     "SEVERE",
+     "HARSH",
+     "AUSTERE",
+     "RIGID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Parts of a ship",
+    "members": [
+     "HULL",
+     "DECK",
+     "STERN",
+     "MAST"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Figure skating jumps",
+    "members": [
+     "LUTZ",
+     "SALCHOW",
+     "LOOP",
+     "FLIP"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like car parts",
+    "members": [
+     "BREAK",
+     "TIRE",
+     "PEDDLE",
+     "AXEL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "STERN",
+    "not": "Strict"
+   },
+   {
+    "tile": "AXEL",
+    "not": "Figure skating jumps"
+   }
+  ],
+  "note": "run 9 spare, passed cold solve (fair and good, the solver's best of its set); homophone: keep 7+ days from other sound-alikes; LUTZ/SALCHOW lean on Dancing on Ice; TIRE works only as the sound of tyre"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "radio",
+   "newspapers",
+   "shops",
+   "speaking"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Shopkeepers",
+    "members": [
+     "BAKER",
+     "BUTCHER",
+     "FISHMONGER",
+     "GROCER"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Give voice to",
+    "members": [
+     "VENT",
+     "STATE",
+     "UTTER",
+     "AIR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Daily papers",
+    "members": [
+     "GUARDIAN",
+     "MIRROR",
+     "EXPRESS",
+     "MAIL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "RADIO ___",
+    "members": [
+     "SILENCE",
+     "HAM",
+     "TIMES",
+     "WAVES"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "TIMES",
+    "not": "Daily papers"
+   },
+   {
+    "tile": "EXPRESS",
+    "not": "Give voice to"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (Shopkeepers group free); VOICE was changed to VENT because The Voice is a newspaper; keep 30+ days from any TV ___ / RADIO idea"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "desserts",
+   "maths",
+   "banks",
+   "opinions",
+   "food"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "High street banks",
+    "members": [
+     "BARCLAYS",
+     "LLOYDS",
+     "NATWEST",
+     "HALIFAX"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Point of view",
+    "members": [
+     "STANCE",
+     "SLANT",
+     "OUTLOOK",
+     "STANDPOINT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a maths lesson",
+    "members": [
+     "FRACTION",
+     "DECIMAL",
+     "EQUATION",
+     "ANGLE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like desserts",
+    "members": [
+     "SUNDAY",
+     "MOOSE",
+     "PI",
+     "I SCREAM"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PI",
+    "not": "In a maths lesson"
+   },
+   {
+    "tile": "ANGLE",
+    "not": "Point of view"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (I SCREAM gives the pun away; banks group free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "things you can",
+   "fear",
+   "beans",
+   "bread"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Continental breads",
+    "members": [
+     "BAGUETTE",
+     "CIABATTA",
+     "FOCACCIA",
+     "BRIOCHE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fear",
+    "members": [
+     "DREAD",
+     "FRIGHT",
+     "PANIC",
+     "TERROR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ BEAN",
+    "members": [
+     "JELLY",
+     "RUNNER",
+     "KIDNEY",
+     "COFFEE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can set",
+    "members": [
+     "TRAP",
+     "HOMEWORK",
+     "RECORD",
+     "ALARM"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ALARM",
+    "not": "Fear"
+   },
+   {
+    "tile": "JELLY",
+    "not": "Things you can set"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (breads and beans are plain lists; ALARM the only real trick)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "B",
+  "themes": [
+   "peter pan",
+   "children's books",
+   "pirates",
+   "copying",
+   "explorers"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Imitate",
+    "members": [
+     "APE",
+     "MIMIC",
+     "ECHO",
+     "COPY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Famous explorers",
+    "members": [
+     "SHACKLETON",
+     "COLUMBUS",
+     "MAGELLAN",
+     "COOK"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pirate costume",
+    "members": [
+     "CUTLASS",
+     "EYEPATCH",
+     "PEG LEG",
+     "PARROT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Peter Pan characters",
+    "members": [
+     "HOOK",
+     "SMEE",
+     "WENDY",
+     "NANA"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "HOOK",
+    "not": "Pirate costume"
+   },
+   {
+    "tile": "PARROT",
+    "not": "Imitate"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (no wordplay); decoy set with HOOK the only trap; keep 10+ days from other children's-book sets (Pooh at 208)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "letters",
+   "jewellery",
+   "sign-offs",
+   "philosophers"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Items of jewellery",
+    "members": [
+     "BANGLE",
+     "BROOCH",
+     "LOCKET",
+     "TIARA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Letter sign-offs",
+    "members": [
+     "REGARDS",
+     "CHEERS",
+     "YOURS",
+     "LOVE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Ancient philosophers",
+    "members": [
+     "PLATO",
+     "SOCRATES",
+     "ARISTOTLE",
+     "CONFUCIUS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ LETTER",
+    "members": [
+     "CHAIN",
+     "COVERING",
+     "DEAD",
+     "CAPITAL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CHAIN",
+    "not": "Items of jewellery"
+   },
+   {
+    "tile": "LOVE",
+    "not": "___ LETTER"
+   }
+  ],
+  "note": "run 9 spare, passed cold solve but flat; its LOVE/LOVE LETTER crossover is also in 190's LOVE ___, so use 60+ days from 190"
  }
 ]
