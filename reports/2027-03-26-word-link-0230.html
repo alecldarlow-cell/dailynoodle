@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0230", band:"medium",
   groups:[
-    {rank:1, name:"Chip shop fish",            members:["COD","SKATE","POLLOCK","PLAICE"]},
-    {rank:2, name:"London football clubs",     members:["WEST HAM","FULHAM","BRENTFORD","MILLWALL"]},
-    {rank:3, name:"English rugby union clubs", members:["SARACENS","HARLEQUINS","GLOUCESTER","LEICESTER"]},
-    {rank:4, name:"___ BUN",                   members:["CHELSEA","BATH","STICKY","HOT CROSS"]}
+    {rank:1, name:"In a hot cross bun",         members:["SULTANAS","CINNAMON","PEEL","NUTMEG"]},
+    {rank:2, name:"FISH ___",                   members:["SLICE","KNIFE","CAKE","TANK"]},
+    {rank:3, name:"Parts of a pair of glasses", members:["LENS","FRAME","HINGE","BRIDGE"]},
+    {rank:4, name:"Things you can cross",       members:["FINGERS","SWORDS","PATHS","CHANNEL"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"CHELSEA", not:"London football clubs"},
-    {tile:"BATH",    not:"English rugby union clubs"}
+    {tile:"FINGERS", not:"FISH ___"},
+    {tile:"BRIDGE",  not:"Things you can cross"}
   ]
 };
 </script>

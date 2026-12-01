@@ -1375,5 +1375,395 @@
    }
   ],
   "note": "run 9 spare, passed cold solve but flat; its LOVE/LOVE LETTER crossover is also in 190's LOVE ___, so use 60+ days from 190"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "garden",
+   "athletics",
+   "sport",
+   "pretending"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Garden tools",
+    "members": [
+     "SPADE",
+     "FORK",
+     "HOE",
+     "RAKE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Pretend",
+    "members": [
+     "FEIGN",
+     "FAKE",
+     "SHAM",
+     "ACT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Field events",
+    "members": [
+     "HIGH JUMP",
+     "LONG JUMP",
+     "POLE VAULT",
+     "SHOT PUT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can call",
+    "members": [
+     "BLUFF",
+     "SHOTS",
+     "HALT",
+     "ELECTION"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SPADE",
+    "not": "Things you can call"
+   },
+   {
+    "tile": "BLUFF",
+    "not": "Pretend"
+   }
+  ],
+  "note": "run 10, passed cold solve (first solver fair and good; after KID -> ACT re-solved fair but flat: Field events free, SPADE dies on counting); Things you can ___ idea: space from other things-you-can puzzles"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "stealing",
+   "maths",
+   "transport"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Transport goods",
+    "members": [
+     "FREIGHT",
+     "HAUL",
+     "CONVEY",
+     "CART"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Branches of mathematics",
+    "members": [
+     "ALGEBRA",
+     "GEOMETRY",
+     "CALCULUS",
+     "STATISTICS"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Stolen goods",
+    "members": [
+     "LOOT",
+     "BOOTY",
+     "SWAG",
+     "SPOILS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can jump",
+    "members": [
+     "GUN",
+     "QUEUE",
+     "SHIP",
+     "BAIL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SHIP",
+    "not": "Transport goods"
+   },
+   {
+    "tile": "HAUL",
+    "not": "Stolen goods"
+   }
+  ],
+  "note": "run 10 spare, passed cold solve (fair and good); Things you can jump; its Transport goods/Stolen goods chain is the strength; space from other things-you-can puzzles"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "crossing",
+   "birds",
+   "music",
+   "draws"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Seabirds",
+    "members": [
+     "GANNET",
+     "GUILLEMOT",
+     "CORMORANT",
+     "PUFFIN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Neck and neck",
+    "members": [
+     "EVEN",
+     "SQUARE",
+     "TIED",
+     "EQUAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Tempo markings",
+    "members": [
+     "ALLEGRO",
+     "ADAGIO",
+     "LARGO",
+     "PRESTO"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ CROSSING",
+    "members": [
+     "ZEBRA",
+     "LEVEL",
+     "BORDER",
+     "CHANNEL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PUFFIN",
+    "not": "___ CROSSING"
+   },
+   {
+    "tile": "LEVEL",
+    "not": "Neck and neck"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (tempos and seabirds obvious, PUFFIN decoy never bites); its Neck and neck group is near AS1's Not bumpy (254)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "language",
+   "anger",
+   "hospital",
+   "banking"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Angry",
+    "members": [
+     "IRATE",
+     "LIVID",
+     "FUMING",
+     "SHIRTY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Hospital staff",
+    "members": [
+     "MATRON",
+     "SURGEON",
+     "MIDWIFE",
+     "ORDERLY"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Offered by a bank",
+    "members": [
+     "MORTGAGE",
+     "OVERDRAFT",
+     "ISA",
+     "LOAN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___WORD",
+    "members": [
+     "CROSS",
+     "PASS",
+     "BUZZ",
+     "WATCH"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CROSS",
+    "not": "Angry"
+   },
+   {
+    "tile": "LOAN",
+    "not": "___WORD"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (___WORD stock, BUZZ/WATCH/PASS give it away; hospital group free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "tv",
+   "tea",
+   "tables",
+   "panic"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "British sitcoms",
+    "members": [
+     "BLACKADDER",
+     "PORRIDGE",
+     "RED DWARF",
+     "THE OFFICE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "State of panic",
+    "members": [
+     "TIZZY",
+     "LATHER",
+     "DITHER",
+     "STEW"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Parts of a table",
+    "members": [
+     "LEG",
+     "TOP",
+     "DRAWER",
+     "FLAP"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "TEA ___",
+    "members": [
+     "LEAF",
+     "TOWEL",
+     "CHEST",
+     "COSY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "LEAF",
+    "not": "Parts of a table"
+   },
+   {
+    "tile": "FLAP",
+    "not": "State of panic"
+   }
+  ],
+  "note": "run 10 spare, passed cold solve but flat (no wordplay; sitcoms free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "B",
+  "themes": [
+   "films",
+   "children",
+   "allotment",
+   "make-up",
+   "garden"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Small child",
+    "members": [
+     "NIPPER",
+     "SPROG",
+     "BAIRN",
+     "MUNCHKIN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Make-up",
+    "members": [
+     "MASCARA",
+     "BLUSHER",
+     "LIPSTICK",
+     "EYELINER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "On an allotment",
+    "members": [
+     "SHED",
+     "WATER BUTT",
+     "COMPOST",
+     "BARROW"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Characters in The Wizard of Oz",
+    "members": [
+     "SCARECROW",
+     "TIN MAN",
+     "LION",
+     "TOTO"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MUNCHKIN",
+    "not": "Characters in The Wizard of Oz"
+   },
+   {
+    "tile": "SCARECROW",
+    "not": "On an allotment"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (Wizard of Oz set is a quick way in; make-up free)"
  }
 ]

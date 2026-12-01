@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0255">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-04-20">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0255">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-04-20-word-link-0255.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0255", band:"medium",
   groups:[
-    {rank:1, name:"In a nativity play",                members:["SHEPHERDS","WISE MEN","INNKEEPER","DONKEY"]},
-    {rank:2, name:"At a hotel",                        members:["LOBBY","LIFT","RECEPTION","MINIBAR"]},
-    {rank:3, name:"___ TRAIN",                         members:["GRAVY","STEAM","GOODS","BULLET"]},
-    {rank:4, name:"Rearrange for a people of history", members:["ANGELS","ROOMS","GHOST","MANORS"]}
+    {rank:1, name:"Cowardly",                     members:["CRAVEN","GUTLESS","SPINELESS","CHICKEN"]},
+    {rank:2, name:"Colours of the rainbow",       members:["BLUE","YELLOW","INDIGO","VIOLET"]},
+    {rank:3, name:"Wonders of the ancient world", members:["PYRAMID","COLOSSUS","LIGHTHOUSE","MAUSOLEUM"]},
+    {rank:4, name:"___ REVOLUTION",               members:["INDUSTRIAL","FRENCH","GLORIOUS","ORANGE"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"ANGELS", not:"In a nativity play"},
-    {tile:"ROOMS",  not:"At a hotel"},
-    {tile:"GHOST",  not:"___ TRAIN"}
+    {tile:"ORANGE", not:"Colours of the rainbow"},
+    {tile:"YELLOW", not:"Cowardly"}
   ]
 };
 </script>

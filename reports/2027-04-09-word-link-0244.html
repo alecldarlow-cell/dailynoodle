@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0244">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-04-09">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0244">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-04-09-word-link-0244.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0244", band:"medium",
   groups:[
-    {rank:1, name:"Gems",                  members:["RUBY","EMERALD","SAPPHIRE","OPAL"]},
-    {rank:2, name:"Physical form",         members:["PHYSIQUE","BUILD","FRAME","SHAPE"]},
-    {rank:3, name:"Tradespeople",          members:["JOINER","ROOFER","GLAZIER","TILER"]},
-    {rank:4, name:"A fruit hides in each", members:["PLUMBER","FIGURE","PEARL","IMPEACH"]}
+    {rank:1, name:"Football grounds",  members:["ANFIELD","WEMBLEY","VILLA PARK","HAMPDEN"]},
+    {rank:2, name:"Soldiers",          members:["SQUADDIES","TOMMIES","REDCOATS","INFANTRY"]},
+    {rank:3, name:"Animal groups",     members:["HERDS","PRIDES","SHOALS","TROOPS"]},
+    {rank:4, name:"Sound like plants", members:["TIME","FLOCKS","ROWS","LEAK"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"PLUMBER", not:"Tradespeople"},
-    {tile:"FIGURE",  not:"Physical form"},
-    {tile:"PEARL",   not:"Gems"}
+    {tile:"FLOCKS", not:"Animal groups"},
+    {tile:"TROOPS", not:"Soldiers"}
   ]
 };
 </script>
