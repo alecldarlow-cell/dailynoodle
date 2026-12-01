@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "months": [
+    {
+      "month": "2026-11",
+      "types": {
+        "mini": {
+          "plays": 522,
+          "players": 61,
+          "median_secs": 74,
+          "gold_pct": 11.9
+        },
+        "doku": {
+          "plays": 425,
+          "players": 38,
+          "median_secs": 94,
+          "gold_pct": 11.5
+        },
+        "sweep": {
+          "plays": 264,
+          "players": 31,
+          "median_secs": 53
+        },
+        "path": {
+          "plays": 480,
+          "players": 47,
+          "median_secs": 33,
+          "gold_pct": 17.5
+        },
+        "link": {
+          "plays": 292,
+          "players": 43,
+          "median_secs": 87,
+          "gold_pct": 16.4
+        },
+        "tangle": {
+          "plays": 596,
+          "players": 59,
+          "median_score": 25,
+          "gold_pct": 13.8
+        },
+        "borders": {
+          "plays": 454,
+          "players": 54,
+          "median_score": 5
+        },
+        "reckon": {
+          "plays": 407,
+          "players": 49,
+          "median_score": 640,
+          "gold_pct": 12.3
+        },
+        "tally": {
+          "plays": 296,
+          "players": 31,
+          "median_secs": 137,
+          "gold_pct": 7.4
+        }
+      },
+      "facts": [
+        {
+          "label": "Quickest Path of the month",
+          "value": "0:23",
+          "line": "The median for Path 123 on 18 November, from 20 solves: the quickest of the Paths solved 20 times or more.",
+          "plays": 20,
+          "players": 20,
+          "path": "reports/2026-11-18-logic-path-0123.html"
+        },
+        {
+          "label": "Slowest Mini of the month",
+          "value": "2:05",
+          "line": "The median for Mini 129 on 17 November, from 23 solves: the slowest of the Minis solved 20 times or more, against 1:14 for the month.",
+          "plays": 23,
+          "players": 23,
+          "path": "reports/2026-11-17-crossword-mini-0129.html"
+        },
+        {
+          "label": "Toughest Tangle of the month",
+          "value": "17 points",
+          "line": "The median score for Tangle 40 on 15 November, from 24 rounds: the lowest of the Tangles finished 20 times or more, against 25 for the month.",
+          "plays": 24,
+          "players": 24,
+          "path": "reports/2026-11-15-word-tangle-0040.html"
+        }
+      ]
+    }
+  ]
+}
