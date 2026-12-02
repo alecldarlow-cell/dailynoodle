@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0295", band:"medium",
   groups:[
-    {rank:1, name:"Cheeses",         members:["BRIE","STILTON","EDAM","CAMEMBERT"]},
-    {rank:2, name:"In the bathroom", members:["BASIN","SHOWER","TOWEL","MIRROR"]},
-    {rank:3, name:"Somerset places", members:["BATH","WELLS","CHEDDAR","TAUNTON"]},
-    {rank:4, name:"Hidden fish",     members:["CARPENTER","FEELING","SOLEMN","SHAKE"]}
+    {rank:1, name:"Units of time",              members:["FORTNIGHT","DECADE","CENTURY","MINUTE"]},
+    {rank:2, name:"Sherlock Holmes characters", members:["MORIARTY","MYCROFT","HUDSON","WATSON"]},
+    {rank:3, name:"Question words",             members:["WHAT","WHERE","WHEN","HOW"]},
+    {rank:4, name:"DOCTOR ___",                 members:["WHO","FOSTER","STRANGE","NO"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"CHEDDAR", not:"Cheeses"},
-    {tile:"BATH",    not:"In the bathroom"}
+    {tile:"WHO",    not:"Question words"},
+    {tile:"WATSON", not:"DOCTOR ___"}
   ]
 };
 </script>

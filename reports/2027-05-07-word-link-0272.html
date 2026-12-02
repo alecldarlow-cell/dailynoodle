@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0272">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-05-07">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0272">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-05-07-word-link-0272.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0272", band:"medium",
   groups:[
-    {rank:1, name:"Expert",               members:["PRO","WIZARD","DAB HAND","MAESTRO"]},
-    {rank:2, name:"In court",             members:["VERDICT","OATH","DOCK","BAIL"]},
-    {rank:3, name:"Cricket terms",        members:["STUMP","CREASE","WICKET","OVER"]},
-    {rank:4, name:"Things you can serve", members:["ACE","SENTENCE","NOTICE","TIME"]}
+    {rank:1, name:"Kinds of duck",                   members:["AYLESBURY","MUSCOVY","MALLARD","TEAL"]},
+    {rank:2, name:"Female animals",                  members:["VIXEN","NANNY","HIND","EWE"]},
+    {rank:3, name:"Kinds of mushroom",               members:["BUTTON","OYSTER","CHESTNUT","PORTOBELLO"]},
+    {rank:4, name:"Rearrange for a kind of writing", members:["DAIRY","DOE","MOPE","SPORE"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"ACE",      not:"Expert"},
-    {tile:"SENTENCE", not:"In court"},
-    {tile:"BAIL",     not:"Cricket terms"}
+    {tile:"TEAL", not:"Rearrange for a kind of writing"},
+    {tile:"DOE",  not:"Female animals"}
   ]
 };
 </script>

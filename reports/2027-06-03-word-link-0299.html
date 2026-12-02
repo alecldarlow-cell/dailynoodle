@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0299", band:"medium",
   groups:[
-    {rank:1, name:"Ill-gotten gains",             members:["SWAG","BOOTY","HAUL","PLUNDER"]},
-    {rank:2, name:"BUS ___",                      members:["LANE","PASS","SHELTER","DRIVER"]},
-    {rank:3, name:"In a golf bag",                members:["IRON","WEDGE","PUTTER","WOOD"]},
-    {rank:4, name:"Backwards, found in a garden", members:["STOP","DEB","DUB","WED"]}
+    {rank:1, name:"Breeds of cattle",     members:["ANGUS","LONGHORN","HIGHLAND","JERSEY"]},
+    {rank:2, name:"Knitwear",             members:["PULLOVER","TWINSET","SWEATER","CARDIGAN"]},
+    {rank:3, name:"Welsh towns",          members:["TENBY","BARRY","LLANDUDNO","RHYL"]},
+    {rank:4, name:"Rearrange for a bird", members:["GREET","ROGUES","SPINE","LATE"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"STOP",   not:"BUS ___"},
-    {tile:"DRIVER", not:"In a golf bag"}
+    {tile:"JERSEY",   not:"Knitwear"},
+    {tile:"CARDIGAN", not:"Welsh towns"}
   ]
 };
 </script>

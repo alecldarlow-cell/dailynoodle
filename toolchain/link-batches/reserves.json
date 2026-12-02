@@ -1765,5 +1765,204 @@
    }
   ],
   "note": "run 10, passed cold solve but flat (Wizard of Oz set is a quick way in; make-up free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "B",
+  "themes": [
+   "elements",
+   "science",
+   "church",
+   "supermarket",
+   "anniversaries",
+   "weddings"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Wedding anniversaries",
+    "members": [
+     "DIAMOND",
+     "GOLDEN",
+     "RUBY",
+     "PEARL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "In a church",
+    "members": [
+     "PEW",
+     "FONT",
+     "ALTAR",
+     "AISLE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a supermarket",
+    "members": [
+     "TROLLEY",
+     "CHECKOUT",
+     "BASKET",
+     "TILL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a chemical element",
+    "members": [
+     "ORGAN",
+     "NONE",
+     "SLIVER",
+     "ADORN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ORGAN",
+    "not": "In a church"
+   },
+   {
+    "tile": "AISLE",
+    "not": "In a supermarket"
+   }
+  ],
+  "note": "run 11 draft, passed cold solve (fair and good); held back because its ORGAN->ARGON trap repeats the instrument anagrams (265) trick; run 12 also has element anagrams (G326), so keep 60+ days from both"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "books",
+   "add-letter-front",
+   "fireside",
+   "farm birds",
+   "cricket"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "By the hearth",
+    "members": [
+     "GRATE",
+     "POKER",
+     "TONGS",
+     "BELLOWS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Farmyard birds",
+    "members": [
+     "HEN",
+     "GOOSE",
+     "TURKEY",
+     "BANTAM"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a game of cricket",
+    "members": [
+     "MAIDEN",
+     "YORKER",
+     "DUCK",
+     "GOOGLY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for part of a book",
+    "members": [
+     "LOT",
+     "OVER",
+     "PINE",
+     "AGE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "OVER",
+    "not": "In a game of cricket"
+   },
+   {
+    "tile": "DUCK",
+    "not": "Farmyard birds"
+   }
+  ],
+  "note": "run 11 draft, passed cold solve (fair and good); held back as a fourth add-a-letter-front; solver nit: PLOT is part of the story, so consider \"something in a book\""
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "sitcoms",
+   "tv",
+   "army",
+   "pizza",
+   "spain"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Spanish cities",
+    "members": [
+     "SEVILLE",
+     "MALAGA",
+     "VALENCIA",
+     "MADRID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Army officer ranks",
+    "members": [
+     "MAJOR",
+     "COLONEL",
+     "BRIGADIER",
+     "LIEUTENANT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pizza toppings",
+    "members": [
+     "PEPPERONI",
+     "ANCHOVY",
+     "OLIVE",
+     "PINEAPPLE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Fawlty Towers characters",
+    "members": [
+     "BASIL",
+     "SYBIL",
+     "MANUEL",
+     "POLLY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MAJOR",
+    "not": "Fawlty Towers characters"
+   },
+   {
+    "tile": "BASIL",
+    "not": "Pizza toppings"
+   }
+  ],
+  "note": "run 11 draft D, passed cold solve but fair but flat (no wordplay; Spanish cities free); Fawlty Towers decoy set with MAJOR and BASIL traps"
  }
 ]
