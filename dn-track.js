@@ -218,7 +218,7 @@
 
   /* ---------- storage (every access guarded) ---------- */
   function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function set(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function del(k){ try { localStorage.removeItem(k); } catch (e) {} }
 
   function uuid(){
@@ -247,13 +247,18 @@
   })();
 
   /* ---------- identity ---------- */
-  var isNew = false;
+  // A browser that won't keep localStorage (Safari with all cookies blocked, a
+  // sandboxed frame) reads nothing back, so until 2 Dec 2026 every event got a
+  // new reader and session: one page load became two to five "new readers", most
+  // of them sending only page_exit (#222). Ids this page couldn't store are kept
+  // here for the rest of the page load. Where storage works nothing changes.
+  var isNew = false, memA = '', memS = '', memLast = 0;
   function ids(){
-    var a = get('digi.aid');
-    if (!a) { a = uuid(); set('digi.aid', a); isNew = true; }
-    var s = get('digi.sid'), last = +get('digi.last') || 0, now = Date.now();
-    if (!s || now - last > IDLE) { s = uuid(); set('digi.sid', s); }
-    set('digi.last', String(now));
+    var a = get('digi.aid') || memA;
+    if (!a) { a = uuid(); isNew = true; if (!set('digi.aid', a)) memA = a; }
+    var s = get('digi.sid') || memS, last = +get('digi.last') || memLast, now = Date.now();
+    if (!s || now - last > IDLE) { s = uuid(); if (!set('digi.sid', s)) memS = s; }
+    if (!set('digi.last', String(now))) memLast = now;
     return { a: a, s: s };
   }
   var PV = uuid().slice(0, 8);   // this page load
