@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0304">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-06-08">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0304">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-06-08-word-link-0304.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0304", band:"medium",
   groups:[
-    {rank:1, name:"Peaceful",       members:["SERENE","PLACID","TRANQUIL","CALM"]},
-    {rank:2, name:"Takeaways",      members:["CHINESE","THAI","KEBAB","PIZZA"]},
-    {rank:3, name:"Sea conditions", members:["ROUGH","CHOPPY","HEAVY","SLIGHT"]},
-    {rank:4, name:"Oceans",         members:["INDIAN","PACIFIC","ARCTIC","SOUTHERN"]}
+    {rank:1, name:"Military services",                    members:["ARMY","NAVY","AIR FORCE","MARINES"]},
+    {rank:2, name:"Peers' titles",                        members:["DUKE","MARQUESS","VISCOUNT","BARON"]},
+    {rank:3, name:"African rivers",                       members:["NILE","CONGO","ZAMBEZI","LIMPOPO"]},
+    {rank:4, name:"Lose the last letter for a body part", members:["CHINA","BROWN","EARL","SKINT"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"PACIFIC", not:"Peaceful"},
-    {tile:"INDIAN",  not:"Takeaways"},
-    {tile:"CALM",    not:"Sea conditions"}
+    {tile:"EARL", not:"Peers' titles"},
+    {tile:"ARMY", not:"Lose the last letter for a body part"}
   ]
 };
 </script>

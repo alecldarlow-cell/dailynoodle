@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0318", band:"medium",
   groups:[
-    {rank:1, name:"Leeway",                         members:["SCOPE","LATITUDE","SPACE","MARGIN"]},
-    {rank:2, name:"Plant diseases",                 members:["BLIGHT","MILDEW","MOULD","RUST"]},
-    {rank:3, name:"Reddish-brown shades",           members:["COPPER","AUBURN","CHESTNUT","MAHOGANY"]},
-    {rank:4, name:"Backwards, a landscape feature", members:["MAD","ROT","LOOP","TIPS"]}
+    {rank:1, name:"Relating to money",       members:["FISCAL","FINANCIAL","PECUNIARY","BUDGETARY"]},
+    {rank:2, name:"In a full English",       members:["SAUSAGE","EGG","TOMATO","BACON"]},
+    {rank:3, name:"Preserves",               members:["JAM","MARMALADE","CHUTNEY","PICKLE"]},
+    {rank:4, name:"A painter hides in each", members:["MONETARY","VANDALISM","MUNCHKIN","CHOPPER"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"ROT",  not:"Plant diseases"},
-    {tile:"RUST", not:"Reddish-brown shades"}
+    {tile:"MONETARY", not:"Relating to money"},
+    {tile:"BACON",    not:"A painter hides in each"}
   ]
 };
 </script>

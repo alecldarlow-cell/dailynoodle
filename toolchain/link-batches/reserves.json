@@ -1964,5 +1964,333 @@
    }
   ],
   "note": "run 11 draft D, passed cold solve but fair but flat (no wordplay; Spanish cities free); Fawlty Towers decoy set with MAJOR and BASIL traps"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "muppets",
+   "tv",
+   "salads",
+   "parties",
+   "drums"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Parts of a drum kit",
+    "members": [
+     "SNARE",
+     "CYMBAL",
+     "HI-HAT",
+     "TOM-TOM"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Salads",
+    "members": [
+     "CAESAR",
+     "NICOISE",
+     "COLESLAW",
+     "CAPRESE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "PARTY ___",
+    "members": [
+     "POPPER",
+     "PIECE",
+     "BAG",
+     "ANIMAL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Muppets",
+    "members": [
+     "KERMIT",
+     "GONZO",
+     "BEAKER",
+     "WALDORF"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ANIMAL",
+    "not": "Muppets"
+   },
+   {
+    "tile": "WALDORF",
+    "not": "Salads"
+   }
+  ],
+  "note": "run 12 drafter D, candidate for 347, passed cold solve (two solvers, fair and good); Muppets decoy set with ANIMAL (PARTY ___) tempting in and WALDORF (Salads) out; label must say Parts of a drum kit"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "chinese zodiac",
+   "animals",
+   "fireworks",
+   "gymnastics",
+   "money slang"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Salad leaves",
+    "members": [
+     "ROCKET",
+     "WATERCRESS",
+     "SPINACH",
+     "RADICCHIO"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Gymnastics apparatus",
+    "members": [
+     "BEAM",
+     "RINGS",
+     "BARS",
+     "HORSE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Sums of money in slang",
+    "members": [
+     "QUID",
+     "FIVER",
+     "TENNER",
+     "GRAND"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Animals of the Chinese zodiac",
+    "members": [
+     "MONKEY",
+     "DRAGON",
+     "RABBIT",
+     "ROOSTER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MONKEY",
+    "not": "Sums of money in slang"
+   },
+   {
+    "tile": "HORSE",
+    "not": "Animals of the Chinese zodiac"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers: four plain lists); Chinese zodiac with HORSE and MONKEY crossovers"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "senses",
+   "smells",
+   "law",
+   "fabrics"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Stink",
+    "members": [
+     "REEK",
+     "PONG",
+     "HUM",
+     "SMELL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fabrics",
+    "members": [
+     "TWEED",
+     "DENIM",
+     "VELVET",
+     "SATIN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Court proceedings",
+    "members": [
+     "TRIAL",
+     "INQUEST",
+     "APPEAL",
+     "SENTENCING"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "The five senses",
+    "members": [
+     "SIGHT",
+     "HEARING",
+     "TASTE",
+     "TOUCH"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SMELL",
+    "not": "The five senses"
+   },
+   {
+    "tile": "HEARING",
+    "not": "Court proceedings"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers); five senses with SMELL and HEARING crossovers"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "deadly sins",
+   "anger",
+   "rainforest",
+   "mixed drinks"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Anger",
+    "members": [
+     "FURY",
+     "RAGE",
+     "IRE",
+     "SPLEEN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Rainforest animals",
+    "members": [
+     "JAGUAR",
+     "TOUCAN",
+     "TAPIR",
+     "SLOTH"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Caribbean islands",
+    "members": [
+     "JAMAICA",
+     "BARBADOS",
+     "TRINIDAD",
+     "ANTIGUA"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "The seven deadly sins",
+    "members": [
+     "PRIDE",
+     "ENVY",
+     "WRATH",
+     "GLUTTONY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "WRATH",
+    "not": "Anger"
+   },
+   {
+    "tile": "SLOTH",
+    "not": "The seven deadly sins"
+   }
+  ],
+  "note": "run 12 spare, passed cold solve but fair but flat (two solvers: SLOTH/WRATH is a worn trap)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "CHAIN",
+  "themes": [
+   "streets",
+   "places",
+   "shoes",
+   "pack animals",
+   "colours"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Shoe styles",
+    "members": [
+     "BROGUE",
+     "LOAFER",
+     "PUMP",
+     "MULE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Beasts of burden",
+    "members": [
+     "DONKEY",
+     "OX",
+     "LLAMA",
+     "CAMEL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Shades of beige",
+    "members": [
+     "FAWN",
+     "ECRU",
+     "BISCUIT",
+     "OATMEAL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ STREET",
+    "members": [
+     "BAKER",
+     "FLEET",
+     "SESAME",
+     "EASY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MULE",
+    "not": "Beasts of burden"
+   },
+   {
+    "tile": "CAMEL",
+    "not": "Shades of beige"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers: ___ STREET found by elimination)"
  }
 ]

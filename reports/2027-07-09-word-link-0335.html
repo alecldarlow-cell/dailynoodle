@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0335", band:"medium",
   groups:[
-    {rank:1, name:"Right-hand person", members:["AIDE","DEPUTY","SIDEKICK","LIEUTENANT"]},
-    {rank:2, name:"Room features",     members:["WALL","CEILING","SKIRTING","ALCOVE"]},
-    {rank:3, name:"Cleaning kit",      members:["MOP","BROOM","DUSTER","SQUEEGEE"]},
-    {rank:4, name:"SHOP ___",          members:["ASSISTANT","FLOOR","FRONT","STEWARD"]}
+    {rank:1, name:"PARKING ___",                     members:["TICKET","WARDEN","SPACE","BAY"]},
+    {rank:2, name:"Archery words",                   members:["ARROW","QUIVER","BULLSEYE","LONGBOW"]},
+    {rank:3, name:"Kinds of window",                 members:["SASH","DORMER","SKYLIGHT","BOW"]},
+    {rank:4, name:"Sound like units of measurement", members:["WHAT","HURTS","NOT","CARROT"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,8 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"ASSISTANT", not:"Right-hand person"},
-    {tile:"FLOOR",     not:"Room features"}
+    {tile:"BAY", not:"Kinds of window"},
+    {tile:"BOW", not:"Archery words"}
   ]
 };
 </script>

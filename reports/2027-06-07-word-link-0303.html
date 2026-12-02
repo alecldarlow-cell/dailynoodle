@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Link 0303">
-<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta name="dn:standfirst" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta name="dn:topic"      content="Word">
 <meta name="dn:date"       content="2027-06-07">
 <meta name="dn:kind"       content="puzzle">
@@ -19,7 +19,7 @@
 <meta property="og:site_name" content="The Daily Noodle">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link 0303">
-<meta property="og:description" content="Four hidden groups. Can you find the links? Today, three tiles are bluffing.">
+<meta property="og:description" content="Four hidden groups. Can you find the links? Today, two tiles are bluffing.">
 <meta property="og:url" content="https://dailynoodle.co.uk/reports/2027-06-07-word-link-0303.html">
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0303", band:"medium",
   groups:[
-    {rank:1, name:"Lazy",                                 members:["INDOLENT","SLOTHFUL","WORK-SHY","SLACK"]},
-    {rank:2, name:"In a wallet",                          members:["CASH","RECEIPT","PHOTO","LICENCE"]},
-    {rank:3, name:"STUDENT ___",                          members:["UNION","NURSE","BODY","CARD"]},
-    {rank:4, name:"Rearrange for a high-street business", members:["FACE","ORBITS","IDLE","LOANS"]}
+    {rank:1, name:"Kinds of saw",          members:["HACKSAW","FRETSAW","BANDSAW","CHAINSAW"]},
+    {rank:2, name:"At a polling station",  members:["BOOTH","TELLER","PENCIL","BALLOT"]},
+    {rank:3, name:"Puddings",              members:["BLANCMANGE","SYLLABUB","TIRAMISU","ETON MESS"]},
+    {rank:4, name:"A dance hides in each", members:["JIGSAW","FREELANCE","STAPLE","DISCOVER"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,8 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"IDLE",  not:"Lazy"},
-    {tile:"LOANS", not:"STUDENT ___"},
-    {tile:"CARD",  not:"In a wallet"}
+    {tile:"JIGSAW", not:"Kinds of saw"},
+    {tile:"BALLOT", not:"A dance hides in each"}
   ]
 };
 </script>
