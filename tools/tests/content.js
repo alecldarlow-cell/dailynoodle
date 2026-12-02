@@ -30,7 +30,15 @@ function checkDebt(errors,debt,{today,hashOf}){
   }
   for(const d of debt)assert.ok(errors.some(e=>same(e,d)),'Remove resolved registry exception: '+d.file);
 }
-module.exports={checkDebt,checkDebtEntry};
+/* Link quality rules R8/R9 (Alec, 28 Nov 2026; #226): every forthcoming Link must pass
+   tools/link-quality.js, the check build-link-batch.js gateBatch already runs on new batches.
+   The forthcoming stock was re-edited to pass on 28 Nov - 2 Dec 2026; earlier Links are history. */
+const {linkQuality}=require('../link-quality');
+function linkGate(p,day){
+  if(day<'2026-11-28')return [];
+  const q=linkQuality(p);return q.ok?[]:q.reasons;
+}
+module.exports={checkDebt,checkDebtEntry,linkGate};
 if(require.main===module){
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'noodle-content-'));
@@ -78,7 +86,7 @@ try {
       if(day>='2026-12-02'){const g=dokuGrade.grade(p);assert.ok(!dokuGrade.breaks(p.band,g),'Doku breaks its band rule (bank '+g.bank+(dokuGrade.CAP[p.band]!=null?', cap '+dokuGrade.CAP[p.band]:'')+', stalls '+g.stalls+(g.t1only?', T1-only':'')+'): '+file);}}
     else if(file.includes('logic-path')){gate=pg.validatePath(p);if(day>='2026-11-01')assert.deepEqual(grade(p).breaks,[],'Path quality '+file);}
     else if(file.includes('logic-sweep')){const r=sweep.evalPuzzle(p.mines,p.start);gate=r.v;if(day>='2026-11-01')assert.ok(r.fl.pass,'Sweep difficulty floor '+file);}
-    else if(file.includes('word-link'))gate=link.validateLink(p);
+    else if(file.includes('word-link')){gate=link.validateLink(p);const r89=linkGate(p,day);assert.ok(!r89.length,'Link breaks R8/R9 ('+r89.join('; ')+'): '+file);}
     else if(file.includes('word-tangle')){assert.equal(p.tiles.length,16,file);assert.ok(p.main.includes(p.star),file);assert.equal(new Set(p.main).size,p.main.length,file);if(day>='2026-11-30'){const q=tangleQuality(p);assert.ok(q.ok,'Tangle dead tiles ('+q.reasons.join('; ')+'): '+file);}gate={pass:true};}
     else if(file.includes('quiz-reckon')){const errs=reckon.gateDay(p);assert.equal(p.date,day,file);gate={pass:!errs.length,checks:errs};}
     else if(file.includes('logic-tally')){const errs=tally.check(p);const g=errs.length?null:tally.grade(p);if(g&&g.pairs)errs.push('needs a naked pair');gate={pass:!errs.length,checks:errs};}   // Tally (Lab, 3 Nov 2026): tools/tally.js, no guess ever
