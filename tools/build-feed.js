@@ -440,6 +440,14 @@ fs.writeFileSync(path.join(ROOT, 'feed.json'), JSON.stringify(feed, null, 2) + '
 
 console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY} (${TZ})`);
 
+// feed-today.json: feed.json cut down to the front pages' first screen (the day's set and the
+// Lab panel; #150, 4 Dec 2026). Same item shape; see tools/feed-today.js.
+{
+  const front = require('./feed-today').frontFeed(feed);
+  fs.writeFileSync(path.join(ROOT, 'feed-today.json'), JSON.stringify(front, null, 1) + '\n');
+  console.log(`feed-today.json written — ${front.count} item(s) from ${front.from || 'nothing'} (day ${front.day || 'none'})`);
+}
+
 // puzzles-today.json: today's puzzles, for the finish sheet's "Next" row
 // (engines/finish.js). Small on purpose; the finish sheet must not pull the
 // whole feed. One item per type, in the finish sheet's own order.
