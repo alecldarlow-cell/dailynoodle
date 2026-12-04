@@ -15,8 +15,12 @@
      the next run, and an unchanged file is never touched.
    - Values are copied from the dn:* content attributes exactly as written
      (already HTML-escaped there), so nothing is escaped twice.
-   - Image: the site-wide share banner (assets/share-card-v2.png, 1200x630),
+   - Image: one banner per section (SECTION_IMAGES, issue #152), chosen from
+     the page's own metas: Lab for a dn:badge of "In development", otherwise
+     by dn:kind. A section without its own banner, or whose file is missing,
+     falls back to the site-wide one (assets/share-card-v2.png, 1200x630),
      shown large in WhatsApp. Thumbnails are SVG, which preview cards don't show.
+     Every section uses the site-wide banner until Alec approves its own design.
    - Not part of the in-page Share button, which stays text-only.
 
    Set DN_OG_DRY=1 to report what would change without writing.
@@ -27,6 +31,16 @@ const path = require('path');
 const ORIGIN = 'https://dailynoodle.co.uk';
 const IMAGE = ORIGIN + '/assets/share-card-v2.png';
 const IMAGE_ALT = 'The Daily Noodle: nine daily puzzles';
+// Per-section link-preview banners (issue #152). Add a section's own card here as
+// { file: 'assets/<name>.png', alt: '…' }: 1200x630, well under 300 KB, and always a NEW
+// file name (WhatsApp keeps an image by its address). Change the matching front page's
+// og:image tags in the same commit (lab.html for 'lab'; puzzles.html, then
+// `node tools/sync-home.js`, for 'puzzles'); unit OG-SECTION-03 checks they agree.
+// Sections left out use IMAGE.
+const SECTION_IMAGES = {
+  // puzzles: { file: 'assets/share-card-puzzles.png', alt: '…' },
+  // lab:     { file: 'assets/share-card-lab.png', alt: '…' },
+};
 const SITE = 'The Daily Noodle';
 const DIRS = ['reports'];
 const DRY = process.env.DN_OG_DRY === '1';
@@ -40,11 +54,28 @@ function metaRaw(html, name) {
   return m ? m[1] : '';
 }
 
-function block(file, html) {
+// The page's section, as the front pages split it: Lab is "In development" (front.js), the rest by dn:kind.
+function section(html) {
+  if (metaRaw(html, 'dn:badge') === 'In development') return 'lab';
+  const kind = metaRaw(html, 'dn:kind');
+  return kind === 'report' ? 'news' : kind === 'game' ? 'games' : 'puzzles';
+}
+
+const warned = new Set();
+// { url, alt } of a section's preview image; the site-wide banner when it has none, or its file is missing.
+function imageFor(name, images = SECTION_IMAGES, root = process.cwd()) {
+  const own = images[name];
+  if (own && own.file && own.alt && fs.existsSync(path.join(root, own.file))) return { url: ORIGIN + '/' + own.file, alt: own.alt };
+  if (own && !warned.has(name)) { warned.add(name); console.warn('og-tags: no ' + (own.file || 'file') + ' for section ' + name + '; using the site-wide banner'); }
+  return { url: IMAGE, alt: IMAGE_ALT };
+}
+
+function block(file, html, images) {
   const headline = metaRaw(html, 'dn:headline');
   if (!headline) return null;                      // not a feed item: leave alone
   const standfirst = metaRaw(html, 'dn:standfirst');
   const kind = metaRaw(html, 'dn:kind');
+  const image = imageFor(section(html), images);
   const lines = [
     START,
     '<meta property="og:site_name" content="' + SITE + '">',
@@ -52,16 +83,20 @@ function block(file, html) {
     '<meta property="og:title" content="' + headline + '">',
     standfirst ? '<meta property="og:description" content="' + standfirst + '">' : '',
     '<meta property="og:url" content="' + ORIGIN + '/' + file + '">',
-    '<meta property="og:image" content="' + IMAGE + '">',
+    '<meta property="og:image" content="' + image.url + '">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="' + IMAGE_ALT + '">',
+    '<meta property="og:image:alt" content="' + image.alt + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     END,
   ].filter(Boolean);
   return lines.join('\n') + '\n';
 }
 
+module.exports = { section, imageFor, block, main, SECTION_IMAGES, IMAGE, IMAGE_ALT };
+if (require.main === module) main();
+
+function main() {
 // Legacy pages pinned by hash in the registry debt list (tools/tests/fixtures/registry-debt.json, "sha256")
 // are frozen until someone re-reviews them; a change of link-preview wording must not touch them (22 Nov 2026).
 const FROZEN = (() => { try { return new Set(require('./tests/fixtures/registry-debt.json').filter((d) => d.sha256).map((d) => d.file)); } catch (e) { return new Set(); } })();
@@ -93,3 +128,4 @@ for (const dir of DIRS) {
   }
 }
 console.log(`og-tags: ${scanned} scanned, ${written} ${DRY ? 'would be ' : ''}updated, ${skipped} skipped`);
+}
