@@ -321,12 +321,8 @@ var dnHouseLine = (function () {
   }[TYPE];
   /* one teaching line under the house line (app #288, 4 Dec 2026, draft for Alec): the thing a new player most
      needs, so it isn't only in How to play; the app's start card says the same (copy.ts TEACH) */
-  var TEACH = {
-    doku: 'Sudoku with letters, not numbers.',
-    path: 'Tap the 1 or the 36 to grow from either end.',
-    link: 'Three right gets a ‘one away’. Guessing the same four twice costs nothing.',
-    tally: 'Each cage must make its number: 12× means multiply to 12.'
-  }[TYPE] || '';
+  var TEACH = { doku: 'Sudoku with letters, not numbers.', path: 'Tap the 1 or the 36 to grow from either end.',   // one line, so unit PATH-02 still finds Path's rule and How to play (start:teach and path:words read this one)
+    link: 'Three right gets a ‘one away’. Guessing the same four twice costs nothing.', tally: 'Each cage must make its number: 12× means multiply to 12.' }[TYPE] || '';
   var st = read(STREAK) || {}, played = save && save.done ? Object.keys(save.done).length : 0;
   /* Cryptic (mock 1, 7 Nov 2026): Day streak · Played · Best time, and the clue-types guide beside How to play */
   var bestTime = (function () {
