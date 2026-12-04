@@ -497,6 +497,15 @@ function offText(g,a){const r=g/a;if(Math.abs(r-1)<0.005)return 'Spot on.';
   const k=Math.max(r,1/r),pc=Math.ceil((k-1)*100-1e-6),x=String(Math.ceil(k*10-1e-6)/10);
   if(r<1)return k<2?'The answer was '+pc+'% more than your guess.':'The answer was about '+x+'× your guess.';
   return k<2?'Your guess was '+pc+'% more than the answer.':'Your guess was about '+x+'× the answer.'}
+// The round in plain words (Alec, 4 Dec 2026, #290): the fifth-best guess's gap, so half the ten were at least that
+// close. Rounded up as offText rounds and banded at rules 2's zone edges, on rules 1 days too: it describes the gaps,
+// not the points. Five or more guesses spot on (offText's test) read "spot on". gs: the guesses; as: the answers.
+const HALF=[[1.2,'sharp reckoning'],[1.6,'good reckoning'],[2.2,'in the ballpark'],[Infinity,'a tough round']];
+function halfText(gs,as){if(!gs||gs.length<5)return '';
+  if(gs.filter((g,i)=>Math.abs(g/as[i]-1)<0.005).length>=5)return 'Half your guesses were spot on: sharp reckoning.';
+  const k=gs.map((g,i)=>Math.max(g/as[i],as[i]/g)).sort((x,y)=>x-y)[4];
+  const w=k<2?Math.ceil((k-1)*100-1e-6)+'%':String(Math.ceil(k*10-1e-6)/10)+' times either way';
+  return 'Half your guesses were within '+w+': '+HALF.find(h=>k<=h[0]+1e-9)[1]+'.'}
 function longDate(s){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(new Date(s+'T12:00:00Z')).replace(',','');}catch(e){return s;}}
 function mmss(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -669,6 +678,11 @@ function finish(){
   SND.done();
 }
 function noteFor(rec){
+  if(rec.b===NQ)return '<strong>Ten bullseyes.</strong> Perfect.';    // ten bullseyes say it all
+  const half=halfText(rec.g,P.qs.map(q=>q.a));
+  return noteLead(rec)+(half?' '+half:'');
+}
+function noteLead(rec){
   const b=rec.b,spot=rec.g.filter((g,i)=>Math.abs(g/P.qs[i].a-1)<0.005).length;
   if(b===NQ)return '<strong>Ten bullseyes.</strong> Perfect.';
   if(b>0)return '<strong>'+cap(W[b])+' bullseye'+(b>1?'s':'')+'</strong>'+(spot?', '+(spot===b?(b>1?'all':'and it was'):(spot===1?'one of them':W[spot]+' of them'))+' spot on.':'.');
