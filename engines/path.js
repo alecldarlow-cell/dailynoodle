@@ -665,7 +665,7 @@ document.getElementById("closeBtn").addEventListener("click",()=>{
   document.getElementById("modal").classList.remove("on");
 });
 document.getElementById("shareBtn").addEventListener("click",()=>{
-  const text = "〰️ Path "+dnNum(PUZZLE.id)+" — "+dnTime(timerEl.textContent)+dnStreak(document.getElementById("statStreak").textContent);
+  const text = "〰️ Path "+dnNum(PUZZLE.id)+dnDay(dnDate())+" — "+dnTime(timerEl.textContent)+dnStreak(document.getElementById("statStreak").textContent);
   if(navigator.share){ navigator.share({text}).catch(()=>{}); }
   else { setMsg(text); document.getElementById("modal").classList.remove("on"); }
 });
@@ -684,7 +684,10 @@ function dnLabel(id){var s=String(id),m=s.match(/·(\d+)$/),n=m?parseInt(m[1],10
 function dnNum(id){const n=parseInt(String(id).split("·").pop(),10);return isNaN(n)?"":"#"+n;}
 function dnTime(t){return String(t||"").trim().replace(/^0+(\d)/,"$1");}
 function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>=2?" · 🔥"+n:"";}
-function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";return "〰️ Path "+dnNum(doneId())+" — "+dnTime(t)+dnStreak(doneUI("streakn"));}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (", 4 Dec"); the page's dn:date, else its file name */
+function dnDay(d){const m=String(d||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?", "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]:"";}
+function dnDate(){return (document.querySelector('meta[name="dn:date"]')||{}).content||location.pathname;}
+function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";return "〰️ Path "+dnNum(doneId())+dnDay(dnDate())+" — "+dnTime(t)+dnStreak(doneUI("streakn"));}
 function doneCopy(txt,b){
   const said=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Share result";},1600);};
   const fallback=()=>{try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand("copy");document.body.removeChild(ta);said(ok?"Copied ✓":"Copy unavailable");}catch(e){said("Copy unavailable");}};
@@ -731,7 +734,7 @@ function finishSheet(fresh){
     PUZZLE.solution.map((row,r)=>row.map((v,c)=>`<i${giv.has(r+","+c)?' class="giv"':""}><span>${v}</span></i>`).join("")).join("")+`</div>`;
   window.dnFinish.show({type:"path",id:PUZZLE.id,n:parseInt(String(PUZZLE.id).split("·").pop(),10),date:(document.querySelector('meta[name="dn:date"]')||{}).content||"",
     box:"modal",title:"winTitle",hero:"statTime",note,
-    share:{text:()=>"〰️ Path "+dnNum(PUZZLE.id)+" — "+dnTime(timerEl.textContent)+dnStreak(String(state.streak))},
+    share:{text:()=>"〰️ Path "+dnNum(PUZZLE.id)+dnDay(dnDate())+" — "+dnTime(timerEl.textContent)+dnStreak(String(state.streak))},
     stats:[{id:"statStreak",label:"day streak"},{value:Math.max(st.best||0,state.streak||0),label:"best streak"},{value:played,label:"Paths played"}],
     recap:{title:"The path",sub:"The given numbers are shaded.",node:wrap}});
 }

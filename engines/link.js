@@ -693,7 +693,7 @@ function confettiLoop(){
 }
 const GLYPH={1:"🟩",2:"🟦",3:"🟨",4:"⬛"};
 function shareText(){
-  return dnLink(guesses,won,stamp(),$("#streak").textContent,P.id);
+  return dnLink(guesses,won,stamp(),$("#streak").textContent,P.id,dnDate());
 }
 $("#winShare").onclick=async()=>{
   const b=$("#winShare"), txt=shareText();
@@ -749,9 +749,13 @@ function dnLabel(id){var s=String(id),m=s.match(/·(\d+)$/),n=m?parseInt(m[1],10
 function dnNum(id){const n=parseInt(String(id).split("·").pop(),10);return isNaN(n)?"":"#"+n;}
 function dnTime(t){return String(t||"").trim().replace(/^0+(\d)/,"$1");}
 function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>=2?" · 🔥"+n:"";}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (", 4 Dec"); the page's dn:date, else its file name */
+function dnDay(d){const m=String(d||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?", "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]:"";}
+function dnDate(){return (document.querySelector('meta[name="dn:date"]')||{}).content||location.pathname;}
 function dnLinkRow(g){return (Array.isArray(g)?g:[]).filter(x=>Array.isArray(x)&&x.length===4).map(x=>x.every(v=>v===x[0])&&GLYPH[x[0]]?GLYPH[x[0]]:"❌").join("");}
-function dnLink(g,won,t,streak,id){return "🔗 Link "+dnNum(id)+" — "+dnLinkRow(g)+(won?" · "+dnTime(t):"")+(won?dnStreak(streak):"");}
-function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"00:00";return dnLink(rec.g,rec.o==="win",t,doneUI("streak"),doneId());}
+/* a lost round keeps its time too (#285, 4 Dec 2026); the streak only on a win */
+function dnLink(g,won,t,streak,id,date){return "🔗 Link "+dnNum(id)+dnDay(date)+" — "+dnLinkRow(g)+" · "+dnTime(t)+(won?dnStreak(streak):"");}
+function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"00:00";return dnLink(rec.g,rec.o==="win",t,doneUI("streak"),doneId(),dnDate());}
 function doneCopy(txt,b){
   const said=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Share result";},1600);};
   const fallback=()=>{try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand("copy");document.body.removeChild(ta);said(ok?"Copied ✓":"Copy unavailable");}catch(e){said("Copy unavailable");}};

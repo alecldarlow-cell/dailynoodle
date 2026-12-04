@@ -337,7 +337,9 @@ function day(){
   return d;
 }
 function show(id){view=id;if(id!=='winModal')window.dnFinish.hide();for(const s of document.querySelectorAll('.screen'))s.classList.toggle('vis',s.id===id);if(id==='play')requestAnimationFrame(measure);}
-function shareLine(){const star=D.found.includes(P.star)?' ★':'';return '🧶 Tangle #'+P.n+' — '+plural(D.score,'point','points')+', '+plural(D.found.length,'word','words')+star;}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (', 4 Dec') */
+function dnDay(d){const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?', '+(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'';}
+function shareLine(){const star=D.found.includes(P.star)?' ★':'';return '🧶 Tangle #'+P.n+dnDay(P.date)+' — '+plural(D.score,'point','points')+', '+plural(D.found.length,'word','words')+star;}
 function shareText(){return shareLine();}   // score line only: no link
 
 /* ---------- home ---------- */

@@ -52,7 +52,7 @@ test('TALLY-E2E-01: start card, real taps, notes, a conflict, resume after a rel
  const sheet=p.locator('.fin-box.fin-open');await expect(sheet).toBeVisible({timeout:5000});
  await expect(sheet.locator('.fin-kick')).toHaveText('Tally 10');await expect(sheet.locator('.fin-title')).toHaveText('Solved');
  const secs=await p.evaluate(()=>document.getElementById('statTime').textContent);
- expect(await sheet.locator('.fin-share-text').textContent()).toBe('🧮 Tally #10 — '+secs);
+ expect(await sheet.locator('.fin-share-text').textContent()).toBe('🧮 Tally #10, 3 Nov — '+secs);   // the puzzle's own date after its number (#285)
  expect(await sheet.locator('.fin-share-url').textContent()).toBe('dailynoodle.co.uk/tally');   // a daily: the short link, as the other types
  await expect(sheet.locator('.fin-clock')).toContainText('New Tally in');
  await expect(sheet.locator('.fin-clock')).not.toContainText('In development');

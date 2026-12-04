@@ -704,10 +704,12 @@ function showResult(rec,fresh){
 function reviewEnd(k){if(!shown)return;VR={g:shown.g,z:shown.z};R=null;Q=k;paused=false;show('play');renderQ();}
 function backToResult(){VR=null;showResult(shown,false);}
 
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (', 4 Dec') */
+function dnDay(d){const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?', '+(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'';}
 /* ---------- share: one mark per question, in play order (🎯 bullseye, 🟩 close, 🟨 ballpark, 🟧 in range, ⬜ miss); never a question or an answer ---------- */
 function shareText(rec){
   const n=liveStreak();
-  return '🎯 Reckon #'+serial()+' — '+rec.z.map(z=>SQ[z]).join('')+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
+  return '🎯 Reckon #'+serial()+dnDay(P.date)+' — '+rec.z.map(z=>SQ[z]).join('')+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
 }
 
 /* ---------- pause ---------- */
