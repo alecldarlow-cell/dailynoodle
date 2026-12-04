@@ -36,7 +36,7 @@ The site is now The Daily Noodle at dailynoodle.co.uk, repo alecldarlow-cell/dai
 - Plan doc: "Digi reader data plan" (Claude Docs).
 
 ## Share text (digi-share-v2, 15 Oct 2026)
-- Every puzzle shares one line, "emoji Name #N — result", no "made with Digi Puzzles" (from 20 Oct 2026 the finish sheet adds a second line, the short link `dailynoodle.co.uk/<type>`; see SITE.md "Short links on puzzle shares"): ✏️ Mini, 🔢 Doku, 〰️ Path, 💣/💥 Sweep, 🔗 Link (one square per guess, ❌ for a miss), 🌍 Borders, 🧶 Tangle (unchanged), 🎯 Reckon (one mark per question: 🎯 within 15%, 🟩 30%, 🟨 60%, 🟧 3×, ⬜ a miss, then points). A streak of 2+ adds "· 🔥n".
+- Every puzzle shares one line, "emoji Name #N — result", no "made with Digi Puzzles" (from 20 Oct 2026 the finish sheet adds a second line, the short link `dailynoodle.co.uk/<type>`; see SITE.md "Short links on puzzle shares"; from 4 Dec 2026 the line names the puzzle's date after its number, "✏️ Mini #146, 4 Dec — 1:27", and the shared message can add "Can you beat me?" or "Have a go:" before the link: see SITE.md "Share date and invite"): ✏️ Mini, 🔢 Doku, 〰️ Path, 💣/💥 Sweep, 🔗 Link (one square per guess, ❌ for a miss), 🌍 Borders, 🧶 Tangle (unchanged), 🎯 Reckon (one mark per question: 🎯 within 15%, 🟩 30%, 🟨 60%, 🟧 3×, ⬜ a miss, then points). A streak of 2+ adds "· 🔥n".
 - `tools/share-v2.js` patches both share paths (result box and saved-result revisit) and runs in the build workflow, so a puzzle uploaded from an older template is patched on push. Update the templates in the Digi Puzzles project to match when convenient.
 
 ## Shared engines (15 Oct 2026)

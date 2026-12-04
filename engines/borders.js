@@ -595,10 +595,12 @@ function showResult(rec,fresh){
 const GLYPH={right:'🟩',hint:'🟨',wrong:'🟥'};
 let shown=null;                                   // the record on the result screen
 /* ---- digi-share-v2: one-line emoji share text ---- */
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (', 4 Dec') */
+function dnDay(d){const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?', '+(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'';}
 function shareText(rec){
   const s=save.streak||{n:0},live=s.last===today()||s.last===dayBefore(today()),n=live?(s.n||0):0;
   const num=parseInt(String(P.id).slice(-4),10);
-  return '🌍 Borders '+(isNaN(num)?'':'#'+num+' ')+'— '+rec.c+'/'+NQ+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
+  return '🌍 Borders '+(isNaN(num)?'':'#'+num+dnDay(P.date)+' ')+'— '+rec.c+'/'+NQ+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
 }
 async function copyText(txt){
   try{await navigator.clipboard.writeText(txt);return true;}

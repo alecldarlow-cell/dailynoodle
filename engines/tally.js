@@ -400,7 +400,10 @@ function solvedNow(){
 function checkWin(){if(!state.solved&&solvedNow())finish();}
 function dnNum(id){const n=parseInt(String(id).split("·").pop(),10);return isNaN(n)?"":"#"+n;}
 function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>=2?" · 🔥"+n:"";}
-function shareText(){return "🧮 Tally "+dnNum(PUZZLE.id)+" — "+timerEl.textContent.trim()+dnStreak(String(state.streak));}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (", 4 Dec"); the page's dn:date, else its file name */
+function dnDay(d){const m=String(d||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?", "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]:"";}
+function dnDate(){return (document.querySelector('meta[name="dn:date"]')||{}).content||location.pathname;}
+function shareText(){return "🧮 Tally "+dnNum(PUZZLE.id)+dnDay(dnDate())+" — "+timerEl.textContent.trim()+dnStreak(String(state.streak));}
 function finish(){
   stopTimer();state.solved=true;state.sel=-1;paint();document.body.classList.add("win");
   const secs=Math.round(state.secs),t=fmt(secs);

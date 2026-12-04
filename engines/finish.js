@@ -391,6 +391,20 @@
      site's short-link page sends on tagged ?via=share; taps are recorded as share_click / share_done
      (props method native|copy, type). The on-screen line stays the result alone; the link sits under it. */
   function shortLink(type) { return 'dailynoodle.co.uk/' + type; }
+  /* The shared message's second line (#285, Alec, 4 Dec 2026), between the result and the short link and never on
+     the sheet: "Can you beat me?" after solving today's puzzle (London day) with no help (Mini's save marks checks
+     or reveals as h), "Have a go:" after losing today's round (Sweep boom or revealed, Link out of mistakes),
+     nothing on an archive puzzle, after help, or on a Lab puzzle. The app's shareInvite() gives the same answers. */
+  function invite(cfg) {
+    if (cfg.lab || !cfg.date || cfg.date !== londonDate()) return '';
+    var r = done(cfg.type)[cfg.id];
+    if (r && r.h) return '';
+    return solvedOf(cfg) ? 'Can you beat me?' : 'Have a go:';
+  }
+  function message(cfg, url) {
+    var i = invite(cfg);
+    return tagged(cfg.share.text()) + (i ? '\n' + i : '') + '\n' + url;
+  }
   function shareButton(btn, live, getText, label, type) {
     function log(ev, method) { try { if (window.digi && window.digi.track) window.digi.track(ev, { method: method, type: type || '' }); } catch (e) {} }
     var lab = btn.querySelector('.fin-share-label');
@@ -714,7 +728,7 @@
       '<button type="button" class="fin-pill fin-primary fin-share-btn"><span class="fin-share-icon">' + SHARE_ICON + '</span><span class="fin-share-label">' + esc(shareLabel) + '</span></button>' +
       '<span class="fin-live" role="status" aria-live="polite"></span>';
     f.appendChild(card);
-    shareButton(card.querySelector('.fin-share-btn'), card.querySelector('.fin-live'), function () { return tagged(cfg.share.text()) + '\n' + url; }, shareLabel, cfg.type);
+    shareButton(card.querySelector('.fin-share-btn'), card.querySelector('.fin-live'), function () { return message(cfg, url); }, shareLabel, cfg.type);
     shown = { card: card, cfg: cfg };
     saveNotice(f);
 

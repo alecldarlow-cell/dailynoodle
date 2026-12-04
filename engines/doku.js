@@ -700,7 +700,7 @@ function finishSheet(fresh){
   g.innerHTML=P.grid.map((row,r)=>row.map((ch,c)=>ch==="#"?'<i class="blk"></i>':`<i${isLock(r,c)?' class="giv"':""}>${P.nums[r][c]?`<sup>${P.nums[r][c]}</sup>`:""}${ch}</i>`).join("")).join("");
   window.dnFinish.show({type:"doku",id:P.id,n:parseInt(String(P.id).split("·").pop(),10),date:(document.querySelector('meta[name="dn:date"]')||{}).content||"",
     box:"winModal",title:"winTitle",hero:"winTime",note:fresh?`All ${nw} tiles placed.`:"",
-    share:{text:()=>"🔢 Doku "+dnNum(P.id)+" — "+dnTime($("#timer").textContent)+dnStreak($("#streak").textContent)},
+    share:{text:()=>"🔢 Doku "+dnNum(P.id)+dnDay(dnDate())+" — "+dnTime($("#timer").textContent)+dnStreak($("#streak").textContent)},
     stats:[{id:"winStreak",label:"day streak"},{id:"winBest",label:"best streak"},{value:played,label:"Dokus played"}],
     recap:{title:"The grid",sub:`The ${W[P.lock.size]||P.lock.size} given letters are shaded.`,node:g}});
 }
@@ -736,7 +736,7 @@ function confettiLoop(){
   else{_cf.raf=0;_cf.parts.length=0;ctx.clearRect(0,0,W,H);_cf.cv.classList.remove("on");}
 }
 $("#winShare").onclick=async()=>{
-  const txt="🔢 Doku "+dnNum(P.id)+" — "+dnTime($("#timer").textContent)+dnStreak($("#streak").textContent);
+  const txt="🔢 Doku "+dnNum(P.id)+dnDay(dnDate())+" — "+dnTime($("#timer").textContent)+dnStreak($("#streak").textContent);
   doneCopy(txt,$("#winShare"));
 };
 $("#winModal").addEventListener("click",e=>{if(e.target===$("#winModal"))$("#winModal").classList.remove("on");});
@@ -792,7 +792,10 @@ function dnLabel(id){var s=String(id),m=s.match(/·(\d+)$/),n=m?parseInt(m[1],10
 function dnNum(id){const n=parseInt(String(id).split("·").pop(),10);return isNaN(n)?"":"#"+n;}
 function dnTime(t){return String(t||"").trim().replace(/^0+(\d)/,"$1");}
 function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>=2?" · 🔥"+n:"";}
-function doneText(rec){return "🔢 Doku "+dnNum(doneId())+" — "+dnTime(doneMMSS(rec.s))+dnStreak(doneUI("streak"));}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (", 4 Dec"); the page's dn:date, else its file name */
+function dnDay(d){const m=String(d||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?", "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]:"";}
+function dnDate(){return (document.querySelector('meta[name="dn:date"]')||{}).content||location.pathname;}
+function doneText(rec){return "🔢 Doku "+dnNum(doneId())+dnDay(dnDate())+" — "+dnTime(doneMMSS(rec.s))+dnStreak(doneUI("streak"));}
 function doneCopy(txt,b){
   const said=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Share result";},1600);};
   const fallback=()=>{try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand("copy");document.body.removeChild(ta);said(ok?"Copied ✓":"Copy unavailable");}catch(e){said("Copy unavailable");}};
