@@ -473,6 +473,8 @@ function homeExtras(){
     how.innerHTML='<summary>How to play</summary><p>Ten country outlines, easiest first. Pick the country from four names: 100 points for each right answer, up to 1,000.</p><p>Stuck? Show on map puts the outline on a world map, for half points.</p>';
     st.parentNode.insertBefore(how,st.nextSibling);
     st.insertAdjacentHTML('afterend',window.dnCore.goldRow('borders'));}   // Gold star row (4 Dec 2026, Alec): under the stats, as on every start card
+  // one teaching line under the card's line (app #288, 4 Dec 2026, draft for Alec), as house.js's .dn-start-teach and the app's TEACH
+  if(!$('playTeach')&&$('playStatus'))$('playStatus').insertAdjacentHTML('afterend','<small class="teach" id="playTeach">Stuck? Show on map for half points.</small>');
   const best=Math.max(0,...Object.values(save.done||{}).map(d=>+d.p||0));
   st.innerHTML='<div><b>'+liveStreak()+'</b><span>Borders streak</span></div><div><b>'+best+'</b><span>best score</span></div><div><b>'+Object.keys(save.done||{}).length+'</b><span>Borders played</span></div>';
 }

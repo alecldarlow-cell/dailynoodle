@@ -319,6 +319,14 @@ var dnHouseLine = (function () {
     tumbler: ['Each wheel holds one letter of the hidden word and six others. Tap a letter to bring it to the outlined line in the middle, or turn a wheel down with its arrow or by dragging it; the wheels wrap round. Only the outlined line counts.', 'Make any real word on the outlined line and Submit it. Green: right letter on the right wheel. Amber: the letter is in the word but belongs to another wheel. Grey: not in the word. The clues stay marked on the wheels and your submits are listed below. Submit the hidden word to solve it; the clock is the score.'],
     cryptic: ['Every clue is two ways to the same answer: a plain definition at the start or the end, and wordplay (an anagram, a hidden word, a sound-alike…) that builds it letter by letter. Punctuation can be ignored. Type your answer and press Enter: a wrong one just shakes, and costs nothing.', 'Hint underlines the definition, then names the clue type, then reveals a letter at a time. Your time is the score, with the hints you used beside it. The finish shows how the clue works.']
   }[TYPE];
+  /* one teaching line under the house line (app #288, 4 Dec 2026, draft for Alec): the thing a new player most
+     needs, so it isn't only in How to play; the app's start card says the same (copy.ts TEACH) */
+  var TEACH = {
+    doku: 'Sudoku with letters, not numbers.',
+    path: 'Tap the 1 or the 36 to grow from either end.',
+    link: 'Three right gets a ‘one away’. Guessing the same four twice costs nothing.',
+    tally: 'Each cage must make its number: 12× means multiply to 12.'
+  }[TYPE] || '';
   var st = read(STREAK) || {}, played = save && save.done ? Object.keys(save.done).length : 0;
   /* Cryptic (mock 1, 7 Nov 2026): Day streak · Played · Best time, and the clue-types guide beside How to play */
   var bestTime = (function () {
@@ -348,7 +356,7 @@ var dnHouseLine = (function () {
   card.innerHTML = '<div class="dn-start-in">' +
     '<div class="dn-start-top"><a class="dn-back-text" href="../puzzles.html"><span aria-hidden="true">←</span> Puzzles</a>' + '</div>' +
     '<h1 class="dn-start-title">' + NAME + '</h1><p class="dn-start-date">No. ' + NUM + ', ' + longDate + '</p>' +
-    '<div class="dn-start-card"><div class="dn-start-art"><img src="../assets/' + TYPE + '-thumb.svg" width="132" height="132" alt=""></div><div><h2>' + startHead + '</h2><p>' + (LINE || RULE) + '</p></div>' +
+    '<div class="dn-start-card"><div class="dn-start-art"><img src="../assets/' + TYPE + '-thumb.svg" width="132" height="132" alt=""></div><div><h2>' + startHead + '</h2><p>' + (LINE || RULE) + '</p>' + (TEACH ? '<p class="dn-start-teach">' + TEACH + '</p>' : '') + '</div>' +
     '<div><button type="button" class="dn-pill" id="dnPlay">Play</button></div></div>' +
     (TYPE === 'cryptic'
       ? '<div class="dn-start-stats"><div><b>' + liveStreak + '</b><span>day streak</span></div><div><b>' + played + '</b><span>played</span></div><div><b>' + bestTime + '</b><span>best time</span></div></div>'

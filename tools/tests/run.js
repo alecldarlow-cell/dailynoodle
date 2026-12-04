@@ -566,6 +566,35 @@ const TESTS = {
     ok(r.l >= 0 && r.r <= r.vw && r.b <= r.vh, `borders: on a 320×568 phone the big map and its button fit (${JSON.stringify(r)})`);
     await d.ctx.close();
   },
+  async 'start:teach'(b) {
+    // app #288 (4 Dec 2026, draft for Alec): GIVEN a puzzle you haven't started, WHEN its open page shows, THEN under the
+    // house line the card says the type's one teaching line (Mini and Sweep have none), the house line itself unchanged
+    const S = require('../standfirst');
+    const want = { doku: 'Sudoku with letters, not numbers.', path: 'Tap the 1 or the 36 to grow from either end.',
+      link: 'Three right gets a ‘one away’. Guessing the same four twice costs nothing.', tally: 'Each cage must make its number: 12× means multiply to 12.',
+      mini: null, sweep: null };
+    for (const [t, line] of Object.entries(want)) {
+      const { ctx, p } = await open(b, F[t], { width: 320, height: 568 });
+      const r = await p.evaluate(() => { const q = s => document.querySelector(s), go = q('#dnPlay').getBoundingClientRect();
+        return { line: (q('.dn-start-card h2+p') || {}).textContent, teach: (q('.dn-start-card .dn-start-teach') || {}).textContent || null,
+          n: document.querySelectorAll('.dn-start-teach').length, play: Math.round(go.bottom), vh: innerHeight,
+          lines: [...document.querySelectorAll('.dn-start-card h2~p')].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))) }; });
+      ok(r.teach === line && r.n === (line ? 1 : 0) && (t === 'link' ? r.line.startsWith(S.link(0)) : r.line === S.TEXT[t]),
+        `start: ${t} teaches ${line ? `"${r.teach}"` : 'nothing extra'} under "${r.line}"`);
+      // measured, not asserted: the site's start card scrolls on a short phone (SITE.md › Small phones), and #288 asks
+      // to be told rather than shrink the text if a line pushes Play below the fold
+      console.log(`  info  start: ${t} at 320×568: Play's bottom at ${r.play} of ${r.vh}${r.play > r.vh ? ' (below the fold)' : ''}; card lines ${r.lines.join(' + ')}`);
+      await ctx.close();
+    }
+    const { ctx, p } = await open(b, F.borders, { width: 320, height: 568 }); await wait(p, 800);
+    const r = await p.evaluate(() => { const go = document.getElementById('playGo').getBoundingClientRect();
+      return { line: (document.getElementById('playStatus') || {}).textContent, teach: (document.getElementById('playTeach') || {}).textContent,
+        lines: ['playStatus', 'playTeach'].map(id => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)) : 0; }),
+        n: document.querySelectorAll('#playTeach').length, play: Math.round(go.bottom), vh: innerHeight }; });
+    ok(r.line === S.TEXT.borders && r.teach === 'Stuck? Show on map for half points.' && r.n === 1, `start: borders teaches "${r.teach}" under "${r.line}"`);
+    console.log(`  info  start: borders at 320×568: Play's bottom at ${r.play} of ${r.vh}${r.play > r.vh ? ' (below the fold)' : ''}; card lines ${r.lines.join(' + ')}`);
+    await ctx.close();
+  },
   async 'start:house-line'(b) {
     // Alec, 8 Nov 2026: GIVEN a puzzle you haven't started, WHEN its open page shows, THEN the card says the house line
     // (tools/standfirst.js) and the old rule sentence, counts and all, leads How to play; a paused round keeps its progress line
