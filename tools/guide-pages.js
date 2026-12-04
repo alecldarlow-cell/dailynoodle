@@ -58,7 +58,7 @@ const PAGES = {
       src: 'https://en.wikipedia.org/wiki/Arthur_Wynne', label: 'Arthur Wynne, Wikipedia' } },
   doku: { h1: 'Doku: a daily letter logic puzzle', title: 'Doku: Daily Letter Logic Puzzle, Rules and How to Play',
     lede: 'Doku is a free daily crossword with no clues: place letters from a bank so every line across and down spells a real word.',
-    facts: [['Grid', 'Five by five, with some letters given'], ['Solving', LOGIC], ['Scored by', 'Your time']], aka: 'clueless crossword, letter-bank crossword, letter-placement puzzle',
+    facts: [['Grid', 'Five by five, with some letters given'], ['Solving', 'One answer, from the letters and the words they must make'], ['Scored by', 'Your time']], aka: 'clueless crossword, letter-bank crossword, letter-placement puzzle',
     time: CLOCK + 'the grid is solved.',
     ask: ['Is there only one answer?', 'Yes. Each Doku is built to have exactly one answer, and you can work it out from the letters and the words they must make.'] },
   sweep: { h1: 'Sweep: daily minesweeper with no guessing', title: 'Sweep: Daily No-Guess Minesweeper, Rules and How to Play',
