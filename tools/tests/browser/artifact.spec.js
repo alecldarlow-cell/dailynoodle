@@ -36,10 +36,12 @@ test('SEO/FRONT: static cards and the enhanced list have identical markup',async
  // the day's set first in the daily order, then older cards (hidden) in feed order (7 Nov 2026)
  expect(links).toEqual(require('../../card-renderer').daySet(items,feed.today).items.map(it=>it.path));
  await phone.ctx.unroute('**/front.js');
- await Promise.all([phone.p.waitForResponse('**/feed.json'),phone.p.reload()]);
+ // the enhanced list reads feed-today.json and keeps the build's hidden older cards (#150); it never needs feed.json here
+ const fetched=[];phone.p.on('request',r=>{if(/\/feed(-today)?\.json$/.test(new URL(r.url()).pathname))fetched.push(new URL(r.url()).pathname);});
+ await Promise.all([phone.p.waitForResponse('**/feed-today.json'),phone.p.reload()]);
  await phone.p.waitForFunction(()=>document.getElementById('feed').innerHTML.startsWith('<li'));
  const after=await phone.p.locator('#feed > li').evaluateAll(es=>es.map(e=>e.outerHTML));
- expect(after).toEqual(before);expect(phone.errors).toEqual([]);
+ expect(after).toEqual(before);expect(fetched).toEqual(['/feed-today.json']);expect(phone.errors).toEqual([]);
 });
 test('SEO/GUIDES: static guide buttons point directly to the published daily files',async()=>{
  test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');

@@ -420,7 +420,7 @@
     return ra - rb || (a < b ? -1 : a > b ? 1 : 0);   // a type front.js doesn't know yet goes last
   }
 
-  var state = { items:[], kind:SEC.kind, topic:'all', q:'', built:'', loadedAt:0, day:'' };
+  var state = { items:[], kind:SEC.kind, topic:'all', q:'', built:'', loadedAt:0, day:'', lite:false };
 
   var $feed   = document.getElementById('feed');
   var $chips  = document.getElementById('chips');
@@ -438,18 +438,49 @@
   // Today's date in London, YYYY-MM-DD: the site's day, whatever the phone's time zone.
   function londonDay(){return window.dnCore.londonDay();}
 
-  /* ---------- load ---------- */
+  /* ---------- load ----------
+     A lighter first screen (#150, 4 Dec 2026, Alec's go-ahead): Puzzles (and index.html, its copy)
+     reads feed-today.json, feed.json cut down to the day's set, the day before it and the Lab
+     trials of those days (tools/feed-today.js; about 15 KB in place of about 560 KB). That is all
+     the page shows: the day's set and From the Lab. feed.json, every puzzle ever, is fetched only
+     where it is needed: a search (parked, but kept working), the Lab page (every trial day), and
+     as the fallback when feed-today.json can't be read or the phone's London day is before its
+     `day` (a wrong clock). The older cards the build wrote into the page (hidden, for crawlers:
+     tools/puzzle-discovery.js) are kept as they are, so the page holds every puzzle link as before. */
+  var LITE = SEC.kind === 'puzzle' && !LAB;
+  function getJSON(url){
+    return fetch(url, {cache:'no-cache'})   // revalidates: a fresh copy only when it has changed
+      .then(function(r){ if(!r.ok) throw new Error(url+' '+r.status); return r.json(); })
+      .then(function(j){ if(!j || !Array.isArray(j.items)) throw new Error(url+' has no items'); return j; });
+  }
+  function take(j, lite){
+    state.items = j.items;
+    state.built = j.built || '';
+    state.loadedAt = Date.now();
+    state.day = londonDay();
+    state.lite = lite;
+    return true;
+  }
+  function loadFull(){ return getJSON('feed.json').then(function(j){ return take(j, false); }); }
   function loadFeed(){
-    return fetch('feed.json', {cache:'no-cache'})   // revalidates: a fresh copy only when it has changed
-      .then(function(r){ if(!r.ok) throw new Error('feed.json '+r.status); return r.json(); })
-      .then(function(j){
-        if(!j || !Array.isArray(j.items)) throw new Error('feed.json has no items');
-        state.items = j.items;
-        state.built = j.built || '';
-        state.loadedAt = Date.now();
-        state.day = londonDay();
-        return true;
-      });
+    if(!LITE || state.q) return loadFull();
+    return getJSON('feed-today.json').then(function(j){
+      if(!j.day || londonDay() < j.day) throw new Error('feed-today.json is for a later day than this phone’s');
+      return take(j, true);
+    }).catch(function(){ return loadFull(); });
+  }
+  // The older cards the build put in the page, hidden (tools/puzzle-discovery.js), read before the
+  // first render; with feed-today.json they follow the cards it gives, so every link stays in the page.
+  var STATIC_OLDER = [];
+  if(LITE) [].forEach.call($feed.children, function(li){
+    var a = li.hidden && li.querySelector('a.card');
+    if(a) STATIC_OLDER.push({ path: a.getAttribute('href'), html: li.outerHTML });
+  });
+  function olderStatic(v){
+    if(!state.lite || state.q) return '';
+    var seen = {};
+    v.forEach(function(it){ seen[it.path] = 1; });
+    return STATIC_OLDER.filter(function(x){ return !seen[x.path]; }).map(function(x){ return x.html; }).join('');
   }
 
   /* ---------- render ---------- */
@@ -584,7 +615,7 @@
     renderChips();
     var lead = leadBrief(), v = visible(lead);
     $feed.innerHTML = (lead ? briefBlock(lead) : '') + (v.length
-      ? v.map(card).join('')
+      ? v.map(card).join('') + olderStatic(v)
       : '<li class="empty">'+esc(state.items.some(mine)
           ? 'Nothing matches that filter yet.' : SEC.empty)+'</li>');
     var shown = state.setDay ? v.filter(function(it){ return it.date === state.setDay; }).length
@@ -837,7 +868,11 @@
   var t;
   $q.addEventListener('input', function(e){
     clearTimeout(t); var val = e.target.value;
-    t = setTimeout(function(){ state.q = val; render(); }, 120);
+    t = setTimeout(function(){
+      state.q = val;
+      // a search looks through every puzzle: fetch feed.json the first time (#150); offline, search what's loaded
+      if(val && state.lite) loadFull().then(render, render); else render();
+    }, 120);
   });
 
   /* ---------- boot ---------- */

@@ -28,6 +28,11 @@ function build(out=path.join(ROOT,'_site')){
   assert.ok(lite.items.filter(it=>it.json).length>=puzzles.length-60,'Most puzzle cards have app data');
   for(const it of lite.items)if(it.json){const j=JSON.parse(fs.readFileSync(path.join(site,it.json)));assert.equal(j.path,it.path,it.json);assert.equal(j.type,it.type,it.json);assert.ok(j.data&&j.data.id===j.id,it.json);}
   for(const f of fs.readdirSync(path.join(site,'reports')))if(f.endsWith('.json'))assert.ok(fs.existsSync(path.join(site,'reports',f.replace(/\.json$/,'.html'))),'Orphan app data '+f);
+  // The front pages' first screen (tools/feed-today.js, #150): feed.json cut down to the last day of dailies and the day before.
+  const front=JSON.parse(fs.readFileSync(path.join(site,'feed-today.json')));
+  assert.deepEqual(front,require('../feed-today').frontFeed(feed),'feed-today.json is feed.json cut down');
+  assert.ok(front.day&&front.day<=day&&front.items.length>=9,'feed-today.json has a released day of dailies');
+  for(const it of front.items)assert.ok(it.date<=day&&fs.existsSync(path.join(site,it.path)),'feed-today.json card '+it.path);
   // App links (SITE.md › App links): the Android verification file and the join page are published.
   const links=JSON.parse(fs.readFileSync(path.join(site,'.well-known','assetlinks.json')));
   const app=links.find(l=>l.target&&l.target.package_name==='uk.co.dailynoodle.app');

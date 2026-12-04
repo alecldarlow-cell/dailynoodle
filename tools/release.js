@@ -19,7 +19,7 @@ for(let attempt=1;attempt<=3;attempt++){
  // The release artifact is the one the suite built from this exact transformed
  // source tree. Never reassemble or patch it after this point.
  if(day()!==builtDay){console.log('London day changed during checks; rebuild/recheck.');continue;}
- git(['add','feed.json','puzzles-today.json','reports']);
+ git(['add','feed.json','feed-today.json','puzzles-today.json','reports']);
  if(git(['diff','--cached','--quiet'],true).status!==0)git(['commit','-m','chore: rebuild feed.json and prepare tested site [skip ci]']);
  const push=git(['push','origin','HEAD:main'],true);
  if(push.status===0){
