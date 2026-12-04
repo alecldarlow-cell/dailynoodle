@@ -183,8 +183,28 @@
   const m=/^(\d+):(\d\d)(?::(\d\d))?$/.exec(String(r.t||''));
   return m?(m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]):null;
  }
+ /* What earns gold, in a few words, for the start card's Gold star row (4 Dec 2026, Alec: "just the
+    rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
+    '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
+ const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
+  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+ function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
+ /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
+    put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
+    by .dn-gold-row in each engine's css. Each coin gets its own gradient id. */
+ let goldRows=0;
+ function goldRow(type){
+  const t=goldTarget(type);if(!t)return '';
+  const g='dnGoldRow'+(++goldRows);
+  return '<p class="dn-gold-row"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
+   '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBA3"/><stop offset=".45" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs>'+
+   '<circle cx="16" cy="16" r="15.6" fill="url(#'+g+')" stroke="#B07A06" stroke-width=".8"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#A87508" stroke-width="1.2"/>'+
+   '<ellipse cx="11.5" cy="9.8" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-25 11.5 9.8)"/>'+
+   '<path transform="translate(5.2 5.6) scale(.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#5A4300"/></svg>'+
+   '<span><b>Gold star</b> · '+t+'</span></p>';
+ }
  function gold(type,r){
   try{return object(r)&&GOLD[type]?GOLD[type](r):'';}catch(e){return '';}
  }
- return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,roundFor,keepRound,dropRound,mergeRounds};
+ return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,goldTarget,goldRow,roundFor,keepRound,dropRound,mergeRounds};
 });
