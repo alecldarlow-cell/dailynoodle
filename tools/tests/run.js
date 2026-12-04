@@ -846,6 +846,38 @@ const TESTS = {
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
   },
+  async 'link:one-left'(b) {
+    // App #289 (4 Dec 2026): with one mistake left the line says so in words, not only by the last pip
+    const { ctx, p } = await open(b, F.link);
+    await play.start(p);
+    const P = await play.puzzle(p), G = P.groups.map(g => g.members.map(m => m.toUpperCase()));
+    const ONE = 'One mistake left. Choose carefully.';
+    const tapW = async w => { await tap(p, p.locator(`#board .tile[data-w="${w}"]`)); await wait(p, 300); };
+    const pick = async ws => { if (await p.locator('#board .tile.sel').count()) { await tap(p, p.locator('#clear')); await wait(p, 300); } for (const w of ws) await tapW(w);
+      await tap(p, p.locator('#submit')); await wait(p, 300); };
+    const W = [[G[1][0], G[1][1], G[1][2], G[2][0]], [G[1][0], G[1][1], G[2][0], G[2][1]], [G[1][0], G[2][0], G[3][0], G[3][1]]];
+    // GIVEN two mistakes, WHEN the line clears, THEN it stays blank (two left is not the warning)
+    await pick(W[0]); await wait(p, 3200); await pick(W[1]); await wait(p, 3200); await tapW(W[1][0]);   // a wrong four stays held: let one go
+    ok(await text(p, '#msg') === '', `link: two mistakes left keeps the line blank ("${await text(p, '#msg')}")`);
+    // WHEN the third mistake lands, THEN its verdict has the line for its moment
+    await pick(W[2]);
+    ok(await text(p, '#msg') === 'Not a group', `link: the third mistake's verdict shows first ("${await text(p, '#msg')}")`);
+    // WHEN a tile is tapped and the verdict's time is up, THEN the line says one mistake is left, in plain style
+    await tapW(W[2][0]); await wait(p, 3200);
+    ok(await text(p, '#msg') === ONE, `link: one left is said in words ("${await text(p, '#msg')}")`);
+    ok(await p.evaluate(() => document.getElementById('msg').className) === 'msg', 'link: the warning is a plain line, not a verdict pill');
+    // WHEN Deselect is pressed or a right four lands, THEN the warning stays
+    await tap(p, p.locator('#clear')); await wait(p, 300);
+    ok(await text(p, '#msg') === ONE, 'link: Deselect keeps the warning');
+    for (const w of G[0]) await tapW(w);
+    await tap(p, p.locator('#submit')); await wait(p, 1500); await p.waitForTimeout(1500); await wait(p, 400);
+    ok(await p.locator('#board .band').count() === 1 && await text(p, '#msg') === ONE, `link: a right four keeps the warning ("${await text(p, '#msg')}")`);
+    // WHEN the page is reopened, THEN the paused line shows, and the warning returns once play carries on
+    await p.reload(); await wait(p, 1500); await play.start(p); await wait(p, 300);
+    ok(await text(p, '#msg') === ONE, `link: a resumed round with three mistakes says so ("${await text(p, '#msg')}")`);
+    ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
+    await ctx.close();
+  },
   /* ---------- 29 Oct 2026: Tangle flashes green for every accepted word, gold for the star (AF-027) ---------- */
   async 'tangle:flash-colours'(b) {
     const { ctx, p } = await open(b, F.tangle);

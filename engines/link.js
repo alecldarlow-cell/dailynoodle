@@ -396,7 +396,12 @@ function toggle(w){
   else{ if(sel.size>=4){setMsg("Four at a time");return;} sel.add(w); }
   clearVerdict(); render();
 }
+/* With one mistake left the line says so in words, not only by the last pip
+   (app #289, 4 Dec 2026). A verdict, a note or the waiting hint still has the
+   line for its moment; whenever it would go blank, this stands in. */
+const LAST_CHANCE="One mistake left. Choose carefully.";
 function setMsg(t,tone){
+  if(!t&&!over&&mistakes===MAX_MISTAKES-1&&solved.length<P.groups.length){t=LAST_CHANCE;tone="";}
   const m=$("#msg"); clearTimeout(verdictTimer); verdictTimer=0;
   m.className="msg"+(tone?" "+tone:"");
   /* "One away" and "Not a group" are verdicts: each wears its own colour in a
