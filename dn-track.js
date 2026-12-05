@@ -183,6 +183,23 @@
   }
   try { window.dnMove = { importData: importData }; } catch (e) {}
 
+  /* What a link may bring (5 Dec 2026, security review). A #dnmove= link can come from
+     anyone, so only puzzle and game saves and streaks (digi-…), the Lab answers shown on
+     this device and the tracker id are taken from it. Never a sign-in session
+     (noodle-sync-…), a setting (digi.optout) or the league identity outside b, which
+     adoptBoard never swaps silently. Sign-in sync calls importData itself, with the
+     account's own documents, and is not filtered here. */
+  var LINK_KEY = /^digi-[a-z0-9-]{1,40}$/,
+      LINK_ALSO = { 'noodle-lab-votes-v1': 1, 'lk_meta_v3': 1, 'lk_run_v3': 1, 'campfire-watch-bests-v1': 1 };
+  function linkData(d){
+    var out = {}, k;
+    for (k in d) {
+      if (!Object.prototype.hasOwnProperty.call(d, k) || typeof d[k] !== 'string') continue;
+      if (k === 'digi.aid' ? /^[0-9a-f-]{36}$/i.test(d[k]) : (LINK_KEY.test(k) || LINK_ALSO[k] === 1)) out[k] = d[k];
+    }
+    return out;
+  }
+
   try {
     if (location.hash.indexOf(TAG) !== 0) return;
     var p = parse(b64d(location.hash.slice(TAG.length)));
@@ -199,7 +216,7 @@
           localStorage.setItem('digi.aid.prev', JSON.stringify(prev.slice(-5)));
         }
       } catch (e) {}
-      importData(p.d, p.b);
+      importData(linkData(p.d), p.b);
     }
     window.DN_MOVING = true;
     history.replaceState(null, '', location.pathname + location.search + ((p && typeof p.h === 'string') ? p.h : ''));
