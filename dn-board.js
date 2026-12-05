@@ -503,7 +503,9 @@
       if (v != null) d[k] = v;
     });
     keys.forEach(function (k) {   // then games, while they fit
-      if (PUZZLE_KEY.test(k) || k === LS || !/^(digi|noodle)-/.test(k)) return;
+      // Game saves and the Lab answers only (5 Dec 2026, security review): never the sign-in
+      // session (noodle-sync-auth) or this device's own notes; dn-track.js refuses them too.
+      if (PUZZLE_KEY.test(k) || k === LS || !(/^digi-/.test(k) || k === 'noodle-lab-votes-v1')) return;
       try { v = localStorage.getItem(k); } catch (e) { v = null; }
       if (v != null && spent + v.length <= GAME_BUDGET) { d[k] = v; spent += v.length; }
     });
