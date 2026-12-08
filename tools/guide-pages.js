@@ -170,8 +170,7 @@ function page(guide, type, numbers = null) {
     + '    <div class="chips" id="guide-pills" role="group" aria-label="Puzzle type">\n' + chips + '\n    </div>\n  </nav>\n\n'
     + '  <main id="guide-content">\n    ' + solo + '\n'
     + '    <section class="guide-more" aria-labelledby="facts-title">\n      <h2 id="facts-title">Good to know</h2>\n      <dl class="guide-facts">\n' + facts + '\n      </dl>\n'
-    + (median ? '      <p class="guide-numbers">' + esc(median.label) + ': <b>' + esc(median.value) + '</b>, from ' + median.plays.toLocaleString('en-GB')
-      + ' finished plays. <a href="numbers.html">More Noodle numbers</a></p>\n' : '')
+    + (median ? '      <p class="guide-numbers">' + esc(median.label) + ': <b>' + esc(median.value) + '</b>. <a href="numbers.html">More Noodle numbers</a></p>\n' : '')
     + '    </section>\n'
     + '    <section class="guide-more guide-faq" aria-labelledby="faq-title">\n      <h2 id="faq-title">Common questions</h2>\n' + questions + '\n    </section>\n'
     + history
