@@ -656,7 +656,8 @@ function finishSheet(share,win){
   const worst=Object.keys(count).sort((a,b)=>count[b]-count[a])[0];
   const caught=worst?` ${P.groups.find(g=>g.rank===+worst).name} caught you out.`:"";
   const nm=wrong.length, m=nm===1?"one mistake":nm+" mistakes";
-  const note=win?(nm?`All four groups with ${m}.${caught}`:"All four groups, no mistakes."):`You found ${found===1?"one group":["no","one","two","three"][found]+" groups"} of four.${caught}`;
+  const tm=$("#winTime").textContent.trim();   // the solve time (Alec, 8 Dec 2026): gold is "no mistakes, under 1:00", so the sheet says it
+  const note=win?(nm?`All four groups${tm?" in "+tm+",":""} with ${m}.${caught}`:`All four groups, no mistakes${tm?", in "+tm:""}.`):`You found ${found===1?"one group":["no","one","two","three"][found]+" groups"} of four.${caught}`;
   const bands=document.createElement("div");bands.className="fin-bands";
   bands.innerHTML=P.groups.slice().sort((a,b)=>a.rank-b.rank).map(g=>`<div class="fin-band fin-b${g.rank}"><b>${g.name}</b><span>${g.members.join(", ")}</span></div>`).join("");
   const after=null;   // "Play again (not recorded)" removed 15 Nov 2026 (Alec): after a loss the groups are on the sheet
