@@ -74,7 +74,7 @@ test('NUMBERS-WEB-02: a guide page with figures shows its median under Good to k
   for(const type of ['tally','tangle','borders']){
    await goto(phone,GP.rel(type));
    const med=N.median(MODEL,type);
-   await expect(p.locator('.guide-numbers')).toHaveText(med.label+': '+med.value+', from '+med.plays.toLocaleString('en-GB')+' finished plays. More Noodle numbers');
+   await expect(p.locator('.guide-numbers')).toHaveText(med.label+': '+med.value+'. More Noodle numbers');
    // still the same rows in the facts list (SEO/TYPE-PAGES counts them)
    await expect(p.locator('.guide-facts div')).toHaveCount(GP.PAGES[type].facts.length+2);
    await expect(p.locator('.foot a[href="numbers.html"]')).toHaveCount(1);
@@ -86,7 +86,7 @@ test('NUMBERS-WEB-02: a guide page with figures shows its median under Good to k
  expect(phone.errors).toEqual([]);expect(phone.missing).toEqual([]);
 });
 test('NUMBERS-WEB-03: the widest month the schema allows still fits a 320 px phone without sideways scrolling',async({phone})=>{
- // five-figure plays, "1,000 points", an hour-long median and a gold rate under 1%: the table may wrap a cell, never overflow
+ // "1,000 points", an hour-long median and a gold rate under 1% (and five-figure plays, never shown): the table may wrap a cell, never overflow
  const d=JSON.parse(JSON.stringify(FIXTURE)),nov=d.months[1].types;
  for(const t of Object.values(nov))t.plays=12345;
  Object.assign(nov.reckon,{median_score:1000,gold_pct:0.4});Object.assign(nov.doku,{median_secs:3725,gold_pct:0.1});Object.assign(nov.tangle,{median_score:500});
@@ -97,7 +97,7 @@ test('NUMBERS-WEB-03: the widest month the schema allows still fits a 320 px pho
  for(const [scheme,width] of [['light',320],['dark',320],['light',390]]){
   await phone.p.emulateMedia({colorScheme:scheme});await phone.p.setViewportSize({width,height:844});
   await goto(phone,'numbers.html');await phone.p.evaluate(()=>document.fonts.ready);
-  await expect(phone.p.locator('main > .figs li')).toHaveCount(10);
+  await expect(phone.p.locator('main > .figs li')).toHaveCount(8);   // four worked out (no counts) and four facts
   expect(await phone.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),scheme+' '+width).toBe(true);
   expect(await phone.p.locator('main > .nums-wrap').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'table fits at '+width).toBe(true);
  }

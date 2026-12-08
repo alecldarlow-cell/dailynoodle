@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Borders — Noodle Puzzles</title>
+<meta name="dn:headline"   content="Borders 0683">
+<meta name="dn:standfirst" content="Name the country from its outline. Size, sea and shape are your clues.">
+<meta name="dn:date"       content="2028-08-17">
+<meta name="dn:kind"       content="puzzle">
+<meta name="dn:topic"      content="Geography">
+<meta name="dn:read"       content="~3 min">
+<meta name="dn:thumb"      content="assets/borders-thumb.svg">
+<meta name="theme-color" content="#E3ECE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../engines/borders.css">
+<!-- og:start (tools/og-tags.js — do not edit by hand) -->
+<meta property="og:site_name" content="The Daily Noodle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Borders 0683">
+<meta property="og:description" content="Name the country from its outline. Size, sea and shape are your clues.">
+<meta property="og:url" content="https://dailynoodle.co.uk/reports/2028-08-17-geo-borders-0683.html">
+<meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<!-- og:end -->
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="screen" aria-label="Borders">
+ <div class="wrap">
+  <div class="top"><a class="back" href="../puzzles.html">← Puzzles</a></div>
+  <div>
+   <h1 class="title">Borders</h1>
+   <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><span id="numLabel"></span></div>
+   <p class="dateline" id="dateLine"></p>
+  </div>
+  <button id="playCard" class="sheet" aria-label="Play today's ten">
+   <svg class="world" id="homeWorld" aria-hidden="true"></svg>
+   <span class="cardtxt"><b>Today's ten</b><small id="playStatus">Ten country outlines, easiest first. Name them from four; 100 points each.</small><span class="go" id="playGo">Play</span></span>
+  </button>
+  <div class="toggles" id="homeToggles"></div>
+  <footer>BORDERS · SHELL v2 · gated at build, and again on load</footer>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="screen" aria-label="Quiz">
+ <div class="wrap">
+  <div class="qtop">
+   <button class="iconbtn" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/></svg></button>
+   <div id="ticks" aria-hidden="true"></div>
+   <div id="pts" aria-live="polite">0<small>pts</small></div>
+  </div>
+  <div id="sheet" class="sheet">
+   <svg class="mapsvg" id="qmap" role="img" aria-label="Country outline"></svg>
+   <div id="nameplate" aria-live="polite"></div>
+   <div id="scale" aria-hidden="true"></div>
+   <div id="inset" aria-hidden="true"></div>
+   <div id="coach" class="off">Which country is this? “Show on map” helps, for half points.</div>
+  </div>
+  <div id="opts"></div>
+  <div class="qfoot">
+   <button id="hintBtn" class="btn quiet">Show on map (half points)</button>
+   <button id="nextBtn" class="btn primary" hidden>Next</button>
+  </div>
+ </div>
+</section>
+
+<!-- RESULT (the result box the site tracker watches: it gains "on" once, when a ten is finished) -->
+<section id="winModal" class="screen scroll modal" aria-label="Result">
+ <div class="wrap">
+  <div class="top"><a class="back" href="../puzzles.html">← Puzzles</a></div>
+  <p class="kick" id="rKick"></p>
+  <h2 class="big" id="rBig"></h2>
+  <p class="verdict"><span id="winTitle"></span><span id="rStars"></span></p>
+  <div class="stats">
+   <div><b id="winTime">0:00</b><span>time</span></div>
+   <div><b id="rPts">0</b><span>points</span></div>
+   <div><b id="rStreak">0</b><span>day streak</span></div>
+  </div>
+  <p class="sub" id="rSub"></p>
+  <div class="strip" id="rStrip"></div>
+  <button id="winShare" class="btn primary">Share result</button>
+  <div class="endbtns">
+   <a class="btn" href="../puzzles.html">More puzzles</a>
+   <a class="btn" href="2026-10-05-quiz-borderline.html">Explore more outlines</a>
+  </div>
+  <p class="small">Every country you name here is added to your atlas in Borderline, on Noodle Games.</p>
+ </div>
+</section>
+
+<!-- GATE FAILURE -->
+<section id="err" class="screen" aria-label="Puzzle unavailable">
+ <div class="wrap">
+  <div class="top"><a class="back" href="../puzzles.html">← Puzzles</a></div>
+  <h2 class="big" style="font-size:48px">This puzzle can't be shown</h2>
+  <p class="sub">It failed its own checks when it loaded, so it has been held back. Today's other puzzles are on the Puzzles page.</p>
+  <p class="small" id="errList"></p>
+ </div>
+</section>
+
+<!-- PAUSE -->
+<div id="pause" role="dialog" aria-modal="true" aria-label="Paused">
+ <div class="dialog">
+  <h2>Paused</h2>
+  <button id="resumePause" class="btn primary">Resume</button>
+  <div class="toggles" id="pauseToggles"></div>
+  <button id="quitBtn" class="btn quiet">Back to start</button>
+ </div>
+</div>
+
+<script>
+/* This puzzle's data. The player is ../engines/borders.js, shared by every borders. */
+window.DN_PUZZLE={id:"DP·BORD·0683",date:"2028-08-17",band:"standard",qs:[{"n":"Australia","i":6,"t":1,"lo":134.3,"la":-25.76,"km":7.493,"x":258.4,"y":102.9,"d":"M433 69l-1 5 4 4 4 24 3 1 7-3 2 4 9 6 2 20 4 7 2 0 3 10-1 9 4 4 0 6 10 6 4 0 5 6 13 7 2 3-2-1-1 2 7 8 7 19 1-1 2 2 0-3 2-2 6 6 0-3 2 0 2 16 4 4 9 5 15 20 0 3 3 4-1 19 6 16 1 6-8 29-1 14-5 9-1 7-4 5-5 2-7 11 0 5-2 2 1 0-5 8-1 8-8 13-3 29-6 4-22 3-13 12-9 1 2 3 1-1 0 5-4-5-3 1-2-4-5-2 2-3-1-2-2 0-5 4-3-3 3 1 2-5-3-3-6 4 3 1-15 11-14-8-10-2-2 2-2 0-5-5-9-3-8-11 1-10-2-5-10-13 3-1 2 2-1-4-10 4-4 0 4-10 0-4-6-10-5 16-11 2 2-6 5 0 2-12 5-9-1-6 2-2-3-8 1 4-8 13-11 6-7 10 1 6-2-2-2 1-7-6 1-2 3 2-3-10-7-11-5-2-3-6 2-1 0-3-8-5-6 0-6-4-7 1-14-8-5 1-25 2-21 9-19 0-16 10-7 2-9 14-18 1-2-1-8-1-21 2-6 7-7 1-10 9-4 1-18-1-7-4-5-6-8-2 0-12 5 2 4-7 0-24-8-18-3-22-9-16-2-11-11-17 2 1 0-3 3 7 3-1 1-2-7-9 1-2 4 3 0 5 2-2 1 5 2 1 1-2 0-6-10-21 1-8 3-7 1-7-2-4 5-11 1 0 0 8 4-2 4-7 10-5 17-12 9 1 18-6 5-4 6 0 19-6 5-4 6-12 7-5-3-9 3-6 8-8 8 15 1-7 3 1 1-3-6-6 2-1 0-2 2-1 1 3 3-2 10 2-5-1 3-6-2 1-2-3 1-3 2 0 1-3 5 2 1-2-3 0-1-2 3-2 4 1-2-5 5-3 1-4 0 4 3-1 0 2 2-1 1-7 2 2 2-2 3 2 4-6 7 4 10 10-1 8 1-1 1 1 0-4 4-3 7 1 2 4 1-4 5 4 0-4 2-1-3-2 1-1-4-3 5-5 1-6 6-4-1-4 3-4 3-1 0-3 3 2 0-3 6-4 2 3 11-1 2 2 1-3 3 0-1-6-3-2-5-1-3-2 2-2 2 2 3-1 4 4 4-2 3 4 16 5 5-1 4 3 2 1 10-6-3 5 3 0 2 3 2 0 0-4 4-2 5 5-5 6 1 3-2 3-2-1-5 2 0 9-7 11 0 3 11 9 6 1 1 3 3 0 9 5 8 7 10 2 3 6 11 5 6-1 4-3 8-18 3-14-2-18 2-7 0-5 4-2-3-6 2-5 1 1 3-15 4-3 2 0-1 2 4 6 0 7 3 1zM457 506l4 0 13 7 6-2 2 2 1-3 7 0 2-3 3 0 2-1 3 1 2 24-2-4-3 5-1 17-2 1-1-2-1-2 2-2-3-1-1 3-2-4-1 8-3-1 1 2-3 6-4-2-7 1-1-3 3-2-4 0-6-7-3-12 3 4 1-2-3-4-1 1 0-3-6-11-2-8 1-5 1 1zM265 61l8-3 4 4-8 6-6-4-2-5 3 1zM358 420l4 0 3 2-6 1-3 2-3-1-6 1-3-3 1-2 9-2 4 0 0 2zM346 94l2 0-1 4 2 1 0 2-8-1 1-5 4-2zM565 264l-2-3 1-5 3-3-1-3 1-1 1 5-3 9zM263 65l2 2-8 0 3-7 2 4zM497 488l4 4 0 3-3 2-4-7 2-3zM443 494l-2-4 2-5 2 6-1 2zM383 133l-4 2 2-4 4-1 1 2-2 0zM32 269l-3-4-1-4 3 7zM501 497l2 3-1 1-5-2 3-1zM474 156l0 3-2-3 2 0zM291 60l-1-4 1-1 1 3zM571 289l-2 5 0-3 2-2zM488 553l0 2-3-1 2-3 1 1zM489 550l-1-1 0-2 1 1z","K":765.72,"tx":313.9,"ty":-92.1,"o":["Malaysia","Australia","Indonesia","New Zealand"]},{"n":"Argentina","i":4,"t":1,"lo":-64.76,"la":-34.68,"km":7.369,"x":99.1,"y":111.6,"d":"M375 144l-4 6 1 4-3 8 1 3-3 4 1 15-3 3-2 8 2 8-2 1 3 6 9 5 5 5-2 9 3 6 5 1 0 9-11 17-7 6-21 6-16 3-9-1-6-2 0 7 3 2-1 0 1 1-1 6-1 1-2 5 2 8-2 4-7 3-8 1-16-7-2 1-1 5 2 17 6 2-1 3 2 0 4 0 1-3-3 0 6-2 2 3 0 7-1 2-4 1-6-6-6 2 0 2 8 3-6 4-5 7-1 13-4 5 0 6-7 0-9 5-8 14 1 7 9 10 11 3 1 7-5 5 3 0 2 2-21 19-2 6-2 12-1 2-5 2-5-7 0 4-3 1 4 0 2 3-6 5-3 9-2 3 2 0 2 11-6 0 7 2 7 13-1 1 0-1-19-6-24-1-6-9 1-16-2-2-8 3-5-12-1-11 2-5 4 0 1-6 5-4 1-5 3-5-2-7 2-7 5-5 0-7 3-3-2-9 3-4-2-6 3-2 2-5-3-4-5-1-1-3 10 0 1-3 0-2-8-1 2-8-3-10 2-2-5-4 1-13 4-3-2-7 0-16 3-5-2-3 2-3-1-6 3 0 1-11 7-5-4-14 0-14 2-5 8-7-2-12 2-2 4-13 3-1 0-14-3-1 1-5-5-12 2-1-4-6 0-4 3-4 2-9 2-1 2-2-2-2 0-10 2-4 2-9 6-7 4-11 7-3-4-7 3-4-3-9 3-5-2-4 0-3 4-3 11-5 4-14-2-2 6-8 4-2 2-4 5 4 15 2 3 8 5-11 14 0 11 14 11 9 14 5 9 6 15 7 4 4 1 3-7 8-1 7-5 7 0 2 6 0 21 4 4-4 5 2 4-6 3-1 5-6 2-13 7 0 4 9-2 13-6 4-6 2-3 4-8 5 0 2-2 0-21 25zM238 568l0-46 5 9-3-1 0 4 4 1 2 6 8 10 14 10 6 3 7 0-4 5-13 3-8-3-18-1zM288 565l10 0-11 4-1-1 2-2z","K":710.95,"tx":285.8,"ty":-249.3,"o":["Brazil","Colombia","Argentina","Chile"]},{"n":"Saudi Arabia","i":127,"t":1,"lo":44.66,"la":24.09,"km":3.923,"x":186.2,"y":54.7,"d":"M477 453l-76 12-22 11-16 19-3 10-8 4-4 0-7-9-10 1-20-2-11-3-25 1-6 2-13-5-6 4 1 2-2 2-1 7 1 7-9 9-3-10-8-11-2-8-14-12-9-16-5-6-3-11-9-19-18-14-5 0-4-3-11-16-5-10 1-5-4-10 3-15-1-5-15-32-14-13-10-3-10-15 3-4-3-10-6-10-4-3-3-8-4-2-7-14-27-42-12-3-3 2 9-38 29 4 10-8 7-11 19-4 4-10 9-5-26-30 51-16 5-4 32 6 44 26 68 56 71 7 6 13 20 0 9 19 0 5 11 7-1 1 6 8 3 1 5 5 7 4 4 5-4-1 1 5 4 3 1 3-2 6-3 0 5 14 6 5 2 10 10 14 13 1-3 6 7 2 0 6 25 32 66 9 2-2 12 19-17 56-74 26zM219 515l2 0 0-2 2 2 0 4-2-3-5 0-3-4 2-2 0-3 3 2 0 5zM87 275l-9-7 0-2 11 8zM79 265l-1 0 1-4 0 4z","K":1482.52,"tx":288,"ty":954,"o":["Saudi Arabia","Kuwait","Eritrea","Qatar"]},{"n":"Bolivia","i":16,"t":2,"lo":-64.7,"la":-16.68,"km":2.696,"x":96.8,"y":94.1,"d":"M65 345l0-5-5-6 1-2 7-4 10-13 7-6-1-6 8-6-3-3-9-2-3-3-8-21 10-16-8-11 0-7 3-2 2-6 9-9 0-5 6-4-9-20 4-7 0-25 9-8 0-3 3-5-35-62 28 2 5 5 4-1 13-5 9-11 14-1 5-7 7-5 12-5 21-14 26-5 14 0 3-2 4-1 3 6 1 11-6 15 5 21-3 9 3 7 5 9 0 4 4 0 4 9 6 2 13 9 3 8 19 4 6-3 4 0 14 9 4 1 5-3 2 1 2 6 10 7 16 6 9 1 1 3 12 12 11 1 17-3 23 13 4 9-3 7 7 17 1 20-12 0 13 16 3 32 65 3 7-2 0 8-5 9 3 22 16 11 7 0 9 26 4 4-3 2-8 27 2 0 0 5-3 2-13 27 11 10-1 2-6 2-3 4-2 0 1-7-2-7-36-23-36 1-69 14-7 18-14 21 0 21-15 50-3-3-4-7-40 0-5 3-12 23-2 9-11-25-15-5-31-1-13-11-5-2-5 14-14 4-4 8-9 6-1 5-5 7-20 3-7-3 0-14-3-7-2-12-3-3-1-10-3-5-1-14-9-15-5-2 0-7 3-4-11-9 3-5-3-9 6-2 2-3-1-5-5-6 9-13-19-18-7-34 2-4-9-5-2-7-5-6z","K":2263.67,"tx":255.4,"ty":-357.5,"o":["Ecuador","Argentina","Uruguay","Bolivia"]},{"n":"Netherlands","i":104,"t":2,"lo":5.58,"la":52.26,"km":0.587,"x":154,"y":27.7,"d":"M383 572l-28-2-6-2-7-13 1-4 12-16-1-1 1-6 8-18 1-7-3-5-22-8-8-8-4-7-3-2-20 5-11-3-13-13-5-20-3-3-10 12-11 1-3-2-2-8-6-7-14 13-6 0-6-5-4-5-7 3-6 6 2 11-4 2-8-1-34-15-21 7-15-8-13-1-8-6-7-10 5-7 6-2 22-1 17 4 30 22 15-3-4-6-18-9-9-8 20-3-5-12-22-25 16-35 15-12 19-26 12-22 10-25 13-70 10-25 14 6 20-10 35-26 10-23 10-10 40-21 21-6 88-7 17 22 11 5 16 4-1 55-1 6-7 15-8 27-2 18-2 4-31 0-4 3-1 4 2 4-4 8 2 6 5 7 10 4 15 0 4 5 4 7-2 22-4 11-15 13-15 11-1 8 10 11-7 13-26 11-11-1-8 6-6-5-16-6-18 9-7 6 0 7 12 20 5 4 0 7 12 21 0 14-14 35 1 8 6 3-1 3-22 20-8-1-1 3 1 4 3 4 7 2 6 4 5 9zM178 455l-6 15-15 11-16 7-8-1-9-8-9-4-11-2-13 8-5 0-6-9-3-16 9-3 19-1 14 6 20 3 15-8 11 7zM146 389l12 10 3 7-14 4-16-13-10 3-4-5 0-4 11-3zM255 136l-12 14-7-4-1-3 3-11 17-18zM306 75l-11 1-5-2 26-8 17-2 3 1zM376 61l-23 3-8-3-1-2 26-2 6 3zM281 90l-22 14-1-2 13-12zM469 36l-10 1 3-5 10-4 5 0zM423 50l-16 7-5-1 2-2 14-4z","K":6643.88,"tx":335.5,"ty":7423.4,"o":["Netherlands","Belgium","Luxembourg","Czechia"]},{"n":"Albania","i":1,"t":2,"lo":20.05,"la":41.13,"km":0.6125,"x":165.3,"y":38.2,"d":"M189 172l3-37-5-11-7-8 17-31 19-28 8-14 8-11 6-4 3 2 2 5 0 16 2 5 5 4 20-6 15-8 3 1 5 4 11 18 8 16 15 6 7 6 11 9 5 10 8 29 1 18-11 39 1 24-5 4-4 6 6 23 0 22 11 26 6 8 5 4 8 24 4 4 18-2 8 3 5 9-2 14 11 21 0 6-11 24-20 8-5 10-2 10-5 8-8 31-7 6-21 3-7 3-2 6-11 7 0 5 10 19 0 7-2 2-8-1-5 17-9 9-10-2-10-6-8-2-1-16-4-13-15-31-51-29-11-14-11-22 5 0 12 6 2-6-3-11-13-27-1-8 7-23 10-26-1-31 4-24-4-15-1-19 7-25 7-6 4-8 0-27-15-13z","K":7835.12,"tx":285.9,"ty":6487.6,"o":["Greece","Serbia","North Macedonia","Albania"]},{"n":"Qatar","i":121,"t":2,"lo":51.18,"la":25.3,"km":0.325,"x":191.4,"y":53.5,"d":"M326 558l-53 14-23 0-16-3-13-7-22-29-15-37 8-21 4-13-21-99-7-76 2-16 12-17 22-40 10-38 31-89 32-34 48-25 39 49 48 38 9 41-15 34-12 54 8 25 2 21 14 37 12 46 2 33-7 30-16 25-33 76-10 8z","K":17730.67,"tx":300.8,"ty":8418.1,"o":["Qatar","Iran","Yemen","Saudi Arabia"]},{"n":"Estonia","i":48,"t":2,"lo":25.55,"la":58.67,"km":0.669,"x":167.6,"y":21.9,"d":"M503 475l-14-2-13-6-6-5-6 0-32 12-6-2-14-9-23-30-4-8-17-5-6-8-13-4-20-16-5-2-2 9-3 0-10-11-17 10-11 3-28 12-8 7-4-1 1-6 12-32 2-25 5-7-2-9-12-5-4 1-9 15-11 4-9-7-21-9-5-12-1-12-11-11-5-14 2-10 10-6 3-5-13 0-3-1-6-22 5-6 2-7-4-5 5-13-2-15 25-13 26-3-3-14 11 0 17-17 18 3 25-11 49 0 7-7-1-13 9 2 15-1 58 13 14 0 20 14 10 4 32 0 48 6 10-12 10 14 2 5-2 3-6 2-4 7-6 1-4 3-12 38-12 18-9 10-4 8-3 9-1 9 10 49 0 9-4 18 1 8 6 14 9 33 9 10-2 5-19 7-4 12-8 9-4 19zM94 296l6 4 11-4 13 3 28 20 3 5-17 3-8 10-5 2-19 17-2 4-20 0-11 3-9 9-4 18-6 14-7 5-7 1-1-6 1-5 17-26-7-3-6-7-14-8-2-6 6-2 5-12-10-18 5-3 7 0 7 6 7-6 3-1 6 2 5-12 19-8zM120 262l-7 8-6-7-9 19-11 3-6-4 1-7-6-18-9-6-12 0-10-8 36-5 3-8 7-10 6-1 4 2 2 11 16 3 6 12 3 15zM157 308l-7 2-17-12 4-8 4-3 15 5 2 12z","K":4950.22,"tx":346.9,"ty":6582,"o":["Estonia","Sweden","Latvia","Denmark"]},{"n":"Turkmenistan","i":154,"t":3,"lo":59.45,"la":39.13,"km":2.241,"x":195.9,"y":40.1,"d":"M162 187l40 3 4-5-4-5-2-21 13-13 20-4 5-12 3-3 10 3 4 7 3-1-2-5-10-12 4-3 8 1 2-1 3-5 11 12 11 2 4 8 3 2 20 2 4 4-1 12 6 4 4 5-5 2 2 9-2 6 0 4 14 9 16-1 15 3 3-1 2-3 5-1 5 2 10 8 8 20 10 18 5 18 39 30 10 11 15 10 6-1 13 12 37 24 4 1 5-2 5 1 16 10 7 2 2 3-4 7 0 22-16-4-13-7-5 5-3 10-18 1-11 5-11 38-6 6-11 5-3 5-5 0-22 7-7 1 2 8-4 11-15 9-8 0-6 4-4-6-9-7-14 0-10-9-3 0-1-11-4-6 3-10-2-18-2-3-30 0-15-19-15-7-4-4-3-4-3-8-19-9-6 2-4-2-6 3-5-2-6-5-5-3-24-7-2-7-4-5-29-1-5 3-2 5-26-1-8 3-18 13-8 15-20 7-10-1-4-28 2-51-6-7 0-6-4 0-5-4-6-2-5 1-2 3-1-9 5-8 6 3 8 0-1-3-4-3 0-13-3-2-16-1-1 4 3 6-9-14-3-17 8-33 8 11 7 2 7-2 4 1 6 7 4 1 12-3 7 1-2-7 2-2 7 2 5-2 2-4-1-6-4-7-12-8-7-8-10-30-2-1-6-1-14 3-4-1-8 6-6 14 3 3-2 16 1 7-10-17-4-13 15-14 7-5 24-7 17-2 28 19 15 26 7 8 5 2 14-3zM52 314l-1 2-2-7-1-8 1-2 2 0-1 3z","K":2205.28,"tx":295.6,"ty":1936.4,"o":["Armenia","Turkmenistan","Azerbaijan","Afghanistan"]},{"n":"Benin","i":14,"t":3,"lo":2.33,"la":9.64,"km":1.26,"x":151.9,"y":68.7,"d":"M241 572l-1-3 14-4-2-11-9-14-4-2-2-7 2-5-1-12-5-10 8 0 0-112-2-69-3-7-12-13-4-7 0-9-3-9 0-35-1-3-48-32-2-3 2-28 3-4 7-21 5-4 3-4 6 2 2-2 0-3 1-4 4-1 1-7 7-1 7-3 10-14 12 0 3 4 22-3 11 2 27-24 6-14 5-14-4-20 9-3 15-3 14-8 6 1 24 23 10 11 3 6 5 4 8 2 7 6 6 8-9 18-1 9 20 28 4 27 6 11 1 4-5 15-2 2-7-1-3 1-6 11 6 11-8 23-7 4-10 4-3 3 0 10-16 19 1 11-3 12-6 9-24 3-3 24-1 30-2 6 1 9-2 35 2 4 0 18 6 13-3 7 1 28-4 8 1 11 4 13-3 10-3 20-77 9z","K":4985.75,"tx":302.3,"ty":1114.1,"o":["Mali","Cameroon","Benin","Ghana"]}]};
+</script>
+<script src="../engines/borders.js"></script>
+<script src="../dn-track.js" defer></script>
+</body>
+</html>

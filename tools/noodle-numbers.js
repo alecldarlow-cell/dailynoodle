@@ -6,7 +6,7 @@
    aggregate figures into data/noodle-numbers.json (committed; the schema is below and
    in SITE.md › Noodle numbers). This tool turns that file into:
 
-     - _site/numbers.html: an indexable page with an answer-first lead, six to ten
+     - _site/numbers.html: an indexable page with an answer-first lead, four to eight
        headline figures each with one plain line, a table by puzzle, how the figures
        are counted, and earlier months below; with Dataset structured data
      - one link to it in the built copy of About (before "On your phone")
@@ -22,6 +22,11 @@
    MIN finished plays, or fewer than MIN_PLAYERS different players, in a month is not shown
    at all, and nor is a fact built on fewer.
 
+   No counts in public (Alec, 8 Dec 2026): the site shows medians, gold-star rates and the
+   month's facts, never how many plays or players there were. "plays" and "players" stay
+   in the file only so the minimums above can be checked, and a fact whose text says how
+   many (a number followed by "solves", "players" and the like) is refused.
+
    Schema (version 1):
      { "version": 1,
        "months": [ { "month": "2026-11",                        last full calendar month, UK time
@@ -33,8 +38,8 @@
                                  … },
                      "facts": [ { "label": "Quickest Path of the month",   up to four; plain text; never an answer
                                   "value": "0:31",
-                                  "line": "The median for Path 119 on 14 November, from 44 solves.",
-                                  "plays": 44, "players": 44,               what the figure is built from
+                                  "line": "The median for Path 119 on 14 November, the quickest Path of the month.",
+                                  "plays": 44, "players": 44,               what the figure is built from (never shown)
                                   "path": "reports/2026-11-14-logic-path-0119.html" } ] } ] }   path optional
 
    Usage: node tools/noodle-numbers.js [siteDir]   (default _site; reads data/noodle-numbers.json)
@@ -85,7 +90,10 @@ const OK = {
 };
 const FACT_TEXT = [['label', 3, 60], ['value', 1, 40], ['line', 10, 200]];
 const plain = (s, lo, hi) => typeof s === 'string' && s.trim().length >= lo && s.length <= hi && !/[<>\n]|https?:|www\./i.test(s);
-const factOk = f => !!f && typeof f === 'object' && FACT_TEXT.every(([k, lo, hi]) => plain(f[k], lo, hi))
+// A number followed by what was counted ("from 44 solves", "61 players", "1,200 finished plays"): the page never says how many.
+const COUNTED = /\d[\d,]*\s+(?:different\s+|finished\s+)?(?:solves?|solvers?|plays?|players?|rounds?|finishes|finishers|attempts?|starts?|games?|people|times)\b/i;
+const uncounted = s => !COUNTED.test(s);
+const factOk = f => !!f && typeof f === 'object' && FACT_TEXT.every(([k, lo, hi]) => plain(f[k], lo, hi) && uncounted(f[k]))
   && OK.plays(f.plays) && OK.players(f.players) && (f.path == null || PATH_RE.test(String(f.path)));
 
 /* Everything wrong with a parsed file, as plain sentences (empty when it is fine). A type that is no longer
@@ -131,6 +139,7 @@ function validate(data, { now } = {}) {
             const v = f[k];
             if (typeof v !== 'string' || v.trim().length < lo || v.length > hi) err(w + '.' + k + ' must be ' + lo + ' to ' + hi + ' characters');
             else if (!plain(v, lo, hi)) err(w + '.' + k + ' must be plain text on one line, with no web addresses');
+            else if (!uncounted(v)) err(w + '.' + k + ' must not say how many plays or players there were (the page shows no counts)');
           }
           if (!OK.plays(f.plays)) err(w + ': plays must be a whole number of at least ' + MIN);
           if (!OK.players(f.players)) err(w + ': players must be a whole number of at least ' + MIN_PLAYERS);
@@ -159,7 +168,7 @@ function model(data, { now } = {}) {
   for (const mo of data.months) {
     if (!mo || !MONTH_RE.test(String(mo.month)) || mo.month >= current || seen.has(mo.month) || !mo.types || typeof mo.types !== 'object') continue;
     const types = order.filter(type => mo.types[type] && OK.plays(mo.types[type].plays) && OK.players(mo.types[type].players)).map(type => {
-      const t = mo.types[type], row = { type, name: TYPES[type].name, plays: t.plays };
+      const t = mo.types[type], row = { type, name: TYPES[type].name };   // no plays: the page shows no counts
       if (OK.median_secs(t.median_secs, type)) row.median_secs = t.median_secs;
       if (OK.median_score(t.median_score, type)) row.median_score = t.median_score;
       if (OK.gold_pct(t.gold_pct)) row.gold_pct = t.gold_pct;
@@ -169,8 +178,7 @@ function model(data, { now } = {}) {
     seen.add(mo.month);
     const facts = (Array.isArray(mo.facts) ? mo.facts : []).filter(factOk).slice(0, MAX_FACTS)
       .map(f => ({ label: f.label.trim(), value: f.value.trim(), line: f.line.trim(), path: f.path || '' }));
-    months.push({ month: mo.month, label: monthName(mo.month), types, facts,
-      total: types.reduce((n, t) => n + t.plays, 0), all: types.length === order.length });
+    months.push({ month: mo.month, label: monthName(mo.month), types, facts, all: types.length === order.length });
   }
   months.sort((a, b) => (a.month < b.month ? 1 : -1));
   return months.length ? { months } : null;
@@ -180,8 +188,8 @@ function model(data, { now } = {}) {
 function median(m, type) {
   const mo = m && m.months[0], t = mo && mo.types.find(r => r.type === type);
   if (!t) return null;
-  if (t.median_secs) return { label: 'Median solve time in ' + mo.label, value: clock(t.median_secs), plays: t.plays };
-  if (t.median_score != null) return { label: 'Median score in ' + mo.label, value: SCORED[type].unit(t.median_score), plays: t.plays };
+  if (t.median_secs) return { label: 'Median solve time in ' + mo.label, value: clock(t.median_secs) };
+  if (t.median_score != null) return { label: 'Median score in ' + mo.label, value: SCORED[type].unit(t.median_score) };
   return null;
 }
 const medianCell = t => (t.median_secs ? clock(t.median_secs) : t.median_score != null ? SCORED[t.type].unit(t.median_score) : '');
@@ -192,14 +200,12 @@ function top(list, key, dir, show = x => x) {
   return list.filter(t => show(t[key]) === show(best));
 }
 const level = names => (names.length > 1 ? ' (level with ' + and(names.slice(1)) + ')' : '');
-const shown = mo => (mo.all ? '' : ' (the ' + (COUNT[mo.types.length] || mo.types.length) + ' puzzles shown below)');
+const shown = mo => 'the ' + (COUNT[mo.types.length] || mo.types.length) + ' Daily Noodle puzzles shown below';
 
 /* The headline figures for a month, as [value, one plain line]: worked out from the table, then the
-   month's own facts. Six to ten when every puzzle has its figures. */
+   month's own facts. Four to eight when every puzzle has its figures; never a count of plays or players. */
 function figures(mo) {
   const out = [], names = list => list.map(t => t.name);
-  out.push([fmt(mo.total), 'daily puzzles finished in ' + mo.label + ', counting each player once per puzzle' + shown(mo)]);
-  if (mo.types.length > 1) { const most = top(mo.types, 'plays', 'high'); out.push([fmt(most[0].plays), most[0].name + ' finishes, the most of any puzzle' + level(names(most))]); }
   const timed = mo.types.filter(t => t.median_secs);
   if (timed.length) {
     const quick = top(timed, 'median_secs', 'low'), slow = top(timed, 'median_secs', 'high');
@@ -217,26 +223,28 @@ function figures(mo) {
   return out.concat(facts(mo));
 }
 const facts = mo => mo.facts.map(f => [f.value, f.label + '. ' + f.line, f.path]);
-/* The answer-first opening: the month's total, then the quickest and slowest timed puzzles. */
+/* The answer-first opening: the quickest and slowest timed puzzles of the month (never a count). A month without
+   every puzzle says how many it covers, rather than implying a cut. */
 function lead(mo) {
-  const timed = mo.types.filter(t => t.median_secs);
-  let s = 'In ' + mo.label + ', players finished ' + fmt(mo.total) + ' daily puzzles on The Daily Noodle'
-    + (mo.all ? '.' : ', across the ' + (COUNT[mo.types.length] || mo.types.length) + ' puzzles shown below.');
+  const timed = mo.types.filter(t => t.median_secs), at = 'In ' + mo.label + ', ' + (mo.all ? '' : 'of ' + shown(mo) + ', ');
   if (timed.length > 1) {
     const quick = top(timed, 'median_secs', 'low'), slow = top(timed, 'median_secs', 'high'), q = quick[0].median_secs, l = slow[0].median_secs;
-    if (q !== l) s += ' ' + and(quick.map(t => t.name)) + (quick.length > 1 ? ' were' : ' was') + ' the quickest to solve, with a median of ' + clock(q)
+    if (q !== l) return at + and(quick.map(t => t.name)) + (quick.length > 1 ? ' were' : ' was') + ' the quickest'
+      + (mo.all ? ' Daily Noodle puzzle' + (quick.length > 1 ? 's' : '') : '') + ' to solve, with a median of ' + clock(q)
       + (quick.length > 1 ? ' each' : '') + ', and ' + and(slow.map(t => t.name)) + ' the slowest, at ' + clock(l) + '.';
-  } else if (timed.length) s += ' The median ' + timed[0].name + ' took ' + clock(timed[0].median_secs) + '.';
-  return s;
+    return 'In ' + mo.label + ', every timed puzzle on The Daily Noodle' + (mo.all ? '' : ' shown below') + ' had a median solve time of ' + clock(q) + '.';
+  }
+  if (timed.length) return 'In ' + mo.label + ', the median ' + timed[0].name + ' on The Daily Noodle took ' + clock(timed[0].median_secs) + '.';
+  return 'Median scores and gold-star rates for ' + (mo.all ? 'The Daily Noodle’s daily puzzles' : shown(mo)) + ' in ' + mo.label + '.';
 }
 const NONE = '<span aria-hidden="true">–</span><span class="vh">not counted</span>';
 function table(mo, caption) {
   const gold = mo.types.some(t => t.gold_pct != null);
-  const rows = mo.types.map(t => '          <tr><th scope="row"><a href="how-to-play/' + t.type + '.html">' + esc(t.name) + '</a></th><td>' + fmt(t.plays) + '</td>'
+  const rows = mo.types.map(t => '          <tr><th scope="row"><a href="how-to-play/' + t.type + '.html">' + esc(t.name) + '</a></th>'
     + '<td>' + (medianCell(t) ? esc(medianCell(t)) : NONE) + '</td>'
     + (gold ? '<td>' + (t.gold_pct != null ? esc(pct(t.gold_pct)) : NONE) + '</td>' : '') + '</tr>').join('\n');
   return '      <div class="nums-wrap">\n        <table class="nums">\n          <caption>' + esc(caption) + '</caption>\n'
-    + '          <thead><tr><th scope="col">Puzzle</th><th scope="col">Finished</th><th scope="col">Median</th>' + (gold ? '<th scope="col">Gold stars</th>' : '') + '</tr></thead>\n'
+    + '          <thead><tr><th scope="col">Puzzle</th><th scope="col">Median</th>' + (gold ? '<th scope="col">Gold stars</th>' : '') + '</tr></thead>\n'
     + '          <tbody>\n' + rows + '\n          </tbody>\n        </table>\n      </div>\n';
 }
 function figureList(list, site) {
@@ -248,10 +256,10 @@ function dataset(m) {
   const newest = m.months[0], oldest = m.months[m.months.length - 1];
   return { '@context': 'https://schema.org', '@type': 'Dataset', '@id': ORIGIN + '/' + PAGE + '#data',
     name: 'Noodle numbers: how The Daily Noodle’s daily puzzles are played',
-    description: 'Monthly figures from The Daily Noodle, a free set of ' + (COUNT[Object.keys(TYPES).length] || Object.keys(TYPES).length) + ' daily puzzles in British English: finished plays, median solve times or scores, and how often players earn a gold star, for each puzzle. Aggregates only; no figure comes from fewer than ' + MIN + ' finished plays or ' + MIN_PLAYERS + ' players.',
+    description: 'Monthly figures from The Daily Noodle, a free set of ' + (COUNT[Object.keys(TYPES).length] || Object.keys(TYPES).length) + ' daily puzzles in British English: median solve times or scores, and how often players earn a gold star, for each puzzle. Aggregates only; no figure comes from fewer than ' + MIN + ' finished plays or ' + MIN_PLAYERS + ' players.',
     url: ORIGIN + '/' + PAGE, inLanguage: 'en-GB', isAccessibleForFree: true,
     temporalCoverage: oldest.month + (oldest === newest ? '' : '/' + newest.month),
-    variableMeasured: ['Finished plays', 'Median solve time', 'Median score', 'Gold star rate'],
+    variableMeasured: ['Median solve time', 'Median score', 'Gold star rate'],
     creator: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'The Daily Noodle', url: ORIGIN + '/' },
     isPartOf: { '@type': 'WebSite', '@id': ORIGIN + '/#site', name: 'The Daily Noodle', url: ORIGIN + '/' } };
 }
@@ -285,7 +293,7 @@ function page(about, m, { site } = {}) {
   const head = about.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i), mast = about.match(/<header class="mast">[\s\S]*?<\/header>/);
   if (!head || !mast) throw new Error('noodle-numbers: about.html has lost its head or masthead');
   const mo = m.months[0], url = ORIGIN + '/' + PAGE;
-  const description = mo.label + ': ' + fmt(mo.total) + ' daily puzzles finished. Median times, scores and gold-star rates for each Daily Noodle puzzle, updated every month.';
+  const description = 'Median solve times, scores and gold-star rates for each Daily Noodle puzzle in ' + mo.label + ', updated every month.';
   let headHtml = head[0]
     .replace(/<title\b[^>]*>[\s\S]*?<\/title\s*>/i, '<title>Noodle numbers: daily puzzle statistics | Daily Noodle</title>')
     .replace(/(<meta name="description" content=")[^"]*(")/, '$1' + esc(description) + '$2')
@@ -297,7 +305,7 @@ function page(about, m, { site } = {}) {
   if (!headHtml.includes('<link rel="canonical" href="' + url + '">') || !headHtml.includes('Noodle numbers: daily puzzle statistics')) throw new Error('noodle-numbers: could not address the page');
   headHtml = require('./structured-data').updateHtml(headHtml + '<body></body>', dataset(m)).replace(/<body><\/body>$/, '');
   const masthead = mast[0].replace(/<div class="kick">[\s\S]*?<\/div>/, '<div class="kick">Numbers</div>');
-  const earlier = m.months.slice(1).map(e => '    <details>\n      <summary>' + esc(e.label) + ': ' + fmt(e.total) + ' puzzles finished</summary>\n'
+  const earlier = m.months.slice(1).map(e => '    <details>\n      <summary>' + esc(e.label) + '</summary>\n'
     + table(e, e.label + ', by puzzle') + (e.facts.length ? figureList(facts(e), site) : '') + '    </details>').join('\n');
   const timed = mo.types.some(t => t.median_secs), scored = mo.types.some(t => t.median_score != null);
   const counted = [
@@ -306,7 +314,7 @@ function page(about, m, { site } = {}) {
     timed ? 'Times are medians of solved puzzles: half the solvers were quicker, half slower. A median isn’t pulled out of shape by a puzzle left open for an hour, as an average would be.' : '',
     scored ? 'Tangle, Borders and Reckon are scored rounds, so they show the median score instead: points for Tangle and Reckon, countries named out of ten for Borders.' : '',
     'A gold star goes to a really good result, by a fixed rule for each puzzle (a Path in 20 seconds or less, say, or a perfect ten in Borders). The rate is the share of finished plays that earned one.',
-    'No figure comes from fewer than ' + MIN + ' finished plays or fewer than ' + MIN_PLAYERS + ' players, and nothing here is about any one player. The figures are counts from the site’s anonymous visit records: the <a href="privacy.html">privacy page</a> says what is recorded and how to switch it off.'
+    'No figure comes from fewer than ' + MIN + ' finished plays or fewer than ' + MIN_PLAYERS + ' players, and nothing here is about any one player. The figures come from the site’s anonymous visit records: the <a href="privacy.html">privacy page</a> says what is recorded and how to switch it off.'
   ].filter(Boolean).map(s => '      <li>' + (s.includes('<a ') ? s : esc(s)) + '</li>').join('\n');
   return '<!DOCTYPE html>\n<html lang="en" data-section="site">\n' + headHtml + '\n<body>\n<div class="wrap">\n\n  ' + masthead + '\n\n'
     + '  <main class="doc numbers">\n    <h1>Noodle numbers</h1>\n    <p class="lede">' + esc(lead(mo)) + '</p>\n'
@@ -322,7 +330,7 @@ function page(about, m, { site } = {}) {
 
 /* About's built copy: one short section linking to the page, before "On your phone". A second run changes nothing. */
 const ABOUT_AT = '\n    <h2>On your phone</h2>';
-const ABOUT_LINK = '\n    <h2>In numbers</h2>\n    <p>How many puzzles are finished each month, how long each one takes and how often players earn a gold star: <a href="' + PAGE + '">Noodle numbers</a>.</p>\n';
+const ABOUT_LINK = '\n    <h2>In numbers</h2>\n    <p>How long each puzzle takes to solve and how often players earn a gold star, month by month: <a href="' + PAGE + '">Noodle numbers</a>.</p>\n';
 function linkAbout(about) {
   if (about.includes('href="' + PAGE + '"')) return about;
   if (!about.includes(ABOUT_AT)) throw new Error('noodle-numbers: about.html has no "On your phone" heading to put the link before');

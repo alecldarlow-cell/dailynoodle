@@ -326,6 +326,17 @@ function restoreCur(){
 }
 
 /* ---------- the board ---------- */
+/* Corners a wall reaches but this square has no wall of its own on (a wall turning or ending there):
+   tally.css fills each with a small square, so the walls meet cleanly (8 Dec 2026). */
+function cageCorners(i){
+  const r=Math.floor(i/N),c=i%N,diff=(a,b)=>cageOf[a]!==cageOf[b],out=[];
+  const wall={t:r===0||diff(i,i-N),b:r===N-1||diff(i,i+N),l:c===0||diff(i,i-1),r:c===N-1||diff(i,i+1)};
+  if(!wall.t&&!wall.l&&(diff(i-N,i-N-1)||diff(i-1,i-N-1)))out.push("ctl");
+  if(!wall.t&&!wall.r&&(diff(i-N,i-N+1)||diff(i+1,i-N+1)))out.push("ctr");
+  if(!wall.b&&!wall.l&&(diff(i+N,i+N-1)||diff(i-1,i+N-1)))out.push("cbl");
+  if(!wall.b&&!wall.r&&(diff(i+N,i+N+1)||diff(i+1,i+N+1)))out.push("cbr");
+  return out;
+}
 function build(){
   gridEl.innerHTML="";cells.length=0;
   for(let i=0;i<CELLS;i++){
@@ -333,6 +344,7 @@ function build(){
     b.type="button";b.className="cell";b.setAttribute("role","gridcell");b.dataset.i=i;b.dataset.cage=k;
     if(r===0||cageOf[i-N]!==k)b.classList.add("bt");if(r===N-1||cageOf[i+N]!==k)b.classList.add("bb");
     if(c===0||cageOf[i-1]!==k)b.classList.add("bl");if(c===N-1||cageOf[i+1]!==k)b.classList.add("br");
+    cageCorners(i).forEach(x=>b.classList.add(x));
     if(PUZZLE.cages[k].c[0]===i){b.appendChild(clueNode(PUZZLE.cages[k]));}
     const v=document.createElement("span");v.className="val";b.appendChild(v);
     const nt=document.createElement("span");nt.className="notes";for(let d=1;d<=N;d++){const e=document.createElement("span");e.textContent=d;nt.appendChild(e);}b.appendChild(nt);
