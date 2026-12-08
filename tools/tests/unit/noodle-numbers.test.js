@@ -50,6 +50,9 @@ test('NUMBERS-02 the schema: the fixture passes, and each kind of mistake is cau
  bad(d=>{nov(d).facts[0].line='More on www.example.com about this one';},/no web addresses/);
  bad(d=>{nov(d).facts[0].path='../admin.html';},/daily puzzle in reports/);
  bad(d=>{nov(d).facts[0].label='';},/label must be 3 to 60/);
+ bad(d=>{nov(d).facts[0].line='The median for Path 119 on 14 November, from 44 solves.';},/must not say how many/);
+ bad(d=>{nov(d).facts[1].line='Link 98 on 14 November: 52% of the 61 players who started it found all four groups.';},/must not say how many/);
+ bad(d=>{nov(d).facts[0].value='1,204 finished plays';},/must not say how many/);
  assert.deepEqual(N.validate(null),['the file is not a JSON object']);
  // a type retired later doesn't break the months that had it: only the newest month must name today's daily types
  const old=fixture();old.months[0].types.astro={plays:40,players:12};assert.deepEqual(N.validate(old,{now:NOW}),[]);
@@ -65,12 +68,14 @@ test('NUMBERS-03 what can be shown: newest month first, puzzles in the daily ord
  assert.deepEqual(m.months.map(mo=>mo.month),['2026-11','2026-10']);
  assert.deepEqual(m.months[0].types.map(t=>t.type),Object.keys(TYPES));
  assert.equal(m.months[0].all,true);assert.equal(m.months[1].all,false,'October had no Tally (it began on 5 November)');
- assert.equal(m.months[0].total,Object.values(fixture().months[1].types).reduce((n,t)=>n+t.plays,0));
+ assert.ok(m.months.every(mo=>mo.total===undefined&&mo.types.every(t=>t.plays===undefined&&t.players===undefined)),'no counts reach the page');
  // suppression holds even if the file breaks the rule
  const d=fixture();d.months[1].types.doku.plays=19;d.months[1].types.sweep.players=9;d.months[1].facts[0].plays=5;d.months[1].facts[1].line='See www.example.com for this one';
  const s=N.model(d,{now:NOW});
  assert.ok(!s.months[0].types.some(t=>t.type==='doku'),'under 20 plays');assert.ok(!s.months[0].types.some(t=>t.type==='sweep'),'under 10 players');assert.equal(s.months[0].all,false);
  assert.deepEqual(s.months[0].facts,[],'facts under the minimum, or with a web address, are left out');
+ const c=fixture();c.months[1].facts[0].line='The median for Path 119 on 14 November, from 44 solves.';
+ assert.deepEqual(N.model(c,{now:NOW}).months[0].facts.map(f=>f.label),['Hardest Link to finish'],'a fact that says how many is left out');
  // a figure that fails its rule is not shown, as validate() would refuse it
  const r=fixture();r.months[1].types.mini.median_secs=5*3600;r.months[1].types.doku.gold_pct=2.85;
  const rm=N.model(r,{now:NOW}).months[0];assert.equal(rm.types.find(t=>t.type==='mini').median_secs,undefined);assert.equal(rm.types.find(t=>t.type==='doku').gold_pct,undefined);
@@ -89,31 +94,32 @@ test('NUMBERS-03 what can be shown: newest month first, puzzles in the daily ord
  assert.deepEqual(N.model(sep,{now:new Date('2026-09-30T23:30:00Z')}).months.map(mo=>mo.month),['2026-09']);
 });
 
-test('NUMBERS-04 the page: answer first, six to ten headline figures, a table by puzzle, how it is counted, earlier months',()=>{
+test('NUMBERS-04 the page: answer first, four to eight headline figures, a table by puzzle, how it is counted, earlier months',()=>{
  const m=N.model(fixture(),{now:NOW}),html=N.page(ABOUT,m,{site:ROOT}),body=main(html),mo=m.months[0];
  assert.equal((html.match(/<h1\b/g)||[]).length,1);assert.ok(body.includes('<h1>Noodle numbers</h1>'));
  assert.ok(html.includes('<link rel="canonical" href="https://dailynoodle.co.uk/numbers.html">'));
  assert.ok(html.includes('<meta property="og:url" content="https://dailynoodle.co.uk/numbers.html">'));
  assert.equal((html.match(/<title>/g)||[]).length,1);assert.ok(html.includes('<title>Noodle numbers: daily puzzle statistics | Daily Noodle</title>'));
- assert.match(html,/<meta name="description" content="November 2026: 2,971 daily puzzles finished\. [^"]+">/);
+ assert.ok(html.includes('<meta name="description" content="Median solve times, scores and gold-star rates for each Daily Noodle puzzle in November 2026, updated every month.">'));
  assert.doesNotMatch(html,/noindex/);assert.doesNotMatch(html,/href="#/);
  assert.match(html,/<html lang="en" data-section="site">/,'counted as a site page, like About');
- // the opening sentence answers the question: how much was played, and what was quickest and slowest
+ // the opening sentence answers the question: what was quickest and slowest (never how much was played)
  const lede=body.match(/<p class="lede">([^<]*)<\/p>/)[1];
- assert.ok(lede.startsWith('In November 2026, players finished 2,971 daily puzzles on The Daily Noodle. Path was the quickest to solve, with a median of 0:48, and Doku the slowest, at 5:18.'),lede);
+ assert.equal(lede,'In November 2026, Path was the quickest Daily Noodle puzzle to solve, with a median of 0:48, and Doku the slowest, at 5:18.');
  assert.match(body,/Figures for November 2026 \(1 to 30 November, UK time\)/);
  const figs=(body.match(/<ul class="figs">[\s\S]*?<\/ul>/)[0].match(/<li>/g)||[]).length;
- assert.ok(figs>=6&&figs<=10,figs+' headline figures');
+ assert.ok(figs>=4&&figs<=8,figs+' headline figures');
  for(const [value,line] of N.figures(mo)){assert.ok(value.length<=40);assert.ok(line.length<=220);assert.doesNotMatch(line,/\.\.|  /);}
  // one row per puzzle, each linked to its guide page, with its median as a time or a score
  const rows=body.match(/<tr><th scope="row">[\s\S]*?<\/tr>/g).slice(0,mo.types.length);
  assert.deepEqual(rows.map(r=>r.match(/how-to-play\/([a-z]+)\.html/)[1]),Object.keys(TYPES));
- assert.ok(body.includes('<a href="how-to-play/mini.html">Mini</a></th><td>512</td><td>1:42</td><td>16%</td>'));
- assert.ok(body.includes('<a href="how-to-play/borders.html">Borders</a></th><td>290</td><td>8 of 10</td><td>13%</td>'));
- assert.ok(body.includes('<a href="how-to-play/reckon.html">Reckon</a></th><td>270</td><td>612 points</td><td>9%</td>'));
+ assert.ok(body.includes('<thead><tr><th scope="col">Puzzle</th><th scope="col">Median</th><th scope="col">Gold stars</th></tr></thead>'));
+ assert.ok(body.includes('<a href="how-to-play/mini.html">Mini</a></th><td>1:42</td><td>16%</td>'));
+ assert.ok(body.includes('<a href="how-to-play/borders.html">Borders</a></th><td>8 of 10</td><td>13%</td>'));
+ assert.ok(body.includes('<a href="how-to-play/reckon.html">Reckon</a></th><td>612 points</td><td>9%</td>'));
  assert.ok(body.includes('<caption>November 2026, by puzzle</caption>'));
  assert.match(text(body),/No figure comes from fewer than 20 finished plays or fewer than 10 players/);
- assert.ok(body.includes('<details>\n      <summary>October 2026: 2,277 puzzles finished</summary>'));
+ assert.ok(body.includes('<details>\n      <summary>October 2026</summary>'));
  // a fact links to its puzzle only when that page is published
  assert.ok(body.includes('<a href="reports/2026-11-14-logic-path-0119.html">Play that puzzle</a>'));
  assert.equal((body.match(/Play that puzzle/g)||[]).length,1,'the fact with no path has no link');
@@ -136,7 +142,7 @@ test('NUMBERS-05 every figure is escaped, and a value that could close a tag can
  // a value with < or > is refused outright, never just escaped onto the page
  const t=fixture();t.months[1].facts[1].value='<script>';assert.doesNotMatch(N.page(ABOUT,N.model(t,{now:NOW}),{site:ROOT}),/&lt;script&gt;/);
  // a gold rate under 1% reads "<1%", escaped in the table
- const g=fixture();g.months[1].types.doku.gold_pct=0.4;assert.ok(N.page(ABOUT,N.model(g,{now:NOW}),{site:ROOT}).includes('<a href="how-to-play/doku.html">Doku</a></th><td>287</td><td>5:18</td><td>&lt;1%</td>'));
+ const g=fixture();g.months[1].types.doku.gold_pct=0.4;assert.ok(N.page(ABOUT,N.model(g,{now:NOW}),{site:ROOT}).includes('<a href="how-to-play/doku.html">Doku</a></th><td>5:18</td><td>&lt;1%</td>'));
 });
 
 test('NUMBERS-06 write(): no file, an empty file or a broken one builds the site exactly as before; a good one adds the page and one About link',t=>{
@@ -177,7 +183,7 @@ test('NUMBERS-07 the guide pages: with figures, Good to know ends with the media
   assert.equal(gp.page(GUIDE,type,null),gp.page(GUIDE,type),type+': no figures, no change');
   const html=gp.page(GUIDE,type,m),plain=gp.page(GUIDE,type),med=N.median(m,type);
   assert.ok(med,type+' has a median in the fixture');
-  const line='<p class="guide-numbers">'+med.label+': <b>'+med.value+'</b>, from '+med.plays.toLocaleString('en-GB')+' finished plays. <a href="numbers.html">More Noodle numbers</a></p>';
+  const line='<p class="guide-numbers">'+med.label+': <b>'+med.value+'</b>. <a href="numbers.html">More Noodle numbers</a></p>';
   assert.ok(html.includes('</dl>\n      '+line+'\n    </section>'),type+' line straight after the facts list');
   assert.ok(html.includes('<a href="about.html">About</a> · <a href="numbers.html">Noodle numbers</a> · <a href="privacy.html">Privacy</a>'),type+' footer');
   // nothing else moves: the same facts rows, headings and questions as without
@@ -226,12 +232,42 @@ test('NUMBERS-08 a built site with figures passes the sitemap and the SEO gate; 
 });
 
 test('NUMBERS-09 ties read as ties: "level with" in the figures, and the opening names every puzzle that shares first place',()=>{
- const d=fixture(),nov=d.months[1].types;nov.sweep.median_secs=nov.path.median_secs;nov.link.plays=nov.mini.plays;nov.doku.gold_pct=nov.sweep.gold_pct=2.8;
+ const d=fixture(),nov=d.months[1].types;nov.sweep.median_secs=nov.path.median_secs;nov.doku.gold_pct=nov.sweep.gold_pct=2.8;
  const mo=N.model(d,{now:NOW}).months[0],figs=N.figures(mo).map(([v,l])=>v+' '+l);
- assert.ok(figs.includes('512 Mini finishes, the most of any puzzle (level with Link)'),figs.join('\n'));
  assert.ok(figs.includes('0:48 median Sweep solve, the quickest of the timed puzzles (level with Path)'),figs.join('\n'));
  assert.ok(figs.includes('3% of Doku finishes earned a gold star, the lowest rate (level with Sweep)'),figs.join('\n'));
- assert.match(N.lead(mo),/Sweep and Path were the quickest to solve, with a median of 0:48 each, and Doku the slowest, at 5:18\./);
+ assert.equal(N.lead(mo),'In November 2026, Sweep and Path were the quickest Daily Noodle puzzles to solve, with a median of 0:48 each, and Doku the slowest, at 5:18.');
  // a month without every puzzle says how many it covers, rather than implying a cut
- assert.match(N.lead(N.model(fixture(),{now:NOW}).months[1]),/^In October 2026, players finished 2,277 daily puzzles on The Daily Noodle, across the eight puzzles shown below\./);
+ assert.match(N.lead(N.model(fixture(),{now:NOW}).months[1]),/^In October 2026, of the eight Daily Noodle puzzles shown below, \w+ was the quickest to solve, with a median of \d+:\d\d, and \w+ the slowest, at \d+:\d\d\.$/);
+});
+
+test('NUMBERS-10 no counts in public: the page, its head and data block, About and the guide pages are the same whatever the play and player counts',t=>{
+ // Alec, 8 Dec 2026: medians, gold-star rates and facts only. plays and players stay in the file for the minimums, and
+ // change nothing a reader sees: built from the fixture, and again with every count changed, each page is identical.
+ const gp=require('../../guide-pages');
+ const build=data=>{
+  const site=tmp(t),root=tmp(t);
+  for(const f of ['index.html','about.html','how-to-play.html'])fs.copyFileSync(path.join(ROOT,f),path.join(site,f));
+  fs.mkdirSync(path.join(root,'data'));fs.writeFileSync(path.join(root,N.FILE),JSON.stringify(data));
+  const w=console.warn,l=console.log;console.warn=console.log=()=>{};
+  try{const m=N.write(site,{root,now:NOW});assert.ok(m);gp.write(site,m);}finally{console.warn=w;console.log=l;}
+  const pages={'numbers.html':0,'about.html':0};for(const type of Object.keys(TYPES))pages[gp.rel(type)]=0;
+  for(const f of Object.keys(pages))pages[f]=fs.readFileSync(path.join(site,f),'utf8');
+  return pages;
+ };
+ const a=fixture(),b=fixture();let k=0;
+ for(const mo of b.months){
+  for(const t of Object.values(mo.types)){t.plays+=1000+(k++)*37;t.players+=500+(k++)*13;}
+  for(const f of mo.facts||[]){f.plays+=700+(k++);f.players+=300+(k++);}
+ }
+ assert.deepEqual(N.validate(b,{now:NOW}),[]);
+ const one=build(a),two=build(b);
+ for(const f of Object.keys(one)){
+  assert.equal(two[f],one[f],f+' changes with the counts');
+  // the only numbers of plays or players stated are the minimums ("no figure comes from fewer than 20 finished plays or 10 players")
+  const said=text(one[f]).replace(new RegExp('fewer than ('+N.MIN+' finished plays|'+N.MIN_PLAYERS+' players)|or '+N.MIN_PLAYERS+' players','g'),'');
+  assert.doesNotMatch(said,/\d[\d,]*\s+(finished\s+)?(plays|puzzles finished|finishes|players|solves)\b/i,f+' states a count');
+ }
+ assert.ok(one['numbers.html'].includes('<th scope="col">Median</th>')&&!one['numbers.html'].includes('<th scope="col">Finished</th>'));
+ assert.ok(!N.dataset(N.model(a,{now:NOW})).variableMeasured.includes('Finished plays'));
 });
