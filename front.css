@@ -274,7 +274,7 @@
   .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair);
     font-size:12px;color:var(--faint);line-height:1.6}
   .foot b{color:var(--muted)}
-  .foot .privacy{margin-top:8px}
+  .foot .privacy{margin-top:-4px;line-height:44px}   /* lines 44 px apart, for the tap targets (#262, below) */
   .foot .privacy a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
   .optout{font:inherit;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;
     text-decoration:underline;text-underline-offset:2px}
@@ -322,6 +322,12 @@
 .card-guide::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 .foot .privacy a,.foot .optout{position:relative}
 .foot .privacy a::after,.foot .optout::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:44px;transform:translateY(-50%)}
+/* Footer lines are 44 px apart (#262, 8 Dec 2026). With the old 1.6 line height a footer that wrapped on
+   a phone let the layer of a link on the second line reach over the line above, so a tap on "Privacy" on
+   Puzzles at 320 px pressed "Don't record my visits", and on a type page "Leagues for family and friends"
+   opened "Contact us". Now each layer fills its own line and stops there, and a link never breaks across
+   two lines. The -4px top margin (8px before) keeps the first line's text where it was under the hairline. */
+.foot .privacy a,.foot .optout{white-space:nowrap}
 
 /* The puzzles nav (7 Nov 2026, Alec: the website takes the app's tabs): Today · Leagues · Archive
    (· Stats) · Account on puzzles, board, archive and stats. Phones: a bar fixed to the bottom, clear
