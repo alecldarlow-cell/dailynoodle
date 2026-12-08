@@ -52,18 +52,19 @@ test('TALLY-03: the pages are thin daily puzzle pages on the engine, none in Lab
   assert.ok(/dn-core:start/.test(engine), 'dn-core bundled (tools/sync-core.js)');
 });
 
-test('TALLY-04: the daily batch runs unbroken from Tally 1 to Tally 433 on 31 Dec 2027, with Tally 12 on 5 Nov 2026', () => {
+test('TALLY-04: the daily batch runs unbroken from Tally 1 to Tally 664 on 18 Aug 2028, with Tally 12 on 5 Nov 2026', () => {
   // GIVEN the pages on disk WHEN they're listed by serial
   const list = B.existing();
   // THEN one page a day, no serial skipped, and the launch dates hold
-  assert.strictEqual(list.length, 433);
+  assert.strictEqual(list.length, 664);
   list.forEach((e, i) => {
     assert.strictEqual(e.serial, i + 1, e.file);
     if (i) assert.strictEqual(Date.parse(e.date) - Date.parse(list[i - 1].date), 864e5, e.file);
   });
   assert.strictEqual(list[10].date, '2026-11-04');
   assert.strictEqual(list[11].date, '2026-11-05');
-  assert.strictEqual(list[432].date, '2027-12-31');
+  assert.strictEqual(list[432].date, '2027-12-31');   // batch 1
+  assert.strictEqual(list[663].date, '2028-08-18');   // batch 2 (8 Dec 2026, Alec: every daily out to 18 Aug 2028)
   // AND the whole batch still passes its gate, seeds and no-repeat check
   assert.deepStrictEqual(B.check(), []);
 });
