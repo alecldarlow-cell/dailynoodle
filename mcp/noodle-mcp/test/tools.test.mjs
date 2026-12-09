@@ -4,9 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { harness, textOf, TODAY, REPO, feedLite } from './helpers.mjs';
+import { harness, textOf, TODAY, REPO, feedLite, siteFiles } from './helpers.mjs';
 import { createRequire } from 'node:module';
-import { TYPES, LINES } from '../src/types.js';
+import { TYPES, NAMES, LINES } from '../src/types.js';
 
 const require = createRequire(import.meta.url);
 
@@ -82,6 +82,46 @@ function puzzleStrings(rel) {
 const VOCAB = new Set([...TYPES, ...Object.values(LINES).join(' ').toLowerCase().match(/[a-z']+/g),
   'daily', 'noodle', 'today', 'crossword', 'logic', 'word', 'geo', 'quiz', 'reports', 'html', 'https', 'play', 'puzzles', 'rules']);
 
+// Whole words only: a Link word like PORT must not match inside "reports/" in every URL.
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const says = (text, x) => new RegExp(`(^|[^a-z0-9])${esc(x)}($|[^a-z0-9])`).test(text);
+
+// What tool replies say: every string value in them (the chat text, structuredContent, _meta),
+// lower-cased, one per line. Not their raw JSON: its own syntax (true, false, null, and keys
+// such as "name" or "date") is the server's schema, not puzzle data, and Tangle 62's TRUE
+// (7 Dec 2026) "leaked" from "embeddable":true (#265). Real strings also keep a newline as a
+// word boundary; raw JSON writes it "\n", so a word just after one went unseen.
+function replyText(...replies) {
+  const out = [];
+  (function walk(v) {
+    if (typeof v === 'string') out.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  })(replies);
+  return out.join('\n').toLowerCase();
+}
+
+// The tools' own wording on a day: what play_puzzle and list_todays_puzzles say for a stand-in
+// set that carries no puzzle at all (each item only its type's name and a made-up page). As with
+// VOCAB, a puzzle word in it can't be told apart from it: ELSE in "Show nothing else of the
+// puzzle" (Tangle 64, 9 Dec 2026, #265), or CARD, NEED, EACH, and the day and month names.
+async function toolWording(date, type) {
+  const items = TYPES.map((t) => ({ type: t, id: t, name: NAMES[t], path: `reports/${date}-${t}.html` }));
+  const h = harness({ files: { '/puzzles-today.json': JSON.stringify({ today: date, items }) } });
+  return replyText(await call(h, 'play_puzzle', { type }), await call(h, 'list_todays_puzzles', {}));
+}
+
+/** The puzzle's strings that the replies say and the tools' own wording doesn't. */
+const leaked = (strings, said, wording) => strings.filter((x) => !VOCAB.has(x) && !says(wording, x) && says(said, x));
+
+/** The site as it stood on a past day: that day's set as puzzles-today.json, from feed.json. */
+function siteOn(date) {
+  const items = JSON.parse(fs.readFileSync(path.join(REPO, 'feed.json'), 'utf8')).items
+    .filter((i) => i.kind === 'puzzle' && i.date === date && TYPES.includes(i.type))
+    .map((i) => ({ type: i.type, id: i.id, name: i.headline, path: i.path }));
+  return { ...siteFiles(), '/puzzles-today.json': JSON.stringify({ today: date, items }) };
+}
+
 for (const type of TYPES) {
   test(`GIVEN today's ${type} WHEN play_puzzle and list_todays_puzzles are called THEN they name the page for the player and send none of the puzzle's data`, async () => {
     const h = harness();
@@ -93,15 +133,45 @@ for (const type of TYPES) {
       url: `https://dailynoodle.co.uk/${src.path}?via=claude`, guideUrl: `https://dailynoodle.co.uk/how-to-play.html?via=claude#${type}`, embeddable: true,
     });
     const list = await call(h, 'list_todays_puzzles', {});
-    const out = (JSON.stringify(r) + JSON.stringify(list)).toLowerCase();
-    const strings = puzzleStrings(src.path);
-    // Whole words only: a Link word like PORT must not match inside "reports/" in every URL.
-    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    for (const x of strings) if (!VOCAB.has(x)) assert.ok(!new RegExp(`(^|[^a-z0-9])${esc(x)}($|[^a-z0-9])`).test(out), `leaked ${x}`);
+    assert.deepEqual(leaked(puzzleStrings(src.path), replyText(r, list), await toolWording(TODAY.today, type)), [], 'leaked');
     // The server never even fetches the page (so number-only puzzles like Sweep can't leak either).
     assert.ok(h.fetch.calls.every((c) => !c.url.includes('/reports/')));
   });
 }
+
+// #265: the weekly run on Mon 7 Dec 2026 failed on Tangle 62's TRUE, and on 9 Dec the same test
+// failed on Tangle 64's ELSE. Both days are replayed as the site stood, so they stay covered.
+for (const [date, rel, word] of [
+  ['2026-12-07', 'reports/2026-12-07-word-tangle-0062.html', 'true'],
+  ['2026-12-09', 'reports/2026-12-09-word-tangle-0064.html', 'else'],
+]) {
+  test(`GIVEN the site on ${date}, whose Tangle has ${word.toUpperCase()} among its words WHEN play_puzzle and list_todays_puzzles are called THEN the leak check finds nothing, where the raw JSON matched`, async () => {
+    const h = harness({ files: siteOn(date) });
+    const r = await call(h, 'play_puzzle', { type: 'tangle' });
+    assert.equal(r.structuredContent.path, rel);
+    const list = await call(h, 'list_todays_puzzles', {});
+    const strings = puzzleStrings(rel);
+    assert.ok(strings.includes(word), `the puzzle has ${word}`);
+    assert.ok(says((JSON.stringify(r) + JSON.stringify(list)).toLowerCase(), word), `the raw JSON says ${word}: the old false alarm`);
+    assert.deepEqual(leaked(strings, replyText(r, list), await toolWording(date, 'tangle')), []);
+  });
+}
+
+test('GIVEN Tangle 62\'s words WHEN a reply carries one (on a line of its own, in a structured field, or TRUE as text) THEN the leak check names it', async () => {
+  const date = '2026-12-07';
+  const h = harness({ files: siteOn(date) });
+  const r = await call(h, 'play_puzzle', { type: 'tangle' });
+  const list = await call(h, 'list_todays_puzzles', {});
+  const strings = puzzleStrings('reports/2026-12-07-word-tangle-0062.html');
+  const wording = await toolWording(date, 'tangle');
+  const check = (reply) => leaked(strings, replyText(reply, list), wording);
+  assert.deepEqual(check(r), [], 'the real reply sends nothing');
+  // The star word after a newline: in raw JSON that read "\nargument", which the old check missed.
+  assert.deepEqual(check({ ...r, content: [{ type: 'text', text: `${textOf(r)}\nargument` }] }), ['argument']);
+  assert.deepEqual(check({ ...r, structuredContent: { ...r.structuredContent, name: 'Tangle 62: garment' } }), ['garment']);
+  // TRUE is still a puzzle word when a reply says it in words; only JSON's literal true is left out.
+  assert.deepEqual(check({ ...r, _meta: { note: 'true' } }), ['true']);
+});
 
 test('GIVEN a past date WHEN play_puzzle is called THEN it opens that day\'s puzzle of the type', async () => {
   const r = await call(harness(), 'play_puzzle', { type: 'mini', date: yesterday });
