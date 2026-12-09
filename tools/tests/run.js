@@ -310,10 +310,12 @@ const TESTS = {
     ok(await text(p, '#winTitle') === 'Linked', 'link: title Linked');
     ok(await p.locator('.fin-guess i').count() === 5 && await p.locator('.fin-guess .fin-gx').count() === 1, 'link: five guess squares, one miss');
     ok(/one mistake\. Hedgerow fruit caught you out\./.test(await text(p, '.fin-note')), 'link: note names the group that caught you out');
+    ok(/^All four groups in \d:\d\d, with one mistake\./.test(await text(p, '.fin-note')), 'link: note gives the solve time (gold is timed)');
     ok(await p.locator('.fin-band').count() === 4, 'link: four groups in the recap');
     await shareClipboard(p, ctx, 'link', 'Can you beat me?');
     await reopen(p, ev, 'link');
     ok(await text(p, '#rank') === '', 'link: reopened shows no replay label');
+    ok(/^All four groups in \d:\d\d, with one mistake\./.test(await text(p, '.fin-note')), 'link: reopened note keeps the solve time');
     ok(/^🔗 Link #71, 18 Oct — 🟩❌🟦🟨⬛ · \d:\d\d$/.test(await text(p, '.fin-share-text')), 'link: reopened sheet shares the same line');
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
