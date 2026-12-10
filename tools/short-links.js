@@ -80,6 +80,13 @@ a{color:#2F5BD3}
 }
 
 const ALIAS = { 'two-dots-landscape': 'two-dots' };   // keep in step with engines/game-share.js
+/* Games born on games.dailynoodle.co.uk (10 Dec 2026): they never had a page here, so there is no moved page to open.
+   Each gets a short link straight to the game. First: dailynoodle.co.uk/tv for Noodle TV (Alec chose the name), which is
+   also the address Noodle TV shows on the television for people joining without a camera, so it is short enough to type.
+   Anything after the "?" is passed on, so dailynoodle.co.uk/tv?j=ABCD opens the game with that room code. */
+const DIRECT = [
+  { link: 'tv', url: 'https://games.dailynoodle.co.uk/reports/2026-12-08-quiz-ballpark-party.html', name: 'Noodle TV', desc: 'Games for the TV, with your phones as the controllers. Free, no sign-up.' },
+];
 const GAME_RE = /^reports\/\d{4}-\d{2}-\d{2}-(?:arcade|strategy|quiz)-([a-z0-9-]+)\.html$/;
 const escHtml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -117,6 +124,39 @@ try{location.replace(${JSON.stringify(target)}+'?'+tag);}catch(e){location.href=
 `;
 }
 
+function directPage(d) {
+  const title = escHtml(d.name) + ' — Noodle Games';
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${d.url}">
+<meta property="og:site_name" content="The Daily Noodle">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${escHtml(d.desc)}">
+<meta property="og:url" content="${ORIGIN}/${d.link}">
+<meta property="og:image" content="${ORIGIN}/assets/share-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><meta http-equiv="refresh" content="0;url=${d.url}?via=share"></noscript>
+</head>
+<body>
+<p><a href="${d.url}?via=share">Open ${escHtml(d.name)}</a></p>
+<script>
+(function(){var q=location.search.replace(/^\\?/,'');var tag=/(^|&)via=/.test(q)?q:('via=share'+(q?'&'+q:''));
+try{location.replace(${JSON.stringify(d.url)}+'?'+tag+location.hash);}catch(e){location.href=${JSON.stringify(d.url)}+'?'+tag+location.hash;}})();
+</script>
+</body>
+</html>
+`;
+}
+
 function games(out) {
   // Games moved to games.dailynoodle.co.uk on 22 Nov 2026 and left this feed, but their short links
   // (dailynoodle.co.uk/astro-drop …) are in shared scores, so they stay: each opens the game's old
@@ -148,10 +188,17 @@ function write(outDir) {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), gamePage(link, file, name));
   }
-  return Object.keys(TYPES).length + g.length;
+  for (const d of DIRECT) {
+    if (TYPES[d.link]) throw new Error(`short-links: direct link ${d.link} clashes with a puzzle type`);
+    const dir = path.join(out, d.link);
+    if (fs.existsSync(dir)) throw new Error(`short-links: ${d.link}/ already exists in ${out}`);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), directPage(d));
+  }
+  return Object.keys(TYPES).length + g.length + DIRECT.length;
 }
 
-module.exports = { write, TYPES, page, games, ALIAS };
+module.exports = { write, TYPES, page, games, ALIAS, DIRECT, directPage };
 if (require.main === module) {
   const n = write(process.argv[2] || '_site');
   console.log(`short-links: ${n} short link page(s) written`);
