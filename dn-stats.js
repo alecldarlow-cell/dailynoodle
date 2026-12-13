@@ -166,13 +166,24 @@
   const bests=[];TYPES.forEach(t=>{const r=rows.filter(x=>x.type===t);if(!r.length)return;
    if(SCORED[t]){const v=r.map(x=>x.score).filter(num);if(v.length)bests.push({type:t,label:LABEL[t],score:Math.max.apply(null,v)});}
    else{const v=r.map(x=>x.secs).filter(num);if(v.length)bests.push({type:t,label:LABEL[t],secs:Math.min.apply(null,v)});}});
+  /* For the year's story screens (13 Dec 2026): each month's count, the weekday played most
+     (0 = Monday; a tie goes to the earlier day), the longest timed solve, Sweep losses, Link mistakes. */
+  const months=[0,0,0,0,0,0,0,0,0,0,0,0],wd=[0,0,0,0,0,0,0];
+  rows.forEach(r=>{const d=r.played||r.date;months[+d.slice(5,7)-1]++;wd[(new Date(d+'T12:00:00Z').getUTCDay()+6)%7]++;});
+  let top=0;wd.forEach((n,i)=>{if(n>wd[top])top=i;});
+  let nem=null;rows.forEach(r=>{if(num(r.secs)&&r.secs>0&&(!nem||r.secs>nem.secs))nem=r;});
+  let booms=0,slips=0;rows.forEach(r=>{if(r.type==='sweep'&&r.won===false)booms++;if(r.type==='link'&&num(r.mistakes)&&r.mistakes>0)slips+=r.mistakes;});
   return {year:year,finished:rows.length,days:Object.keys(days).length,longest:longest,
-   favourite:fav?{type:fav,label:LABEL[fav],n:count[fav]}:null,busiest:busiest,bests:bests};
+   favourite:fav?{type:fav,label:LABEL[fav],n:count[fav]}:null,busiest:busiest,bests:bests,
+   months:months,weekday:{day:top,n:wd[top],counts:wd},
+   nemesis:nem?{type:nem.type,label:LABEL[nem.type],id:nem.id,secs:nem.secs,day:nem.played||nem.date}:null,
+   booms:booms,slips:slips};
  }
 
  function clock(secs){secs=Math.round(Number(secs));if(!isFinite(secs)||secs<0)return '';
   const h=Math.floor(secs/3600),m=Math.floor(secs/60)%60,s=secs%60;
   return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+ const WEEKDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
  function monthName(k){return MONTHS[+k.slice(5,7)-1]||'';}
  /* The house share style: one line, "emoji Name — result". No link (see SITE.md › Personal stats). */
@@ -183,6 +194,6 @@
  }
 
  return {TYPES:TYPES,LABEL:LABEL,SCORED:SCORED,MIN_SHOW:MIN_SHOW,MIN_TREND:MIN_TREND,MIN_YEAR:MIN_YEAR,
-  read:read,results:results,summary:summary,yearCard:yearCard,yearShare:yearShare,clock:clock,monthName:monthName,
+  read:read,results:results,summary:summary,yearCard:yearCard,yearShare:yearShare,clock:clock,monthName:monthName,WEEKDAYS:WEEKDAYS,
   _test:{clockSecs:clockSecs,spread:spread,median:median,runs:runs,months:months}};
 });
