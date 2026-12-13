@@ -22,7 +22,7 @@
   function fmt(n) { return Number(n).toLocaleString('en-GB'); }
   function s(n) { return n === 1 ? '' : 's'; }
   function tile(type, cls) { return '<span class="' + cls + '"><img src="assets/' + type + '-thumb.svg" alt="" width="64" height="64"></span>'; }
-  var NOODLE = '<svg class="yr-noodle" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path d="M6 96C40 96 40 20 78 20S112 96 150 96S186 20 222 20S258 96 294 70" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/><circle cx="294" cy="70" r="10" fill="#fff"/></svg>';
+  var NOODLE = '<svg class="yr-noodle" viewBox="0 0 300 120" aria-hidden="true" focusable="false"><path d="M6 96C40 96 40 20 78 20S112 96 150 96S186 20 222 20S258 96 294 70" fill="none" stroke="#FFD54A" stroke-width="12" stroke-linecap="round"/><circle cx="288" cy="70" r="10" fill="#fff"/></svg>';
   var MARK = '<svg viewBox="292 220 462 600" width="20" height="26" aria-hidden="true" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="56" fill="#FFD54A"/></svg>';
 
   /* The puzzle's name as players know it: "Tally 31" (Sweep's id ends in its date, so it stays "Sweep"). */
@@ -83,7 +83,7 @@
     var box = document.createElement('div');
     box.className = 'yr'; box.id = 'yr'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Your ' + y.year + ' in Noodle');
     box.innerHTML = '<div class="yr-in"><div class="yr-prog" aria-hidden="true">' + list.map(function () { return '<i></i>'; }).join('') + '</div>' +
-      '<div class="yr-top"><span>Your ' + y.year + ' in Noodle</span><button type="button" class="yr-x" data-yr="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<div class="yr-top"><span class="yr-kick"><span class="yr-logo">' + MARK + '</span>Your ' + y.year + ' in Noodle</span><button type="button" class="yr-x" data-yr="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<div class="yr-stage" id="yr-stage" aria-live="polite"></div>' +
       '<div class="yr-nav"><button type="button" data-yr="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="yr-count" id="yr-count"></span>' +
       '<button type="button" data-yr="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>';

@@ -29,7 +29,8 @@ test('YEAR-WEB-01: GIVEN December and 10+ results WHEN Leagues opens THEN the ba
  const yr=p.locator('#yr');
  await expect(yr).toHaveAttribute('role','dialog');await expect(yr).toHaveAttribute('aria-label','Your 2026 in Noodle');
  const seen=[];
- for(let i=0;i<12;i++){seen.push(await yr.getAttribute('data-k'));const n=yr.locator('[data-yr="next"]');if(await n.isHidden())break;await n.click();await H.wait(p,80);}
+ for(let i=0;i<12;i++){seen.push(await yr.getAttribute('data-k'));await expect(yr.locator('.yr-logo svg')).toBeVisible();   // the mark is on every card
+ const n=yr.locator('[data-yr="next"]');if(await n.isHidden())break;await n.click();await H.wait(p,80);}
  expect(seen).toEqual(['intro','finished','run','favourite','weekday','month','bests','nemesis','share']);
  await expect(p.locator('#yr-count')).toHaveText('9 of 9');
  await expect(yr.locator('.yr-card')).toContainText('15');await expect(yr.locator('.yr-card')).toContainText('Mini');

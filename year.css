@@ -25,7 +25,11 @@ html.yr-open,html.yr-open body{overflow:hidden}
 .yr-prog i{flex:1;height:3px;border-radius:2px;background:var(--dim)}
 .yr-prog i.on{background:var(--fg)}
 .yr-top{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.yr-top span{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.yr-kick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+/* the noodle mark on every card, so a screenshot of any one carries it (Alec, 13 Dec 2026) */
+.yr-logo{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#0F7A4E}
+.yr-logo svg{width:13px;height:17px}
+.yr[data-c="green"] .yr-logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 .yr button{font-family:inherit;color:inherit}
 .yr-x,.yr-nav button{width:48px;height:48px;border:0;border-radius:24px;background:none;cursor:pointer;display:grid;place-items:center}
 .yr-x{margin-right:-12px}
@@ -61,7 +65,7 @@ html.yr-open,html.yr-open body{overflow:hidden}
 .yr-bars{display:flex;align-items:flex-end;gap:10px;height:190px;margin-top:26px}
 .yr-bars.yr-m{gap:6px}
 .yr-bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
-.yr-bars b{display:block;width:100%;border-radius:5px 5px 0 0;background:rgba(21,23,28,.28)}
+.yr-bars b{display:block;width:100%;border-radius:5px 5px 0 0;background:#fff}   /* white, not a see-through black: that went muddy on the marigold */
 .yr-bars span{font-weight:600;font-size:13px}
 .yr-bars .on b{background:#15171C}
 .yr-bars .on span{font-weight:800}
