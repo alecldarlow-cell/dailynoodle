@@ -245,7 +245,7 @@
 'use strict';
 
 const OFF = false;
-const VERSION = 'nn-11-feed-today';   // 4 Dec 2026 (#150): feed-today.json joins CORE
+const VERSION = 'nn-12-year';   // 13 Dec 2026: dn-stats.js, dn-year.js and year.css join CORE (the year story)
 const PAGES = 'nn-pages-' + VERSION;      // this site's files
 const FONTS = 'nn-fonts-' + VERSION;      // Google Fonts (stylesheets and font files)
 const MAX_ENTRIES = 400;                  // pages cache trimmed past this, oldest first
@@ -255,7 +255,7 @@ const KEY = 'sb_publishable_dEMntRNiElpGHn3Hd5Ef1Q_HvLa2wTB';   // public by des
 
 const CORE = [
   '/', '/index.html', '/puzzles.html', '/lab.html', '/board.html', '/privacy.html', '/account.html', '/account.css', '/account.js',
-  '/front.css', '/front.js', '/dn-nav.js', '/dn-track.js', '/dn-app.js', '/dn-board.js', '/dn-sync.js',
+  '/front.css', '/front.js', '/dn-nav.js', '/dn-track.js', '/dn-app.js', '/dn-board.js', '/dn-sync.js', '/dn-stats.js', '/dn-year.js', '/year.css',
   '/feed.json', '/feed-today.json', '/puzzles-today.json', '/manifest.webmanifest',
   '/icons/favicon.svg', '/icons/favicon-32.png', '/icons/icon-192.png',
   '/assets/borders-thumb.svg', '/assets/tangle-thumb.svg', '/assets/reckon-thumb.svg', '/assets/tally-thumb.svg',

@@ -1,0 +1,102 @@
+/* Your year in Noodle: the Leagues banner and the story's cards (dn-year.js, 13 Dec 2026).
+   The cards keep their own colours in light and dark, as the app's do. */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=block');
+#dn-year-banner{display:flex;align-items:stretch;margin:14px 0 0;border-radius:16px;background:#FFD54A;color:#15171C;overflow:hidden}
+#dn-year-banner[hidden]{display:none}
+.yb-go{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 4px 12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.yb-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#0F7A4E}
+.yb-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.yb-text b{font:800 17px/1.2 var(--display,'Archivo',sans-serif)}
+.yb-text span{font:500 13px/1.3 var(--body,'Inter',sans-serif)}
+.yb-x{flex:none;width:48px;min-height:48px;border:0;background:none;color:#15171C;cursor:pointer;display:grid;place-items:center}
+.yb-x svg,.yr-x svg,.yr-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yb-go:focus-visible,.yb-x:focus-visible{outline:3px solid #15171C;outline-offset:-3px}
+html.yr-open,html.yr-open body{overflow:hidden}
+.yr{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --bg:#0F7A4E;--fg:#fff;--dim:rgba(255,255,255,.32);background:var(--bg);color:var(--fg)}
+.yr[data-c="gold"]{--bg:#FFD54A;--fg:#15171C;--dim:rgba(21,23,28,.25)}
+.yr[data-c="ink"]{--bg:#15171C;--fg:#fff;--dim:rgba(255,255,255,.25)}
+.yr[data-c="blue"]{--bg:#2E5BFF;--fg:#fff}
+.yr[data-c="paper"]{--bg:#F4F3EF;--fg:#15171C;--dim:rgba(21,23,28,.2)}
+.yr[data-c="red"]{--bg:#B8324A;--fg:#fff;--dim:rgba(255,255,255,.38)}
+.yr-in{width:100%;max-width:480px;display:flex;flex-direction:column;box-sizing:border-box;
+  padding:calc(14px + var(--dn-top,env(safe-area-inset-top,0px))) 20px calc(16px + var(--dn-bot,env(safe-area-inset-bottom,0px)))}
+.yr-prog{display:flex;gap:4px}
+.yr-prog i{flex:1;height:3px;border-radius:2px;background:var(--dim)}
+.yr-prog i.on{background:var(--fg)}
+.yr-top{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.yr-top span{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.yr button{font-family:inherit;color:inherit}
+.yr-x,.yr-nav button{width:48px;height:48px;border:0;border-radius:24px;background:none;cursor:pointer;display:grid;place-items:center}
+.yr-x{margin-right:-12px}
+.yr button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.yr-stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;cursor:pointer}
+.yr-slide{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.yr-slide p{margin:0}
+.yr-nav{display:flex;align-items:center;justify-content:space-between}
+.yr-nav button:disabled{opacity:.3;cursor:default}
+.yr-nav button[hidden]{display:grid!important;visibility:hidden}
+.yr-count{font-weight:500;font-size:13px;opacity:.85}
+.yr-serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.yr-it{font-style:italic}
+.yr-lead{font-weight:600;font-size:20px}
+.yr-body{font-weight:500;font-size:19px;line-height:1.4;margin-top:10px!important}
+.yr-body b{font-weight:800}
+.yr-huge{font-size:min(150px,40vw);line-height:.85}
+.yr-noodle{width:min(300px,80%);height:auto;margin:14px 0 4px -4px}
+.yr-num{font-weight:800;font-size:min(150px,36vw);line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.yr-num span{font-size:.3em;letter-spacing:0}
+.yr-word{font-size:48px;line-height:1}
+.yr-rule{margin-top:26px!important;padding-top:16px;border-top:2px solid var(--fg);font-weight:500;font-size:20px}
+.yr-rule b{font-weight:800;font-size:44px;margin-right:6px}
+.yr-dots{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 8px}
+.yr-dots i{width:20px;height:20px;border-radius:50%;background:#FFD54A}
+.yr-bigtile{display:grid;place-items:center;width:172px;height:172px;border-radius:36px;background:#fff;margin:14px 0 8px}
+.yr-bigtile img{width:126px;height:126px}
+.yr-name{font-weight:800;font-size:min(84px,21vw);line-height:.95;letter-spacing:-.03em}
+.yr-inl{font-size:30px}
+.yr-day{font-size:min(104px,26vw);line-height:.95}
+.yr-month{font-size:min(92px,23vw);line-height:1}
+.yr-person{font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em}
+.yr-bars{display:flex;align-items:flex-end;gap:10px;height:190px;margin-top:26px}
+.yr-bars.yr-m{gap:6px}
+.yr-bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.yr-bars b{display:block;width:100%;border-radius:5px 5px 0 0;background:rgba(21,23,28,.28)}
+.yr-bars span{font-weight:600;font-size:13px}
+.yr-bars .on b{background:#15171C}
+.yr-bars .on span{font-weight:800}
+.yr-m b{background:#FFD54A}
+.yr-m .on b{background:#0F7A4E}
+.yr-m .nil b{background:#DCDBD5}
+.yr-m span{color:#5F636B}
+.yr-m .on span{color:#15171C}
+.yr-sub{font-size:38px;line-height:1.1;margin-bottom:10px!important}
+.yr-bests{list-style:none;margin:0;padding:0}
+.yr-bests li{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #2E3344}
+.yr-bests span:not(.yr-tile){flex:1;font-weight:600;font-size:17px}
+.yr-bests b{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;color:#FFD54A}
+.yr-tile{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#fff}
+.yr-tile img{width:26px;height:26px}
+.yr-nem{display:flex;align-items:center;gap:16px;margin-top:8px}
+.yr-midtile{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:20px;background:#fff}
+.yr-midtile img{width:66px;height:66px}
+.yr-nname{font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em}
+.yr-ndate{font-weight:500;font-size:16px;margin-top:4px!important}
+.yr-clock{font-size:min(124px,30vw);margin-top:8px!important}
+.yr-quip{font-size:32px;line-height:1.1}
+.yr-bumps{margin-top:20px;padding-top:14px;border-top:2px solid rgba(255,255,255,.55);display:flex;flex-direction:column;gap:10px}
+.yr-bumps.solo{margin-top:0;border-top:0;padding-top:0}
+.yr-cap{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.yr-bumps p:not(.yr-cap){display:flex;align-items:baseline;gap:12px;font-weight:500;font-size:17px;line-height:1.3}
+.yr-bumps b{flex:none;min-width:52px;font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}
+.yr-card{background:#fff;color:#15171C;border-radius:24px;padding:22px}
+.yr-cardtop{display:flex;justify-content:space-between;align-items:flex-start}
+.yr-cardtop p{font-size:44px;line-height:1}
+.yr-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#0F7A4E}
+.yr-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:14px 0 0;padding-top:14px;border-top:1px solid #DCDBD5}
+.yr-card dt{font-weight:800;font-size:32px;line-height:1.1}
+.yr-card dd{margin:0;font-weight:500;font-size:13px;color:#5F636B}
+.yr-share{margin-top:22px;height:54px;border:0;border-radius:27px;background:#FFD54A;color:#15171C!important;font-weight:800;font-size:17px;cursor:pointer}
+.yr-done{height:48px;border:0;background:none;font-weight:600;font-size:16px;cursor:pointer}
+.yr-shared{min-height:20px;text-align:center;font-size:14px;margin-top:6px!important}
+@media (max-height:640px){.yr-bars{height:120px}.yr-bigtile{width:120px;height:120px}.yr-bigtile img{width:88px;height:88px}.yr-num{font-size:min(110px,30vw)}}

@@ -174,3 +174,29 @@ test('STATS-11: GIVEN the helpers WHEN called THEN clocks, spreads and medians a
   assert.strictEqual(S._test.spread([1, 2], [1]), null);
   assert.strictEqual(S.monthName('2026-10'), 'October');
 });
+
+test('STATS-11: GIVEN a year of saves WHEN the year card is built THEN the story figures (months, weekday, nemesis, bumps) are right', () => {
+  const id = (t, n) => 'DP·' + t.toUpperCase() + '·' + String(n).padStart(4, '0');
+  // 2026-11-02 is a Monday. Twelve Minis on 2..13 Nov (two Mondays, two Tuesdays ... two Fridays, one weekend each).
+  const mini = {}; for (let i = 0; i < 12; i++) mini[id('mini', i + 1)] = { s: 50 + i, d: '2026-11-' + String(i + 2).padStart(2, '0') };
+  const tally = { [id('tally', 31)]: { s: 402, d: '2026-12-01' }, [id('tally', 32)]: { t: '2:00', d: '2026-12-01' } };   // both Tuesdays
+  const sweep = { 'DP·SWEEP·2026-11-03': { o: 'lose', s: 12, d: '2026-11-03' }, 'DP·SWEEP·2026-11-04': { o: 'win', s: 40, d: '2026-11-04' } };
+  const link = { [id('link', 1)]: { o: 'win', t: '0:52', m: 2, d: '2026-10-05' }, [id('link', 2)]: { o: 'lose', t: '3:00', m: 4, d: '2026-10-06' } };
+  const tangle = { [id('tangle', 1)]: { s: 9999, w: 3, st: false, d: '2025-12-30' } };   // last year: not counted
+  const sv = S.read(store({ 'digi-mini-v1': doc(mini), 'digi-tally-v1': doc(tally), 'digi-sweep-v1': doc(sweep), 'digi-link-v1': doc(link), 'digi-tangle-v1': doc(tangle) }));
+  const y = S.yearCard(sv, { today: '2026-12-14' });
+  assert.strictEqual(y.finished, 18);
+  assert.deepStrictEqual(y.months, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 14, 2]);
+  assert.strictEqual(y.months.reduce((a, b) => a + b, 0), y.finished);
+  // Mon 2+1 link, Tue 2 + sweep + link + 2 tally = 6, Wed 2 + sweep = 3, Thu 2, Fri 2, Sat 1, Sun 1
+  assert.deepStrictEqual(y.weekday, { day: 1, n: 6, counts: [3, 6, 3, 2, 2, 1, 1] });
+  assert.strictEqual(S.WEEKDAYS[y.weekday.day], 'Tuesday');
+  // The nemesis is the longest timed solve: a lost Link's or Sweep's clock never counts, nor a score.
+  assert.deepStrictEqual(y.nemesis, { type: 'tally', label: 'Tally', id: id('tally', 31), secs: 402, day: '2026-12-01' });
+  assert.strictEqual(y.booms, 1);
+  assert.strictEqual(y.slips, 6);
+  // A tie on the weekday goes to the earlier day; with no timed solve there is no nemesis.
+  const b = {}; for (let i = 0; i < 10; i++) b[id('borders', i + 1)] = { p: 500, c: 5, d: '2026-11-' + String(2 + (i % 2)).padStart(2, '0') };
+  const y2 = S.yearCard(S.read(store({ 'digi-borders-v1': doc(b) })), { today: '2026-12-14' });
+  assert.deepStrictEqual([y2.weekday.day, y2.weekday.n, y2.nemesis, y2.booms, y2.slips], [0, 5, null, 0, 0]);
+});
