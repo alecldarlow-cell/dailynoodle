@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193 and 122 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122 and 105 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -370,6 +370,91 @@
 "whole": false,
 "hard": true,
 "source": "search: Il Foglio and NASA, Voyager 1 one light-day away"
+},
+{
+"q": "Long and thin, how many kilometres from end to end is the solid heart of Halley’s Comet?",
+"u": "km",
+"a": 15,
+"n": "It’s shaped rather like a potato.",
+"whole": false,
+"source": "search: NASA and Scale of the Universe, Halley’s Comet"
+},
+{
+"q": "The spacecraft Giotto passed how close to Halley’s Comet in 1986, in kilometres?",
+"u": "km",
+"a": 596,
+"n": "The comet isn’t due back until 2061.",
+"whole": false,
+"hard": true,
+"source": "search: NASA and Scale of the Universe, Halley’s Comet"
+},
+{
+"q": "The meteor that exploded over Chelyabinsk, Russia, in 2013 was about how wide, in metres?",
+"u": "m",
+"a": 20,
+"n": "About the length of two buses.",
+"whole": false,
+"source": "search: Wikipedia, Impact event"
+},
+{
+"q": "The asteroid linked to the end of the dinosaurs was about how wide, in kilometres?",
+"u": "km",
+"a": 10,
+"n": "A little more than Everest is tall.",
+"whole": false,
+"source": "search: Highline College; Wikipedia, Impact event"
+},
+{
+"q": "The Space Station circles the Earth about how many times in a year?",
+"u": "",
+"a": 5660,
+"n": "About 15.5 times a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "The Sun is how many times wider than the Moon?",
+"u": "",
+"a": 400,
+"n": "It’s also about 400 times further away, so they look the same size.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "At Voyager 1’s speed, how many years would it take to reach the nearest star after the Sun?",
+"u": "years",
+"a": 75000,
+"n": "It’s doing about 17 km every second.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Sunlight takes how many hours to reach Neptune?",
+"u": "hours",
+"a": 4.2,
+"n": "It reaches us in just over eight minutes.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Flying at Concorde’s top speed, how many hours would it take to reach the Moon?",
+"u": "hours",
+"a": 176,
+"n": "Just over a week.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Messages to the Moon and back take how many seconds, at the speed of light?",
+"u": "seconds",
+"a": 2.6,
+"n": "So Apollo astronauts always seemed slow to answer.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "britain": [
@@ -695,6 +780,68 @@
 "whole": false,
 "hard": true,
 "source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "The Royal Albert Hall’s organ has how many pipes?",
+"u": "",
+"a": 9999,
+"n": "For a while it was the biggest in the country.",
+"whole": false,
+"hard": true,
+"source": "search: BBC Music Magazine and London Pass, Royal Albert Hall"
+},
+{
+"q": "In its first year, how many shows did the Royal Albert Hall put on?",
+"u": "",
+"a": 36,
+"n": "It now stages hundreds a year.",
+"whole": true,
+"hard": true,
+"source": "search: BBC Music Magazine and London Pass, Royal Albert Hall"
+},
+{
+"q": "In an average day, how many journeys are made on the London Underground?",
+"u": "",
+"a": 3290000,
+"n": "About 1.2 billion a year.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "In an average day of 2024, how many passengers used Heathrow?",
+"u": "",
+"a": 229000,
+"n": "More than the whole population of Norwich.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "For each pub in the UK, roughly how many people are there?",
+"u": "",
+"a": 1490,
+"n": "There were about 45,000 pubs in 2024.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "For each person in Wales, roughly how many sheep are there?",
+"u": "",
+"a": 2.9,
+"n": "About nine million sheep.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "A guinea was worth how many old pennies?",
+"u": "",
+"a": 252,
+"n": "21 shillings of 12 pennies each.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
 }
 ],
 "earth": [
@@ -946,6 +1093,113 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Yellowstone’s Old Faithful geyser shoots how high on average, in metres?",
+"u": "m",
+"a": 40,
+"n": "About three-quarters of the height of Nelson’s Column.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Old Faithful and Yellowstone"
+},
+{
+"q": "Yellowstone National Park has about how many geysers?",
+"u": "",
+"a": 500,
+"n": "More than half of all the geysers in the world.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Old Faithful and Yellowstone"
+},
+{
+"q": "The world’s tallest active geyser, Steamboat, can shoot how high, in metres?",
+"u": "m",
+"a": 91,
+"n": "Also in Yellowstone. Years can pass between big eruptions.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Old Faithful and Yellowstone"
+},
+{
+"q": "The world’s biggest tree by volume, General Sherman, is how tall, in metres?",
+"u": "m",
+"a": 83.8,
+"n": "A giant sequoia in California.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, General Sherman Tree"
+},
+{
+"q": "At its base, how wide is General Sherman, the world’s biggest tree, in metres?",
+"u": "m",
+"a": 11.1,
+"n": "About the length of a London bus.",
+"whole": false,
+"source": "search: US National Park Service, General Sherman Tree"
+},
+{
+"q": "Methuselah, a bristlecone pine in California, is about how many years old?",
+"u": "years",
+"a": 4850,
+"n": "Older than the Egyptian pyramids.",
+"whole": false,
+"hard": true,
+"source": "search: Sierra Club and One Tree Planted, oldest trees"
+},
+{
+"q": "Krakatoa’s eruption in 1883 killed about how many people?",
+"u": "",
+"a": 36000,
+"n": "Most were killed by the tsunamis it set off.",
+"whole": false,
+"hard": true,
+"source": "search: EBSCO Research Starters; NOAA; Live Science, Krakatoa 1883"
+},
+{
+"q": "Krakatoa’s eruption in 1883 was heard how far away, in kilometres?",
+"u": "km",
+"a": 4800,
+"n": "On the island of Rodrigues, where it sounded like distant guns.",
+"whole": false,
+"hard": true,
+"source": "search: Quartz and EBSCO, Krakatoa 1883"
+},
+{
+"q": "Waves from the Krakatoa eruption in 1883 reached what height, in metres?",
+"u": "m",
+"a": 40,
+"n": "Taller than a ten-storey building.",
+"whole": false,
+"hard": true,
+"source": "search: EBSCO Research Starters; NOAA; Live Science, Krakatoa 1883"
+},
+{
+"q": "The crater left by the asteroid linked to the dinosaurs’ end is how wide, in kilometres?",
+"u": "km",
+"a": 180,
+"n": "Chicxulub, now buried under Mexico’s coast.",
+"whole": false,
+"hard": true,
+"source": "search: Astronomical Society of the Pacific; Vrije Universiteit Brussel, Chicxulub (170 to 200 km)"
+},
+{
+"q": "Meteor Crater in Arizona was blasted out about how many years ago?",
+"u": "years",
+"a": 50000,
+"n": "So it’s one of the freshest craters on Earth.",
+"whole": false,
+"hard": true,
+"source": "search: CUNY, Introduction to Planetary Geology"
+},
+{
+"q": "The Hoba meteorite in Namibia, the heaviest ever found, weighs how many tonnes?",
+"u": "tonnes",
+"a": 60,
+"n": "It still lies where it fell.",
+"whole": false,
+"hard": true,
+"source": "search: Highline College, meteorites"
 }
 ],
 "build": [
@@ -1345,6 +1599,94 @@
 "whole": false,
 "hard": true,
 "source": "search: Wikipedia, LNER Class A3 4472 Flying Scotsman"
+},
+{
+"q": "One turn of the London Eye takes how many minutes?",
+"u": "minutes",
+"a": 30,
+"n": "Slow enough to step on while it’s moving.",
+"whole": false,
+"source": "search: London Eye, history and press pack"
+},
+{
+"q": "Completely full, how many people does the London Eye carry?",
+"u": "",
+"a": 800,
+"n": "25 in each of its 32 capsules.",
+"whole": false,
+"hard": true,
+"source": "search: London Eye, history and press pack"
+},
+{
+"q": "Each London Eye capsule weighs how many tonnes?",
+"u": "tonnes",
+"a": 10,
+"n": "Nearly as much as a double-decker bus.",
+"whole": false,
+"hard": true,
+"source": "search: London Eye, history and press pack"
+},
+{
+"q": "The London Eye’s wheel moves how many centimetres a second?",
+"u": "cm",
+"a": 26,
+"n": "Far slower than walking pace.",
+"whole": false,
+"hard": true,
+"source": "search: London Eye, history and press pack"
+},
+{
+"q": "The London Eye was built with how many tonnes of steel?",
+"u": "tonnes",
+"a": 1700,
+"n": "Less than a quarter of what’s in the Eiffel Tower.",
+"whole": false,
+"hard": true,
+"source": "search: London Eye, history and press pack"
+},
+{
+"q": "Liberty’s index finger, on the statue in New York, is how long, in metres?",
+"u": "m",
+"a": 2.44,
+"n": "Longer than a bed.",
+"whole": false,
+"source": "search: US National Park Service, Statue of Liberty"
+},
+{
+"q": "Leaving out her base, how tall is the Statue of Liberty, in metres?",
+"u": "m",
+"a": 46,
+"n": "The base doubles that.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty"
+},
+{
+"q": "From the ground, how many steps lead up to the Statue of Liberty’s crown?",
+"u": "",
+"a": 377,
+"n": "There’s no lift for the last part.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty"
+},
+{
+"q": "The Statue of Liberty’s skin is made of how many copper plates?",
+"u": "",
+"a": 310,
+"n": "Each is only about as thick as two pennies.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty"
+},
+{
+"q": "The Statue of Liberty’s concrete foundation weighs how many tonnes?",
+"u": "tonnes",
+"a": 24500,
+"n": "More than three times the ironwork of the Eiffel Tower.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty"
 }
 ],
 "weather": [
@@ -1561,6 +1903,58 @@
 "n": "58 people died in the 30 years to 2016.",
 "whole": false,
 "source": "search: Love Exploring, British weather (International Journal of Meteorology)"
+},
+{
+"q": "Thunder 10 seconds after the flash means the lightning was how far away, in kilometres?",
+"u": "km",
+"a": 3.4,
+"n": "The flash gets to you almost at once; the sound has to catch up.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Lightning strikes the Earth about how many times a day?",
+"u": "",
+"a": 3800000,
+"n": "About 44 times every second.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "The wettest place on Earth gets how many times as much rain as London?",
+"u": "",
+"a": 19.8,
+"n": "Mawsynram in India gets nearly 12 metres a year.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "London’s longest day has how many more hours of daylight than its shortest?",
+"u": "hours",
+"a": 8.8,
+"n": "16.6 hours against 7.8.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Between the hottest and coldest ever recorded on Earth, how many °C are there?",
+"u": "°C",
+"a": 146,
+"n": "From Death Valley to Antarctica.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "The UK’s wettest village gets how many times as much rain as London?",
+"u": "",
+"a": 5.5,
+"n": "Seathwaite, in the Lake District.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "animals": [
@@ -1846,6 +2240,108 @@
 "whole": false,
 "hard": true,
 "source": "search: Science News, All kinds of tired"
+},
+{
+"q": "Britain and Northern Ireland have about how many red squirrels?",
+"u": "",
+"a": 287000,
+"n": "Three in four of them live in Scotland.",
+"whole": false,
+"hard": true,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Britain and Northern Ireland have about how many grey squirrels?",
+"u": "",
+"a": 2700000,
+"n": "All from a few brought over from America from 1876.",
+"whole": false,
+"hard": true,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Grey squirrels outnumber red ones in the UK by how many to one?",
+"u": "",
+"a": 9.4,
+"n": "About 2.7 million against 287,000.",
+"whole": false,
+"source": "calculated: calculated from Woodland Trust figures"
+},
+{
+"q": "Red squirrels weigh about how many grams?",
+"u": "g",
+"a": 300,
+"n": "Less than a can of drink.",
+"whole": false,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Grey squirrels weigh about how many grams?",
+"u": "g",
+"a": 550,
+"n": "Nearly twice as much as a red.",
+"whole": false,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Without its tail, how long is a red squirrel, in centimetres?",
+"u": "cm",
+"a": 21,
+"n": "Its tail is nearly as long again.",
+"whole": false,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Before grey squirrels arrived, about how many red squirrels did the UK have?",
+"u": "",
+"a": 3500000,
+"n": "Now there are fewer than 300,000.",
+"whole": false,
+"hard": true,
+"source": "search: Woodland Trust and UK Squirrel Accord"
+},
+{
+"q": "Sprinting flat out, how many metres does a cheetah cover in one stride?",
+"u": "m",
+"a": 6.5,
+"n": "It manages about four strides a second.",
+"whole": false,
+"hard": true,
+"source": "search: San Diego Zoo, Wildlife Champions (20 to 22 ft); Cell Press (23 ft)"
+},
+{
+"q": "Sarah, a cheetah at Cincinnati Zoo, ran 100 m in how many seconds?",
+"u": "seconds",
+"a": 5.95,
+"n": "Usain Bolt’s best is 9.58.",
+"whole": false,
+"hard": true,
+"source": "search: Live Science, The world’s fastest animals"
+},
+{
+"q": "Klipspringers, tiny African antelopes, can jump how high, in metres?",
+"u": "m",
+"a": 3.7,
+"n": "Higher than a basketball hoop.",
+"whole": false,
+"hard": true,
+"source": "search: San Diego Zoo, Wildlife Champions"
+},
+{
+"q": "Ostriches can grow how tall, in metres?",
+"u": "m",
+"a": 2.7,
+"n": "The biggest bird alive.",
+"whole": false,
+"source": "search: Live Science, The world’s fastest animals"
+},
+{
+"q": "Peregrine falcons measure how many centimetres from wingtip to wingtip?",
+"u": "cm",
+"a": 105,
+"n": "Its body is less than half as long.",
+"whole": false,
+"source": "search: IFAW, peregrine falcon (100 to 110 cm)"
 }
 ],
 "places": [
@@ -2121,6 +2617,67 @@
 "n": "About 8.8 million out of 67 million.",
 "whole": false,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Russia is how many times bigger than the UK?",
+"u": "",
+"a": 70,
+"n": "But it has only about twice as many people.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Australia is how many times bigger than the UK?",
+"u": "",
+"a": 31.6,
+"n": "With well under half as many people.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Texas is how many times bigger than the UK?",
+"u": "",
+"a": 2.9,
+"n": "It’s the second-biggest American state.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "England is home to what percentage of the UK’s people?",
+"u": "%",
+"a": 84,
+"n": "About 56.5 million of 67 million.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Japan has how many people for each square kilometre?",
+"u": "",
+"a": 334,
+"n": "More crowded than the UK, at 276.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Greater London has how many people for each square kilometre?",
+"u": "",
+"a": 5600,
+"n": "About 20 times the figure for the whole UK.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Iceland has how many people for each square kilometre?",
+"u": "",
+"a": 3.7,
+"n": "Most of them live around Reykjavik.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "body": [
@@ -2324,6 +2881,41 @@
 "n": "Counted from the first day of the last period.",
 "whole": false,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "In a minute, how many times does a person usually blink?",
+"u": "",
+"a": 15,
+"n": "Fewer when you’re staring at a screen.",
+"whole": false,
+"source": "search: UC San Diego; Donders Institute, blinking"
+},
+{
+"q": "In a waking day, how many times does a person blink?",
+"u": "",
+"a": 14000,
+"n": "Mostly without noticing.",
+"whole": false,
+"hard": true,
+"source": "search: Psychology Today, quoting Bill Bryson; Donders Institute (13,500)"
+},
+{
+"q": "Thanks to blinking, your eyes are shut for how many minutes of each waking day?",
+"u": "minutes",
+"a": 23,
+"n": "Your brain hides the gaps.",
+"whole": false,
+"hard": true,
+"source": "search: Psychology Today, quoting Bill Bryson"
+},
+{
+"q": "By Bill Bryson’s count, how many chemical elements does it take to make a human?",
+"u": "",
+"a": 59,
+"n": "Just six make up about 99% of you.",
+"whole": false,
+"hard": true,
+"source": "search: Psychology Today, quoting Bill Bryson"
 }
 ],
 "food": [
@@ -2555,6 +3147,94 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Apples: how many varieties grow in Britain’s national collection, in Kent?",
+"u": "",
+"a": 2300,
+"n": "At Brogdale, with pears, plums and cherries besides.",
+"whole": false,
+"hard": true,
+"source": "search: Quadram Institute, Apple facts"
+},
+{
+"q": "Watermelon is what percentage water?",
+"u": "%",
+"a": 92,
+"n": "A cucumber is 96%.",
+"whole": false,
+"source": "search: Scouts, Fruity facts quiz; Factinate, fruit"
+},
+{
+"q": "Apples are what percentage air?",
+"u": "%",
+"a": 25,
+"n": "That’s why they float.",
+"whole": false,
+"hard": true,
+"source": "search: Dawn, Food facts"
+},
+{
+"q": "Cups of tea: how many are drunk in the UK every second?",
+"u": "",
+"a": 1160,
+"n": "About 100 million a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Worldwide, how many cups of coffee are drunk every second?",
+"u": "",
+"a": 26000,
+"n": "About 2.25 billion a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Eggs: how many does the UK eat every second?",
+"u": "",
+"a": 417,
+"n": "About 36 million a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Shared out, how much food does each person in the UK waste at home in a year, in kilograms?",
+"u": "kg",
+"a": 95.5,
+"n": "Households throw away about 6.4 million tonnes.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Saffron: how many flowers does a single gram take?",
+"u": "",
+"a": 150,
+"n": "Every strand is picked by hand.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Comparing area, a 12-inch pizza is how many times bigger than a 9-inch one?",
+"u": "",
+"a": 1.78,
+"n": "Multiply the width by itself to compare.",
+"whole": false,
+"source": "calculated: arithmetic"
+},
+{
+"q": "A standard 11-gallon keg of beer holds how many pints?",
+"u": "",
+"a": 88,
+"n": "Eight pints to the gallon.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
 }
 ],
 "everyday": [
@@ -3119,6 +3799,120 @@
 "whole": false,
 "hard": true,
 "source": "search: ANSTO; UAB, radioisotopes"
+},
+{
+"q": "Calcium has what atomic number?",
+"u": "",
+"a": 20,
+"n": "It’s what hardens your bones.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Copper has what atomic number?",
+"u": "",
+"a": 29,
+"n": "One of the first metals people used.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Tin has what atomic number?",
+"u": "",
+"a": 50,
+"n": "Mixed with copper, it makes bronze.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Neon has what atomic number?",
+"u": "",
+"a": 10,
+"n": "It glows orange-red in signs.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Tin melts at what temperature, in °C?",
+"u": "°C",
+"a": 232,
+"n": "Low enough for an oven to do it.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Zinc melts at what temperature, in °C?",
+"u": "°C",
+"a": 420,
+"n": "It coats steel to stop it rusting.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Platinum melts at what temperature, in °C?",
+"u": "°C",
+"a": 1768,
+"n": "About 700 °C more than gold.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Aluminium is how many times heavier than water?",
+"u": "",
+"a": 2.7,
+"n": "About a third as heavy as iron.",
+"whole": false,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Platinum is how many times heavier than water?",
+"u": "",
+"a": 21.5,
+"n": "Even heavier than gold.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Light is roughly how many times faster than sound in air?",
+"u": "",
+"a": 874000,
+"n": "Which is why you see lightning before you hear thunder.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Tossing a coin ten times, the odds against all heads are one in how many?",
+"u": "",
+"a": 1024,
+"n": "Two multiplied by itself ten times.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
+},
+{
+"q": "Cubes have how many edges?",
+"u": "",
+"a": 12,
+"n": "And six faces and eight corners.",
+"whole": true,
+"source": "definition: geometry"
+},
+{
+"q": "Water boils at what temperature in degrees Fahrenheit?",
+"u": "°F",
+"a": 212,
+"n": "And freezes at 32.",
+"whole": true,
+"source": "definition: definition of the Fahrenheit scale"
 }
 ],
 "sport": [
@@ -3206,6 +4000,125 @@
 "whole": false,
 "hard": true,
 "source": "search: Sky Sports, Wimbledon Championships in numbers"
+},
+{
+"q": "At the first modern Olympics, in 1896, how many athletes took part?",
+"u": "",
+"a": 241,
+"n": "All of them men.",
+"whole": false,
+"hard": true,
+"source": "search: Olympics.com and Wikipedia, Athens 1896"
+},
+{
+"q": "At the first modern Olympics, in 1896, how many nations took part?",
+"u": "",
+"a": 14,
+"n": "The host, Greece, had the biggest team.",
+"whole": true,
+"source": "search: Olympics.com and Wikipedia, Athens 1896"
+},
+{
+"q": "The first modern Olympics, in 1896, had how many events?",
+"u": "",
+"a": 43,
+"n": "Paris 2024 had 329.",
+"whole": true,
+"hard": true,
+"source": "search: Olympics.com and Wikipedia, Athens 1896"
+},
+{
+"q": "A perfect 147 break in snooker takes how many pots?",
+"u": "",
+"a": 36,
+"n": "15 reds, 15 blacks and the six colours.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
+},
+{
+"q": "A perfect game of ten-pin bowling takes how many strikes?",
+"u": "",
+"a": 12,
+"n": "One in each frame, plus two more at the end.",
+"whole": true,
+"source": "definition: rules of the sport"
+},
+{
+"q": "Darts players need at least how many darts to finish a leg from 501?",
+"u": "",
+"a": 9,
+"n": "Known as a nine-darter.",
+"whole": true,
+"source": "definition: rules of the sport"
+},
+{
+"q": "Wimbledon’s men’s singles starts with 128 players. How many matches does it take to find a winner?",
+"u": "",
+"a": 127,
+"n": "Every match knocks out one player.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
+},
+{
+"q": "A marathon would be how many laps of a standard running track?",
+"u": "",
+"a": 105.5,
+"n": "At 400 m a lap.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Usain Bolt’s 9.58-second 100 m works out at what average speed, in km per hour?",
+"u": "km/h",
+"a": 37.6,
+"n": "His top speed was higher still.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "A stage of the Tour de France is how long on average, in kilometres?",
+"u": "km",
+"a": 162,
+"n": "21 of them make about 3,400 km.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "A try in rugby union is worth how many points?",
+"u": "",
+"a": 5,
+"n": "It was only three until 1971.",
+"whole": true,
+"source": "definition: rules of the sport"
+},
+{
+"q": "A round of professional men’s boxing lasts how many minutes?",
+"u": "minutes",
+"a": 3,
+"n": "With a minute’s rest between rounds.",
+"whole": true,
+"source": "definition: rules of the sport"
+},
+{
+"q": "Decathletes compete in how many events?",
+"u": "",
+"a": 10,
+"n": "Over two days.",
+"whole": true,
+"source": "definition: rules of the sport"
+},
+{
+"q": "Netball teams have how many players on court?",
+"u": "",
+"a": 7,
+"n": "Each wears letters showing where she can go.",
+"whole": true,
+"source": "definition: rules of the sport"
 }
 ]
 }
