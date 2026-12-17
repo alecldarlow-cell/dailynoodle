@@ -1,5 +1,5 @@
 {
- "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
+ "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fourth round of 124 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
  "facts": {
   "animals:3": {
    "checked": "2026-10-20",
@@ -9157,6 +9157,750 @@
    "verdict": "OK",
    "action": "none",
    "basis": "calculated"
+  },
+  "animals:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "animals:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "animals:r65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "places:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "places:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "build:r68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "space:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "everyday:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r25": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r26": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "weather:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "science:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
   }
  }
 }
