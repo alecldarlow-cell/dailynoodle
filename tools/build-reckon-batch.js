@@ -107,6 +107,11 @@ const EXCLUDE = {
   'weather:92': "unguessable: rated or played as nearly always over 3× out",
   'weather:97': "unguessable: rated or played as nearly always over 3× out",
   'body:78': "face muscles: counts vary by source, with no agreed number",
+  // the full forward check of 17 Dec 2026 (tools/reckon-fact-fixes-2026-12-17.json)
+  'weather:57': "CO2 a tree soaks up: 22 kg is widely repeated without a study behind it; published ranges run from 10 to 40 kg",
+  'space:52': "stars in the Milky Way: estimates run from 100 to 400 billion",
+  'body:85': "hairs in an eyebrow: counts run from about 250 to over 500",
+  'everyday:61': "how far a ballpoint writes: 2 km and over 3 km are both quoted, depending on the pen",
   'animals:99': "elephant’s trunk: a 2021 study measured about 5.5 litres but popular sources say 8 to 10; the wording that pins the study can’t go in yet, because apply-ballpark-fixes.js can’t edit the last fact in a pack",
 };
 
