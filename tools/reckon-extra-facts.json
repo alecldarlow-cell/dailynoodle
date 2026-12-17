@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193 and 122 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -224,6 +224,152 @@
 "whole": false,
 "hard": true,
 "source": "calculated: 3,652.5 / 88"
+},
+{
+"q": "End to end, how long is the International Space Station, in metres?",
+"u": "m",
+"a": 109,
+"n": "Slightly longer than a football pitch.",
+"whole": false,
+"source": "search: NASA, Space Station facts and figures"
+},
+{
+"q": "The International Space Station’s usual crew is how many people?",
+"u": "",
+"a": 7,
+"n": "More squeeze in while crews are changing over.",
+"whole": true,
+"source": "search: NASA, Space Station facts and figures"
+},
+{
+"q": "Astronauts on the Space Station must exercise for about how many hours a day?",
+"u": "hours",
+"a": 2,
+"n": "Without it, their muscles and bones waste away.",
+"whole": false,
+"source": "search: NASA, Space Station facts and figures"
+},
+{
+"q": "Wiring the Space Station’s electrical system took how many kilometres of wire?",
+"u": "km",
+"a": 13,
+"n": "All for one spacecraft.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Space Station facts and figures"
+},
+{
+"q": "Sensors on the Space Station that watch over the crew’s safety: roughly how many?",
+"u": "",
+"a": 350000,
+"n": "All feeding the station’s computers.",
+"whole": false,
+"hard": true,
+"source": "search: BBC Sky at Night Magazine, International Space Station"
+},
+{
+"q": "NASA’s Perseverance rover weighs how much on Earth, in kilograms?",
+"u": "kg",
+"a": 1025,
+"n": "On Mars it weighs little more than a third of that.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "NASA’s Perseverance rover drives on how many wheels?",
+"u": "",
+"a": 6,
+"n": "Each has its own motor.",
+"whole": true,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "NASA’s Perseverance rover is how long, in metres?",
+"u": "m",
+"a": 3,
+"n": "About the size of a small car.",
+"whole": false,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "Ingenuity, the Mars helicopter, made how many flights?",
+"u": "",
+"a": 72,
+"n": "It was only meant to make five.",
+"whole": true,
+"hard": true,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "Ingenuity, the Mars helicopter, weighed how much on Earth, in kilograms?",
+"u": "kg",
+"a": 1.8,
+"n": "Less than two bags of sugar.",
+"whole": false,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "Ingenuity, the Mars helicopter, flew how far in total, in kilometres?",
+"u": "km",
+"a": 17,
+"n": "In just over two hours of flying.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "Ingenuity’s highest flight on Mars reached how many metres?",
+"u": "m",
+"a": 24,
+"n": "The air there is less than 1% as dense as ours.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Mars 2020 rover and Ingenuity"
+},
+{
+"q": "Voyager 1’s golden record carries greetings in how many languages?",
+"u": "",
+"a": 55,
+"n": "In case anyone out there ever finds it.",
+"whole": true,
+"hard": true,
+"source": "search: NASA and Space.com, Voyager 1"
+},
+{
+"q": "Voyager 1 is travelling at how many kilometres per second?",
+"u": "km/s",
+"a": 17,
+"n": "About 38,000 mph.",
+"whole": false,
+"hard": true,
+"source": "search: NASA and Space.com, Voyager 1"
+},
+{
+"q": "Voyager 1 weighed how much at launch, in kilograms?",
+"u": "kg",
+"a": 815,
+"n": "About the size of a small car.",
+"whole": false,
+"hard": true,
+"source": "search: NASA and Space.com, Voyager 1"
+},
+{
+"q": "Launched in 1977, Voyager 1 took how many years to leave the Sun’s bubble and enter interstellar space?",
+"u": "years",
+"a": 35,
+"n": "It crossed over in August 2012.",
+"whole": false,
+"source": "calculated: NASA and Space.com, Voyager 1"
+},
+{
+"q": "In November 2026, Voyager 1 was how far from Earth, in kilometres?",
+"u": "km",
+"a": 25900000000,
+"n": "One light-day: a radio signal takes 24 hours to reach it.",
+"whole": false,
+"hard": true,
+"source": "search: Il Foglio and NASA, Voyager 1 one light-day away"
 }
 ],
 "britain": [
@@ -452,6 +598,103 @@
 "n": "June 1953 to May 2023.",
 "whole": false,
 "source": "calculated: dates"
+},
+{
+"q": "In the Tower of London, how many gems are set in the Crown Jewels?",
+"u": "",
+"a": 23578,
+"n": "One of them is the largest colourless cut diamond in the world.",
+"whole": false,
+"hard": true,
+"source": "search: Time Out (Historic Royal Palaces figures); Gulf Times"
+},
+{
+"q": "In the King’s sceptre, the biggest cut diamond weighs how many carats?",
+"u": "carats",
+"a": 530,
+"n": "It was cut from the Cullinan diamond, found in South Africa.",
+"whole": false,
+"hard": true,
+"source": "search: Time Out, The Tower of London in numbers"
+},
+{
+"q": "At the Tower of London, roughly how many Beefeaters are there?",
+"u": "",
+"a": 35,
+"n": "Their proper name is Yeoman Warders.",
+"whole": false,
+"hard": true,
+"source": "search: Forces News (35); Time Out (37)"
+},
+{
+"q": "The White Tower at the Tower of London is how tall, in metres?",
+"u": "m",
+"a": 27,
+"n": "It’s the oldest part, begun by William the Conqueror.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Tower of London; Tootbus"
+},
+{
+"q": "Henry VIII’s ship the Mary Rose lay on the seabed for how many years?",
+"u": "years",
+"a": 437,
+"n": "From 1545 until she was raised in 1982.",
+"whole": false,
+"hard": true,
+"source": "calculated: World History Encyclopedia and National Historic Ships, Mary Rose"
+},
+{
+"q": "When the Mary Rose sank in 1545, roughly how many men were on board?",
+"u": "",
+"a": 500,
+"n": "Only about 35 of them survived.",
+"whole": false,
+"source": "search: World History Encyclopedia and National Historic Ships, Mary Rose"
+},
+{
+"q": "Roughly how many objects have been recovered from the Mary Rose?",
+"u": "",
+"a": 19000,
+"n": "From bronze cannon to nit combs.",
+"whole": false,
+"hard": true,
+"source": "search: World History Encyclopedia and National Historic Ships, Mary Rose"
+},
+{
+"q": "Raising the Mary Rose in 1982 drew a worldwide TV audience of how many people?",
+"u": "people",
+"a": 60000000,
+"n": "It was shown live.",
+"whole": false,
+"hard": true,
+"source": "search: Sky History, 13 facts about the Mary Rose"
+},
+{
+"q": "Excavating the Mary Rose took roughly how many dives?",
+"u": "",
+"a": 28000,
+"n": "Volunteers did many of them.",
+"whole": false,
+"hard": true,
+"source": "search: World History Encyclopedia and National Historic Ships, Mary Rose"
+},
+{
+"q": "Nelson’s ship HMS Victory carried how many guns at Trafalgar?",
+"u": "",
+"a": 104,
+"n": "Enough to make her a first-rate, the biggest class of warship.",
+"whole": true,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "Nelson’s crew on HMS Victory at Trafalgar numbered how many?",
+"u": "",
+"a": 821,
+"n": "57 of them were killed.",
+"whole": false,
+"hard": true,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
 }
 ],
 "earth": [
@@ -631,6 +874,75 @@
 "u": "",
 "a": 37,
 "n": "Australia covers 7.69 million km².",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "How deep is the deepest hole ever drilled, in metres?",
+"u": "m",
+"a": 12262,
+"n": "The Kola borehole in Russia, deeper than the deepest ocean.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and Scientific American, Kola Superdeep Borehole"
+},
+{
+"q": "How wide is the world’s deepest drilled hole, in centimetres?",
+"u": "cm",
+"a": 23,
+"n": "About a dinner plate across, and over 12 km deep.",
+"whole": false,
+"source": "search: Wikipedia, Kola Superdeep Borehole"
+},
+{
+"q": "How high above sea level is Everest’s base camp in Nepal, in metres?",
+"u": "m",
+"a": 5300,
+"n": "Higher than Mont Blanc.",
+"whole": false,
+"hard": true,
+"source": "search: BMC, Everest facts and figures"
+},
+{
+"q": "Roughly how many times deeper is Lake Baikal than Loch Ness?",
+"u": "",
+"a": 7.1,
+"n": "Baikal goes down 1,642 m and Loch Ness 230 m.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many times longer is the Nile than the Thames?",
+"u": "",
+"a": 19,
+"n": "About 6,650 km against 346 km.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many UKs would fit in the Amazon rainforest?",
+"u": "",
+"a": 23,
+"n": "It covers about 5.5 million km².",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many islands the size of Great Britain would fit into Greenland?",
+"u": "",
+"a": 10.4,
+"n": "Maps often make Greenland look bigger than it is.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "What percentage of the Earth’s whole surface is the Pacific Ocean?",
+"u": "%",
+"a": 32,
+"n": "More than all the land put together.",
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
@@ -906,6 +1218,133 @@
 "n": "About as high as a 22-storey building.",
 "whole": false,
 "source": "search: Wikipedia, Sydney Opera House"
+},
+{
+"q": "Building HMS Victory took roughly how many trees?",
+"u": "",
+"a": 6000,
+"n": "About nine in ten were oak.",
+"whole": false,
+"hard": true,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "From end to end, how long is HMS Victory, in metres?",
+"u": "m",
+"a": 69,
+"n": "About a quarter the length of the Titanic.",
+"whole": false,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "Above the waterline, how high is the top of HMS Victory’s mainmast, in metres?",
+"u": "m",
+"a": 62.5,
+"n": "About as high as Tower Bridge.",
+"whole": false,
+"hard": true,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "Rigging HMS Victory takes about how much rope, in kilometres?",
+"u": "km",
+"a": 42,
+"n": "About the length of a marathon.",
+"whole": false,
+"hard": true,
+"source": "search: National Museum of the Royal Navy, HMS Victory facts; Wikipedia, HMS Victory"
+},
+{
+"q": "During its ten years in production, how many Spitfires were built?",
+"u": "",
+"a": 20351,
+"n": "More than any other British fighter.",
+"whole": false,
+"hard": true,
+"source": "search: Canada.ca and Wikipedia, Supermarine Spitfire"
+},
+{
+"q": "The first Spitfires had how many machine guns in their wings?",
+"u": "",
+"a": 8,
+"n": "Later ones swapped some for cannon.",
+"whole": true,
+"source": "search: Canada.ca and Wikipedia, Supermarine Spitfire"
+},
+{
+"q": "Across its wings, how wide is a classic Spitfire, in metres?",
+"u": "m",
+"a": 11.2,
+"n": "About the length of a London bus.",
+"whole": false,
+"source": "search: Daily Mail, The Spitfire (36 ft 10 in); Wikipedia"
+},
+{
+"q": "From nose to tail, how long was an early Spitfire, in metres?",
+"u": "m",
+"a": 9.1,
+"n": "Shorter than a London bus.",
+"whole": false,
+"source": "search: Canada.ca and Wikipedia, Supermarine Spitfire"
+},
+{
+"q": "Early Spitfires had a top speed of how many km per hour?",
+"u": "km/h",
+"a": 586,
+"n": "Later marks reached over 700 km/h.",
+"whole": false,
+"hard": true,
+"source": "search: Canada.ca and Wikipedia, Supermarine Spitfire"
+},
+{
+"q": "The first Spitfires’ Merlin engine gave how much horsepower?",
+"u": "hp",
+"a": 1030,
+"n": "Late Spitfires had about twice as much.",
+"whole": false,
+"hard": true,
+"source": "search: Canada.ca and Wikipedia, Supermarine Spitfire"
+},
+{
+"q": "Flying Scotsman, the steam locomotive, weighs how many tonnes?",
+"u": "tonnes",
+"a": 97,
+"n": "About as much as 16 bull elephants.",
+"whole": false,
+"source": "search: East Lancashire Railway and Pocklington Post, Flying Scotsman"
+},
+{
+"q": "Engine and tender together, how long is Flying Scotsman, in metres?",
+"u": "m",
+"a": 21.3,
+"n": "About the length of two buses.",
+"whole": false,
+"source": "search: East Lancashire Railway and Pocklington Post, Flying Scotsman"
+},
+{
+"q": "In 1928, Flying Scotsman’s first non-stop run from London to Edinburgh took how many hours?",
+"u": "hours",
+"a": 8,
+"n": "Trains now do it in under four and a half.",
+"whole": false,
+"source": "search: Thorne Gazette / National Railway Museum, Flying Scotsman"
+},
+{
+"q": "In 1934, Flying Scotsman became the first steam engine officially clocked at what speed, in km per hour?",
+"u": "km/h",
+"a": 161,
+"n": "It was 11 years old at the time.",
+"whole": false,
+"source": "search: East Lancashire Railway and Pocklington Post, Flying Scotsman"
+},
+{
+"q": "In 1989, Flying Scotsman set the steam record for a non-stop run: how far, in kilometres?",
+"u": "km",
+"a": 679,
+"n": "Across Australia, where it was on tour.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, LNER Class A3 4472 Flying Scotsman"
 }
 ],
 "weather": [
@@ -1069,6 +1508,59 @@
 "whole": false,
 "hard": true,
 "source": "calculated: 105 m x 68 m x 10 mm"
+},
+{
+"q": "How many days a year is snow lying on the ground in the UK, on average?",
+"u": "days",
+"a": 13,
+"n": "In Scotland the average is 23.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, Snow in the UK"
+},
+{
+"q": "How many days a year does snow or sleet fall in the Cairngorms, on average?",
+"u": "days",
+"a": 76,
+"n": "The snowiest place in the UK.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, Snow in the UK"
+},
+{
+"q": "How many days a year does snow or sleet fall in Cornwall, on average?",
+"u": "days",
+"a": 7.4,
+"n": "The least likely place in the UK to see it.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, Snow in the UK"
+},
+{
+"q": "Averaged over the whole UK, snow or sleet falls on how many days a year?",
+"u": "days",
+"a": 23.7,
+"n": "Most of it doesn’t settle.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, Snow in the UK"
+},
+{
+"q": "In January 1979, a Scottish village warmed by how many °C in a single day?",
+"u": "°C",
+"a": 30.1,
+"n": "From −23.5 °C to 6.6 °C, at Lagganlia.",
+"whole": false,
+"hard": true,
+"source": "search: Love Exploring, British weather (Met Office)"
+},
+{
+"q": "In a typical year, how many people are killed by lightning in the UK?",
+"u": "",
+"a": 2,
+"n": "58 people died in the 30 years to 2016.",
+"whole": false,
+"source": "search: Love Exploring, British weather (International Journal of Meteorology)"
 }
 ],
 "animals": [
@@ -1257,6 +1749,103 @@
 "n": "If it has eight, it’s a spider or one of its relatives.",
 "whole": true,
 "source": "search: LRERC, Insect or not; DK Book of Brilliant Bugs"
+},
+{
+"q": "Roughly how much does an adult badger weigh, in kilograms?",
+"u": "kg",
+"a": 10,
+"n": "Usually 8 to 12 kg, and heaviest in autumn.",
+"whole": false,
+"source": "search: Mammal Society, Badger; PTES"
+},
+{
+"q": "Britain’s heaviest badger on record weighed how many kilograms?",
+"u": "kg",
+"a": 27.7,
+"n": "More than twice the usual weight.",
+"whole": false,
+"hard": true,
+"source": "search: Mammal Society, Badger; PTES"
+},
+{
+"q": "Puffins beat their wings up to how many times a minute?",
+"u": "",
+"a": 400,
+"n": "That’s more than six a second.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB Scotland and Bempton Cliffs; National Geographic, Atlantic puffin"
+},
+{
+"q": "How fast can a puffin fly, in km per hour?",
+"u": "km/h",
+"a": 88,
+"n": "Quick, for a bird that looks so clumsy on land.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB Scotland and Bempton Cliffs; National Geographic, Atlantic puffin"
+},
+{
+"q": "Puffins can dive to what depth, in metres?",
+"u": "m",
+"a": 60,
+"n": "They use their wings to swim, as penguins do.",
+"whole": false,
+"hard": true,
+"source": "search: Marine Conservation Society; Countryfile, puffin"
+},
+{
+"q": "Roughly how much does a puffin weigh, in grams?",
+"u": "g",
+"a": 400,
+"n": "About the same as a tin of beans.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB Scotland and Bempton Cliffs; National Geographic, Atlantic puffin"
+},
+{
+"q": "Tip to tip, how wide are a puffin’s wings, in centimetres?",
+"u": "cm",
+"a": 55,
+"n": "Small for its weight, so it has to flap fast.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB Scotland and Bempton Cliffs; National Geographic, Atlantic puffin"
+},
+{
+"q": "Sloths climb down to go to the toilet about every how many days?",
+"u": "days",
+"a": 7,
+"n": "Nobody is sure why they bother to leave the tree.",
+"whole": false,
+"source": "search: Smithsonian National Zoo; IFLScience, sloths"
+},
+{
+"q": "Crawling along the ground, how far does a sloth get in a minute, in metres?",
+"u": "m",
+"a": 4,
+"n": "It swims about three times as fast.",
+"whole": false,
+"hard": true,
+"source": "search: Factinate; AOL, sloths"
+},
+{
+"q": "Giraffes sleep about how many hours a day?",
+"u": "hours",
+"a": 4.5,
+"n": "In naps of a few minutes, often standing up.",
+"whole": false,
+"hard": true,
+"source": "search: Discover; Science News, animal sleep"
+},
+{
+"q": "Donkeys sleep about how many hours a day?",
+"u": "hours",
+"a": 3,
+"n": "Few other mammals get by on so little.",
+"whole": false,
+"hard": true,
+"source": "search: Science News, All kinds of tired"
 }
 ],
 "places": [
@@ -1437,6 +2026,101 @@
 "whole": false,
 "hard": true,
 "source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "How many islands make up the Philippines?",
+"u": "",
+"a": 7641,
+"n": "Only about 2,000 have people living on them.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and WorldAtlas, countries by number of islands"
+},
+{
+"q": "How many islands does Japan have, by its 2023 count?",
+"u": "",
+"a": 14125,
+"n": "The old count, from 1987, was 6,852.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and WorldAtlas, countries by number of islands"
+},
+{
+"q": "Roughly how many lakes does Finland have?",
+"u": "",
+"a": 188000,
+"n": "About one for every 30 people.",
+"whole": false,
+"hard": true,
+"source": "search: Traveller.com.au and Seasia, countries with the most islands"
+},
+{
+"q": "How many islands does Finland have?",
+"u": "",
+"a": 178947,
+"n": "Many of them are in its lakes.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and WorldAtlas, countries by number of islands"
+},
+{
+"q": "How many islands does Australia have?",
+"u": "",
+"a": 8222,
+"n": "Tasmania is the biggest.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and WorldAtlas, countries by number of islands"
+},
+{
+"q": "Stockholm, Sweden’s capital, is built across how many islands?",
+"u": "",
+"a": 14,
+"n": "Joined by more than 50 bridges.",
+"whole": true,
+"source": "search: Statista, The estimated number of islands by country"
+},
+{
+"q": "On average, how many people live on each square kilometre of the UK?",
+"u": "",
+"a": 276,
+"n": "In Greater London it’s more than 5,000.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "On average, how many people live on each square kilometre of Australia?",
+"u": "",
+"a": 3.3,
+"n": "Most Australians live near the coast.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many times more people live in the United States than in the UK?",
+"u": "",
+"a": 4.9,
+"n": "In an area about 40 times as big.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many times more people live in India than in the UK?",
+"u": "",
+"a": 21,
+"n": "About 1.43 billion against 67 million.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "What percentage of the UK’s people live in London?",
+"u": "%",
+"a": 13,
+"n": "About 8.8 million out of 67 million.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "body": [
@@ -1571,6 +2255,75 @@
 "n": "A fever starts at about 100.4 °F, which is 38 °C.",
 "whole": false,
 "source": "calculated: unit conversion"
+},
+{
+"q": "Roughly how many litres of urine does an adult make in a day?",
+"u": "litres",
+"a": 1.5,
+"n": "The kidneys filter about 180 litres to make it, and put the rest back.",
+"whole": false,
+"source": "search: BBC Science Focus; Karger, How the bladder works (others say 1.7)"
+},
+{
+"q": "In a year, roughly how many times does a resting heart beat?",
+"u": "",
+"a": 36800000,
+"n": "At 70 beats a minute.",
+"whole": false,
+"hard": true,
+"source": "calculated: arithmetic"
+},
+{
+"q": "In a year, roughly how many breaths does a resting adult take?",
+"u": "",
+"a": 7300000,
+"n": "About 20,000 a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "In a year, roughly how many litres of blood does a resting heart pump?",
+"u": "litres",
+"a": 2630000,
+"n": "Enough to fill an Olympic swimming pool.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Added together, the hairs on a typical head grow how many metres in a day?",
+"u": "m",
+"a": 41,
+"n": "Each one grows less than half a millimetre.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "In a single day, roughly how many red blood cells does your body make?",
+"u": "",
+"a": 173000000000,
+"n": "About two million every second.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Hands and feet together hold what percentage of your bones?",
+"u": "%",
+"a": 51,
+"n": "106 of the 206.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Counted in weeks, how long is a typical pregnancy?",
+"u": "weeks",
+"a": 40,
+"n": "Counted from the first day of the last period.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "food": [
@@ -1722,6 +2475,86 @@
 "n": "About four and a half litres.",
 "whole": true,
 "source": "definition: imperial units"
+},
+{
+"q": "How many baked beans are in a standard tin, on average?",
+"u": "",
+"a": 465,
+"n": "So two slices of toast get about 230 each.",
+"whole": false,
+"hard": true,
+"source": "search: Manchester’s Finest, The World’s Biggest Baked Bean Factory"
+},
+{
+"q": "Cans of 330 ml: how many does it take to match a 2-litre bottle?",
+"u": "",
+"a": 6.1,
+"n": "Six cans and a mouthful.",
+"whole": false,
+"source": "calculated: arithmetic"
+},
+{
+"q": "Grains of rice: roughly how many are in a 75 g portion?",
+"u": "",
+"a": 3750,
+"n": "A kilogram holds about 50,000.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Coffee beans: roughly how many are in a 1 kg bag?",
+"u": "",
+"a": 7000,
+"n": "Enough for about 140 espressos.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Grapes: roughly how many go into a magnum of wine?",
+"u": "",
+"a": 1400,
+"n": "Twice as many as an ordinary bottle.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Shared out evenly, how many bananas does each person in the UK eat in a year?",
+"u": "",
+"a": 75,
+"n": "The country gets through about five billion.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Shared out evenly, how many packets of crisps does each person in the UK eat in a year?",
+"u": "",
+"a": 90,
+"n": "The country gets through about six billion.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many people in the UK are there for every fish and chip shop?",
+"u": "",
+"a": 6400,
+"n": "There are about 10,500 chippies.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Calories in a whole bottle of 13% wine: roughly how many?",
+"u": "kcal",
+"a": 690,
+"n": "More than a quarter of a man’s daily 2,500.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "everyday": [
@@ -1864,6 +2697,102 @@
 "n": "A dozen dozen.",
 "whole": true,
 "source": "definition: dictionary definition"
+},
+{
+"q": "Sheets of A4: how many cover one square metre?",
+"u": "",
+"a": 16,
+"n": "A0 is one square metre, and each size down is half the last.",
+"whole": false,
+"source": "calculated: arithmetic"
+},
+{
+"q": "How much does a full ream of A4 paper weigh, in kilograms?",
+"u": "kg",
+"a": 2.5,
+"n": "That’s 500 sheets.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "How much would £100 in 1p coins weigh, in kilograms?",
+"u": "kg",
+"a": 35.6,
+"n": "You’d need ten thousand of them.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "How much would £1,000 in £1 coins weigh, in kilograms?",
+"u": "kg",
+"a": 8.75,
+"n": "About as much as a medium-sized dog.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Five books on a shelf can be put in how many different orders?",
+"u": "",
+"a": 120,
+"n": "With ten books it’s over 3.6 million.",
+"whole": true,
+"hard": true,
+"source": "calculated: arithmetic"
+},
+{
+"q": "Reading 250 words a minute, how many hours does an 80,000-word novel take?",
+"u": "hours",
+"a": 5.3,
+"n": "About the length of two long films.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Talking non-stop for an hour, roughly how many words would you say?",
+"u": "",
+"a": 9000,
+"n": "At about 150 words a minute.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Walking 10,000 steps takes you about how many miles?",
+"u": "miles",
+"a": 5,
+"n": "At about 2,000 steps to the mile.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Emails sent each day work out at about how many for every person on Earth?",
+"u": "",
+"a": 45,
+"n": "About 360 billion shared between 8 billion people.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Post boxes in the UK: roughly how many people share each one?",
+"u": "",
+"a": 580,
+"n": "There are about 115,000 of them.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Parked nose to tail, the UK’s cars would stretch roughly how many kilometres?",
+"u": "km",
+"a": 163000,
+"n": "Four times round the world, at 4.8 m a space.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "science": [
@@ -2101,6 +3030,95 @@
 "whole": false,
 "hard": true,
 "source": "calculated: atomic weights"
+},
+{
+"q": "Normal conversation measures about how many decibels?",
+"u": "dB",
+"a": 60,
+"n": "Every extra 10 decibels sounds about twice as loud.",
+"whole": false,
+"source": "search: MSD Manual and Caltrans, sound level tables"
+},
+{
+"q": "The front rows at a rock concert get about how many decibels?",
+"u": "dB",
+"a": 110,
+"n": "About as loud as a chainsaw.",
+"whole": false,
+"hard": true,
+"source": "search: MSD Manual and Caltrans, sound level tables"
+},
+{
+"q": "Close to a jet engine, the noise is about how many decibels?",
+"u": "dB",
+"a": 140,
+"n": "Loud enough to hurt.",
+"whole": false,
+"hard": true,
+"source": "search: MSD Manual and Caltrans, sound level tables"
+},
+{
+"q": "Going up by 20 decibels means how many times more sound energy?",
+"u": "",
+"a": 100,
+"n": "Yet it only sounds about four times as loud.",
+"whole": false,
+"hard": true,
+"source": "search: MSD Manual, Measurement of loudness"
+},
+{
+"q": "Iodine-131, used to treat thyroid cancer, has a half-life of how many days?",
+"u": "days",
+"a": 8,
+"n": "After a month, less than a tenth is left.",
+"whole": false,
+"hard": true,
+"source": "search: OSHA and Japan Ministry of the Environment, isotope tables"
+},
+{
+"q": "Caesium-137, spread by the Chernobyl accident, has a half-life of how many years?",
+"u": "years",
+"a": 30,
+"n": "So half of it was still there in 2016.",
+"whole": false,
+"hard": true,
+"source": "search: OSHA and Japan Ministry of the Environment, isotope tables"
+},
+{
+"q": "Plutonium-239, used in nuclear weapons, has a half-life of how many years?",
+"u": "years",
+"a": 24100,
+"n": "So the waste has to be kept safe for a very long time.",
+"whole": false,
+"hard": true,
+"source": "search: OSHA and Japan Ministry of the Environment, isotope tables"
+},
+{
+"q": "Cobalt-60, used to treat cancer, has a half-life of how many years?",
+"u": "years",
+"a": 5.3,
+"n": "So hospitals have to replace it regularly.",
+"whole": false,
+"hard": true,
+"source": "search: OSHA and Japan Ministry of the Environment, isotope tables"
+},
+{
+"q": "Tritium, the radioactive kind of hydrogen, has a half-life of how many years?",
+"u": "years",
+"a": 12.3,
+"n": "It makes some watch dials glow.",
+"whole": false,
+"hard": true,
+"source": "search: OSHA and Japan Ministry of the Environment, isotope tables"
+},
+{
+"q": "Technetium-99m, used in hospital scans, has a half-life of how many hours?",
+"u": "hours",
+"a": 6,
+"n": "Short enough to be nearly gone in a couple of days.",
+"whole": false,
+"hard": true,
+"source": "search: ANSTO; UAB, radioisotopes"
 }
 ],
 "sport": [
@@ -2144,6 +3162,50 @@
 "whole": true,
 "hard": true,
 "source": "calculated: computed"
+},
+{
+"q": "Wimbledon’s Centre Court seats roughly how many people?",
+"u": "",
+"a": 15000,
+"n": "The largest permanent tennis arena in the world is in New York.",
+"whole": false,
+"hard": true,
+"source": "search: Sky Sports and Team GB, Wimbledon in numbers"
+},
+{
+"q": "Wimbledon trains about how many ball boys and girls each year?",
+"u": "",
+"a": 250,
+"n": "They come from local schools.",
+"whole": false,
+"hard": true,
+"source": "search: Sky Sports and Team GB, Wimbledon in numbers"
+},
+{
+"q": "Wimbledon’s Centre Court roof weighs how many tonnes?",
+"u": "tonnes",
+"a": 1000,
+"n": "It folds shut like a concertina.",
+"whole": false,
+"hard": true,
+"source": "search: Team GB, Wimbledon fun facts"
+},
+{
+"q": "Wimbledon’s Centre Court roof takes up to how many minutes to close?",
+"u": "minutes",
+"a": 10,
+"n": "Then the air has to be conditioned before play can start.",
+"whole": false,
+"source": "search: Team GB; IBTimes, Wimbledon in numbers"
+},
+{
+"q": "During Wimbledon fortnight, how many matches are played, counting every event?",
+"u": "",
+"a": 675,
+"n": "On 18 grass courts.",
+"whole": false,
+"hard": true,
+"source": "search: Sky Sports, Wimbledon Championships in numbers"
 }
 ]
 }
