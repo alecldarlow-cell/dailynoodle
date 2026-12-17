@@ -1,5 +1,5 @@
 {
- "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fourth round of 124 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
+ "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fourth round of 124 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fifth round of 97 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
  "facts": {
   "animals:3": {
    "checked": "2026-10-20",
@@ -9901,6 +9901,588 @@
    "verdict": "OK",
    "action": "none",
    "basis": "reference data"
+  },
+  "sport:r34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "sport:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "weather:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "everyday:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "science:r67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "food:r51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "food:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "places:r62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "calculated"
+  },
+  "britain:r56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:r58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:r65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
   }
  }
 }
