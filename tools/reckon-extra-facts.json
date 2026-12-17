@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105 and 124 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -506,6 +506,56 @@
 "whole": false,
 "hard": true,
 "source": "search: NASA, Opportunity; JPL, Comparing off-world rover distances"
+},
+{
+"q": "Hubble goes once round the Earth every how many minutes?",
+"u": "minutes",
+"a": 95,
+"n": "About 15 times a day.",
+"whole": false,
+"source": "search: NASA, Hubble by the Numbers"
+},
+{
+"q": "Hubble, the space telescope, is how long, in metres?",
+"u": "m",
+"a": 13.2,
+"n": "About the size of a large bus.",
+"whole": false,
+"source": "search: NASA, Hubble by the Numbers"
+},
+{
+"q": "Hubble has been visited by astronauts for repairs how many times?",
+"u": "",
+"a": 5,
+"n": "The first visit fixed its blurry sight.",
+"whole": true,
+"source": "search: NASA, Hubble by the Numbers"
+},
+{
+"q": "Hubble’s repairs took how many hours of spacewalks in total?",
+"u": "hours",
+"a": 171,
+"n": "Spread over five visits.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Hubble by the Numbers"
+},
+{
+"q": "Hubble takes how many minutes to turn through a right angle?",
+"u": "minutes",
+"a": 15,
+"n": "About as fast as the minute hand of a clock.",
+"whole": false,
+"source": "search: NASA, Hubble at 25"
+},
+{
+"q": "Hubble was launched or repaired by how many astronauts in all?",
+"u": "",
+"a": 32,
+"n": "Over six Space Shuttle flights.",
+"whole": true,
+"hard": true,
+"source": "search: NASA, Hubble by the Numbers"
 }
 ],
 "britain": [
@@ -955,6 +1005,58 @@
 "whole": false,
 "hard": true,
 "source": "search: wordcounter.net and Scholastic, Harry Potter"
+},
+{
+"q": "Hampton Court’s Great Vine has a branch how long, in metres?",
+"u": "m",
+"a": 40,
+"n": "It’s the biggest grape vine in the world.",
+"whole": false,
+"hard": true,
+"source": "search: Historic Royal Palaces, the Great Vine"
+},
+{
+"q": "Hampton Court’s Great Vine gives about how many kilograms of grapes a year?",
+"u": "kg",
+"a": 272,
+"n": "They’re sold to visitors in September.",
+"whole": false,
+"hard": true,
+"source": "search: WPI, The Gardens at Hampton Court Palace"
+},
+{
+"q": "Hampton Court’s Great Vine was how many years old in 2018?",
+"u": "years",
+"a": 250,
+"n": "It was planted in 1768.",
+"whole": false,
+"source": "calculated: calculated from Historic Royal Palaces, the Great Vine"
+},
+{
+"q": "Hampton Court’s maze has how many kilometres of paths?",
+"u": "km",
+"a": 0.8,
+"n": "It’s the oldest hedge maze in the world.",
+"whole": false,
+"source": "search: London Pass, Windsor Castle v Hampton Court"
+},
+{
+"q": "Windsor Castle has about how many clocks?",
+"u": "",
+"a": 450,
+"n": "They all have to be changed twice a year.",
+"whole": false,
+"hard": true,
+"source": "search: London Pass, Windsor Castle v Hampton Court"
+},
+{
+"q": "When the clocks change, resetting every one at Windsor Castle takes how many hours?",
+"u": "hours",
+"a": 16,
+"n": "There are about 450 of them.",
+"whole": false,
+"hard": true,
+"source": "search: London Pass, Windsor Castle v Hampton Court"
 }
 ],
 "earth": [
@@ -2355,6 +2457,102 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "The Great Storm of 1987 blew down about how many trees?",
+"u": "",
+"a": 15000000,
+"n": "Most were in the south-east of England.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, The Great Storm of 1987"
+},
+{
+"q": "The Great Storm of 1987 killed how many people in the UK?",
+"u": "",
+"a": 18,
+"n": "It struck at night, when most people were indoors.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, The Great Storm of 1987"
+},
+{
+"q": "The Great Storm of 1987 gusted up to what speed in Sussex, in km per hour?",
+"u": "km/h",
+"a": 185,
+"n": "At Shoreham, just before a power cut stopped the recording.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office, The Great Storm of 1987"
+},
+{
+"q": "Sevenoaks, in Kent, lost how many of its seven famous oaks in the 1987 storm?",
+"u": "",
+"a": 6,
+"n": "They’ve since been replanted.",
+"whole": true,
+"source": "search: Sky History and Wikipedia, Great Storm of 1987"
+},
+{
+"q": "The longest lightning flash on record stretched how many kilometres?",
+"u": "km",
+"a": 829,
+"n": "Across the United States in 2017. As far as Paris to Venice.",
+"whole": false,
+"hard": true,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "The longest-lasting lightning flash on record went on for how many seconds?",
+"u": "seconds",
+"a": 17.1,
+"n": "Most are over in less than one.",
+"whole": false,
+"hard": true,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "Cyclone Freddy travelled how far in 2023, in kilometres?",
+"u": "km",
+"a": 12785,
+"n": "It crossed the whole Indian Ocean.",
+"whole": false,
+"hard": true,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "Arica, in Chile, once went how many years without any rain?",
+"u": "years",
+"a": 14.3,
+"n": "From 1903 to 1918.",
+"whole": false,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "The warmest day on record on mainland Antarctica reached what temperature, in °C?",
+"u": "°C",
+"a": 18.3,
+"n": "In February 2020, at its northern tip.",
+"whole": false,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "The deadliest tornado on record killed about how many people?",
+"u": "",
+"a": 1300,
+"n": "In Bangladesh, in 1989.",
+"whole": false,
+"hard": true,
+"source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "The deadliest tropical storm on record killed about how many people?",
+"u": "",
+"a": 300000,
+"n": "In Bangladesh, in 1970. Warnings are far better now.",
+"whole": false,
+"hard": true,
+"source": "search: World Meteorological Organization, weather extremes archive"
 }
 ],
 "animals": [
@@ -3382,6 +3580,85 @@
 "n": "About the length of a big van.",
 "whole": false,
 "source": "search: Royal Museums Greenwich and Wikipedia, Endurance"
+},
+{
+"q": "Venice is built on about how many islands?",
+"u": "",
+"a": 118,
+"n": "They’re joined by more than 400 bridges.",
+"whole": false,
+"hard": true,
+"source": "search: WorldStrides and Meininger, Venice facts"
+},
+{
+"q": "Venice has about how many bridges?",
+"u": "",
+"a": 438,
+"n": "Only four of them cross the Grand Canal.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Venice (other counts run from 400 to 472)"
+},
+{
+"q": "Venice’s gondolas are about how long, in metres?",
+"u": "m",
+"a": 11,
+"n": "About the length of a London bus.",
+"whole": false,
+"source": "search: WorldStrides and Meininger, Venice facts"
+},
+{
+"q": "Venice’s gondolas weigh about how many kilograms?",
+"u": "kg",
+"a": 600,
+"n": "Yet one person can row one.",
+"whole": false,
+"hard": true,
+"source": "search: WorldStrides and Meininger, Venice facts"
+},
+{
+"q": "At their peak, about how many gondolas were there in Venice?",
+"u": "",
+"a": 10000,
+"n": "Now there are about 400, mostly for tourists.",
+"whole": false,
+"hard": true,
+"source": "search: Rustic Pathways, fun facts about Venice"
+},
+{
+"q": "Venice’s Grand Canal is how long, in kilometres?",
+"u": "km",
+"a": 3.8,
+"n": "It winds through the city in a backwards S.",
+"whole": false,
+"source": "search: Geography Worlds, Venice canals"
+},
+{
+"q": "The Hall of Mirrors at Versailles has how many mirrors?",
+"u": "",
+"a": 357,
+"n": "At the time, mirrors were a huge luxury.",
+"whole": false,
+"hard": true,
+"source": "search: France.fr, Palace of Versailles"
+},
+{
+"q": "The Hall of Mirrors at Versailles is how long, in metres?",
+"u": "m",
+"a": 73,
+"n": "The treaty that ended the First World War was signed there.",
+"whole": false,
+"hard": true,
+"source": "search: France.fr, Palace of Versailles"
+},
+{
+"q": "The glass pyramid at the Louvre, in Paris, has how many panes?",
+"u": "",
+"a": 673,
+"n": "A popular myth says 666.",
+"whole": false,
+"hard": true,
+"source": "search: Paris Pass, the Louvre or Versailles"
 }
 ],
 "body": [
@@ -3663,6 +3940,109 @@
 "whole": false,
 "hard": true,
 "source": "search: Macmillan Publishers; BASF, interesting facts about skin"
+},
+{
+"q": "One full cycle of sleep, from light to deep to dreaming, takes about how many minutes?",
+"u": "minutes",
+"a": 90,
+"n": "Most people go through four to six in a night.",
+"whole": false,
+"source": "search: Sleep Foundation; Stanford Medicine, sleep"
+},
+{
+"q": "Dreaming (REM) sleep makes up about what percentage of an adult’s night?",
+"u": "%",
+"a": 22,
+"n": "There’s more of it towards morning.",
+"whole": false,
+"hard": true,
+"source": "search: Sleep Foundation; Stanford Medicine, sleep (20 to 25)"
+},
+{
+"q": "Newborn babies spend about what percentage of their sleep in the dreaming (REM) stage?",
+"u": "%",
+"a": 50,
+"n": "More than twice as much as adults.",
+"whole": false,
+"hard": true,
+"source": "search: Stanford Medicine, Typical Sleep"
+},
+{
+"q": "Newborn babies sleep about how many hours a day, on average?",
+"u": "hours",
+"a": 16,
+"n": "Just not all at once.",
+"whole": false,
+"source": "search: BrainFacts.org, The Sleep Cycles in a Night"
+},
+{
+"q": "Randy Gardner, a student, stayed awake for how many days in a row in the 1960s?",
+"u": "days",
+"a": 11,
+"n": "It’s dangerous, so Guinness no longer accepts attempts.",
+"whole": false,
+"hard": true,
+"source": "search: Medical News Today; Yahoo, facts about sleep"
+},
+{
+"q": "Adults sleep on their side for what percentage of the night, on average?",
+"u": "%",
+"a": 54,
+"n": "On the back comes second.",
+"whole": false,
+"source": "search: Sleep Foundation, 25 random facts about sleep"
+},
+{
+"q": "Each of your eyes is moved by how many muscles?",
+"u": "",
+"a": 6,
+"n": "They’re some of the fastest in the body.",
+"whole": true,
+"source": "search: Wikipedia, Human eye; Mental Floss, eyes"
+},
+{
+"q": "The cornea, the clear front of the eye, is how many millimetres thick in the middle?",
+"u": "mm",
+"a": 0.5,
+"n": "It does most of the eye’s focusing.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Human eye"
+},
+{
+"q": "The cornea, the clear front of the eye, is how many millimetres across?",
+"u": "mm",
+"a": 11.5,
+"n": "About the size of a shirt button.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Human eye"
+},
+{
+"q": "Roughly how many nerve fibres link each eye to the brain?",
+"u": "",
+"a": 1000000,
+"n": "That’s why a whole eye is so hard to transplant.",
+"whole": false,
+"hard": true,
+"source": "search: Optometry Australia; Mental Floss, eyes"
+},
+{
+"q": "The watery part, plasma, makes up what percentage of your blood?",
+"u": "%",
+"a": 55,
+"n": "Most of the rest is red blood cells.",
+"whole": false,
+"source": "search: Testbook, human body facts"
+},
+{
+"q": "Platelets, which help blood to clot, live for about how many days?",
+"u": "days",
+"a": 9,
+"n": "Red blood cells last about four months.",
+"whole": false,
+"hard": true,
+"source": "search: Testbook, human body facts"
 }
 ],
 "food": [
@@ -4026,6 +4406,111 @@
 "whole": false,
 "hard": true,
 "source": "search: Daily Star, World Chocolate Day"
+},
+{
+"q": "British tea drinkers need how many tonnes of tea brought in each year?",
+"u": "tonnes",
+"a": 100000,
+"n": "For about 100 million cups a day.",
+"whole": false,
+"hard": true,
+"source": "search: UK Tea & Infusions Association"
+},
+{
+"q": "Worldwide, people drink about how many cups of tea a day?",
+"u": "",
+"a": 5000000000,
+"n": "Only water is drunk more.",
+"whole": false,
+"hard": true,
+"source": "search: UK Tea & Infusions Association"
+},
+{
+"q": "What percentage of tea in the UK is made with a tea bag?",
+"u": "%",
+"a": 96,
+"n": "Loose leaves are now a rarity.",
+"whole": false,
+"source": "search: Yahoo, 20 things about tea drinking; Tea4Health"
+},
+{
+"q": "Tea bushes can go on giving leaves for about how many years?",
+"u": "years",
+"a": 50,
+"n": "They take about four years to get started.",
+"whole": false,
+"hard": true,
+"source": "search: Fairtrade Foundation, What do you know about tea?"
+},
+{
+"q": "Making one whole Stilton cheese takes about how many litres of milk?",
+"u": "litres",
+"a": 75,
+"n": "For a cheese of about 8 kg.",
+"whole": false,
+"hard": true,
+"source": "search: Pong Cheese; Visit Nottinghamshire (Colston Bassett Dairy), Stilton (72 to 78)"
+},
+{
+"q": "One whole Stilton cheese weighs about how many kilograms?",
+"u": "kg",
+"a": 7.8,
+"n": "By law it can only be made in three English counties.",
+"whole": false,
+"source": "search: Pong Cheese; Visit Nottinghamshire (Colston Bassett Dairy), Stilton (7.5 to 8)"
+},
+{
+"q": "Stilton cheese is usually ready to eat after about how many weeks?",
+"u": "weeks",
+"a": 11,
+"n": "Steel needles let in the air that turns it blue.",
+"whole": false,
+"hard": true,
+"source": "search: Pong Cheese; Visit Nottinghamshire (Colston Bassett Dairy), Stilton"
+},
+{
+"q": "British people eat about how many sandwiches a year?",
+"u": "",
+"a": 11500000000,
+"n": "More than half are made at home.",
+"whole": false,
+"hard": true,
+"source": "search: Public Sector Catering, facts about sandwiches"
+},
+{
+"q": "Shared out evenly, how many sandwiches does each person in the UK eat in a year?",
+"u": "",
+"a": 172,
+"n": "About one every other day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from Public Sector Catering, facts about sandwiches"
+},
+{
+"q": "British people eat about how many portions of fish and chips a year?",
+"u": "",
+"a": 382000000,
+"n": "About six each.",
+"whole": false,
+"hard": true,
+"source": "search: The Staff Canteen; National Federation of Fish Friers"
+},
+{
+"q": "In the 1940s, people in Britain ate about how many kilograms of bread a week?",
+"u": "kg",
+"a": 1.6,
+"n": "Two whole loaves each. Now it’s less than a third of that.",
+"whole": false,
+"source": "search: GOV.UK, how family eating habits have changed"
+},
+{
+"q": "HP Sauce sells about how many bottles a year?",
+"u": "",
+"a": 28000000,
+"n": "It was named after the Houses of Parliament.",
+"whole": false,
+"hard": true,
+"source": "search: Country Life, British food superheroes"
 }
 ],
 "everyday": [
@@ -4393,6 +4878,75 @@
 "whole": false,
 "hard": true,
 "source": "search: wordcountertool.net, popular books"
+},
+{
+"q": "Any scrambled Rubik’s Cube can be solved in at most how many moves?",
+"u": "",
+"a": 20,
+"n": "Proving it took a lot of Google’s computer time, in 2010.",
+"whole": true,
+"hard": true,
+"source": "search: Speedsolving.com and IBTimes, Rubik’s Cube"
+},
+{
+"q": "The first Rubik’s Cube world champion, in 1982, solved it in how many seconds?",
+"u": "seconds",
+"a": 22.95,
+"n": "The best now take under four.",
+"whole": false,
+"hard": true,
+"source": "search: BuzzFeed, Rubik’s Cube facts"
+},
+{
+"q": "The first mobile phone on sale could be used for how many minutes before its battery ran out?",
+"u": "minutes",
+"a": 30,
+"n": "It was nicknamed the Brick.",
+"whole": false,
+"source": "search: Wikipedia, Motorola DynaTAC; TechRadar"
+},
+{
+"q": "The first mobile phone on sale took how many hours to charge?",
+"u": "hours",
+"a": 10,
+"n": "For just half an hour of talking.",
+"whole": false,
+"source": "search: Wikipedia, Motorola DynaTAC; TechRadar"
+},
+{
+"q": "The first mobile phone on sale cost how many US dollars, in the 1980s?",
+"u": "dollars",
+"a": 3995,
+"n": "Worth more than 10,000 dollars today.",
+"whole": false,
+"hard": true,
+"source": "search: Yahoo News and Know Your Mobile, DynaTAC 8000X"
+},
+{
+"q": "The first mobile phone on sale could store how many phone numbers?",
+"u": "",
+"a": 30,
+"n": "A modern phone holds thousands.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Motorola DynaTAC; TechRadar"
+},
+{
+"q": "Apple’s first iPhone, from 2007, weighed how many grams?",
+"u": "g",
+"a": 135,
+"n": "Today’s are often half as heavy again.",
+"whole": false,
+"source": "search: Ara, iconic mobile phones"
+},
+{
+"q": "Apple sold how many of its first iPhone in the first 30 hours?",
+"u": "",
+"a": 270000,
+"n": "In June 2007, in the US alone.",
+"whole": false,
+"hard": true,
+"source": "search: Irish Times, Can you hear me now?"
 }
 ],
 "science": [
@@ -4903,6 +5457,85 @@
 "whole": true,
 "hard": true,
 "source": "reference data: mendeleev element data"
+},
+{
+"q": "The youngest person to win a Nobel Prize was what age?",
+"u": "years old",
+"a": 17,
+"n": "Malala Yousafzai, for peace, in 2014.",
+"whole": true,
+"source": "search: NobelPrize.org, Nobel Prize facts"
+},
+{
+"q": "The oldest person to win a Nobel Prize was what age?",
+"u": "years old",
+"a": 97,
+"n": "John Goodenough, for his work on the batteries in our phones.",
+"whole": false,
+"hard": true,
+"source": "search: NobelPrize.org, Nobel Prize facts"
+},
+{
+"q": "Lawrence Bragg, the youngest person to win a Nobel Prize for science, was what age?",
+"u": "years old",
+"a": 25,
+"n": "He shared it with his father, in 1915.",
+"whole": true,
+"hard": true,
+"source": "search: NobelPrize.org, Nobel Prize facts"
+},
+{
+"q": "Protons race round the Large Hadron Collider how many times a second?",
+"u": "",
+"a": 11245,
+"n": "At almost the speed of light.",
+"whole": false,
+"hard": true,
+"source": "search: CERN, LHC facts and figures"
+},
+{
+"q": "Magnets steer the Large Hadron Collider’s beams. About how many are there?",
+"u": "",
+"a": 9593,
+"n": "Chilled until they’re colder than outer space.",
+"whole": false,
+"hard": true,
+"source": "search: CERN, LHC facts and figures"
+},
+{
+"q": "Magnets in the Large Hadron Collider are cooled to how many degrees below zero, in °C?",
+"u": "°C",
+"a": 271.3,
+"n": "Less than two degrees from as cold as anything can be.",
+"whole": false,
+"hard": true,
+"source": "search: CERN, LHC facts and figures"
+},
+{
+"q": "The Large Hadron Collider lies about how many metres underground?",
+"u": "m",
+"a": 100,
+"n": "Under the border of France and Switzerland.",
+"whole": false,
+"source": "search: CERN, LHC facts and figures"
+},
+{
+"q": "ATLAS, the biggest detector at the Large Hadron Collider, is how long, in metres?",
+"u": "m",
+"a": 42,
+"n": "And as tall as a six-storey building.",
+"whole": false,
+"hard": true,
+"source": "search: Google Arts & Culture, CERN"
+},
+{
+"q": "Liquid helium keeps the Large Hadron Collider cold. About how many tonnes does it take?",
+"u": "tonnes",
+"a": 120,
+"n": "It’s the biggest fridge in the world.",
+"whole": false,
+"hard": true,
+"source": "search: CERN, LHC facts and figures"
 }
 ],
 "sport": [
@@ -5198,6 +5831,215 @@
 "n": "He was only 25 when he won the last.",
 "whole": true,
 "source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Red Rum won the Grand National how many times?",
+"u": "",
+"a": 3,
+"n": "No other horse has managed it.",
+"whole": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "Mr Frisk won the fastest Grand National, in 1990, in how many seconds?",
+"u": "seconds",
+"a": 528,
+"n": "Just under nine minutes.",
+"whole": false,
+"hard": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "Lottery won the first Grand National, in 1839, in how many seconds?",
+"u": "seconds",
+"a": 893,
+"n": "Almost 15 minutes, the slowest on record.",
+"whole": false,
+"hard": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "The Chair, the tallest Grand National fence, is how high, in centimetres?",
+"u": "cm",
+"a": 157,
+"n": "There’s a ditch in front of it too.",
+"whole": false,
+"source": "search: The Jockey Club, Grand National fences"
+},
+{
+"q": "Horses in the Grand National race over how many kilometres?",
+"u": "km",
+"a": 6.9,
+"n": "Nearly two full laps of the course.",
+"whole": false,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "Bruce Hobbs, the youngest jockey to win the Grand National, was what age?",
+"u": "years old",
+"a": 17,
+"n": "On Battleship, in 1938.",
+"whole": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "Dick Saunders, the oldest jockey to win the Grand National, was what age?",
+"u": "years old",
+"a": 48,
+"n": "On Grittar, in 1982.",
+"whole": true,
+"hard": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "The most horses ever to finish one Grand National is how many?",
+"u": "",
+"a": 23,
+"n": "In 1984.",
+"whole": true,
+"hard": true,
+"source": "search: Horse & Hound, Sky Sports and Flashscore, Grand National facts"
+},
+{
+"q": "London 2012 drew how many Olympic athletes?",
+"u": "",
+"a": 10500,
+"n": "From just over 200 teams.",
+"whole": false,
+"hard": true,
+"source": "search: IOC, London 2012 by numbers; Olympics.com, torch relay"
+},
+{
+"q": "London 2012 relied on how many volunteers?",
+"u": "",
+"a": 70000,
+"n": "They were called Games Makers.",
+"whole": false,
+"hard": true,
+"source": "search: IOC, London 2012 by numbers; Olympics.com, torch relay"
+},
+{
+"q": "London 2012’s Olympic torch was carried by how many people around the UK?",
+"u": "",
+"a": 8000,
+"n": "The torch had 8,000 holes in it, one for each of them.",
+"whole": false,
+"hard": true,
+"source": "search: IOC, London 2012 by numbers; Olympics.com, torch relay"
+},
+{
+"q": "London 2012’s Olympic torch travelled how far around the UK, in kilometres?",
+"u": "km",
+"a": 12875,
+"n": "It took 70 days.",
+"whole": false,
+"hard": true,
+"source": "search: IOC, London 2012 by numbers; Olympics.com, torch relay"
+},
+{
+"q": "London 2012’s Olympic torch was how tall, in centimetres?",
+"u": "cm",
+"a": 80,
+"n": "Made of gold-coloured aluminium.",
+"whole": false,
+"source": "search: IOC, London 2012 by numbers; Olympics.com, torch relay"
+},
+{
+"q": "Great Britain won how many gold medals at the London 2012 Olympics?",
+"u": "",
+"a": 29,
+"n": "Three of them came within about 45 minutes on one Saturday night.",
+"whole": false,
+"hard": true,
+"source": "search: Olympedia and London Museum, London 2012"
+},
+{
+"q": "Great Britain won how many medals in all at the London 2012 Olympics?",
+"u": "",
+"a": 65,
+"n": "Third in the table, behind the USA and China.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia and London Museum, London 2012"
+},
+{
+"q": "London 2012’s organisers planned to serve how many meals during the Games?",
+"u": "",
+"a": 14000000,
+"n": "To athletes, staff and spectators.",
+"whole": false,
+"hard": true,
+"source": "search: NBC and Fox Sports, London 2012 by the numbers"
+},
+{
+"q": "Michael Schumacher won how many Formula 1 races?",
+"u": "",
+"a": 91,
+"n": "A record when he retired. Lewis Hamilton has since passed it.",
+"whole": false,
+"hard": true,
+"source": "search: Motor Sport Magazine, Michael Schumacher"
+},
+{
+"q": "Michael Schumacher won how many Formula 1 world titles?",
+"u": "",
+"a": 7,
+"n": "Five of them in a row with Ferrari.",
+"whole": true,
+"source": "search: Motor Sport Magazine, Michael Schumacher"
+},
+{
+"q": "Michael Schumacher started from pole position in how many Formula 1 races?",
+"u": "",
+"a": 68,
+"n": "He won 40 of them.",
+"whole": false,
+"hard": true,
+"source": "search: Motor Sport Magazine, Michael Schumacher"
+},
+{
+"q": "Michael Schumacher finished in the top three how many times in Formula 1?",
+"u": "",
+"a": 155,
+"n": "About half of all the races he entered.",
+"whole": false,
+"hard": true,
+"source": "search: Motor Sport Magazine, Michael Schumacher"
+},
+{
+"q": "St Andrews’ Old Course has how many bunkers?",
+"u": "",
+"a": 112,
+"n": "Tiger Woods won there in 2000 without landing in one.",
+"whole": true,
+"hard": true,
+"source": "search: Golf Monthly and Golfshake, The Open in numbers"
+},
+{
+"q": "Golf’s first Open Championship, in 1860, had how many players?",
+"u": "",
+"a": 8,
+"n": "It was held at Prestwick, in Scotland.",
+"whole": true,
+"source": "search: Golf Monthly and Golfshake, The Open in numbers"
+},
+{
+"q": "The worst score ever on a single hole in golf’s Open Championship is how many shots?",
+"u": "",
+"a": 21,
+"n": "It happened at the very first Open, in 1860.",
+"whole": true,
+"hard": true,
+"source": "search: Golfshake, 150 Facts About The Open"
+},
+{
+"q": "Until 1764, a round on the Old Course at St Andrews had how many holes?",
+"u": "",
+"a": 22,
+"n": "The change to 18 set the standard for everyone.",
+"whole": true,
+"hard": true,
+"source": "search: PGA Tour, The Old Course at St Andrews"
 }
 ]
 }
