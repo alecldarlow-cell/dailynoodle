@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122 and 105 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105 and 124 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -455,6 +455,57 @@
 "n": "So Apollo astronauts always seemed slow to answer.",
 "whole": false,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "NASA’s Moon buggy weighed how many kilograms on Earth?",
+"u": "kg",
+"a": 210,
+"n": "On the Moon it weighed a sixth of that.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, The Apollo Lunar Roving Vehicle; Wikipedia"
+},
+{
+"q": "Astronauts have driven how many buggies on the Moon?",
+"u": "",
+"a": 3,
+"n": "All three are still up there.",
+"whole": true,
+"source": "search: NASA, The Apollo Lunar Roving Vehicle; Wikipedia"
+},
+{
+"q": "Gene Cernan set the Moon’s unofficial speed record in 1972, at how many km per hour?",
+"u": "km/h",
+"a": 18,
+"n": "In the Apollo 17 buggy.",
+"whole": false,
+"source": "search: NASA, The Apollo Lunar Roving Vehicle; Wikipedia"
+},
+{
+"q": "Apollo 17’s crew drove their Moon buggy how far in total, in kilometres?",
+"u": "km",
+"a": 35.9,
+"n": "Further than any other Moon crew.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, The Apollo Lunar Roving Vehicle; Wikipedia"
+},
+{
+"q": "NASA’s Moon buggy was how long, in metres?",
+"u": "m",
+"a": 3,
+"n": "It folded up to travel on the side of the lander.",
+"whole": false,
+"source": "search: NASA, The Apollo Lunar Roving Vehicle; Wikipedia"
+},
+{
+"q": "By the time it stopped in 2018, NASA’s rover Opportunity had driven how far on Mars, in kilometres?",
+"u": "km",
+"a": 45.2,
+"n": "Further than a marathon, and a record at the time.",
+"whole": false,
+"hard": true,
+"source": "search: NASA, Opportunity; JPL, Comparing off-world rover distances"
 }
 ],
 "britain": [
@@ -842,6 +893,68 @@
 "whole": true,
 "hard": true,
 "source": "calculated: arithmetic"
+},
+{
+"q": "Beneath the Bank of England are about how many gold bars?",
+"u": "",
+"a": 400000,
+"n": "Most belong to other countries and banks.",
+"whole": false,
+"hard": true,
+"source": "search: Bank of England, gold; BullionStar"
+},
+{
+"q": "Bank of England gold bars weigh how many kilograms each?",
+"u": "kg",
+"a": 12.4,
+"n": "Visitors to its museum can try to lift one.",
+"whole": false,
+"source": "search: Bank of England, gold; BullionStar"
+},
+{
+"q": "Bank of England gold is kept in how many underground vaults?",
+"u": "",
+"a": 9,
+"n": "They’re beneath Threadneedle Street in London.",
+"whole": true,
+"hard": true,
+"source": "search: Bank of England, gold; BullionStar"
+},
+{
+"q": "Harry Potter’s seven books contain how many words in total?",
+"u": "",
+"a": 1084170,
+"n": "More than the whole Bible.",
+"whole": false,
+"hard": true,
+"source": "search: wordcounter.net and Scholastic, Harry Potter"
+},
+{
+"q": "Harry Potter books have sold about how many copies worldwide?",
+"u": "",
+"a": 600000000,
+"n": "No other series has sold more.",
+"whole": false,
+"hard": true,
+"source": "search: wordcounter.net and Scholastic, Harry Potter"
+},
+{
+"q": "Harry Potter has been translated into how many languages?",
+"u": "",
+"a": 85,
+"n": "Including Latin and Ancient Greek.",
+"whole": false,
+"hard": true,
+"source": "search: wordcounter.net and Scholastic, Harry Potter"
+},
+{
+"q": "The longest Harry Potter book, Order of the Phoenix, has how many words?",
+"u": "",
+"a": 257000,
+"n": "More than three times as many as the first one.",
+"whole": false,
+"hard": true,
+"source": "search: wordcounter.net and Scholastic, Harry Potter"
 }
 ],
 "earth": [
@@ -1200,6 +1313,93 @@
 "whole": false,
 "hard": true,
 "source": "search: Highline College, meteorites"
+},
+{
+"q": "The fastest-growing bamboo can shoot up how many centimetres in a day?",
+"u": "cm",
+"a": 91,
+"n": "No plant on Earth grows faster.",
+"whole": false,
+"source": "search: Guinness World Records; BBC Wildlife, fastest-growing plant"
+},
+{
+"q": "Bamboo can grow how tall in the tropics, in metres?",
+"u": "m",
+"a": 40,
+"n": "Yet it’s a kind of grass.",
+"whole": false,
+"hard": true,
+"source": "search: Guinness World Records, fastest-growing plant"
+},
+{
+"q": "The world’s biggest single flower, the rafflesia, weighs about how many kilograms?",
+"u": "kg",
+"a": 11,
+"n": "It smells of rotting meat, to attract flies.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, plant records and List of largest plants"
+},
+{
+"q": "Instruments pick up about how many earthquakes around the world each year?",
+"u": "",
+"a": 500000,
+"n": "Only about one in five can be felt.",
+"whole": false,
+"hard": true,
+"source": "search: US Geological Survey, Cool Earthquake Facts"
+},
+{
+"q": "Around the world, about how many earthquakes a year are strong enough for people to feel?",
+"u": "",
+"a": 100000,
+"n": "About 100 of them do any damage.",
+"whole": false,
+"hard": true,
+"source": "search: US Geological Survey, Cool Earthquake Facts"
+},
+{
+"q": "In a typical year, about how many earthquakes cause damage?",
+"u": "",
+"a": 100,
+"n": "Out of about half a million.",
+"whole": false,
+"hard": true,
+"source": "search: US Geological Survey, Cool Earthquake Facts"
+},
+{
+"q": "What was the magnitude of the strongest earthquake ever recorded?",
+"u": "",
+"a": 9.5,
+"n": "In Chile, in 1960.",
+"whole": false,
+"source": "search: US Geological Survey, Cool Earthquake Facts"
+},
+{
+"q": "California’s San Andreas fault runs for how many kilometres?",
+"u": "km",
+"a": 1300,
+"n": "Nearly as far as driving from Land’s End to John o’ Groats.",
+"whole": false,
+"hard": true,
+"source": "search: US Geological Survey, Cool Earthquake Facts"
+},
+{
+"q": "Los Angeles and San Francisco are moving closer by how many centimetres a year?",
+"u": "cm",
+"a": 5,
+"n": "They sit on opposite sides of the San Andreas fault.",
+"whole": false,
+"source": "search: Live Science; US Geological Survey, San Andreas fault"
+},
+{
+"q": "Southern California alone has about how many earthquakes a year?",
+"u": "",
+"a": 10000,
+"n": "Most are too small to feel.",
+"whole": false,
+"hard": true,
+"source": "search: Live Science; US Geological Survey"
 }
 ],
 "build": [
@@ -1687,6 +1887,103 @@
 "whole": false,
 "hard": true,
 "source": "search: US National Park Service, Statue of Liberty"
+},
+{
+"q": "Rome’s Colosseum could hold about how many people?",
+"u": "",
+"a": 50000,
+"n": "Some estimates go higher. Entry was free.",
+"whole": false,
+"hard": true,
+"source": "search: World History Encyclopedia and thecolosseum.org, Colosseum"
+},
+{
+"q": "Rome’s Colosseum had how many entrances at ground level?",
+"u": "",
+"a": 80,
+"n": "So the crowd could get in and out quickly.",
+"whole": true,
+"hard": true,
+"source": "search: World History Encyclopedia and thecolosseum.org, Colosseum"
+},
+{
+"q": "Rome’s Colosseum is how long at its widest, in metres?",
+"u": "m",
+"a": 189,
+"n": "It’s an oval, not a circle.",
+"whole": false,
+"hard": true,
+"source": "search: World History Encyclopedia and thecolosseum.org, Colosseum"
+},
+{
+"q": "Rome’s Colosseum was held together by how many tonnes of iron clamps?",
+"u": "tonnes",
+"a": 300,
+"n": "Most were later stolen, which left the holes you see today.",
+"whole": false,
+"hard": true,
+"source": "search: Interesting Engineering, The Colosseum"
+},
+{
+"q": "Boeing built how many 747 jumbo jets?",
+"u": "",
+"a": 1574,
+"n": "The last one was delivered in January 2023.",
+"whole": false,
+"hard": true,
+"source": "search: Flight International and MTU Aeroreport, Boeing 747"
+},
+{
+"q": "Boeing 747-400 jumbo jets are made of how many parts?",
+"u": "",
+"a": 6000000,
+"n": "Half of them are fasteners, such as rivets.",
+"whole": false,
+"hard": true,
+"source": "search: Flight International and MTU Aeroreport, Boeing 747"
+},
+{
+"q": "Boeing 747-400 jumbo jets contain how many kilometres of wiring?",
+"u": "km",
+"a": 274,
+"n": "Much further than from Norwich to London.",
+"whole": false,
+"hard": true,
+"source": "search: Airliners.gr, 747 Fun Facts (Boeing figures)"
+},
+{
+"q": "Designing the first Boeing 747 took how many engineering drawings?",
+"u": "",
+"a": 75000,
+"n": "All done by hand, in the 1960s.",
+"whole": false,
+"hard": true,
+"source": "search: Flight International and MTU Aeroreport, Boeing 747"
+},
+{
+"q": "Jumbo jets, the Boeing 747-400, roll on how many wheels?",
+"u": "",
+"a": 18,
+"n": "16 under the body and wings, and two at the nose.",
+"whole": true,
+"source": "search: Airliners.gr, 747 Fun Facts (Boeing figures)"
+},
+{
+"q": "To the top of its tail, how tall is a Boeing 747-400, in metres?",
+"u": "m",
+"a": 19.4,
+"n": "As tall as a six-storey building.",
+"whole": false,
+"source": "search: Flight International and MTU Aeroreport, Boeing 747"
+},
+{
+"q": "On a long flight, a Boeing 747-400 burns how many litres of fuel every second?",
+"u": "litres",
+"a": 3,
+"n": "Shared between about 400 passengers.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from Boeing figures in Airliners.gr, 747 Fun Facts"
 }
 ],
 "weather": [
@@ -1955,6 +2252,109 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "On midsummer’s day, how many hours is the Sun up in Edinburgh?",
+"u": "hours",
+"a": 17.6,
+"n": "An hour longer than in London.",
+"whole": false,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "On the shortest day, how many hours is the Sun up in Edinburgh?",
+"u": "hours",
+"a": 7,
+"n": "Nearly an hour less than in London.",
+"whole": false,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Shetland’s capital, Lerwick, gets how many hours between sunrise and sunset in midwinter?",
+"u": "hours",
+"a": 5.8,
+"n": "In midsummer it gets nearly 19.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Reykjavik, in Iceland, gets how many hours between sunrise and sunset in midwinter?",
+"u": "hours",
+"a": 4.1,
+"n": "In midsummer it gets about 21.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Rome gets how many hours between sunrise and sunset in midsummer?",
+"u": "hours",
+"a": 15.2,
+"n": "Less than London, because it’s further south.",
+"whole": false,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Sydney gets how many hours between sunrise and sunset in December?",
+"u": "hours",
+"a": 14.4,
+"n": "December is midsummer there.",
+"whole": false,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "London’s midday Sun climbs to what angle above the horizon in midsummer, in degrees?",
+"u": "°",
+"a": 62,
+"n": "Straight overhead would be 90.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "London’s midday Sun climbs to what angle above the horizon in midwinter, in degrees?",
+"u": "°",
+"a": 15,
+"n": "So low that it shines straight in your eyes.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "At noon in midwinter, a six-foot person in London casts a shadow how long, in metres?",
+"u": "m",
+"a": 6.8,
+"n": "In midsummer it’s only about half their height.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "In late March, London’s days get longer by how many minutes each day?",
+"u": "minutes",
+"a": 4,
+"n": "That’s the fastest they change all year.",
+"whole": false,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Svalbard’s main town, Longyearbyen, has the Sun up all night for how many days a year?",
+"u": "days",
+"a": 128,
+"n": "From about 20 April to 22 August.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
+},
+{
+"q": "Tromsø, in Arctic Norway, doesn’t see the Sun rise for how many days each winter?",
+"u": "days",
+"a": 48,
+"n": "From late November to mid-January.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from the Sun’s position"
 }
 ],
 "animals": [
@@ -2342,6 +2742,180 @@
 "n": "Its body is less than half as long.",
 "whole": false,
 "source": "search: IFAW, peregrine falcon (100 to 110 cm)"
+},
+{
+"q": "A fully grown T. rex was how long, in metres?",
+"u": "m",
+"a": 12,
+"n": "A little longer than a London bus.",
+"whole": false,
+"source": "search: Royal Mint (Natural History Museum specimens); Great North Museum, T. rex notes"
+},
+{
+"q": "A fully grown T. rex weighed about how many tonnes?",
+"u": "tonnes",
+"a": 7,
+"n": "About as much as a bull elephant, or a bit more.",
+"whole": false,
+"hard": true,
+"source": "search: American Museum of Natural History (6.4 to 7.3); Royal Mint (6.5)"
+},
+{
+"q": "The longest T. rex teeth ever found measure how many centimetres?",
+"u": "cm",
+"a": 30,
+"n": "That counts the root, hidden in the jaw.",
+"whole": false,
+"source": "search: Royal Mint (Natural History Museum specimens); Great North Museum, T. rex notes"
+},
+{
+"q": "Roughly how many teeth did a T. rex have?",
+"u": "",
+"a": 55,
+"n": "New ones grew to replace any it lost.",
+"whole": false,
+"hard": true,
+"source": "search: Royal Mint (more than 50); Butterfly Creek, Dinosaur fact files (50 to 60)"
+},
+{
+"q": "By one estimate, a T. rex’s bite was how many times harder than a lion’s?",
+"u": "",
+"a": 15,
+"n": "It could crush bone.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Tyrannosaurus (University of Liverpool study)"
+},
+{
+"q": "The plant-eating dinosaur Diplodocus could grow how long, in metres?",
+"u": "m",
+"a": 27,
+"n": "Most of that was neck and tail.",
+"whole": false,
+"hard": true,
+"source": "search: Great North Museum, Diplodocus v T. rex"
+},
+{
+"q": "Diplodocus replaced each of its teeth about every how many days?",
+"u": "days",
+"a": 35,
+"n": "A diet of tough plants wore them out.",
+"whole": false,
+"hard": true,
+"source": "search: Great North Museum, Diplodocus v T. rex"
+},
+{
+"q": "Between the last Stegosaurus and the first T. rex, roughly how many years passed?",
+"u": "years",
+"a": 80000000,
+"n": "So T. rex lived closer in time to us than to Stegosaurus.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from dates in Wikipedia, Tyrannosaurus, and Thornbridge Hall, dinosaurs"
+},
+{
+"q": "The last woolly mammoths died out about how many years ago?",
+"u": "years",
+"a": 4000,
+"n": "On an Arctic island, after the Great Pyramid was built.",
+"whole": false,
+"hard": true,
+"source": "search: Active Wild; BBC Wildlife, mammoth guides"
+},
+{
+"q": "At the shoulder, how tall was a big male woolly mammoth, in metres?",
+"u": "m",
+"a": 3.1,
+"n": "No bigger than an African elephant.",
+"whole": false,
+"source": "search: Active Wild, Woolly mammoth facts (2.7 to 3.4 m)"
+},
+{
+"q": "The longest woolly mammoth tusk on record measures how many metres?",
+"u": "m",
+"a": 4.3,
+"n": "About as long as a family car.",
+"whole": false,
+"hard": true,
+"source": "search: World History Encyclopedia, Woolly Mammoth Tusks"
+},
+{
+"q": "Robins weigh about how many grams?",
+"u": "g",
+"a": 18,
+"n": "About the same as two £1 coins.",
+"whole": false,
+"source": "search: Wildlife Watch, robin"
+},
+{
+"q": "Wingtip to wingtip, how wide is a robin, in centimetres?",
+"u": "cm",
+"a": 21,
+"n": "As wide as a sheet of A4.",
+"whole": false,
+"source": "search: Wildlife Watch, robin"
+},
+{
+"q": "Goldcrests, Britain’s smallest birds, weigh about how many grams?",
+"u": "g",
+"a": 6,
+"n": "Less than a £1 coin.",
+"whole": false,
+"hard": true,
+"source": "search: BTO and The Wildlife Trusts, goldcrest"
+},
+{
+"q": "Blue tits weigh about how many grams?",
+"u": "g",
+"a": 11,
+"n": "A little more than a £1 coin.",
+"whole": false,
+"source": "search: Sciencebase, UK breeding birds"
+},
+{
+"q": "A brood of blue tits can eat how many caterpillars before they leave the nest?",
+"u": "",
+"a": 10000,
+"n": "Their parents bring every one.",
+"whole": false,
+"hard": true,
+"source": "search: David Domoney, facts about birds"
+},
+{
+"q": "On migration, swallows can cover how many kilometres in a day?",
+"u": "km",
+"a": 320,
+"n": "They spend our winter in Africa.",
+"whole": false,
+"hard": true,
+"source": "search: David Domoney, facts about birds"
+},
+{
+"q": "Wrens huddle together on cold nights. How many were once found in one nest box?",
+"u": "",
+"a": 63,
+"n": "A wren weighs only about 10 g.",
+"whole": true,
+"hard": true,
+"source": "search: David Domoney, facts about birds"
+},
+{
+"q": "Kestrels weigh about how many grams?",
+"u": "g",
+"a": 200,
+"n": "About the same as a phone.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB, How much do birds weigh?"
+},
+{
+"q": "Giant pandas can eat how many kilograms of bamboo in a day?",
+"u": "kg",
+"a": 38,
+"n": "There’s very little goodness in it.",
+"whole": false,
+"hard": true,
+"source": "search: BBC Wildlife, fastest-growing plant"
 }
 ],
 "places": [
@@ -2678,6 +3252,136 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Pompeii was buried under roughly how many metres of ash and stone?",
+"u": "m",
+"a": 5,
+"n": "That’s what kept it so well preserved.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Pompeii (4 to 6 m)"
+},
+{
+"q": "Ancient Pompeii covered how many hectares?",
+"u": "ha",
+"a": 66,
+"n": "Less than half the size of Hyde Park.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Pompeii (64 to 67)"
+},
+{
+"q": "About how many people died in the town of Pompeii when Vesuvius erupted?",
+"u": "",
+"a": 2000,
+"n": "Many more had already fled.",
+"whole": false,
+"hard": true,
+"source": "search: History Hit and Wikipedia, Pompeii"
+},
+{
+"q": "Between the eruption of 79 AD and its rediscovery in 1748, Pompeii lay buried for how many years?",
+"u": "years",
+"a": 1669,
+"n": "Digging still goes on today.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from dates in History.com, Pompeii"
+},
+{
+"q": "Tutankhamun died at about what age?",
+"u": "years old",
+"a": 19,
+"n": "He had been pharaoh for about ten years.",
+"whole": false,
+"source": "search: Rare Historical Photos; Artnet; DK, Tutankhamun"
+},
+{
+"q": "Tutankhamun became pharaoh of Egypt at about what age?",
+"u": "years old",
+"a": 9,
+"n": "Older advisers did most of the ruling.",
+"whole": false,
+"source": "search: Britannica via Fox News; Muscat Daily, Tutankhamun"
+},
+{
+"q": "How many objects were found in Tutankhamun’s tomb?",
+"u": "",
+"a": 5398,
+"n": "They included chariots, board games and clean underwear.",
+"whole": false,
+"hard": true,
+"source": "search: Rare Historical Photos; Artnet; DK, Tutankhamun"
+},
+{
+"q": "Tutankhamun’s innermost coffin is made of how many kilograms of gold?",
+"u": "kg",
+"a": 110,
+"n": "It was the last of three, one inside another.",
+"whole": false,
+"hard": true,
+"source": "search: Rare Historical Photos; Artnet; DK, Tutankhamun"
+},
+{
+"q": "After finding Tutankhamun’s tomb, Howard Carter’s team took how many years to empty it?",
+"u": "years",
+"a": 10,
+"n": "Every item was numbered, drawn and photographed.",
+"whole": false,
+"source": "search: DK and Scholastic, Tutankhamun"
+},
+{
+"q": "Tutankhamun’s gold mask is how tall, in centimetres?",
+"u": "cm",
+"a": 53,
+"n": "Inlaid with coloured stones and glass.",
+"whole": false,
+"source": "search: Live Science, treasures of King Tut’s tomb"
+},
+{
+"q": "Shackleton’s ship Endurance set out for Antarctica with how many men, counting him?",
+"u": "",
+"a": 28,
+"n": "She was crushed by the ice, but every one of them got home.",
+"whole": true,
+"hard": true,
+"source": "search: Royal Museums Greenwich and Wikipedia, Endurance"
+},
+{
+"q": "Shackleton’s ship Endurance lies how deep in the Weddell Sea, in metres?",
+"u": "m",
+"a": 3008,
+"n": "The wreck looks almost untouched.",
+"whole": false,
+"hard": true,
+"source": "search: Royal Museums Greenwich and Wikipedia, Endurance"
+},
+{
+"q": "Shackleton’s ship Endurance was found how many years after it sank?",
+"u": "years",
+"a": 106,
+"n": "It sank in late 1915 and was found in March 2022.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from dates in Wikipedia, Endurance"
+},
+{
+"q": "Shackleton and five men sailed an open boat how far to get help, in kilometres?",
+"u": "km",
+"a": 1300,
+"n": "From Elephant Island to South Georgia, across the world’s roughest sea.",
+"whole": false,
+"hard": true,
+"source": "search: Royal Museums Greenwich and Wikipedia, Endurance"
+},
+{
+"q": "Shackleton’s lifeboat, the James Caird, was how long, in metres?",
+"u": "m",
+"a": 6.9,
+"n": "About the length of a big van.",
+"whole": false,
+"source": "search: Royal Museums Greenwich and Wikipedia, Endurance"
 }
 ],
 "body": [
@@ -2916,6 +3620,49 @@
 "whole": false,
 "hard": true,
 "source": "search: Psychology Today, quoting Bill Bryson"
+},
+{
+"q": "In a day, an adult makes about how many litres of saliva?",
+"u": "litres",
+"a": 1.5,
+"n": "You swallow nearly all of it.",
+"whole": false,
+"source": "search: Dummies, 10 fun physiology facts"
+},
+{
+"q": "What percentage of an adult’s weight is skin?",
+"u": "%",
+"a": 15,
+"n": "It’s the body’s biggest organ.",
+"whole": false,
+"hard": true,
+"source": "search: Forefront Dermatology; Mental Floss, skin facts"
+},
+{
+"q": "New skin cells take about how many days to reach the surface?",
+"u": "days",
+"a": 28,
+"n": "Then they dry out and flake off.",
+"whole": false,
+"source": "search: Forefront Dermatology; Mental Floss, skin facts"
+},
+{
+"q": "Skin contains about how many kilometres of blood vessels?",
+"u": "km",
+"a": 17.7,
+"n": "They widen to cool you down and narrow to keep you warm.",
+"whole": false,
+"hard": true,
+"source": "search: Skin Cancer Foundation, 10 surprising things about your skin"
+},
+{
+"q": "One square centimetre of skin has about how many pain sensors?",
+"u": "",
+"a": 200,
+"n": "There are far fewer for heat or cold.",
+"whole": false,
+"hard": true,
+"source": "search: Macmillan Publishers; BASF, interesting facts about skin"
 }
 ],
 "food": [
@@ -3235,6 +3982,50 @@
 "whole": true,
 "hard": true,
 "source": "calculated: arithmetic"
+},
+{
+"q": "Roughly how many cocoa beans go into a 100 g bar of milk chocolate?",
+"u": "",
+"a": 100,
+"n": "A dark bar takes even more.",
+"whole": false,
+"hard": true,
+"source": "search: Tasting Table (90 to 120)"
+},
+{
+"q": "Packets of original McVitie’s Digestives: how many are sold each year?",
+"u": "",
+"a": 56000000,
+"n": "That’s more than one every second.",
+"whole": false,
+"hard": true,
+"source": "search: Scotsman, McVitie’s (2020)"
+},
+{
+"q": "McVitie’s Digestives take how many minutes to bake?",
+"u": "minutes",
+"a": 7,
+"n": "Then they have to cool before they’re packed.",
+"whole": false,
+"source": "search: Scotsman, 28 things about McVitie’s"
+},
+{
+"q": "KitKat fingers: how many did Nestlé say are eaten every second around the world?",
+"u": "",
+"a": 564,
+"n": "That was in 2010, its 75th birthday.",
+"whole": false,
+"hard": true,
+"source": "search: Nestlé UK, KitKat at 75 (2010)"
+},
+{
+"q": "In 2011, Thorntons made the biggest chocolate bar the world had seen. How many kilograms did it weigh?",
+"u": "kg",
+"a": 5790,
+"n": "It was for the company’s 100th birthday.",
+"whole": false,
+"hard": true,
+"source": "search: Daily Star, World Chocolate Day"
 }
 ],
 "everyday": [
@@ -3473,6 +4264,135 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "An Oscar statuette weighs how many kilograms?",
+"u": "kg",
+"a": 3.8,
+"n": "Solid bronze, plated in gold.",
+"whole": false,
+"source": "search: NZ Herald and CBS News, Oscars by the numbers"
+},
+{
+"q": "An Oscar statuette is how tall, in centimetres?",
+"u": "cm",
+"a": 34,
+"n": "A knight with a sword, standing on a reel of film.",
+"whole": false,
+"source": "search: NZ Herald and CBS News, Oscars by the numbers"
+},
+{
+"q": "Walt Disney won how many Oscars?",
+"u": "",
+"a": 26,
+"n": "More than anyone else.",
+"whole": true,
+"hard": true,
+"source": "search: NZ Herald and CBS News, Oscars by the numbers"
+},
+{
+"q": "Titanic, released in 1997, won how many Oscars?",
+"u": "",
+"a": 11,
+"n": "Level with Ben-Hur and the last Lord of the Rings film.",
+"whole": true,
+"hard": true,
+"source": "search: NZ Herald and CBS News, Oscars by the numbers"
+},
+{
+"q": "Katharine Hepburn won how many Oscars for acting?",
+"u": "",
+"a": 4,
+"n": "More than any other actor.",
+"whole": true,
+"source": "search: NZ Herald and CBS News, Oscars by the numbers"
+},
+{
+"q": "Mozart wrote how many numbered symphonies?",
+"u": "",
+"a": 41,
+"n": "He wrote the first when he was eight.",
+"whole": true,
+"hard": true,
+"source": "search: London Symphony Orchestra and CMUSE, composers"
+},
+{
+"q": "Mozart wrote his first symphony at what age?",
+"u": "years old",
+"a": 8,
+"n": "He was on tour at the time.",
+"whole": true,
+"source": "search: London Symphony Orchestra, Mozart"
+},
+{
+"q": "Mozart died at what age?",
+"u": "years old",
+"a": 35,
+"n": "He left his Requiem unfinished.",
+"whole": true,
+"source": "search: Carnegie Hall, A Guide to Mozart’s Symphonies"
+},
+{
+"q": "Haydn wrote how many numbered symphonies?",
+"u": "",
+"a": 104,
+"n": "More than twice as many as Mozart.",
+"whole": true,
+"hard": true,
+"source": "search: Kennedy Center, Franz Josef Haydn"
+},
+{
+"q": "Beethoven finished how many symphonies?",
+"u": "",
+"a": 9,
+"n": "He was almost completely deaf when he wrote the last.",
+"whole": true,
+"source": "search: London Symphony Orchestra and CMUSE, composers"
+},
+{
+"q": "Vivaldi, who wrote The Four Seasons, composed roughly how many concertos?",
+"u": "",
+"a": 500,
+"n": "More than two hundred were for the violin.",
+"whole": false,
+"hard": true,
+"source": "search: London Symphony Orchestra and CMUSE, composers"
+},
+{
+"q": "War and Peace has how many words in English?",
+"u": "",
+"a": 587000,
+"n": "Still only about half as many as the seven Harry Potters.",
+"whole": false,
+"hard": true,
+"source": "search: wordcounter.net, word counts"
+},
+{
+"q": "The King James Bible has roughly how many words?",
+"u": "",
+"a": 783000,
+"n": "About ten ordinary novels’ worth.",
+"whole": false,
+"hard": true,
+"source": "search: wordcountertool.net, popular books"
+},
+{
+"q": "Reading 250 words a minute, how many hours would War and Peace take?",
+"u": "hours",
+"a": 39,
+"n": "It has about 587,000 words.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "The Hobbit has roughly how many words?",
+"u": "",
+"a": 95000,
+"n": "A typical novel has about 80,000.",
+"whole": false,
+"hard": true,
+"source": "search: wordcountertool.net, popular books"
 }
 ],
 "science": [
@@ -3913,6 +4833,76 @@
 "n": "And freezes at 32.",
 "whole": true,
 "source": "definition: definition of the Fahrenheit scale"
+},
+{
+"q": "Gallium, a metal, melts at what temperature, in °C?",
+"u": "°C",
+"a": 29.8,
+"n": "So it would melt in your hand.",
+"whole": false,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Sodium melts at what temperature, in °C?",
+"u": "°C",
+"a": 98,
+"n": "A soft metal you can cut with a knife.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Titanium melts at what temperature, in °C?",
+"u": "°C",
+"a": 1670,
+"n": "It takes a hotter furnace than steel does.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Nickel melts at what temperature, in °C?",
+"u": "°C",
+"a": 1455,
+"n": "It’s used in coins and stainless steel.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Titanium is how many times heavier than water?",
+"u": "",
+"a": 4.5,
+"n": "Not much more than half as heavy as steel.",
+"whole": false,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Uranium is how many times heavier than water?",
+"u": "",
+"a": 19.1,
+"n": "Almost exactly as heavy as gold.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Mercury, the liquid metal, has what atomic number?",
+"u": "",
+"a": 80,
+"n": "One more than gold.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
+},
+{
+"q": "Plutonium has what atomic number?",
+"u": "",
+"a": 94,
+"n": "It was named after Pluto.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev element data"
 }
 ],
 "sport": [
@@ -4119,6 +5109,95 @@
 "n": "Each wears letters showing where she can go.",
 "whole": true,
 "source": "definition: rules of the sport"
+},
+{
+"q": "Roger Federer won how many singles titles on the ATP Tour?",
+"u": "",
+"a": 103,
+"n": "20 of them were Grand Slams.",
+"whole": false,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Roger Federer was world number one for how many weeks in a row?",
+"u": "weeks",
+"a": 237,
+"n": "More than four and a half years.",
+"whole": false,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Roger Federer won how many Grand Slam singles titles?",
+"u": "",
+"a": 20,
+"n": "Eight of them at Wimbledon.",
+"whole": true,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Martina Navratilova won how many singles titles in her career?",
+"u": "",
+"a": 167,
+"n": "She won even more in doubles: 177.",
+"whole": false,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Martina Navratilova won how many singles matches at Wimbledon?",
+"u": "",
+"a": 120,
+"n": "No one has won more at any one Grand Slam event.",
+"whole": false,
+"hard": true,
+"source": "search: Australian Open, records"
+},
+{
+"q": "Steffi Graf won how many Grand Slam singles titles?",
+"u": "",
+"a": 22,
+"n": "Seven of them at Wimbledon.",
+"whole": true,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Steffi Graf spent how many weeks as world number one?",
+"u": "weeks",
+"a": 377,
+"n": "More than seven years.",
+"whole": false,
+"hard": true,
+"source": "search: WTA, The numbers behind Serena Williams"
+},
+{
+"q": "Jimmy Connors won how many singles titles on the ATP Tour?",
+"u": "",
+"a": 109,
+"n": "Six more than Roger Federer.",
+"whole": false,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Pete Sampras won how many Grand Slam singles titles?",
+"u": "",
+"a": 14,
+"n": "A men’s record when he retired.",
+"whole": true,
+"hard": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
+},
+{
+"q": "Bjorn Borg won how many Grand Slam singles titles?",
+"u": "",
+"a": 11,
+"n": "He was only 25 when he won the last.",
+"whole": true,
+"source": "search: WTA, Olympics.com and LTA, career records"
 }
 ]
 }
