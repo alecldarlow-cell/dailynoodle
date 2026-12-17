@@ -126,9 +126,9 @@ function loadBank(file) {
     f: p.k + ':' + i, k: p.k, q: f[0],
     u: f[1] || (/^How many people/.test(f[0]) ? 'people' : ''),   // as the game's fact()
     a: f[2], n: f[3] || '', i: f[4] & 2 ? 1 : 0, e: f[4] & 1 ? 1 : 0 }));
-  // Reckon's own easy facts (3 Nov 2026): Ballpark's packs stay at 100, so these live beside the bank, ids "<pack>:r<n>"
+  // Reckon's own facts (3 Nov 2026; more on 17 Dec): Ballpark's packs stay at 100, so these live beside the bank, ids "<pack>:r<n>"; easy unless marked hard
   const extra = JSON.parse(fs.readFileSync(EXTRA, 'utf8')).facts;
-  for (const [k, list] of Object.entries(extra)) list.forEach((x, n) => { facts.push({ f: `${k}:r${n}`, k, q: x.q, u: x.u, a: x.a, n: x.n, i: x.whole ? 1 : 0, e: 0 }); EASY.add(`${k}:r${n}`); });
+  for (const [k, list] of Object.entries(extra)) list.forEach((x, n) => { facts.push({ f: `${k}:r${n}`, k, q: x.q, u: x.u, a: x.a, n: x.n, i: x.whole ? 1 : 0, e: 0 }); if (!x.hard) EASY.add(`${k}:r${n}`); });
   return { packs: packs.map(p => ({ k: p.k, name: p.name, sh: p.sh || '', c: p.c, ic: p.ic })), facts };
 }
 const BANK = loadBank();

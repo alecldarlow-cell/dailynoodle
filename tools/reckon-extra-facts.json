@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only easy facts (3 Nov 2026), ids <pack>:r<n>; only ever append. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -105,6 +105,125 @@
 "n": "He was just over two weeks short of his next birthday.",
 "whole": true,
 "source": "Topic results only, figure not shown in search output; general knowledge: born 5 Aug 1930, Moon walk 20–21 Jul 1969; Neil Armstrong (britannica.com) surfaced"
+},
+{
+"q": "Since Pluto was reclassified in 2006, how many planets has our solar system had?",
+"u": "",
+"a": 8,
+"n": "Four small rocky ones, then four giants.",
+"whole": true,
+"source": "definition: IAU definition of a planet"
+},
+{
+"q": "The Plough, or Big Dipper, is drawn from how many bright stars?",
+"u": "",
+"a": 7,
+"n": "It’s part of a bigger constellation, the Great Bear.",
+"whole": true,
+"source": "search: IAU, The Constellations"
+},
+{
+"q": "Officially, the whole sky is divided into how many constellations?",
+"u": "",
+"a": 88,
+"n": "The list was agreed in Rome in 1922.",
+"whole": true,
+"hard": true,
+"source": "search: IAU, The Constellations"
+},
+{
+"q": "Jupiter is how many times wider than the Earth?",
+"u": "",
+"a": 11.2,
+"n": "Yet it spins right round in under ten hours.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Laid side by side, how many Moons would stretch across the Earth?",
+"u": "",
+"a": 3.7,
+"n": "The Moon is 3,474 km wide.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Moonlight takes how many seconds to reach us?",
+"u": "seconds",
+"a": 1.3,
+"n": "Sunlight takes over eight minutes.",
+"whole": false,
+"source": "calculated: 384,400 km / speed of light"
+},
+{
+"q": "In one second, light could travel round the Earth how many times?",
+"u": "",
+"a": 7.5,
+"n": "It covers about 300,000 km a second.",
+"whole": false,
+"source": "calculated: 299,792 / 40,075"
+},
+{
+"q": "Mars is how many times further from the Sun than the Earth is?",
+"u": "",
+"a": 1.5,
+"n": "Which is why it’s so cold there.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Neptune is how many times further from the Sun than the Earth is?",
+"u": "",
+"a": 30,
+"n": "So sunlight there is about 900 times weaker.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Laid side by side, how many Earths would stretch across the Sun?",
+"u": "",
+"a": 109,
+"n": "The Sun is about 1.39 million km wide.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Driving non-stop at 70 mph, how many days would it take to cover the distance to the Moon?",
+"u": "days",
+"a": 142,
+"n": "Nearly five months. Apollo 11 did it in just over three days.",
+"whole": false,
+"hard": true,
+"source": "calculated: 384,400 km / 112.65 km/h"
+},
+{
+"q": "Flying at an airliner’s 900 km/h, how many years would it take to cover the distance to the Sun?",
+"u": "years",
+"a": 19,
+"n": "Light does it in about 8 minutes 20 seconds.",
+"whole": false,
+"hard": true,
+"source": "calculated: 149.6 million km / 900 km/h"
+},
+{
+"q": "Sunlight takes how many minutes to reach Jupiter, on average?",
+"u": "minutes",
+"a": 43,
+"n": "About five times as long as it takes to reach us.",
+"whole": false,
+"hard": true,
+"source": "calculated: 778 million km / speed of light"
+},
+{
+"q": "Counting in Mercury’s short years, how old is someone who turns 10 on Earth?",
+"u": "Mercury years",
+"a": 41.5,
+"n": "Mercury goes round the Sun every 88 days.",
+"whole": false,
+"hard": true,
+"source": "calculated: 3,652.5 / 88"
 }
 ],
 "britain": [
@@ -211,6 +330,128 @@
 "n": "She had been on the throne since her twenties.",
 "whole": true,
 "source": "Search result title: Queen Elizabeth II dies aged 96 (multiple, e.g. countrylife.co.uk)"
+},
+{
+"q": "Lady Jane Grey was queen for how many days in 1553?",
+"u": "days",
+"a": 9,
+"n": "She was about 16, and was beheaded the next year.",
+"whole": false,
+"source": "search: Wikipedia, List of British monarchy records; BBC History Magazine"
+},
+{
+"q": "Edward VIII was king for how many days before he abdicated in 1936?",
+"u": "days",
+"a": 326,
+"n": "He was never crowned.",
+"whole": false,
+"source": "search: Wikipedia, List of monarchs in Britain by length of reign"
+},
+{
+"q": "Liz Truss was prime minister for how many days in 2022?",
+"u": "days",
+"a": 49,
+"n": "The shortest time anyone has held the job.",
+"whole": false,
+"source": "search: Wikipedia, List of prime ministers of the United Kingdom by length of tenure"
+},
+{
+"q": "Margaret Thatcher was prime minister for how many years?",
+"u": "years",
+"a": 11.6,
+"n": "From 1979 to 1990, the longest run since 1900.",
+"whole": false,
+"source": "search: Wikipedia, List of prime ministers of the United Kingdom by length of tenure"
+},
+{
+"q": "Tony Blair was prime minister for how many years?",
+"u": "years",
+"a": 10.2,
+"n": "From 1997 to 2007.",
+"whole": false,
+"source": "search: Wikipedia, List of prime ministers of the United Kingdom by length of tenure"
+},
+{
+"q": "Robert Walpole, the first prime minister, was in office for how many years?",
+"u": "years",
+"a": 21,
+"n": "From 1721 to 1742, still the record.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, List of prime ministers of the United Kingdom by length of tenure"
+},
+{
+"q": "In old money, how many pennies made a pound?",
+"u": "",
+"a": 240,
+"n": "Twenty shillings of twelve pence each, until 1971.",
+"whole": true,
+"source": "search: Bank of England, Pre-decimal currency converter; University of Nottingham, Money"
+},
+{
+"q": "In old money, how many pennies made a shilling?",
+"u": "",
+"a": 12,
+"n": "It became 5p when the money changed in 1971.",
+"whole": true,
+"source": "search: Bank of England, Pre-decimal currency converter; University of Nottingham, Money"
+},
+{
+"q": "Before 1971, how many shillings were in a pound?",
+"u": "",
+"a": 20,
+"n": "Each was worth twelve old pence.",
+"whole": true,
+"source": "search: Bank of England, Pre-decimal currency converter; University of Nottingham, Money"
+},
+{
+"q": "Before 1971, how many old pennies was half a crown worth?",
+"u": "",
+"a": 30,
+"n": "Two shillings and sixpence.",
+"whole": true,
+"source": "search: Bank of England, Pre-decimal currency converter; University of Nottingham, Money"
+},
+{
+"q": "A guinea was worth how many shillings?",
+"u": "",
+"a": 21,
+"n": "One pound and one shilling. Racehorses are still sold in guineas.",
+"whole": true,
+"source": "search: Bank of England, Pre-decimal currency converter; University of Nottingham, Money"
+},
+{
+"q": "Farthings: how many made up a pound in old money?",
+"u": "",
+"a": 960,
+"n": "Four to a penny, and 240 pennies to the pound.",
+"whole": true,
+"hard": true,
+"source": "calculated: 4 x 240"
+},
+{
+"q": "Edward VI, Henry VIII’s son, became king at what age?",
+"u": "years old",
+"a": 9,
+"n": "He died at 15.",
+"whole": true,
+"source": "search: Sky History, Britain’s youngest ascending monarchs"
+},
+{
+"q": "In 1940, London was bombed for about how many nights in a row?",
+"u": "",
+"a": 57,
+"n": "The Blitz on London began on 7 September.",
+"whole": false,
+"source": "search: History.com; The Week, The Blitz (Wikipedia has 56 of 57)"
+},
+{
+"q": "Between Elizabeth II’s coronation and Charles III’s, how many years passed?",
+"u": "years",
+"a": 70,
+"n": "June 1953 to May 2023.",
+"whole": false,
+"source": "calculated: dates"
 }
 ],
 "earth": [
@@ -301,6 +542,98 @@
 "n": "It also has two mainland territories, including the one around Canberra.",
 "whole": true,
 "source": "Search result title: What are the six states of Australia (sapi.ugru.com); Australia six states and two territories search"
+},
+{
+"q": "One degree of latitude covers roughly how many kilometres?",
+"u": "km",
+"a": 111,
+"n": "A sixtieth of that is a nautical mile.",
+"whole": false,
+"source": "calculated: WGS84 geodesic"
+},
+{
+"q": "London sits at what latitude, in degrees north?",
+"u": "° north",
+"a": 51.5,
+"n": "Further north than anywhere in the United States outside Alaska.",
+"whole": false,
+"source": "reference data: city coordinates"
+},
+{
+"q": "Tilted over as it spins, the Earth leans by how many degrees?",
+"u": "°",
+"a": 23.4,
+"n": "The tilt gives us the seasons.",
+"whole": false,
+"source": "reference data: astronomical constant (obliquity)"
+},
+{
+"q": "Each hour of time difference matches how many degrees of longitude?",
+"u": "°",
+"a": 15,
+"n": "A full turn of 360 degrees, shared between 24 hours.",
+"whole": true,
+"source": "calculated: 360 / 24"
+},
+{
+"q": "The Arctic Circle lies at what latitude, in degrees north?",
+"u": "° north",
+"a": 66.6,
+"n": "North of it, the midsummer Sun stays up all night.",
+"whole": false,
+"source": "calculated: 90 minus the obliquity"
+},
+{
+"q": "Volcanic eruptions are rated from 0 up to what number, for the very biggest?",
+"u": "",
+"a": 8,
+"n": "The last one that big was in New Zealand, about 26,500 years ago.",
+"whole": true,
+"source": "search: Wikipedia and USGS, Volcanic Explosivity Index"
+},
+{
+"q": "Stacked end to end, how many Ben Nevises would it take to reach the height of Everest?",
+"u": "",
+"a": 6.6,
+"n": "Everest is 8,849 m and Ben Nevis 1,345 m.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Thanks to the Earth’s spin, how fast is London moving, in km per hour?",
+"u": "km/h",
+"a": 1040,
+"n": "At the equator it would be about 1,670 km/h.",
+"whole": false,
+"hard": true,
+"source": "calculated: 2πR cos(51.5°) / 23.934 h"
+},
+{
+"q": "Walking non-stop at 5 km/h, how many days would it take to go round the equator?",
+"u": "days",
+"a": 334,
+"n": "Eleven months, if you could walk on water.",
+"whole": false,
+"hard": true,
+"source": "calculated: 40,075 km / 5 km/h"
+},
+{
+"q": "Dropped into the deepest part of the ocean, Everest’s peak would be how many metres under water?",
+"u": "m",
+"a": 2100,
+"n": "The Challenger Deep goes down about 10,935 m.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many islands the size of Great Britain would fit into Australia?",
+"u": "",
+"a": 37,
+"n": "Australia covers 7.69 million km².",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
 }
 ],
 "build": [
@@ -399,6 +732,180 @@
 "n": "It is the shortest ferry route between England and France.",
 "whole": false,
 "source": "Topic results only, figure not shown in search output; general knowledge: P&O and DFDS Dover–Calais timetable pages surfaced"
+},
+{
+"q": "Lifeboats on the Titanic: how many did the ship carry?",
+"u": "",
+"a": 20,
+"n": "Enough for about a third of the people she could hold.",
+"whole": true,
+"source": "search: Royal Museums Greenwich, RMS Titanic facts (rmg.co.uk)"
+},
+{
+"q": "After hitting the iceberg, how many minutes did the Titanic take to sink?",
+"u": "minutes",
+"a": 160,
+"n": "Two hours and 40 minutes.",
+"whole": false,
+"source": "search: History.com; Wikipedia, Sinking of the Titanic"
+},
+{
+"q": "All full, how many people could the Titanic’s lifeboats have held?",
+"u": "",
+"a": 1178,
+"n": "Many of them left half empty.",
+"whole": false,
+"hard": true,
+"source": "search: Royal Museums Greenwich, RMS Titanic facts (rmg.co.uk)"
+},
+{
+"q": "Decks on the Titanic: how many were there?",
+"u": "",
+"a": 10,
+"n": "Eight of them were for passengers.",
+"whole": true,
+"source": "search: Royal Museums Greenwich, RMS Titanic facts (rmg.co.uk)"
+},
+{
+"q": "Passenger seats on a British Airways Concorde: how many were there?",
+"u": "",
+"a": 100,
+"n": "40 in the front cabin and 60 in the rear.",
+"whole": true,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "Counting prototypes, how many Concordes were ever built?",
+"u": "",
+"a": 20,
+"n": "Only 14 of them went into airline service.",
+"whole": true,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "Airlines flew Concorde for how many years?",
+"u": "years",
+"a": 27,
+"n": "From 1976 to 2003.",
+"whole": false,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "From nose to tail, how long is Concorde, in metres?",
+"u": "m",
+"a": 62,
+"n": "As it heated up in flight, it stretched by up to 25 cm.",
+"whole": false,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "Concorde flew at up to what height, in metres?",
+"u": "m",
+"a": 18300,
+"n": "60,000 feet, high enough to see the curve of the Earth.",
+"whole": false,
+"hard": true,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "At take-off, how fast was Concorde going, in km per hour?",
+"u": "km/h",
+"a": 400,
+"n": "About 250 mph.",
+"whole": false,
+"source": "search: Cabin crew and specification pages: British Airways, Celebrating Concorde; AOL/Independent, Concorde by numbers"
+},
+{
+"q": "Floors in the Empire State Building: how many are there?",
+"u": "",
+"a": 102,
+"n": "It was the first building with more than 100.",
+"whole": true,
+"source": "search: Empire State Building, Tower Facts (esbnyc.com)"
+},
+{
+"q": "Lifts in the Empire State Building: how many are there?",
+"u": "",
+"a": 73,
+"n": "The alternative is 1,860 steps to the 102nd floor.",
+"whole": true,
+"hard": true,
+"source": "search: Empire State Building, Tower Facts (esbnyc.com)"
+},
+{
+"q": "Building the Empire State Building took how many days?",
+"u": "days",
+"a": 410,
+"n": "In 1930 and 1931.",
+"whole": false,
+"source": "search: Empire State Building, Tower Facts (esbnyc.com)"
+},
+{
+"q": "Roughly how many windows does the Empire State Building have?",
+"u": "",
+"a": 6500,
+"n": "It has ten million bricks too.",
+"whole": false,
+"hard": true,
+"source": "search: Christian Science Monitor, Empire State Building"
+},
+{
+"q": "To the top of its dome, how tall is the Taj Mahal, in metres?",
+"u": "m",
+"a": 73,
+"n": "A little taller than Tower Bridge.",
+"whole": false,
+"source": "search: History.com and Wikipedia, Taj Mahal"
+},
+{
+"q": "Around the Taj Mahal’s platform, how many minarets stand at the corners?",
+"u": "",
+"a": 4,
+"n": "Slender towers, one at each corner.",
+"whole": true,
+"source": "search: History.com and Wikipedia, Taj Mahal"
+},
+{
+"q": "Finishing the Taj Mahal’s whole complex took about how many years?",
+"u": "years",
+"a": 22,
+"n": "Shah Jahan built it as a tomb for his wife Mumtaz Mahal.",
+"whole": false,
+"source": "search: National Geographic, Taj Mahal"
+},
+{
+"q": "Roughly how many workers built the Taj Mahal?",
+"u": "",
+"a": 20000,
+"n": "With help from about 1,000 elephants.",
+"whole": false,
+"hard": true,
+"source": "search: History.com and Wikipedia, Taj Mahal"
+},
+{
+"q": "Planned to take four years, Sydney Opera House took how many to build?",
+"u": "years",
+"a": 14,
+"n": "It opened in 1973, ten years late.",
+"whole": false,
+"source": "search: Sydney Opera House, Interesting facts (sydneyoperahouse.com)"
+},
+{
+"q": "Roughly how many tiles cover the roof of Sydney Opera House?",
+"u": "",
+"a": 1056000,
+"n": "They were made in Sweden.",
+"whole": false,
+"hard": true,
+"source": "search: Sydney Opera House, Interesting facts (sydneyoperahouse.com)"
+},
+{
+"q": "Roughly how tall is Sydney Opera House, in metres?",
+"u": "m",
+"a": 65,
+"n": "About as high as a 22-storey building.",
+"whole": false,
+"source": "search: Wikipedia, Sydney Opera House"
 }
 ],
 "weather": [
@@ -457,6 +964,111 @@
 "n": "Daniel Fahrenheit set his zero using a brine mixture, not plain water.",
 "whole": false,
 "source": "Topic results only, figure not shown in search output; general knowledge: freezing point in Fahrenheit pages (worldatlas.com) surfaced"
+},
+{
+"q": "Hurricanes are graded from category 1 up to what number?",
+"u": "",
+"a": 5,
+"n": "The Saffir–Simpson scale goes by wind speed alone.",
+"whole": true,
+"source": "search: NOAA category figures via FEMA, Intensity scales"
+},
+{
+"q": "Water boils at what temperature on the Fahrenheit scale?",
+"u": "°F",
+"a": 212,
+"n": "180 degrees above its freezing point.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "Celsius and Fahrenheit read the same at how many degrees below zero?",
+"u": "° below 0",
+"a": 40,
+"n": "Below that, the Fahrenheit number is the lower one.",
+"whole": false,
+"source": "calculated: solve F = C"
+},
+{
+"q": "A 30 °C heatwave is how hot, in Fahrenheit?",
+"u": "°F",
+"a": 86,
+"n": "A rough rule: double it and add 30.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "A temperature of 100 °F is how hot, in °C?",
+"u": "°C",
+"a": 37.8,
+"n": "The UK first topped this in August 2003.",
+"whole": false,
+"source": "calculated: unit conversion; ITV News, UK 38.1 °C in 2003"
+},
+{
+"q": "Thunder takes how many seconds to travel one mile?",
+"u": "seconds",
+"a": 4.7,
+"n": "Count from the flash and divide by five.",
+"whole": false,
+"source": "calculated: 1,609 m / 343 m/s"
+},
+{
+"q": "Edinburgh’s longest day has how many hours from sunrise to sunset?",
+"u": "hours",
+"a": 17.6,
+"n": "About an hour more than London’s.",
+"whole": false,
+"source": "calculated: solar geometry"
+},
+{
+"q": "Reykjavik’s longest day has how many hours from sunrise to sunset?",
+"u": "hours",
+"a": 21.2,
+"n": "And it never gets properly dark in between.",
+"whole": false,
+"source": "calculated: solar geometry"
+},
+{
+"q": "Inverness’s shortest day has how many hours from sunrise to sunset?",
+"u": "hours",
+"a": 6.6,
+"n": "Over an hour less than London’s.",
+"whole": false,
+"source": "calculated: solar geometry"
+},
+{
+"q": "Cairo’s longest day has how many hours from sunrise to sunset?",
+"u": "hours",
+"a": 14.1,
+"n": "Days vary less the nearer you are to the equator.",
+"whole": false,
+"source": "calculated: solar geometry"
+},
+{
+"q": "Spread evenly over the year, how much rain would fall on the UK each day, in millimetres?",
+"u": "mm",
+"a": 3.2,
+"n": "The UK gets about 1,160 mm a year.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Averaged over the year, how many hours of sunshine does the UK get a day?",
+"u": "hours",
+"a": 3.8,
+"n": "About 1,400 hours a year.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "When 10 mm of rain falls on a football pitch, how many tonnes of water land on it?",
+"u": "tonnes",
+"a": 71,
+"n": "Each millimetre is a litre, or a kilogram, on every square metre.",
+"whole": false,
+"hard": true,
+"source": "calculated: 105 m x 68 m x 10 mm"
 }
 ],
 "animals": [
@@ -531,6 +1143,1007 @@
 "n": "A foal can stand within an hour or so of being born.",
 "whole": false,
 "source": "Topic results only, figure not shown in search output; general knowledge: How Long Are Horses Pregnant? (chewy.com) surfaced"
+},
+{
+"q": "A pig’s pregnancy lasts how many days?",
+"u": "days",
+"a": 114,
+"n": "Farmers remember it as three months, three weeks and three days.",
+"whole": false,
+"source": "search: MSD Veterinary Manual, Approximate Gestation Periods"
+},
+{
+"q": "A cow’s pregnancy lasts how many days?",
+"u": "days",
+"a": 283,
+"n": "Almost the same as a human one.",
+"whole": false,
+"source": "search: Wikipedia, List of mammalian gestation durations; NMSU Guide B-130"
+},
+{
+"q": "A sheep’s pregnancy lasts how many days?",
+"u": "days",
+"a": 148,
+"n": "About five months, so autumn mating means spring lambs.",
+"whole": false,
+"source": "search: Texas A&M livestock guide; calculatorsoup"
+},
+{
+"q": "A rabbit’s pregnancy lasts how many days?",
+"u": "days",
+"a": 31,
+"n": "A litter can arrive every few weeks, which explains a lot.",
+"whole": false,
+"source": "search: MSD Veterinary Manual, Approximate Gestation Periods"
+},
+{
+"q": "A cat’s pregnancy lasts how many days?",
+"u": "days",
+"a": 65,
+"n": "Almost the same as a dog’s.",
+"whole": false,
+"source": "search: MSD Veterinary Manual, Approximate Gestation Periods"
+},
+{
+"q": "A donkey’s pregnancy lasts about how many days?",
+"u": "days",
+"a": 365,
+"n": "A whole year, a month longer than a horse’s.",
+"whole": false,
+"source": "search: MSD Veterinary Manual, Approximate Gestation Periods"
+},
+{
+"q": "A mouse’s pregnancy lasts how many days?",
+"u": "days",
+"a": 20,
+"n": "She can be pregnant again almost straight away.",
+"whole": false,
+"source": "search: UNSW Embryology, Animal development periods"
+},
+{
+"q": "A hippo’s pregnancy lasts how many days?",
+"u": "days",
+"a": 237,
+"n": "About eight months, for a calf that can be born under water.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, List of mammalian gestation durations"
+},
+{
+"q": "A lion’s pregnancy lasts how many days?",
+"u": "days",
+"a": 108,
+"n": "About three and a half months.",
+"whole": false,
+"hard": true,
+"source": "search: Washington Library Association, Mammal gestation periods"
+},
+{
+"q": "Turkey eggs take how many days to hatch?",
+"u": "days",
+"a": 28,
+"n": "A week longer than a hen’s.",
+"whole": false,
+"source": "search: UNSW Embryology, Animal development periods"
+},
+{
+"q": "Swan eggs take about how many days to hatch?",
+"u": "days",
+"a": 35,
+"n": "Two weeks longer than a hen’s.",
+"whole": false,
+"source": "search: UNSW Embryology, Animal development periods"
+},
+{
+"q": "Woodlice have how many legs?",
+"u": "",
+"a": 14,
+"n": "They’re crustaceans, so closer to crabs than to insects.",
+"whole": true,
+"source": "search: UC ANR Bug Squad; LRERC, Insect or not"
+},
+{
+"q": "Counting its claws, how many legs does a lobster have?",
+"u": "",
+"a": 10,
+"n": "Eight for walking and two that end in the big claws.",
+"whole": true,
+"source": "search: University of Florida Entomology, Non-insect arthropods"
+},
+{
+"q": "Any insect, from ant to wasp, has how many legs?",
+"u": "",
+"a": 6,
+"n": "If it has eight, it’s a spider or one of its relatives.",
+"whole": true,
+"source": "search: LRERC, Insect or not; DK Book of Brilliant Bugs"
+}
+],
+"places": [
+{
+"q": "Switzerland shares land borders with how many countries?",
+"u": "",
+"a": 5,
+"n": "France, Germany, Italy, Austria and tiny Liechtenstein.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Brazil shares land borders with how many countries and territories?",
+"u": "",
+"a": 10,
+"n": "Everywhere in South America except Chile and Ecuador, counting French Guiana.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Austria has land borders with how many countries?",
+"u": "",
+"a": 8,
+"n": "From Germany round to Italy, with tiny Liechtenstein among them.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Poland has land borders with how many countries?",
+"u": "",
+"a": 7,
+"n": "One of them is Russia, at Kaliningrad.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Names ending in “-stan” belong to how many countries in the United Nations?",
+"u": "",
+"a": 7,
+"n": "Five of them were once part of the Soviet Union.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "In English, how many countries in the United Nations have names starting with A?",
+"u": "",
+"a": 11,
+"n": "From Afghanistan to Azerbaijan.",
+"whole": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Landlocked countries: how many members of the United Nations have no coastline?",
+"u": "",
+"a": 44,
+"n": "Kazakhstan is the biggest of them.",
+"whole": true,
+"hard": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "Roughly how many areas the size of Wales would fit into the UK?",
+"u": "",
+"a": 11.7,
+"n": "Wales covers 20,779 km² and the UK about 243,000 km².",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many areas the size of the UK would fit into Russia?",
+"u": "",
+"a": 70,
+"n": "Russia covers more than a tenth of the world’s land.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Roughly how many areas the size of Wales would fit into the Sahara?",
+"u": "",
+"a": 440,
+"n": "The Sahara covers about 9.2 million km².",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "From London to Manchester, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 262,
+"n": "A little further than London to Cardiff.",
+"whole": false,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From Edinburgh to Glasgow, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 67,
+"n": "Centre to centre.",
+"whole": false,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From London to Cardiff, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 212,
+"n": "Centre to centre.",
+"whole": false,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From London to Dublin, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 465,
+"n": "Closer than London is to Edinburgh.",
+"whole": false,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From London to Rome, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 1435,
+"n": "The Via Francigena, an old pilgrim road, links Canterbury to Rome.",
+"whole": false,
+"hard": true,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From London to Moscow, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 2510,
+"n": "About twice as far as London to Madrid.",
+"whole": false,
+"hard": true,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "From London to Tokyo, how far is it as the crow flies, in kilometres?",
+"u": "km",
+"a": 9580,
+"n": "Almost exactly as far as London to Cape Town.",
+"whole": false,
+"hard": true,
+"source": "calculated: geodesic between city centres"
+},
+{
+"q": "What is the area of Italy, in square kilometres?",
+"u": "km²",
+"a": 301000,
+"n": "About a quarter bigger than the UK.",
+"whole": false,
+"hard": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "What is the area of New Zealand, in square kilometres?",
+"u": "km²",
+"a": 270000,
+"n": "Bigger than the UK, with far fewer people.",
+"whole": false,
+"hard": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "What is the area of India, in square kilometres?",
+"u": "km²",
+"a": 3290000,
+"n": "The seventh-largest country in the world.",
+"whole": false,
+"hard": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+},
+{
+"q": "What is the area of Malta, in square kilometres?",
+"u": "km²",
+"a": 316,
+"n": "Smaller than the Isle of Wight.",
+"whole": false,
+"hard": true,
+"source": "reference data: world-countries dataset (borders, areas, UN membership)"
+}
+],
+"body": [
+{
+"q": "Incisors, the sharp teeth at the front: how many does an adult have?",
+"u": "",
+"a": 8,
+"n": "Four on top and four below.",
+"whole": true,
+"source": "search: Colgate UK, How many teeth do we have"
+},
+{
+"q": "Counting wisdom teeth, how many molars does an adult have?",
+"u": "",
+"a": 12,
+"n": "Three on each side, top and bottom.",
+"whole": true,
+"source": "search: Colgate UK, How many teeth do we have"
+},
+{
+"q": "With all four wisdom teeth taken out, how many teeth would a full adult set have left?",
+"u": "",
+"a": 28,
+"n": "Many people have wisdom teeth that never come through.",
+"whole": true,
+"source": "search: Colgate UK, How many teeth do we have"
+},
+{
+"q": "Finger bones, thumb included: how many are in one hand?",
+"u": "",
+"a": 14,
+"n": "Three in each finger, but only two in the thumb.",
+"whole": true,
+"source": "search: Anatomy text: 8 carpals, 5 metacarpals, 14 phalanges"
+},
+{
+"q": "Ribs join onto how many of the bones in your spine?",
+"u": "",
+"a": 12,
+"n": "One pair of ribs for each of these thoracic vertebrae.",
+"whole": true,
+"source": "search: NCBI Bookshelf NBK525969 (vertebral column)"
+},
+{
+"q": "In the lower back, how many separate vertebrae are there?",
+"u": "",
+"a": 5,
+"n": "The lumbar vertebrae, the largest in the spine.",
+"whole": true,
+"source": "search: NCBI Bookshelf NBK525969 (vertebral column)"
+},
+{
+"q": "Pairs of nerves branch off the spinal cord: how many pairs are there?",
+"u": "",
+"a": 31,
+"n": "They leave through gaps between the vertebrae.",
+"whole": true,
+"hard": true,
+"source": "search: NCBI Bookshelf NBK525969 (vertebral column)"
+},
+{
+"q": "Roughly how many bones is a baby born with?",
+"u": "",
+"a": 300,
+"n": "Many fuse together, leaving about 206 in an adult.",
+"whole": false,
+"hard": true,
+"source": "search: Cleveland Clinic, How many bones does a baby have (275 to 300)"
+},
+{
+"q": "Counting positive and negative, how many main blood groups are there?",
+"u": "",
+"a": 8,
+"n": "A, B, AB and O, each with or without the RhD antigen.",
+"whole": true,
+"source": "search: NHS, Blood groups"
+},
+{
+"q": "Giving blood takes about how many millilitres at a time?",
+"u": "ml",
+"a": 470,
+"n": "Just under a pint.",
+"whole": false,
+"source": "search: Lifeblood; Livi UK, giving blood (470 ml)"
+},
+{
+"q": "What percentage of blood donors in England are O positive, the commonest type?",
+"u": "%",
+"a": 36,
+"n": "O negative, which almost anyone can receive, is about 14%.",
+"whole": false,
+"hard": true,
+"source": "search: NHS Blood and Transplant, Blood types (February 2026)"
+},
+{
+"q": "At 70 beats a minute, how many times does a heart beat in an hour?",
+"u": "",
+"a": 4200,
+"n": "That’s about 100,000 times a day.",
+"whole": false,
+"source": "calculated: 70 x 60"
+},
+{
+"q": "At 70 beats a minute, how many times does a heart beat in a week?",
+"u": "",
+"a": 706000,
+"n": "It never takes a break longer than a fraction of a second.",
+"whole": false,
+"hard": true,
+"source": "calculated: 70 x 60 x 24 x 7"
+},
+{
+"q": "Sleeping eight hours a night, how many years of a 75-year life are spent asleep?",
+"u": "years",
+"a": 25,
+"n": "Exactly a third of it.",
+"whole": false,
+"source": "calculated: 75 / 3"
+},
+{
+"q": "Growing at 15 cm a year, how many years does hair take to reach 60 cm long?",
+"u": "years",
+"a": 4,
+"n": "Most hairs grow for a few years, then rest and fall out.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Normal body temperature, 37 °C, is how many degrees Fahrenheit?",
+"u": "°F",
+"a": 98.6,
+"n": "A fever starts at about 100.4 °F, which is 38 °C.",
+"whole": false,
+"source": "calculated: unit conversion"
+}
+],
+"food": [
+{
+"q": "A magnum of champagne holds how many litres?",
+"u": "litres",
+"a": 1.5,
+"n": "Two ordinary bottles.",
+"whole": false,
+"source": "search: Decanter, Wine bottle sizes; Irish Times"
+},
+{
+"q": "A Methuselah of champagne holds how many ordinary bottles?",
+"u": "",
+"a": 8,
+"n": "Named after the oldest man in the Bible.",
+"whole": true,
+"hard": true,
+"source": "search: Decanter, Wine bottle sizes; Irish Times"
+},
+{
+"q": "A Salmanazar of champagne holds how many ordinary bottles?",
+"u": "",
+"a": 12,
+"n": "Named after a king of Assyria.",
+"whole": true,
+"hard": true,
+"source": "search: Decanter, Wine bottle sizes; Irish Times"
+},
+{
+"q": "A Nebuchadnezzar of champagne holds how many ordinary bottles?",
+"u": "",
+"a": 20,
+"n": "That’s 15 litres, and about 120 glasses.",
+"whole": true,
+"hard": true,
+"source": "search: Decanter, Wine bottle sizes; Irish Times"
+},
+{
+"q": "Champagne flutes filled from one ordinary bottle: about how many?",
+"u": "",
+"a": 6,
+"n": "At about 125 ml a glass.",
+"whole": false,
+"source": "search: Discovery UK, Champagne bottle sizes"
+},
+{
+"q": "Gas mark 4 is how hot, in °C?",
+"u": "°C",
+"a": 180,
+"n": "A moderate oven, right for most cakes.",
+"whole": false,
+"source": "search: Which?, Oven temperature conversion table"
+},
+{
+"q": "Gas mark 7 is how hot, in °C?",
+"u": "°C",
+"a": 220,
+"n": "A hot oven, good for roast potatoes.",
+"whole": false,
+"source": "search: Which?, Oven temperature conversion table"
+},
+{
+"q": "Gas mark 1 is how hot, in °C?",
+"u": "°C",
+"a": 140,
+"n": "A cool oven, for slow cooking and meringues.",
+"whole": false,
+"hard": true,
+"source": "search: Which?, Oven temperature conversion table"
+},
+{
+"q": "Switching to a fan oven, how many degrees C should you usually knock off?",
+"u": "°C",
+"a": 20,
+"n": "The fan moves heat into the food faster.",
+"whole": false,
+"source": "search: Which?, Oven temperature conversion table"
+},
+{
+"q": "An American recipe’s 350 °F is how hot, in °C?",
+"u": "°C",
+"a": 177,
+"n": "Near enough gas mark 4.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "In teaspoons, how much sugar is in a 330 ml can of standard cola?",
+"u": "teaspoons",
+"a": 9,
+"n": "About 35 g, more than an adult’s advised limit for a whole day.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Eating only bananas, how many would it take to get 2,500 kcal, a man’s day?",
+"u": "",
+"a": 24,
+"n": "At about 105 kcal each.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Filling 175 ml glasses, how many do you get from an ordinary bottle of wine?",
+"u": "",
+"a": 4.3,
+"n": "A bottle holds 750 ml.",
+"whole": false,
+"source": "calculated: 750 / 175"
+},
+{
+"q": "Within the 14-unit weekly guideline, how many pints of 4% beer can an adult drink?",
+"u": "",
+"a": 6,
+"n": "Spread over three days or more.",
+"whole": false,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "Sharing out Britain’s eggs, how many does each person in the UK get through in a year?",
+"u": "",
+"a": 196,
+"n": "The country eats about 36 million a day.",
+"whole": false,
+"hard": true,
+"source": "calculated: calculated from facts already in the bank"
+},
+{
+"q": "In a baker’s dozen, how many loaves are there?",
+"u": "",
+"a": 13,
+"n": "One extra, said to guard against a fine for selling short.",
+"whole": true,
+"source": "definition: dictionary definition"
+},
+{
+"q": "One litre makes how many 5 ml teaspoons?",
+"u": "",
+"a": 200,
+"n": "Or about 67 tablespoons.",
+"whole": false,
+"source": "calculated: 1,000 / 5"
+},
+{
+"q": "One gallon of milk is how many pints?",
+"u": "",
+"a": 8,
+"n": "About four and a half litres.",
+"whole": true,
+"source": "definition: imperial units"
+}
+],
+"everyday": [
+{
+"q": "Dominoes: how many tiles are in a standard double-six set?",
+"u": "",
+"a": 28,
+"n": "Every pair of numbers from blank to six, once each.",
+"whole": true,
+"source": "calculated: 7 x 8 / 2"
+},
+{
+"q": "Jenga: how many blocks are in the tower at the start?",
+"u": "",
+"a": 54,
+"n": "18 layers of three.",
+"whole": true,
+"source": "search: Hasbro, Classic Jenga"
+},
+{
+"q": "Connect 4: how many counters does it take to fill the grid?",
+"u": "",
+"a": 42,
+"n": "21 of each colour, in seven columns of six.",
+"whole": true,
+"source": "search: Hasbro, Connect 4 contents"
+},
+{
+"q": "Cluedo: how many rooms could the murder have happened in?",
+"u": "",
+"a": 9,
+"n": "The cellar, where the solution sits, doesn’t count.",
+"whole": true,
+"source": "search: V&A collections, Cluedo"
+},
+{
+"q": "Cluedo: how many different solutions are there?",
+"u": "",
+"a": 324,
+"n": "Six suspects, six weapons and nine rooms.",
+"whole": true,
+"hard": true,
+"source": "calculated: 6 x 6 x 9"
+},
+{
+"q": "Chess: how many pieces are on the board at the start?",
+"u": "",
+"a": 32,
+"n": "Half of the 64 squares are filled.",
+"whole": true,
+"source": "definition: rules of chess"
+},
+{
+"q": "Rubik’s Cube: how many coloured squares cover a standard one?",
+"u": "",
+"a": 54,
+"n": "Nine on each of six faces.",
+"whole": true,
+"source": "calculated: 6 x 9"
+},
+{
+"q": "Sudoku: how many squares are in a standard grid?",
+"u": "",
+"a": 81,
+"n": "Nine rows of nine. A fair puzzle has to fill in at least 17 for you.",
+"whole": true,
+"source": "calculated: 9 x 9"
+},
+{
+"q": "Hours in a week: how many are there?",
+"u": "",
+"a": 168,
+"n": "About 56 of them asleep, with luck.",
+"whole": true,
+"source": "calculated: 7 x 24"
+},
+{
+"q": "Six feet is how tall, in centimetres?",
+"u": "cm",
+"a": 183,
+"n": "An inch is exactly 2.54 cm.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "In pounds, how much is one stone?",
+"u": "lb",
+"a": 14,
+"n": "Only Britain and Ireland still weigh people this way.",
+"whole": true,
+"source": "definition: imperial units"
+},
+{
+"q": "Driving at 30 mph is how fast, in km per hour?",
+"u": "km/h",
+"a": 48,
+"n": "Most of Europe uses 50 km/h in towns.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "On your 18th birthday, how many days old are you?",
+"u": "days",
+"a": 6575,
+"n": "Give or take a day for leap years.",
+"whole": false,
+"hard": true,
+"source": "calculated: 18 x 365.25"
+},
+{
+"q": "How many years does a billion seconds last?",
+"u": "years",
+"a": 31.7,
+"n": "A million seconds is under 12 days.",
+"whole": false,
+"hard": true,
+"source": "calculated: 10^9 s"
+},
+{
+"q": "How many days does a million seconds last?",
+"u": "days",
+"a": 11.6,
+"n": "A billion seconds is nearly 32 years.",
+"whole": false,
+"source": "calculated: 10^6 s"
+},
+{
+"q": "Ten people all shake hands with each other once: how many handshakes is that?",
+"u": "",
+"a": 45,
+"n": "Each of the ten shakes nine hands, and every handshake counts for two.",
+"whole": true,
+"hard": true,
+"source": "calculated: 10 x 9 / 2"
+},
+{
+"q": "In one gross, how many items are there?",
+"u": "",
+"a": 144,
+"n": "A dozen dozen.",
+"whole": true,
+"source": "definition: dictionary definition"
+}
+],
+"science": [
+{
+"q": "Triangles drawn on flat paper have angles adding up to how many degrees?",
+"u": "°",
+"a": 180,
+"n": "On a globe, they add up to more.",
+"whole": false,
+"source": "definition: geometry"
+},
+{
+"q": "Regular hexagons have corners of how many degrees?",
+"u": "°",
+"a": 120,
+"n": "Three fit round a point exactly, which is why honeycomb works.",
+"whole": false,
+"source": "calculated: (6 - 2) x 180 / 6"
+},
+{
+"q": "Pentagons, the black patches on a classic football: how many are there?",
+"u": "",
+"a": 12,
+"n": "With 20 white hexagons round them.",
+"whole": true,
+"source": "calculated: Euler’s formula"
+},
+{
+"q": "Primes under 100: how many are there?",
+"u": "",
+"a": 25,
+"n": "The first is 2, the only even one.",
+"whole": true,
+"source": "calculated: computed"
+},
+{
+"q": "Primes under 1,000: how many are there?",
+"u": "",
+"a": 168,
+"n": "They thin out slowly but never stop.",
+"whole": true,
+"hard": true,
+"source": "calculated: computed"
+},
+{
+"q": "Adding every whole number from 1 to 100 gives what total?",
+"u": "",
+"a": 5050,
+"n": "Fifty pairs that each make 101.",
+"whole": true,
+"hard": true,
+"source": "calculated: computed"
+},
+{
+"q": "Gather how many people before two are more likely than not to share a birthday?",
+"u": "",
+"a": 23,
+"n": "It takes far fewer than most people guess.",
+"whole": true,
+"source": "calculated: computed"
+},
+{
+"q": "Factorials: what do you get by multiplying every whole number from 1 to 10?",
+"u": "",
+"a": 3628800,
+"n": "The number of seconds in exactly six weeks.",
+"whole": true,
+"hard": true,
+"source": "calculated: computed"
+},
+{
+"q": "Rolling two dice, how many different combinations are there?",
+"u": "",
+"a": 36,
+"n": "Six of them make seven, the likeliest total.",
+"whole": true,
+"source": "calculated: 6 x 6"
+},
+{
+"q": "Eight binary digits can count from 0 up to what number?",
+"u": "",
+"a": 255,
+"n": "Which is why old games so often stop at 255.",
+"whole": true,
+"source": "calculated: 2^8 - 1"
+},
+{
+"q": "At sea level, how fast is Mach 1, the speed of sound, in km per hour?",
+"u": "km/h",
+"a": 1235,
+"n": "It drops as the air gets colder higher up.",
+"whole": false,
+"source": "calculated: 343 m/s"
+},
+{
+"q": "In a billionth of a second, how far does light travel, in centimetres?",
+"u": "cm",
+"a": 30,
+"n": "About the length of a ruler.",
+"whole": false,
+"source": "calculated: speed of light"
+},
+{
+"q": "On the Kelvin scale, how warm is a 20 °C room?",
+"u": "K",
+"a": 293,
+"n": "Counted up from absolute zero.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "Carbon dioxide has how many atoms in each molecule?",
+"u": "",
+"a": 3,
+"n": "One of carbon and two of oxygen.",
+"whole": true,
+"source": "definition: CO2"
+},
+{
+"q": "Alcohol, the kind in drinks, has how many atoms in each molecule?",
+"u": "",
+"a": 9,
+"n": "Two carbon, six hydrogen and one oxygen.",
+"whole": true,
+"source": "definition: C2H6O"
+},
+{
+"q": "Glucose has how many atoms in each molecule?",
+"u": "",
+"a": 24,
+"n": "Six carbon, twelve hydrogen and six oxygen.",
+"whole": true,
+"hard": true,
+"source": "definition: C6H12O6"
+},
+{
+"q": "Oxygen has what atomic number?",
+"u": "",
+"a": 8,
+"n": "Eight protons in every atom.",
+"whole": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Iron has what atomic number?",
+"u": "",
+"a": 26,
+"n": "Its symbol, Fe, comes from the Latin ferrum.",
+"whole": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Silver has what atomic number?",
+"u": "",
+"a": 47,
+"n": "Its symbol, Ag, comes from the Latin argentum.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Lead has what atomic number?",
+"u": "",
+"a": 82,
+"n": "Three places after gold in the periodic table.",
+"whole": true,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Silver melts at what temperature, in °C?",
+"u": "°C",
+"a": 962,
+"n": "About 100 degrees lower than gold.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Copper melts at what temperature, in °C?",
+"u": "°C",
+"a": 1085,
+"n": "Only about 20 degrees higher than gold.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Mercury boils at what temperature, in °C?",
+"u": "°C",
+"a": 357,
+"n": "It’s the only metal that’s liquid at normal room temperature.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Mercury freezes at how many degrees below zero °C?",
+"u": "°C below 0",
+"a": 38.8,
+"n": "So mercury thermometers are no use in the coldest places.",
+"whole": false,
+"hard": true,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Mercury, the liquid metal, is how many times heavier than water?",
+"u": "",
+"a": 13.5,
+"n": "So heavy that iron floats on it.",
+"whole": false,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Iron is how many times heavier than water?",
+"u": "",
+"a": 7.9,
+"n": "Ships float because they’re mostly full of air.",
+"whole": false,
+"source": "reference data: mendeleev"
+},
+{
+"q": "Lead is how many times heavier than water?",
+"u": "",
+"a": 11.3,
+"n": "Gold is much heavier still, at 19.3 times.",
+"whole": false,
+"source": "reference data: mendeleev"
+},
+{
+"q": "By weight, what percentage of water is oxygen?",
+"u": "%",
+"a": 89,
+"n": "Each oxygen atom weighs about 16 times as much as a hydrogen atom.",
+"whole": false,
+"hard": true,
+"source": "calculated: atomic weights"
+}
+],
+"sport": [
+{
+"q": "In miles, how long is a marathon?",
+"u": "miles",
+"a": 26.2,
+"n": "42.195 km.",
+"whole": false,
+"source": "calculated: unit conversion"
+},
+{
+"q": "Running 10,000 m on a standard track takes how many laps?",
+"u": "",
+"a": 25,
+"n": "Each is 400 m, measured along the inside lane.",
+"whole": true,
+"source": "calculated: 10,000 / 400"
+},
+{
+"q": "Swimming 1,500 m in an Olympic pool takes how many lengths?",
+"u": "",
+"a": 30,
+"n": "The pool is 50 m long.",
+"whole": true,
+"source": "calculated: 1,500 / 50"
+},
+{
+"q": "Winning every match would give a Premier League team how many points in a season?",
+"u": "",
+"a": 114,
+"n": "38 wins at three points each. Manchester City’s 100 in 2017–18 is the record.",
+"whole": true,
+"source": "calculated: 38 x 3"
+},
+{
+"q": "All the numbers round a dartboard add up to how much?",
+"u": "",
+"a": 210,
+"n": "Every whole number from 1 to 20.",
+"whole": true,
+"hard": true,
+"source": "calculated: computed"
 }
 ]
 }
