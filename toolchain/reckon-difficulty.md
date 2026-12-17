@@ -13,3 +13,5 @@ Why: 88 rounds over Reckon's first 15 days had a median of 375, and only 15% rea
 **Exclusions.** 39 facts left out on 3 Nov for being nearly always more than 3× out, plus body:78 from that day's fact check. They stay in Ballpark.
 
 **Estimate.** Mean about 600, about 1 round in 6 under 500, on the guesses of 3 signed-in players scaled to all rounds. Never moving the slider averages 480 across rules 2 days. Review live scores after two weeks; change the mix first, scoring last.
+
+**More facts (17 Dec 2026, Alec).** 193 added to `tools/reckon-extra-facts.json` (136 easy, 57 not), so regular players see repeats later: the median gap between showings went from about 105 to 137 days for easy facts and 131 to 141 for the rest. An entry with `"hard": true` is not on the easy list. Each entry names its source, and the ledger gives its basis (calculated, reference data, search or definition). Test RECKON-LEDGER-01 fails if a forthcoming day asks a fact that is not in the ledger.
