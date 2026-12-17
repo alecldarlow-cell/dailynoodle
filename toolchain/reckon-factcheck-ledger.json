@@ -1,5 +1,5 @@
 {
- "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge).",
+ "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened).",
  "facts": {
   "animals:3": {
    "checked": "2026-10-20",
@@ -3147,9 +3147,10 @@
    "action": "none"
   },
   "sport:31": {
-   "checked": "2026-11-01",
-   "verdict": "OK",
-   "action": "none"
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
   },
   "sport:32": {
    "checked": "2026-11-01",
@@ -3257,9 +3258,10 @@
    "action": "none"
   },
   "sport:53": {
-   "checked": "2026-10-20",
-   "verdict": "OK",
-   "action": "none"
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
   },
   "sport:54": {
    "checked": "2026-10-20",
@@ -4295,6 +4297,2346 @@
    "checked": "2026-11-04",
    "verdict": "OK",
    "action": "none"
+  },
+  "weather:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:70": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:88": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:13": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "everyday:42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "space:15": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "reference data"
+  },
+  "earth:5": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:15": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:17": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:81": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:8": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:77": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:79": {
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "food:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:5": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "food:54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:83": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:86": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:84": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:4": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:73": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:71": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:96": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:51": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "food:96": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:18": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:18": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:80": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:95": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:74": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:12": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:75": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:25": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:69": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:76": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:10": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:52": {
+   "checked": "2026-12-17",
+   "verdict": "DISPUTED",
+   "action": "excluded",
+   "basis": "knowledge"
+  },
+  "science:52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:5": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:95": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:14": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:10": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:69": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:8": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "food:82": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:11": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:91": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:9": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:12": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:70": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:74": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "knowledge"
+  },
+  "places:41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "food:30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:18": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:81": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:20": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:88": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:4": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "space:82": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:91": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:98": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:3": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "body:60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:87": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:12": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:94": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:72": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:10": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:26": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:75": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "build:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:6": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:15": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "food:93": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:6": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:86": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:64": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:72": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "food:83": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:7": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:14": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:19": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:7": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:69": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:76": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:71": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:99": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "britain:21": {
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "food:39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:16": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:22": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:44": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "knowledge"
+  },
+  "science:73": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:97": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:78": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:10": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "knowledge"
+  },
+  "animals:74": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:89": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:90": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:4": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:89": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:98": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:5": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:96": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:80": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:20": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:26": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:75": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:92": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:13": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:26": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:18": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:15": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "science:70": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:4": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:92": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:77": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:25": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:61": {
+   "checked": "2026-12-17",
+   "verdict": "DISPUTED",
+   "action": "excluded",
+   "basis": "knowledge"
+  },
+  "body:80": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:59": {
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "science:9": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "earth:4": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "britain:67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:20": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "science:99": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:76": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:87": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:82": {
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "science:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:77": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:18": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:90": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:86": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:7": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:98": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:81": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "earth:33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:94": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "sport:78": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:11": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "places:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:16": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:40": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "space:55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:83": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:14": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:85": {
+   "checked": "2026-12-17",
+   "verdict": "DISPUTED",
+   "action": "excluded",
+   "basis": "knowledge"
+  },
+  "weather:54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:88": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "science:71": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "animals:66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "britain:1": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:11": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:85": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:21": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:40": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:97": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:56": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:91": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:19": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:71": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:95": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:84": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:21": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:73": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:11": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:80": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "britain:72": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "body:66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "weather:57": {
+   "checked": "2026-12-17",
+   "verdict": "DISPUTED",
+   "action": "excluded",
+   "basis": "search"
+  },
+  "places:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "space:20": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "places:52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "space:59": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "build:43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:73": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:70": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:22": {
+   "checked": "2026-12-17",
+   "verdict": "FIX",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "everyday:12": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:90": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:3": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:41": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:87": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:11": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "everyday:67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:6": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:48": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:94": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "body:67": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:58": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:20": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:43": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:72": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:93": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:92": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "earth:49": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:76": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:29": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:60": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "everyday:13": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:33": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:74": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:22": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:53": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:44": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:2": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:55": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "britain:63": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "places:57": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "build:45": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:79": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "build:35": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:42": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:52": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:91": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:46": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:27": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:13": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:89": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "food:99": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:0": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:26": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:75": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:47": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:78": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "animals:69": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:30": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:23": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:51": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:79": {
+   "checked": "2026-12-17",
+   "verdict": "MINOR",
+   "action": "fixed",
+   "basis": "search"
+  },
+  "space:31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:25": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "animals:54": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "sport:96": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:61": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:36": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:21": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "everyday:10": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:8": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:22": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:66": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "earth:20": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:9": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:19": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:21": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:34": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "weather:77": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:24": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:32": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:62": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:39": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:71": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:38": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "space:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "animals:50": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:65": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "build:31": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "space:37": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "britain:28": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
+  },
+  "earth:22": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "reference data"
+  },
+  "animals:55": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "knowledge"
   }
  }
 }
