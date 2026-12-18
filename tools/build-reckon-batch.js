@@ -51,6 +51,9 @@ const EXTRA = path.join(__dirname, 'reckon-extra-facts.json');
    than 15%, or that can't be worded fairly. Add the id and the reason. First list: the fact check of
    20 Oct 2026 (tools/reckon-fact-fixes-2026-10-20.json). */
 const EXCLUDE = {
+  'science:r50': "duplicate of weather:r8 (water boils at 212 °F)",
+  'weather:r32': "duplicate of weather:r13 (Edinburgh's longest day)",
+  'places:r32': "duplicate of places:r8 (Russia against the UK)",
   'science:35': "atom vs nucleus: sources run from about 23,000x to 145,000x depending on the atom and how its size is defined",
   'weather:88': "fresh snow: 50 to 150 kg per cubic metre depending on the snow",
   'science:36': "atoms across a hair: depends on which hair width and atom size you take",

@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 73 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 59 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -1085,14 +1085,6 @@
 "source": "search: London Pass, Windsor Castle v Hampton Court"
 },
 {
-"q": "Hadrian’s Wall runs coast to coast for roughly how many kilometres?",
-"u": "km",
-"a": 117.5,
-"n": "Eighty Roman miles, from Solway to Wallsend.",
-"whole": false,
-"source": "search: English Heritage, Hadrian’s Wall facts and FAQs"
-},
-{
 "q": "Along its length, Hadrian’s Wall had how many milecastles?",
 "u": "",
 "a": 80,
@@ -1161,15 +1153,6 @@
 "whole": true,
 "hard": true,
 "source": "search: The Week (BBC), Houses of Parliament facts"
-},
-{
-"q": "To reach Big Ben’s belfry you climb how many steps?",
-"u": "steps",
-"a": 334,
-"n": "The clock faces come a little earlier on.",
-"whole": true,
-"hard": true,
-"source": "search: UK Parliament, Big Ben facts and figures"
 }
 ],
 "earth": [
@@ -1657,15 +1640,6 @@
 "n": "It appears in a Harry Potter film.",
 "whole": true,
 "source": "search: VisitBritain, Cheddar Gorge and Malham Cove"
-},
-{
-"q": "Aconcagua, South America’s highest peak, is how many metres high?",
-"u": "m",
-"a": 6961,
-"n": "The highest mountain outside Asia.",
-"whole": true,
-"hard": true,
-"source": "search: WorldAtlas and Wikivoyage, Seven Summits heights"
 }
 ],
 "build": [
@@ -2250,14 +2224,6 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from Boeing figures in Airliners.gr, 747 Fun Facts"
-},
-{
-"q": "The Channel Tunnel runs how many kilometres between its two terminals?",
-"u": "km",
-"a": 50.5,
-"n": "The longest undersea tunnel in the world.",
-"whole": false,
-"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
 },
 {
 "q": "At its deepest, the Channel Tunnel lies how many metres below sea level?",
@@ -3429,14 +3395,6 @@
 "source": "search: Guinness World Records Kids, reptile records"
 },
 {
-"q": "A busy summer beehive holds about how many worker bees?",
-"u": "",
-"a": 50000,
-"n": "Plus one queen.",
-"whole": true,
-"source": "search: National Honey Board and PBS NOVA, honey bee facts"
-},
-{
 "q": "A honey bee beats its wings about how many times a minute?",
 "u": "",
 "a": 11400,
@@ -3991,31 +3949,6 @@
 "source": "search: Paris Pass, the Louvre or Versailles"
 },
 {
-"q": "A LeShuttle train crosses under the Channel in how many minutes?",
-"u": "minutes",
-"a": 35,
-"n": "The fastest ferry takes well over twice as long.",
-"whole": true,
-"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
-},
-{
-"q": "China’s 2012 survey measured the Great Wall at how many kilometres?",
-"u": "km",
-"a": 21196,
-"n": "Every dynasty’s walls and trenches counted.",
-"whole": true,
-"hard": true,
-"source": "search: China Highlights and Live Science, 2012 Great Wall survey"
-},
-{
-"q": "Venice is spread across how many small islands?",
-"u": "",
-"a": 118,
-"n": "Linked by hundreds of bridges.",
-"whole": true,
-"source": "search: Meininger Hotels and WorldAtlas, Venice facts"
-},
-{
 "q": "A Venetian gondola weighs about how many kilograms?",
 "u": "kg",
 "a": 600,
@@ -4418,14 +4351,6 @@
 "source": "search: Testbook, human body facts"
 },
 {
-"q": "Your brain is about 2% of your weight but uses what percentage of its energy?",
-"u": "%",
-"a": 20,
-"n": "Even when you are asleep.",
-"whole": true,
-"source": "search: Citizen and IIT Kanpur, brain energy use; Mental Floss, nail growth"
-},
-{
 "q": "Fingernails grow about how many millimetres a day?",
 "u": "mm",
 "a": 0.1,
@@ -4433,30 +4358,6 @@
 "whole": false,
 "hard": true,
 "source": "search: Citizen and IIT Kanpur, brain energy use; Mental Floss, nail growth"
-},
-{
-"q": "An adult hand has how many bones?",
-"u": "",
-"a": 27,
-"n": "Eight of them in the wrist alone.",
-"whole": true,
-"source": "search: Cleveland Clinic and Live Science, skeleton facts"
-},
-{
-"q": "Each foot has how many bones?",
-"u": "",
-"a": 26,
-"n": "Hands and feet hold over half your skeleton.",
-"whole": true,
-"source": "search: Cleveland Clinic and Live Science, skeleton facts"
-},
-{
-"q": "A newborn baby has about how many bones?",
-"u": "",
-"a": 300,
-"n": "Many fuse together as you grow.",
-"whole": true,
-"source": "search: Cleveland Clinic and Live Science, skeleton facts"
 },
 {
 "q": "A femur can bear up to how many times your body weight?",
@@ -5457,15 +5358,6 @@
 "source": "search: Royal Mint, coin specifications; Change Checker"
 },
 {
-"q": "A 1p coin weighs how many grams?",
-"u": "g",
-"a": 3.56,
-"n": "Two of them weigh the same as a 2p.",
-"whole": false,
-"hard": true,
-"source": "search: Royal Mint, coin specifications; Change Checker"
-},
-{
 "q": "In 2025, how many billion Bank of England notes were in circulation?",
 "u": "billion",
 "a": 4.7,
@@ -6096,14 +5988,6 @@
 "n": "Twenty choices for each side.",
 "whole": true,
 "source": "calculated: FIDE Open Chess Museum and Chess.com, chess records"
-},
-{
-"q": "ENIAC, the first general-purpose electronic computer, weighed how many tonnes?",
-"u": "tonnes",
-"a": 27,
-"n": "It filled a room in 1946.",
-"whole": true,
-"source": "search: Guinness World Records, first general-purpose electronic computer (ENIAC)"
 },
 {
 "q": "Bletchley Park’s Colossus Mark 2 contained about how many valves?",
