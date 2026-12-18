@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 57 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 57 and 70 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -582,6 +582,102 @@
 "whole": true,
 "hard": true,
 "source": "calculated: NASA Apollo 11 mission overview; Smithsonian Air and Space Museum"
+},
+{
+"q": "Scott Kelly’s record single stay on the ISS lasted how many days?",
+"u": "days",
+"a": 340,
+"n": "His twin brother stayed on Earth for comparison.",
+"whole": true,
+"hard": true,
+"source": "search: NASA, space station facts and figures; Space.com, ISS by the numbers"
+},
+{
+"q": "The James Webb telescope’s main mirror is made of how many segments?",
+"u": "",
+"a": 18,
+"n": "Gold-coated beryllium hexagons.",
+"whole": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "Webb’s primary mirror has a mass of how many kilograms?",
+"u": "kg",
+"a": 705,
+"n": "Light for its size, thanks to beryllium.",
+"whole": true,
+"hard": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "Webb’s sunshield is about how many metres long?",
+"u": "m",
+"a": 21.2,
+"n": "About the size of a tennis court.",
+"whole": false,
+"hard": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "The James Webb telescope weighed how many kilograms at launch?",
+"u": "kg",
+"a": 6200,
+"n": "Folded up to fit inside its rocket.",
+"whole": true,
+"hard": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "Webb collects about how many times as much light as Hubble?",
+"u": "times",
+"a": 6,
+"n": "Its mirror is much bigger.",
+"whole": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "The gold on Webb’s mirror is how many nanometres thick?",
+"u": "nm",
+"a": 100,
+"n": "Gold reflects infrared light well.",
+"whole": true,
+"hard": true,
+"source": "search: NASA Webb fact sheet; ESA Webb factsheet"
+},
+{
+"q": "Voyager 1 launched how many days after its twin, Voyager 2?",
+"u": "days",
+"a": 16,
+"n": "It took a faster route and soon overtook it.",
+"whole": true,
+"source": "search: NASA/JPL Voyager facts; Wikipedia, Voyager 1"
+},
+{
+"q": "Voyager 1’s power supply gave how many watts at launch?",
+"u": "watts",
+"a": 470,
+"n": "Nuclear batteries, not solar panels.",
+"whole": true,
+"hard": true,
+"source": "search: NASA/JPL Voyager facts; Wikipedia, Voyager 1"
+},
+{
+"q": "Voyager 1 passed within how many kilometres of Jupiter?",
+"u": "km",
+"a": 349000,
+"n": "In March 1979.",
+"whole": true,
+"hard": true,
+"source": "search: NASA/JPL Voyager facts; Wikipedia, Voyager 1"
+},
+{
+"q": "New Horizons flew within about how many kilometres of Pluto in 2015?",
+"u": "km",
+"a": 7725,
+"n": "After nine years of travel.",
+"whole": true,
+"hard": true,
+"source": "calculated: KQED, interstellar explorers (New Horizons)"
 }
 ],
 "britain": [
@@ -1153,6 +1249,68 @@
 "whole": true,
 "hard": true,
 "source": "search: The Week (BBC), Houses of Parliament facts"
+},
+{
+"q": "The Imperial State Crown is set with how many diamonds?",
+"u": "",
+"a": 2868,
+"n": "Made for George VI in 1937.",
+"whole": true,
+"hard": true,
+"source": "search: Historic Royal Palaces and Royal Collection Trust, Crown Jewels; Time Out, the Tower in numbers"
+},
+{
+"q": "In what year did Britain’s first red pillar boxes appear?",
+"u": "",
+"a": 1852,
+"n": "Twelve years after the first stamp.",
+"whole": true,
+"hard": true,
+"source": "search: World History Encyclopedia and History Today, Penny Black; Wikipedia, Royal Mail"
+},
+{
+"q": "The Knowledge asks London cabbies to learn how many standard routes?",
+"u": "routes",
+"a": 320,
+"n": "All within six miles of Charing Cross.",
+"whole": true,
+"source": "search: Wikipedia, taxis of the UK (The Knowledge); Visit London"
+},
+{
+"q": "London had how many bus routes in 2023?",
+"u": "routes",
+"a": 675,
+"n": "Run with over eight thousand buses.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, buses in London (2023)"
+},
+{
+"q": "About how many red K6 telephone boxes were installed across the UK?",
+"u": "",
+"a": 60000,
+"n": "Designed by Sir Giles Gilbert Scott.",
+"whole": true,
+"hard": true,
+"source": "search: Great British Life (BT figures) and Culture Trip, red telephone boxes"
+},
+{
+"q": "BT says about how many working payphones are still in red kiosks?",
+"u": "",
+"a": 3000,
+"n": "Out of around twenty thousand payphones in all.",
+"whole": true,
+"hard": true,
+"source": "search: Great British Life (BT figures) and Culture Trip, red telephone boxes"
+},
+{
+"q": "In 2023–24, London had about how many licensed black cabs?",
+"u": "",
+"a": 14500,
+"n": "Down by a third in ten years.",
+"whole": true,
+"hard": true,
+"source": "search: Yahoo News (TfL licensing data), London black cabs"
 }
 ],
 "earth": [
@@ -1640,6 +1798,59 @@
 "n": "It appears in a Harry Potter film.",
 "whole": true,
 "source": "search: VisitBritain, Cheddar Gorge and Malham Cove"
+},
+{
+"q": "Loch Ness holds about how many cubic kilometres of water?",
+"u": "km³",
+"a": 7.5,
+"n": "More than all the lakes in England and Wales together.",
+"whole": false,
+"hard": true,
+"source": "search: Wikipedia, Loch Ness and list of UK lakes"
+},
+{
+"q": "Wast Water, England’s deepest lake, is how many metres deep?",
+"u": "m",
+"a": 76,
+"n": "In the western Lake District.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, Loch Ness and list of UK lakes"
+},
+{
+"q": "Loch Ness has an average depth of how many metres?",
+"u": "m",
+"a": 132,
+"n": "Unusually deep all the way along.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, Loch Ness and list of UK lakes"
+},
+{
+"q": "In what year did Junko Tabei become the first woman to climb Everest?",
+"u": "",
+"a": 1975,
+"n": "Twenty-two years after the first ascent.",
+"whole": true,
+"hard": true,
+"source": "search: BMC, Everest facts; Red Bull, Everest records"
+},
+{
+"q": "Sand dunes cover about what percentage of the Sahara?",
+"u": "%",
+"a": 25,
+"n": "Most of it is rock and gravel plains.",
+"whole": true,
+"source": "search: Live Science (Britannica), Sahara; Fun Kids, Sahara facts"
+},
+{
+"q": "The tallest Sahara sand dunes reach about how many metres high?",
+"u": "m",
+"a": 180,
+"n": "As tall as a big skyscraper.",
+"whole": true,
+"hard": true,
+"source": "search: Live Science (Britannica), Sahara; Fun Kids, Sahara facts"
 }
 ],
 "build": [
@@ -2312,6 +2523,69 @@
 "whole": true,
 "hard": true,
 "source": "search: Canal & River Trust, fascinating facts; Structurae, Pontcysyllte Aqueduct"
+},
+{
+"q": "Each repainting of the Eiffel Tower uses how many tonnes of paint?",
+"u": "tonnes",
+"a": 60,
+"n": "It is done by hand, every seven years.",
+"whole": true,
+"hard": true,
+"source": "search: CNN Eiffel Tower fast facts; Science News Explores; France.fr"
+},
+{
+"q": "The Eiffel Tower’s lifts travel how many kilometres a year between them?",
+"u": "km",
+"a": 103000,
+"n": "Two and a half times round the world.",
+"whole": true,
+"hard": true,
+"source": "search: CNN Eiffel Tower fast facts; Science News Explores; France.fr"
+},
+{
+"q": "The Burj Khalifa has how many lifts?",
+"u": "",
+"a": 58,
+"n": "Some of the fastest in the world.",
+"whole": true,
+"hard": true,
+"source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
+},
+{
+"q": "The Burj Khalifa has how many windows?",
+"u": "",
+"a": 24348,
+"n": "Cleaning them takes months.",
+"whole": true,
+"hard": true,
+"source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
+},
+{
+"q": "On a clear day, the Burj Khalifa’s tip can be seen from how many kilometres away?",
+"u": "km",
+"a": 95,
+"n": "Its spire alone is taller than most skyscrapers.",
+"whole": true,
+"hard": true,
+"source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
+},
+{
+"q": "The Burj Khalifa’s foundations reach how many metres underground?",
+"u": "m",
+"a": 50,
+"n": "Resting on nearly two hundred piles.",
+"whole": true,
+"hard": true,
+"source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
+},
+{
+"q": "The Burj Khalifa used how many tonnes of steel reinforcement?",
+"u": "tonnes",
+"a": 39000,
+"n": "Alongside a vast amount of concrete.",
+"whole": true,
+"hard": true,
+"source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
 }
 ],
 "weather": [
@@ -2808,12 +3082,39 @@
 "source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
 },
 {
-"q": "The UK’s highest mountain-top gust, on Cairn Gorm in 1986, reached how many km/h?",
+"q": "The UK’s highest mountain-top gust, on Cairn Gorm in 1986, reached how many km per hour?",
 "u": "km/h",
 "a": 278,
 "n": "Measured at the summit weather station.",
 "whole": true,
 "source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
+},
+{
+"q": "Hurricane Patricia’s peak sustained winds reached how many km per hour?",
+"u": "km/h",
+"a": 345,
+"n": "The strongest on record in the Western Hemisphere, in 2015.",
+"whole": true,
+"hard": true,
+"source": "search: NOAA/NHC Patricia report; Weather.com and Scientific American, hurricane extremes"
+},
+{
+"q": "Hurricane Patricia’s winds rose by how many km per hour in a single day?",
+"u": "km/h",
+"a": 195,
+"n": "The fastest strengthening the NHC had seen.",
+"whole": true,
+"hard": true,
+"source": "search: NOAA/NHC Patricia report; Weather.com and Scientific American, hurricane extremes"
+},
+{
+"q": "Mount Washington’s famous 1934 gust reached how many km per hour?",
+"u": "km/h",
+"a": 372,
+"n": "A world record for decades.",
+"whole": true,
+"hard": true,
+"source": "search: NOAA/NHC Patricia report; Weather.com and Scientific American, hurricane extremes"
 }
 ],
 "animals": [
@@ -3402,6 +3703,58 @@
 "whole": true,
 "hard": true,
 "source": "search: National Honey Board and PBS NOVA, honey bee facts"
+},
+{
+"q": "An emperor penguin can hold its breath for up to how many minutes?",
+"u": "minutes",
+"a": 22,
+"n": "Longer than any other bird.",
+"whole": true,
+"hard": true,
+"source": "search: WWF, emperor penguin facts; Audubon; PBS Nature penguin fact sheet"
+},
+{
+"q": "How many species of penguin are there?",
+"u": "species",
+"a": 18,
+"n": "Only one lives north of the Equator.",
+"whole": true,
+"source": "search: WWF, emperor penguin facts; Audubon; PBS Nature penguin fact sheet"
+},
+{
+"q": "A common flea can jump how many times its own height?",
+"u": "times",
+"a": 130,
+"n": "A high jump record for its size.",
+"whole": true,
+"hard": true,
+"source": "search: DK Animal Atlas, amazing animals"
+},
+{
+"q": "A giant Pacific octopus has, in effect, how many brains?",
+"u": "brains",
+"a": 9,
+"n": "One in each arm, plus a central one.",
+"whole": true,
+"source": "search: Live Science and Monterey Bay Aquarium, octopus facts; KSL/AP, giant Pacific octopus; TRVST"
+},
+{
+"q": "A giant Pacific octopus lives for up to how many years?",
+"u": "years",
+"a": 5,
+"n": "Most octopuses live only about a year.",
+"whole": true,
+"hard": true,
+"source": "search: Live Science and Monterey Bay Aquarium, octopus facts; KSL/AP, giant Pacific octopus; TRVST"
+},
+{
+"q": "There are around how many species of octopus?",
+"u": "species",
+"a": 300,
+"n": "From fingertip-sized to the giant Pacific.",
+"whole": true,
+"hard": true,
+"source": "search: Live Science and Monterey Bay Aquarium, octopus facts; KSL/AP, giant Pacific octopus; TRVST"
 }
 ],
 "places": [
@@ -3965,6 +4318,59 @@
 "whole": true,
 "hard": true,
 "source": "search: Yahoo Lifestyle, historic canal cities (Amsterdam)"
+},
+{
+"q": "Waterloo Tube station has how many escalators?",
+"u": "",
+"a": 23,
+"n": "More than any other station.",
+"whole": true,
+"hard": true,
+"source": "search: TfL, Tube trivia and facts; ITV, 150 years of the Tube"
+},
+{
+"q": "The Tube’s longest continuous tunnel, East Finchley to Morden, is how many kilometres?",
+"u": "km",
+"a": 27.8,
+"n": "It runs via Bank.",
+"whole": false,
+"hard": true,
+"source": "search: TfL, Tube trivia and facts; ITV, 150 years of the Tube"
+},
+{
+"q": "Amersham, the Tube’s highest station, sits how many metres above sea level?",
+"u": "m",
+"a": 147,
+"n": "On the Metropolitan line.",
+"whole": true,
+"hard": true,
+"source": "search: TfL, Tube trivia and facts; ITV, 150 years of the Tube"
+},
+{
+"q": "The Statue of Liberty’s crown has how many windows?",
+"u": "windows",
+"a": 25,
+"n": "Seven rays rise above them.",
+"whole": true,
+"source": "search: US National Park Service, Statue of Liberty statistics and fun facts"
+},
+{
+"q": "The Statue of Liberty’s copper skin is how many millimetres thick?",
+"u": "mm",
+"a": 2.4,
+"n": "About as thick as two pennies.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty statistics and fun facts"
+},
+{
+"q": "The Statue of Liberty’s raised right arm is how many metres long?",
+"u": "m",
+"a": 12.8,
+"n": "The torch has been closed to visitors since 1916.",
+"whole": false,
+"hard": true,
+"source": "search: US National Park Service, Statue of Liberty statistics and fun facts"
 }
 ],
 "body": [
@@ -4367,6 +4773,24 @@
 "whole": true,
 "hard": true,
 "source": "search: Psychology Today (Bill Bryson, The Body), body facts"
+},
+{
+"q": "A newborn already has buds for how many teeth, baby and adult together?",
+"u": "",
+"a": 52,
+"n": "Twenty baby teeth and thirty-two adult ones.",
+"whole": true,
+"hard": true,
+"source": "calculated: Live Science, how many teeth do humans have"
+},
+{
+"q": "A pair of feet has about how many sweat glands?",
+"u": "",
+"a": 500000,
+"n": "They can make more than a pint of sweat a day.",
+"whole": true,
+"hard": true,
+"source": "search: HowStuffWorks, unusual facts about the human body"
 }
 ],
 "food": [
@@ -4870,6 +5294,42 @@
 "n": "He was a pharmacist, not a chef.",
 "whole": true,
 "source": "search: Guinness World Records, Pepper X; Smithsonian Magazine"
+},
+{
+"q": "About how many coffee cherries make one pound of roasted coffee?",
+"u": "cherries",
+"a": 2000,
+"n": "Two beans to each cherry.",
+"whole": true,
+"hard": true,
+"source": "search: British Coffee Association via Balance Coffee and Nestlé Professional; Irish Times and AOL, coffee facts"
+},
+{
+"q": "A well-kept coffee plant can live up to how many years?",
+"u": "years",
+"a": 100,
+"n": "Most live a good deal less.",
+"whole": true,
+"hard": true,
+"source": "search: Nescafé, coffee facts; Gourmet Coffee Zone"
+},
+{
+"q": "An eggshell can have as many as how many tiny pores?",
+"u": "pores",
+"a": 17000,
+"n": "They let air in for a growing chick.",
+"whole": true,
+"hard": true,
+"source": "search: Val-Co and Deborah Brazendale, egg facts"
+},
+{
+"q": "A bunch of bananas is made of around how many hands?",
+"u": "hands",
+"a": 9,
+"n": "With up to twenty fruits on each hand.",
+"whole": true,
+"hard": true,
+"source": "search: TES and A.Vogel, banana facts; Wikipedia, banana"
 }
 ],
 "everyday": [
@@ -5365,6 +5825,59 @@
 "whole": false,
 "hard": true,
 "source": "search: Bank of England, banknote statistics, polymer notes and Q&A"
+},
+{
+"q": "The average shower in Britain lasts how many minutes?",
+"u": "minutes",
+"a": 7.5,
+"n": "Cutting one minute would save millions in energy.",
+"whole": false,
+"source": "search: Energy Saving Trust via Edie and Yahoo Finance, showers and dripping taps"
+},
+{
+"q": "An older toilet can use up to how many litres a flush?",
+"u": "litres",
+"a": 13,
+"n": "Modern dual-flush ones use far less.",
+"whole": true,
+"hard": true,
+"source": "search: Consumer Council for Water (CCW), average water use"
+},
+{
+"q": "Washing up under a running tap uses about how many litres a minute?",
+"u": "litres",
+"a": 9,
+"n": "A bowl uses much less.",
+"whole": true,
+"hard": true,
+"source": "search: Consumer Council for Water (CCW), average water use"
+},
+{
+"q": "A dripping tap can waste how many litres of water in a year?",
+"u": "litres",
+"a": 5500,
+"n": "Fixing a washer costs pennies.",
+"whole": true,
+"hard": true,
+"source": "search: Energy Saving Trust via Edie and Yahoo Finance, showers and dripping taps"
+},
+{
+"q": "The largest standard QR code can hold how many digits?",
+"u": "digits",
+"a": 7089,
+"n": "Fewer if letters are mixed in.",
+"whole": true,
+"hard": true,
+"source": "search: Keyence and Wikipedia, QR code capacity (version 40)"
+},
+{
+"q": "The largest standard QR code is how many squares wide?",
+"u": "squares",
+"a": 177,
+"n": "The smallest is just twenty-one.",
+"whole": true,
+"hard": true,
+"source": "search: Keyence and Wikipedia, QR code capacity (version 40)"
 }
 ],
 "science": [
@@ -5980,6 +6493,33 @@
 "whole": true,
 "hard": true,
 "source": "search: TechRadar, Colossus"
+},
+{
+"q": "In what year was tennessine, the most recently made element, first reported?",
+"u": "",
+"a": 2010,
+"n": "Element 117, named after a US state.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, chemical element; Mark Leach, periodic table database"
+},
+{
+"q": "Through diamond, sound travels at about how many metres a second?",
+"u": "m/s",
+"a": 12000,
+"n": "About the fastest it can go in a normal material.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, speed of sound; Indiana University, acoustics primer"
+},
+{
+"q": "At freezing point, sound travels through helium at about how many m/s?",
+"u": "m/s",
+"a": 972,
+"n": "About three times as fast as through air.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, speed of sound; Indiana University, acoustics primer"
 }
 ],
 "sport": [
@@ -6535,6 +7075,87 @@
 "whole": true,
 "hard": true,
 "source": "search: Complete France and Kent Online, Channel swimming facts"
+},
+{
+"q": "John Isner served how many aces in his 11-hour match with Nicolas Mahut?",
+"u": "aces",
+"a": 113,
+"n": "Wimbledon, 2010, over three days.",
+"whole": true,
+"hard": true,
+"source": "search: Wimbledon.com, by the numbers; Team GB and Tennis365, Wimbledon facts"
+},
+{
+"q": "The Isner–Mahut match at Wimbledon used how many tennis balls?",
+"u": "balls",
+"a": 123,
+"n": "The longest match in tennis history.",
+"whole": true,
+"hard": true,
+"source": "search: Wimbledon.com, by the numbers; Team GB and Tennis365, Wimbledon facts"
+},
+{
+"q": "Since records began in 1922, how many Wimbledons have had no rain at all?",
+"u": "",
+"a": 7,
+"n": "Centre Court has had a roof since 2009.",
+"whole": true,
+"hard": true,
+"source": "search: Country Life and Londonist, Wimbledon facts"
+},
+{
+"q": "Goran Ivanišević served how many aces at Wimbledon in 2001?",
+"u": "aces",
+"a": 213,
+"n": "He won the title as a wildcard.",
+"whole": true,
+"hard": true,
+"source": "search: Country Life and Londonist, Wimbledon facts"
+},
+{
+"q": "How many runners set off in the first London Marathon, in 1981?",
+"u": "runners",
+"a": 7055,
+"n": "Around six thousand finished.",
+"whole": true,
+"hard": true,
+"source": "search: Countryfile, London Marathon facts"
+},
+{
+"q": "Paula Radcliffe’s London Marathon course record is how many minutes?",
+"u": "minutes",
+"a": 135.4,
+"n": "Set in 2003 and still standing.",
+"whole": false,
+"hard": true,
+"source": "search: Guinness World Records and London Marathon Events, facts and figures"
+},
+{
+"q": "The uprights of a rugby union goal stand how many metres apart?",
+"u": "m",
+"a": 5.6,
+"n": "Kicks must pass between them, over the crossbar.",
+"whole": false,
+"hard": true,
+"source": "search: New World Encyclopedia and World Rugby laws, rugby union pitch"
+},
+{
+"q": "A badminton court is how many metres long?",
+"u": "m",
+"a": 13.4,
+"n": "The same length for singles and doubles.",
+"whole": false,
+"hard": true,
+"source": "search: NBC Olympics and Olympics.com, badminton guide"
+},
+{
+"q": "A table tennis table stands how many centimetres off the floor?",
+"u": "cm",
+"a": 76,
+"n": "The same height at every level of play.",
+"whole": true,
+"hard": true,
+"source": "search: NBC Olympics, table tennis equipment; Visual Capitalist, Olympic balls"
 }
 ]
 }
