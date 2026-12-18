@@ -47,11 +47,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -70,16 +70,18 @@ jobs:
         run: node tools/tests/ci-annotate.js Flaky test-results/*/playwright.json
       - name: Test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-test-evidence
           path: |
             test-results/
             playwright-report/
           retention-days: 14
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # v4+ leaves out dot-folders by default; .well-known (assetlinks.json, the app links) must ship
+          include-hidden-files: true
       # 22 Nov 2026: three releases in a row failed at deploy with "Found 1 artifact(s)" — the run's
       # artifact list had not caught up with the github-pages upload a second earlier. Wait until it has.
       - name: Wait for the site artifact to be listed
@@ -95,7 +97,7 @@ jobs:
       - name: Deploy tested artifact to GitHub Pages
         id: deploy
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       # deploy-pages reads the artifact list through its own service, which can lag the upload even after
       # the REST list shows it (22 Nov 2026). One retry after a minute; a second failure fails the run.
       - name: Retry the deploy once after a minute
@@ -104,6 +106,6 @@ jobs:
       - name: Deploy tested artifact to GitHub Pages (retry)
         id: deploy2
         if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Read-only live health check
         run: npm run test:live

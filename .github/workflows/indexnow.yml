@@ -26,16 +26,16 @@ jobs:
     timeout-minutes: 5
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: tools/indexnow.js
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       # What the last run saw (sitemap addresses and page hashes), so only what changed is sent.
       - name: Restore the last run's view of the site
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .indexnow
           key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
@@ -44,7 +44,7 @@ jobs:
         run: node tools/indexnow.js --state .indexnow/state.json --send
       - name: Keep this run's view for the next run
         if: hashFiles('.indexnow/state.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .indexnow
           key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}

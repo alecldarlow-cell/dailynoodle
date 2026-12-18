@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -34,7 +34,7 @@ jobs:
         run: node tools/tests/ci-annotate.js Flaky test-results/*/playwright.json
       - name: Test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-evidence
           path: |
@@ -50,8 +50,8 @@ jobs:
       matrix:
         browser: [firefox]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -71,7 +71,7 @@ jobs:
           DN_CROSS_BROWSER: '1'
         run: npm run test:browser -- --project=${{ matrix.browser }} artifact.spec.js platform.spec.js
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-${{ matrix.browser }}
           path: |
@@ -91,8 +91,8 @@ jobs:
       DN_CROSS_BROWSER: '1'
       DN_NIGHTLY: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -126,7 +126,7 @@ jobs:
         if: always()
         run: node tools/tests/ci-annotate.js WebKit test-results/webkit-puzzles.log test-results/webkit-pages/playwright.json
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-webkit
           path: |
