@@ -1,5 +1,5 @@
 {
- "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fourth round of 124 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fifth round of 97 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. On 18 December, a sixth round of 59 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
+ "_about": "Ballpark facts checked for Reckon. A fact must be checked before its first appearance in Reckon: node tools/build-reckon-batch.js --facts FROM THROUGH lists them; fixes go into Ballpark with tools/apply-ballpark-fixes.js, exclusions into EXCLUDE in tools/build-reckon-batch.js. 20 Oct 2026: a random 100 plus every fact in 26 Oct to 25 Nov 2026, then (when Reckon 1 moved to 20 Oct) every fact newly in 20 Oct to 25 Nov 2026, mostly judged from search-result titles and the checkers’ own knowledge (the search tool returned no snippets). 1 Nov 2026 (scheduled check): every fact first in 26 Nov to 25 Dec 2026 not already here, plus those that restamping newly brought into 2 Nov to 25 Dec (WebSearch titles plus knowledge). 17 Dec 2026: every fact left in the forward schedule (390, to Aug 2028); from here each entry has a basis: \"search\" (web search results), \"reference data\" (recomputed or compared with a published dataset) or \"knowledge\" (read by the checker against what it knows, no source opened). The same day, 193 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a second round of 122 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a third round of 105 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fourth round of 124 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. The same day, a fifth round of 97 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well. On 18 December, a sixth round of 57 new Reckon-only facts (tools/reckon-extra-facts.json, each with its source): basis \"calculated\" (recomputed by script) or \"definition\" (true by definition) as well.",
  "facts": {
   "animals:3": {
    "checked": "2026-10-20",
@@ -10664,12 +10664,6 @@
    "action": "none",
    "basis": "search"
   },
-  "body:r45": {
-   "checked": "2026-12-17",
-   "verdict": "OK",
-   "action": "none",
-   "basis": "search"
-  },
   "everyday:r52": {
    "checked": "2026-12-17",
    "verdict": "OK",
@@ -10764,15 +10758,15 @@
    "checked": "2026-12-17",
    "verdict": "OK",
    "action": "none",
-   "basis": "search"
-  },
-  "food:r56": {
-   "checked": "2026-12-17",
-   "verdict": "OK",
-   "action": "none",
    "basis": "calculated"
   },
   "animals:r68": {
+   "checked": "2026-12-17",
+   "verdict": "OK",
+   "action": "none",
+   "basis": "search"
+  },
+  "body:r45": {
    "checked": "2026-12-17",
    "verdict": "OK",
    "action": "none",
@@ -10784,19 +10778,13 @@
    "action": "none",
    "basis": "search"
   },
-  "body:r47": {
+  "food:r56": {
    "checked": "2026-12-17",
    "verdict": "OK",
    "action": "none",
    "basis": "search"
   },
   "food:r57": {
-   "checked": "2026-12-17",
-   "verdict": "OK",
-   "action": "none",
-   "basis": "search"
-  },
-  "food:r58": {
    "checked": "2026-12-17",
    "verdict": "OK",
    "action": "none",
