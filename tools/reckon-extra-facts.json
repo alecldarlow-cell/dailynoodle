@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 73 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -556,6 +556,32 @@
 "whole": true,
 "hard": true,
 "source": "search: NASA, Hubble by the Numbers"
+},
+{
+"q": "Armstrong and Aldrin spent how many hours on the Moon’s surface?",
+"u": "hours",
+"a": 21.6,
+"n": "Their moonwalk took only a small part of it.",
+"whole": false,
+"source": "search: NASA Apollo 11 mission overview; Smithsonian Air and Space Museum"
+},
+{
+"q": "Apollo 11 brought back how many kilograms of Moon rock and soil?",
+"u": "kg",
+"a": 21.5,
+"n": "About 3.6 billion years old.",
+"whole": false,
+"hard": true,
+"source": "search: NASA Apollo 11 mission overview; Smithsonian Air and Space Museum"
+},
+{
+"q": "Apollo 11 flew how many kilometres in total, there and back?",
+"u": "km",
+"a": 1533803,
+"n": "Including thirty orbits of the Moon.",
+"whole": true,
+"hard": true,
+"source": "calculated: NASA Apollo 11 mission overview; Smithsonian Air and Space Museum"
 }
 ],
 "britain": [
@@ -1057,6 +1083,93 @@
 "whole": false,
 "hard": true,
 "source": "search: London Pass, Windsor Castle v Hampton Court"
+},
+{
+"q": "Hadrian’s Wall runs coast to coast for roughly how many kilometres?",
+"u": "km",
+"a": 117.5,
+"n": "Eighty Roman miles, from Solway to Wallsend.",
+"whole": false,
+"source": "search: English Heritage, Hadrian’s Wall facts and FAQs"
+},
+{
+"q": "Along its length, Hadrian’s Wall had how many milecastles?",
+"u": "",
+"a": 80,
+"n": "One every Roman mile.",
+"whole": true,
+"hard": true,
+"source": "search: English Heritage, Hadrian’s Wall facts and FAQs"
+},
+{
+"q": "Hadrian’s Wall had how many turrets between its milecastles?",
+"u": "",
+"a": 156,
+"n": "Two between each pair of milecastles.",
+"whole": true,
+"hard": true,
+"source": "search: English Heritage, Hadrian’s Wall facts and FAQs"
+},
+{
+"q": "Stonehenge’s bluestones were brought roughly how many kilometres from Wales?",
+"u": "km",
+"a": 240,
+"n": "From the Preseli Hills, probably largely by boat.",
+"whole": true,
+"source": "search: English Heritage, Stonehenge key facts and stones"
+},
+{
+"q": "The Heel Stone at Stonehenge weighs more than how many tonnes?",
+"u": "tonnes",
+"a": 36,
+"n": "An unshaped sarsen boulder standing on its own.",
+"whole": true,
+"hard": true,
+"source": "search: English Heritage, Stonehenge key facts and stones"
+},
+{
+"q": "Up to how many bluestones were brought to Stonehenge?",
+"u": "",
+"a": 80,
+"n": "All the way from south-west Wales.",
+"whole": true,
+"hard": true,
+"source": "search: English Heritage, Stonehenge key facts and stones"
+},
+{
+"q": "In what year did North Foreland, the last manned English lighthouse, go automatic?",
+"u": "",
+"a": 1998,
+"n": "The Duke of Edinburgh came to the ceremony.",
+"whole": true,
+"hard": true,
+"source": "search: The Field, lighthouse automation"
+},
+{
+"q": "With 650 MPs, the Commons chamber has seats for how many?",
+"u": "",
+"a": 427,
+"n": "Big days mean standing room only.",
+"whole": true,
+"source": "search: The Week (BBC), Houses of Parliament facts"
+},
+{
+"q": "The Palace of Westminster has about how many staircases?",
+"u": "",
+"a": 100,
+"n": "Plus more than a thousand rooms.",
+"whole": true,
+"hard": true,
+"source": "search: The Week (BBC), Houses of Parliament facts"
+},
+{
+"q": "To reach Big Ben’s belfry you climb how many steps?",
+"u": "steps",
+"a": 334,
+"n": "The clock faces come a little earlier on.",
+"whole": true,
+"hard": true,
+"source": "search: UK Parliament, Big Ben facts and figures"
 }
 ],
 "earth": [
@@ -1502,6 +1615,57 @@
 "whole": false,
 "hard": true,
 "source": "search: Live Science; US Geological Survey"
+},
+{
+"q": "The Giant’s Causeway is made of about how many basalt columns?",
+"u": "",
+"a": 40000,
+"n": "Formed as thick lava cooled and cracked.",
+"whole": true,
+"source": "search: Mental Floss and Wikipedia, Giant’s Causeway"
+},
+{
+"q": "The Giant’s Causeway formed about how many million years ago?",
+"u": "million years",
+"a": 60,
+"n": "Europe and North America were only just parting.",
+"whole": true,
+"hard": true,
+"source": "search: Mental Floss and Wikipedia, Giant’s Causeway"
+},
+{
+"q": "The tallest columns at the Giant’s Causeway are about how many metres?",
+"u": "m",
+"a": 12,
+"n": "The same lava flow made Fingal’s Cave.",
+"whole": true,
+"hard": true,
+"source": "search: Mental Floss and Wikipedia, Giant’s Causeway"
+},
+{
+"q": "Cheddar Gorge is how many metres deep at its deepest?",
+"u": "m",
+"a": 137,
+"n": "Carved by meltwater over a million years ago.",
+"whole": true,
+"source": "search: VisitBritain, Cheddar Gorge and Malham Cove"
+},
+{
+"q": "Malham Cove’s limestone cliff is how many metres high?",
+"u": "m",
+"a": 80,
+"n": "It appears in a Harry Potter film.",
+"whole": true,
+"source": "search: VisitBritain, Cheddar Gorge and Malham Cove"
+},
+{
+"q": "Aconcagua, South America’s highest peak, is how many metres high?",
+"u": "m",
+"a": 6961,
+"n": "The highest mountain outside Asia.",
+"whole": true,
+"hard": true,
+"source": "search: WorldAtlas and Wikivoyage, Seven Summits heights"
 }
 ],
 "build": [
@@ -2086,6 +2250,102 @@
 "whole": false,
 "hard": true,
 "source": "calculated: calculated from Boeing figures in Airliners.gr, 747 Fun Facts"
+},
+{
+"q": "The Channel Tunnel runs how many kilometres between its two terminals?",
+"u": "km",
+"a": 50.5,
+"n": "The longest undersea tunnel in the world.",
+"whole": false,
+"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
+},
+{
+"q": "At its deepest, the Channel Tunnel lies how many metres below sea level?",
+"u": "m",
+"a": 75,
+"n": "Most of it is bored through chalk marl.",
+"whole": true,
+"hard": true,
+"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
+},
+{
+"q": "How many tunnel boring machines dug the Channel Tunnel?",
+"u": "",
+"a": 11,
+"n": "One was left buried under the sea.",
+"whole": true,
+"hard": true,
+"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
+},
+{
+"q": "The Ming dynasty’s part of the Great Wall is how many kilometres long?",
+"u": "km",
+"a": 8852,
+"n": "Most of what visitors walk on today.",
+"whole": true,
+"hard": true,
+"source": "search: China Highlights and Live Science, 2012 Great Wall survey"
+},
+{
+"q": "Each Golden Gate Bridge tower stands how many metres above the water?",
+"u": "m",
+"a": 227,
+"n": "Painted in the famous International Orange.",
+"whole": true,
+"hard": true,
+"source": "search: Golden Gate Bridge Highway & Transportation District, design and construction stats"
+},
+{
+"q": "From abutment to abutment, the Golden Gate Bridge is how many metres long?",
+"u": "m",
+"a": 2737,
+"n": "About a mile and three quarters.",
+"whole": true,
+"hard": true,
+"source": "search: Golden Gate Bridge Highway & Transportation District, design and construction stats"
+},
+{
+"q": "Bishop Rock, joint tallest Trinity House lighthouse, is how many metres high?",
+"u": "m",
+"a": 49,
+"n": "It shares the title with Eddystone.",
+"whole": true,
+"source": "search: Trinity House, tallest and smallest lighthouses; Beachy Head and Bishop Rock"
+},
+{
+"q": "Beachy Head lighthouse stands how many metres tall?",
+"u": "m",
+"a": 33,
+"n": "The last rock tower Trinity House built.",
+"whole": true,
+"hard": true,
+"source": "search: Trinity House, tallest and smallest lighthouses; Beachy Head and Bishop Rock"
+},
+{
+"q": "Each blade of a Haliade-X wind turbine is how many metres long?",
+"u": "m",
+"a": 107,
+"n": "Made for the Dogger Bank wind farm.",
+"whole": true,
+"hard": true,
+"source": "search: SSE Renewables, Dogger Bank first power; GE Haliade-X"
+},
+{
+"q": "The turbines at Dogger Bank stand how many metres tall, tip to sea?",
+"u": "m",
+"a": 260,
+"n": "Almost twice the height of the London Eye.",
+"whole": true,
+"source": "search: SSE Renewables, Dogger Bank first power; GE Haliade-X"
+},
+{
+"q": "Pontcysyllte Aqueduct is how many metres long?",
+"u": "m",
+"a": 307,
+"n": "An iron trough on stone piers, finished in 1805.",
+"whole": true,
+"hard": true,
+"source": "search: Canal & River Trust, fascinating facts; Structurae, Pontcysyllte Aqueduct"
 }
 ],
 "weather": [
@@ -2553,6 +2813,41 @@
 "whole": false,
 "hard": true,
 "source": "search: World Meteorological Organization, weather extremes archive"
+},
+{
+"q": "Britain’s lowest air pressure, Ochtertyre in 1884, read how many hectopascals?",
+"u": "hPa",
+"a": 925.6,
+"n": "A deep Atlantic storm in January.",
+"whole": false,
+"hard": true,
+"source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
+},
+{
+"q": "Sprinkling Tarn in Cumbria had how many millimetres of rain in 1954?",
+"u": "mm",
+"a": 6527,
+"n": "The wettest year on UK record.",
+"whole": true,
+"hard": true,
+"source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
+},
+{
+"q": "Horncastle’s record three-hour downpour in 1960 dropped how many millimetres?",
+"u": "mm",
+"a": 178,
+"n": "In Lincolnshire, of all places.",
+"whole": true,
+"hard": true,
+"source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
+},
+{
+"q": "The UK’s highest mountain-top gust, on Cairn Gorm in 1986, reached how many km/h?",
+"u": "km/h",
+"a": 278,
+"n": "Measured at the summit weather station.",
+"whole": true,
+"source": "search: Met Office climate extremes; Wikipedia, United Kingdom weather records"
 }
 ],
 "animals": [
@@ -3114,6 +3409,41 @@
 "whole": false,
 "hard": true,
 "source": "search: BBC Wildlife, fastest-growing plant"
+},
+{
+"q": "A saltwater crocodile’s record bite measured how many newtons?",
+"u": "newtons",
+"a": 16460,
+"n": "The strongest bite measured in any living animal.",
+"whole": true,
+"hard": true,
+"source": "search: Discover Wildlife and Queensland Museum, saltwater crocodile bite (Erickson 2012)"
+},
+{
+"q": "The longest king cobra on record measured how many metres?",
+"u": "m",
+"a": 5.71,
+"n": "The longest venomous snake there is.",
+"whole": false,
+"hard": true,
+"source": "search: Guinness World Records Kids, reptile records"
+},
+{
+"q": "A busy summer beehive holds about how many worker bees?",
+"u": "",
+"a": 50000,
+"n": "Plus one queen.",
+"whole": true,
+"source": "search: National Honey Board and PBS NOVA, honey bee facts"
+},
+{
+"q": "A honey bee beats its wings about how many times a minute?",
+"u": "",
+"a": 11400,
+"n": "That is where the buzz comes from.",
+"whole": true,
+"hard": true,
+"source": "search: National Honey Board and PBS NOVA, honey bee facts"
 }
 ],
 "places": [
@@ -3659,6 +3989,49 @@
 "whole": false,
 "hard": true,
 "source": "search: Paris Pass, the Louvre or Versailles"
+},
+{
+"q": "A LeShuttle train crosses under the Channel in how many minutes?",
+"u": "minutes",
+"a": 35,
+"n": "The fastest ferry takes well over twice as long.",
+"whole": true,
+"source": "search: Eurotunnel/LeShuttle, Channel Tunnel facts; ICE, the Channel Tunnel"
+},
+{
+"q": "China’s 2012 survey measured the Great Wall at how many kilometres?",
+"u": "km",
+"a": 21196,
+"n": "Every dynasty’s walls and trenches counted.",
+"whole": true,
+"hard": true,
+"source": "search: China Highlights and Live Science, 2012 Great Wall survey"
+},
+{
+"q": "Venice is spread across how many small islands?",
+"u": "",
+"a": 118,
+"n": "Linked by hundreds of bridges.",
+"whole": true,
+"source": "search: Meininger Hotels and WorldAtlas, Venice facts"
+},
+{
+"q": "A Venetian gondola weighs about how many kilograms?",
+"u": "kg",
+"a": 600,
+"n": "Built from eight kinds of wood.",
+"whole": true,
+"hard": true,
+"source": "search: Meininger Hotels and WorldAtlas, Venice facts"
+},
+{
+"q": "Amsterdam’s historic centre has how many canals?",
+"u": "",
+"a": 165,
+"n": "Its canal ring is a World Heritage Site.",
+"whole": true,
+"hard": true,
+"source": "search: Yahoo Lifestyle, historic canal cities (Amsterdam)"
 }
 ],
 "body": [
@@ -4043,6 +4416,65 @@
 "whole": false,
 "hard": true,
 "source": "search: Testbook, human body facts"
+},
+{
+"q": "Your brain is about 2% of your weight but uses what percentage of its energy?",
+"u": "%",
+"a": 20,
+"n": "Even when you are asleep.",
+"whole": true,
+"source": "search: Citizen and IIT Kanpur, brain energy use; Mental Floss, nail growth"
+},
+{
+"q": "Fingernails grow about how many millimetres a day?",
+"u": "mm",
+"a": 0.1,
+"n": "Toenails grow at about half that pace.",
+"whole": false,
+"hard": true,
+"source": "search: Citizen and IIT Kanpur, brain energy use; Mental Floss, nail growth"
+},
+{
+"q": "An adult hand has how many bones?",
+"u": "",
+"a": 27,
+"n": "Eight of them in the wrist alone.",
+"whole": true,
+"source": "search: Cleveland Clinic and Live Science, skeleton facts"
+},
+{
+"q": "Each foot has how many bones?",
+"u": "",
+"a": 26,
+"n": "Hands and feet hold over half your skeleton.",
+"whole": true,
+"source": "search: Cleveland Clinic and Live Science, skeleton facts"
+},
+{
+"q": "A newborn baby has about how many bones?",
+"u": "",
+"a": 300,
+"n": "Many fuse together as you grow.",
+"whole": true,
+"source": "search: Cleveland Clinic and Live Science, skeleton facts"
+},
+{
+"q": "A femur can bear up to how many times your body weight?",
+"u": "times",
+"a": 30,
+"n": "It carries the whole upper body as you walk.",
+"whole": true,
+"hard": true,
+"source": "search: Cleveland Clinic and Live Science, skeleton facts"
+},
+{
+"q": "You blink about how many times a day?",
+"u": "",
+"a": 14000,
+"n": "Enough to spend a good few minutes each day with your eyes shut.",
+"whole": true,
+"hard": true,
+"source": "search: Psychology Today (Bill Bryson, The Body), body facts"
 }
 ],
 "food": [
@@ -4511,6 +4943,49 @@
 "whole": false,
 "hard": true,
 "source": "search: Country Life, British food superheroes"
+},
+{
+"q": "Bees visit about how many million flowers to make a pound of honey?",
+"u": "million",
+"a": 2,
+"n": "Each trip takes in a few dozen flowers.",
+"whole": true,
+"source": "search: National Honey Board and PBS NOVA, honey bee facts"
+},
+{
+"q": "How many worker bees’ lifetime output fills one teaspoon of honey?",
+"u": "bees",
+"a": 12,
+"n": "Each makes one twelfth of a teaspoon.",
+"whole": true,
+"hard": true,
+"source": "search: National Honey Board and PBS NOVA, honey bee facts"
+},
+{
+"q": "To make a pound of honey, a hive’s bees fly about how many kilometres?",
+"u": "km",
+"a": 88514,
+"n": "Over twice round the Earth.",
+"whole": true,
+"hard": true,
+"source": "calculated: National Honey Board and PBS NOVA, honey bee facts"
+},
+{
+"q": "Pure capsaicin measures how many million Scoville heat units?",
+"u": "million SHU",
+"a": 16,
+"n": "The top of the scale.",
+"whole": true,
+"hard": true,
+"source": "search: Guinness World Records, Pepper X; Smithsonian Magazine"
+},
+{
+"q": "In what year did Wilbur Scoville devise his heat scale?",
+"u": "",
+"a": 1912,
+"n": "He was a pharmacist, not a chef.",
+"whole": true,
+"source": "search: Guinness World Records, Pepper X; Smithsonian Magazine"
 }
 ],
 "everyday": [
@@ -4947,6 +5422,74 @@
 "whole": false,
 "hard": true,
 "source": "search: Irish Times, Can you hear me now?"
+},
+{
+"q": "One turn of a Dogger Bank turbine can power an average home for how many days?",
+"u": "days",
+"a": 2,
+"n": "Its blades are longer than a football pitch is wide.",
+"whole": true,
+"source": "search: SSE Renewables, Dogger Bank first power; GE Haliade-X"
+},
+{
+"q": "A 20p coin weighs how many grams?",
+"u": "g",
+"a": 5,
+"n": "It came in on 9 June 1982.",
+"whole": true,
+"source": "search: Royal Mint, coin specifications; Change Checker"
+},
+{
+"q": "A 50p coin weighs how many grams?",
+"u": "g",
+"a": 8,
+"n": "Seven sides, so it rolls evenly.",
+"whole": true,
+"source": "search: Royal Mint, coin specifications; Change Checker"
+},
+{
+"q": "A £2 coin weighs how many grams?",
+"u": "g",
+"a": 12,
+"n": "Two metals: a nickel-brass ring round a cupro-nickel centre.",
+"whole": true,
+"hard": true,
+"source": "search: Royal Mint, coin specifications; Change Checker"
+},
+{
+"q": "A 1p coin weighs how many grams?",
+"u": "g",
+"a": 3.56,
+"n": "Two of them weigh the same as a 2p.",
+"whole": false,
+"hard": true,
+"source": "search: Royal Mint, coin specifications; Change Checker"
+},
+{
+"q": "In 2025, how many billion Bank of England notes were in circulation?",
+"u": "billion",
+"a": 4.7,
+"n": "Most of them are twenties.",
+"whole": false,
+"hard": true,
+"source": "search: Bank of England, banknote statistics, polymer notes and Q&A"
+},
+{
+"q": "Polymer banknotes last about how many times as long as paper ones?",
+"u": "times",
+"a": 2.5,
+"n": "Stronger, but not indestructible.",
+"whole": false,
+"source": "search: Bank of England, banknote statistics, polymer notes and Q&A"
+},
+{
+"q": "A polymer £10 note weighs about how many grams?",
+"u": "g",
+"a": 0.85,
+"n": "Lighter than it looks.",
+"whole": false,
+"hard": true,
+"source": "search: Bank of England, banknote statistics, polymer notes and Q&A"
 }
 ],
 "science": [
@@ -5536,6 +6079,40 @@
 "whole": false,
 "hard": true,
 "source": "search: CERN, LHC facts and figures"
+},
+{
+"q": "Under the 50-move rule, the longest possible chess game has how many moves?",
+"u": "moves",
+"a": 5949,
+"n": "A theoretical limit, never played.",
+"whole": true,
+"hard": true,
+"source": "search: FIDE Open Chess Museum and Chess.com, chess records"
+},
+{
+"q": "After one move each, how many different chess positions are possible?",
+"u": "",
+"a": 400,
+"n": "Twenty choices for each side.",
+"whole": true,
+"source": "calculated: FIDE Open Chess Museum and Chess.com, chess records"
+},
+{
+"q": "ENIAC, the first general-purpose electronic computer, weighed how many tonnes?",
+"u": "tonnes",
+"a": 27,
+"n": "It filled a room in 1946.",
+"whole": true,
+"source": "search: Guinness World Records, first general-purpose electronic computer (ENIAC)"
+},
+{
+"q": "Bletchley Park’s Colossus Mark 2 contained about how many valves?",
+"u": "",
+"a": 2400,
+"n": "Built by Tommy Flowers’ Post Office team.",
+"whole": true,
+"hard": true,
+"source": "search: TechRadar, Colossus"
 }
 ],
 "sport": [
@@ -6040,6 +6617,57 @@
 "whole": true,
 "hard": true,
 "source": "search: PGA Tour, The Old Course at St Andrews"
+},
+{
+"q": "The longest official chess game lasted how many moves?",
+"u": "moves",
+"a": 269,
+"n": "Belgrade, 1989, and it ended in a draw.",
+"whole": true,
+"source": "search: FIDE Open Chess Museum and Chess.com, chess records"
+},
+{
+"q": "Eddy Merckx wore the Tour de France yellow jersey for how many days?",
+"u": "days",
+"a": 96,
+"n": "Still the record.",
+"whole": true,
+"source": "search: Cyclingnews and Wikipedia, Tour de France records"
+},
+{
+"q": "Mark Cavendish won how many Tour de France stages?",
+"u": "stages",
+"a": 35,
+"n": "He passed Merckx in 2024.",
+"whole": true,
+"hard": true,
+"source": "search: Cyclingnews and Wikipedia, Tour de France records"
+},
+{
+"q": "The longest Tour de France, in 1926, covered how many kilometres?",
+"u": "km",
+"a": 5745,
+"n": "Modern Tours are far shorter.",
+"whole": true,
+"hard": true,
+"source": "search: Cyclingnews and Wikipedia, Tour de France records"
+},
+{
+"q": "Matthew Webb’s first Channel swim, in 1875, took how many hours?",
+"u": "hours",
+"a": 21.75,
+"n": "Delayed by tides and stung by a jellyfish.",
+"whole": false,
+"source": "search: Complete France and Kent Online, Channel swimming facts"
+},
+{
+"q": "Alison Streeter has swum the Channel how many times?",
+"u": "",
+"a": 43,
+"n": "More than anyone else.",
+"whole": true,
+"hard": true,
+"source": "search: Complete France and Kent Online, Channel swimming facts"
 }
 ]
 }
