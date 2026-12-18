@@ -1,5 +1,5 @@
 {
-"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 57 and 70 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
+"note": "Reckon-only facts, ids <pack>:r<n>; only ever append. Easy unless \"hard\": true. 65 on 3 Nov 2026, 193, 122, 105, 124 and 97 on 17 Dec 2026, 57, 70 and 34 on 18 Dec 2026. Ballpark's packs stay at 100. See toolchain/reckon-difficulty.md.",
 "facts": {
 "space": [
 {
@@ -678,6 +678,15 @@
 "whole": true,
 "hard": true,
 "source": "calculated: KQED, interstellar explorers (New Horizons)"
+},
+{
+"q": "The solar wind usually streams past the Earth at how many km per second?",
+"u": "km per second",
+"a": 400,
+"n": "Gusts from the Sun drive the northern lights.",
+"whole": true,
+"hard": true,
+"source": "search: Astronomy Magazine and LASP, the solar wind"
 }
 ],
 "britain": [
@@ -1311,6 +1320,24 @@
 "whole": true,
 "hard": true,
 "source": "search: Yahoo News (TfL licensing data), London black cabs"
+},
+{
+"q": "The Snowdon Mountain Railway runs for how many kilometres?",
+"u": "km",
+"a": 7.6,
+"n": "Opened in 1896.",
+"whole": false,
+"hard": true,
+"source": "search: Countryfile, UK mountain guide; Visiearth, Snowdon Mountain Railway"
+},
+{
+"q": "The Snowdon Mountain Railway climbs how many metres?",
+"u": "m",
+"a": 935,
+"n": "It stops just short of the summit.",
+"whole": true,
+"hard": true,
+"source": "search: Countryfile, UK mountain guide; Visiearth, Snowdon Mountain Railway"
 }
 ],
 "earth": [
@@ -1851,6 +1878,24 @@
 "whole": true,
 "hard": true,
 "source": "search: Live Science (Britannica), Sahara; Fun Kids, Sahara facts"
+},
+{
+"q": "The Thames Barrier protects about how many square kilometres of London?",
+"u": "km²",
+"a": 125,
+"n": "Mostly from North Sea surge tides.",
+"whole": true,
+"hard": true,
+"source": "search: Royal Geographical Society, River Thames factsheet; Wikipedia, River Thames"
+},
+{
+"q": "The source of the Thames lies how many metres above sea level?",
+"u": "m",
+"a": 110,
+"n": "In a field near Kemble, Gloucestershire.",
+"whole": true,
+"hard": true,
+"source": "search: Royal Geographical Society, River Thames factsheet; Wikipedia, River Thames"
 }
 ],
 "build": [
@@ -2586,6 +2631,120 @@
 "whole": true,
 "hard": true,
 "source": "search: Council on Tall Buildings (Skyscraper Center); Khaleej Times and The National, Burj Khalifa facts"
+},
+{
+"q": "Tower Bridge’s bascules lift to an angle of how many degrees?",
+"u": "degrees",
+"a": 86,
+"n": "They take about a minute to rise.",
+"whole": true,
+"hard": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "Tower Bridge lifts for ships about how many times a year now?",
+"u": "",
+"a": 800,
+"n": "Far fewer than in its first year.",
+"whole": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "In 1894, its first year, Tower Bridge lifted how many times?",
+"u": "",
+"a": 6194,
+"n": "An average of seventeen a day.",
+"whole": true,
+"hard": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "The most lifts Tower Bridge has made in a single day is how many?",
+"u": "",
+"a": 64,
+"n": "It must open free of charge, by law.",
+"whole": true,
+"hard": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "About how many tonnes of steel frame Tower Bridge?",
+"u": "tonnes",
+"a": 11000,
+"n": "Hidden behind granite and Portland stone.",
+"whole": true,
+"hard": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "About how many tonnes of steel went into the Forth Bridge?",
+"u": "tonnes",
+"a": 53000,
+"n": "Britain’s first major steel structure.",
+"whole": true,
+"hard": true,
+"source": "search: Network Rail and The Forth Bridges, Forth Bridge facts and figures; VisitScotland"
+},
+{
+"q": "The Forth Bridge was held together with how many million rivets?",
+"u": "million",
+"a": 6.5,
+"n": "They weighed thousands of tonnes on their own.",
+"whole": false,
+"source": "search: Network Rail and The Forth Bridges, Forth Bridge facts and figures; VisitScotland"
+},
+{
+"q": "The Forth Bridge rises how many metres above high water at its top?",
+"u": "m",
+"a": 110,
+"n": "Its rail deck is much lower.",
+"whole": true,
+"hard": true,
+"source": "search: Network Rail and The Forth Bridges, Forth Bridge facts and figures; VisitScotland"
+},
+{
+"q": "At its peak, how many men worked on building the Forth Bridge?",
+"u": "",
+"a": 4600,
+"n": "Building it took seven years.",
+"whole": true,
+"hard": true,
+"source": "search: Network Rail and The Forth Bridges, Forth Bridge facts and figures; VisitScotland"
+},
+{
+"q": "The Thames Barrier has how many movable gates?",
+"u": "gates",
+"a": 10,
+"n": "The main ones stand as tall as a five-storey building.",
+"whole": true,
+"source": "search: Royal Geographical Society, River Thames factsheet; Wikipedia, River Thames"
+},
+{
+"q": "Each main gate of the Thames Barrier weighs over how many tonnes?",
+"u": "tonnes",
+"a": 3000,
+"n": "They rotate up from the riverbed.",
+"whole": true,
+"hard": true,
+"source": "search: Royal Geographical Society, River Thames factsheet; Wikipedia, River Thames"
+},
+{
+"q": "About how many construction workers built Tower Bridge each day?",
+"u": "",
+"a": 432,
+"n": "It took eight years.",
+"whole": true,
+"hard": true,
+"source": "search: Tower Bridge (City Bridge Foundation), history and top facts; ICE, Tower Bridge"
+},
+{
+"q": "The Forth Bridge’s rivets alone weighed about how many tonnes?",
+"u": "tonnes",
+"a": 4200,
+"n": "Heated on site before going in.",
+"whole": true,
+"hard": true,
+"source": "search: Network Rail and The Forth Bridges, Forth Bridge facts and figures; VisitScotland"
 }
 ],
 "weather": [
@@ -3115,6 +3274,41 @@
 "whole": true,
 "hard": true,
 "source": "search: NOAA/NHC Patricia report; Weather.com and Scientific American, hurricane extremes"
+},
+{
+"q": "In an average year, Ben Nevis’s summit is in cloud on how many days?",
+"u": "days",
+"a": 355,
+"n": "Measured when it had a weather observatory.",
+"whole": true,
+"source": "search: Wikipedia, Ben Nevis (summit observatory climate)"
+},
+{
+"q": "Ben Nevis’s summit used to see how many full gales a year?",
+"u": "gales",
+"a": 261,
+"n": "Recorded by its Victorian observatory.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, Ben Nevis (summit observatory climate)"
+},
+{
+"q": "Ben Nevis’s summit gets about how many millimetres of rain a year?",
+"u": "mm",
+"a": 4350,
+"n": "Fort William below gets less than half as much.",
+"whole": true,
+"hard": true,
+"source": "search: Wikipedia, Ben Nevis (summit observatory climate)"
+},
+{
+"q": "Shetland, the UK’s windiest place, has an average wind of how many km per hour?",
+"u": "km per hour",
+"a": 27,
+"n": "A yearly average, not a gust.",
+"whole": true,
+"hard": true,
+"source": "calculated: Love Exploring (Met Office, Very British Weather)"
 }
 ],
 "animals": [
@@ -3755,6 +3949,60 @@
 "whole": true,
 "hard": true,
 "source": "search: Live Science and Monterey Bay Aquarium, octopus facts; KSL/AP, giant Pacific octopus; TRVST"
+},
+{
+"q": "About how many people took part in the RSPB Big Garden Birdwatch in 2026?",
+"u": "",
+"a": 650000,
+"n": "The world’s biggest garden wildlife survey.",
+"whole": true,
+"hard": true,
+"source": "search: RSPB, Big Garden Birdwatch results 2025 and 2026"
+},
+{
+"q": "Big Garden Birdwatch 2026 counted about how many million birds?",
+"u": "million",
+"a": 9.4,
+"n": "Of more than eighty species.",
+"whole": false,
+"hard": true,
+"source": "search: RSPB, Big Garden Birdwatch results 2025 and 2026"
+},
+{
+"q": "By 2025, the house sparrow had topped the Birdwatch for how many years in a row?",
+"u": "years",
+"a": 22,
+"n": "Yet its numbers keep falling.",
+"whole": true,
+"hard": true,
+"source": "search: RSPB, Big Garden Birdwatch results 2025 and 2026"
+},
+{
+"q": "Since 1979, Birdwatch counts of house sparrows have fallen by what percentage?",
+"u": "%",
+"a": 64,
+"n": "Still the most-seen garden bird.",
+"whole": true,
+"hard": true,
+"source": "search: RSPB, Big Garden Birdwatch results 2025 and 2026"
+},
+{
+"q": "The best estimate for Britain’s hedgehog population is about how many?",
+"u": "",
+"a": 879000,
+"n": "Down by around a third since 2000.",
+"whole": true,
+"hard": true,
+"source": "search: PTES and RSPCA, hedgehog facts"
+},
+{
+"q": "The RSPB says UK skies have lost about how many million birds in 60 years?",
+"u": "million",
+"a": 38,
+"n": "An RSPB estimate.",
+"whole": true,
+"hard": true,
+"source": "search: Gardens Illustrated (RSPB figure), British garden birds"
 }
 ],
 "places": [
@@ -5330,6 +5578,15 @@
 "whole": true,
 "hard": true,
 "source": "search: TES and A.Vogel, banana facts; Wikipedia, banana"
+},
+{
+"q": "The average person in the UK eats about how many kilograms of Cheddar a year?",
+"u": "kg",
+"a": 3.5,
+"n": "Cheddar is about half of all cheese sold.",
+"whole": false,
+"hard": true,
+"source": "search: Pong Cheese, cheese facts; Great British Chefs, cheddar"
 }
 ],
 "everyday": [
@@ -5878,6 +6135,51 @@
 "whole": true,
 "hard": true,
 "source": "search: Keyence and Wikipedia, QR code capacity (version 40)"
+},
+{
+"q": "In May 2026, UK adults spent how many minutes a day online, on average?",
+"u": "minutes",
+"a": 296,
+"n": "Most of it on smartphones.",
+"whole": true,
+"hard": true,
+"source": "search: Ofcom, Online Nation 2025 and 2026 reports"
+},
+{
+"q": "In May 2026, 18 to 24-year-olds spent how many minutes a day online?",
+"u": "minutes",
+"a": 383,
+"n": "More than any other age group.",
+"whole": true,
+"hard": true,
+"source": "search: Ofcom, Online Nation 2025 and 2026 reports"
+},
+{
+"q": "In 2025, UK adults watched YouTube for how many minutes a day, on average?",
+"u": "minutes",
+"a": 51,
+"n": "Not counting the TV set.",
+"whole": true,
+"hard": true,
+"source": "search: Ofcom, Online Nation 2025 and 2026 reports"
+},
+{
+"q": "UK smartphone users use about how many different apps a month?",
+"u": "apps",
+"a": 41,
+"n": "WhatsApp, Facebook and Google Maps lead.",
+"whole": true,
+"hard": true,
+"source": "search: Ofcom, Online Nation 2025 and 2026 reports"
+},
+{
+"q": "What percentage of UK adults’ time online is spent on smartphones?",
+"u": "%",
+"a": 77,
+"n": "Women a little more than men.",
+"whole": true,
+"hard": true,
+"source": "search: Ofcom, Online Nation 2025 and 2026 reports"
 }
 ],
 "science": [
