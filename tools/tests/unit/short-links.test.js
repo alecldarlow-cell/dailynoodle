@@ -7,7 +7,7 @@ const { write, TYPES, DIRECT } = require('../../short-links');
 
 test('short links: one page per puzzle type, with link-preview tags and the today lookup', () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'sl-'));
-  assert.strictEqual(write(out), 13 + DIRECT.length);   // the nine dailies plus Tilt, Redact and Tumbler (Lab, 6 Nov 2026) and Cryptic (Lab, 12 Nov 2026), and the direct links (10 Dec 2026)
+  assert.strictEqual(write(out), 16 + DIRECT.length);   // the nine dailies plus Tilt, Redact and Tumbler (Lab, 6 Nov 2026), Cryptic (Lab, 12 Nov 2026) and Prism, Queue and Rule (Lab, 20 Dec 2026), and the direct links (10 Dec 2026)
   for (const type of Object.keys(TYPES)) {
     const html = fs.readFileSync(path.join(out, type, 'index.html'), 'utf8');
     assert.match(html, new RegExp(`og:url" content="https://dailynoodle.co.uk/${type}"`));
@@ -33,7 +33,7 @@ test('short links: moved games keep one each, opening their forwarding page (ali
   const files = ['2026-09-26-arcade-bubble-burst.html', '2026-10-17-arcade-two-dots-landscape.html', '2026-11-04-arcade-astro-drop.html'];
   for (const f of files) fs.writeFileSync(path.join(out, 'reports', f), 'x');
   fs.writeFileSync(path.join(out, 'feed.json'), JSON.stringify({ items: [] }));
-  assert.strictEqual(write(out), 16 + DIRECT.length);   // 13 puzzle types + the 3 moved games whose forwarding page is in this site + the direct links
+  assert.strictEqual(write(out), 19 + DIRECT.length);   // 16 puzzle types + the 3 moved games whose forwarding page is in this site + the direct links
   const bb = fs.readFileSync(path.join(out, 'bubble-burst', 'index.html'), 'utf8');
   assert.match(bb, /location\.replace\("\/reports\/2026-09-26-arcade-bubble-burst\.html"\+'\?'\+tag\)/);
   assert.match(bb, /og:url" content="https:\/\/dailynoodle.co.uk\/bubble-burst"/);
