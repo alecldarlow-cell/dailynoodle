@@ -72,6 +72,8 @@ test('STATS-WEB-05: GIVEN a small phone in dark mode WHEN stats open THEN stats_
  await seed(ctx,{'digi-mini-v1':{v:1,done},'digi-tangle-v1':{v:1,done:{x:{o:'played',s:40,w:12,st:true,d:'2026-10-10'}}}});
  await p.clock.install({time:new Date('2026-10-19T12:00:00+01:00')});
  await p.goto('https://dailynoodle.co.uk/stats.html?from=puzzles');await H.wait(p,1500);
+ // The reader touches the page: from 20 Dec 2026 nothing is sent before a person shows up (#258).
+ await H.tap(p,p.locator('h1.st-h1'));
  await p.evaluate(()=>window.digi&&window.digi.flush());await H.wait(p,200);
  const open=events.find(e=>e.ev==='stats_open');
  expect(open&&open.x.from).toBe('puzzles');

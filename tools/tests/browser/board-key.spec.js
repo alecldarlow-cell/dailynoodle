@@ -119,6 +119,8 @@ test.describe('BOARD-KEY', () => {
       await H.wait(S.p, 1200);
       expect(new URL(S.p.url()).hash).toBe('');
       await expect(S.p.locator('.bcard h2').first()).toHaveText('Your leagues are here now');
+      // Jake touches the page: from 20 Dec 2026 nothing is sent before a person shows up (#258).
+      await H.tap(S.p, S.p.locator('.bcard h2').first());
       await expect(S.p.locator('.bcard').first()).toContainText('as Jake');
       expect(await boardPid(S), 'Safari now plays as Jake').toBe(jake);
 
@@ -181,7 +183,9 @@ test.describe('BOARD-KEY', () => {
       await H.tap(A.p, A.p.locator('#f .btn.go'));
       await expect(A.p.locator('.bcard h2').first()).toHaveText('Your leagues are here now', { timeout: 10000 });
       expect(await boardPid(A)).toBe(jake);
-      expect(A.events.filter(e => e.ev === 'board_key').map(e => e.x.act)).toEqual(['paste', 'open']);
+      // Jake touches the page: from 20 Dec 2026 nothing is sent before a person shows up (#258).
+      await H.tap(A.p, A.p.locator('.bcard h2').first());
+      await expect.poll(() => A.events.filter(e => e.ev === 'board_key').map(e => e.x.act)).toEqual(['paste', 'open']);
 
       // Thea's phone is already in the league as Thea. Opening Jake's link must not silently make her Jake.
       // (Not an iPhone here, unless the run is WebKit's: no iPhone wording.)
