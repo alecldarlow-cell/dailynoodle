@@ -22,7 +22,7 @@
    together. None is linked to a name, email or IP address.
 
    Automatic events
-     all pages   page_view   {pv, topic, kind, new, ref, screen, [via], [app]}
+     all pages   page_view   {pv, topic, kind, new, ref, screen, seen, [via], [app]}
                  page_exit   {pv, secs, depth, [started, ended]}   each time the page is hidden (running totals)
      front pages card_click  {to, pos, topic, searched}
      articles    read_depth  {pv, pct: 25|50|75|100}
@@ -38,6 +38,16 @@
    headless browser or page tester. Crawlers that hide it still get through;
    the admin page hides "one-page readers" for those. The browser tests in
    tools/tests clear the webdriver flag so they still see the events.
+
+   A person first (20 Dec 2026, #258, Alec's option 2): crawlers that hid
+   themselves walked the Archive and puzzle pages on 3-4 and 14 Dec, each
+   load counted as a new reader. Nothing is sent until the page shows a
+   person: a tap, key, wheel or touch ('act'); the page on screen for
+   HUMAN_MS in all ('time'); or the page hidden or left after it was on
+   screen ('exit', sent with that page_exit). Inside the app it is at once
+   ('app'). page_view carries which one as `seen`. A page that is never on
+   screen sends nothing, and one closed without a pagehide before any of
+   these (what those crawlers did) sends nothing either.
 
    Never sent: names, emails, IP addresses, answers, keystrokes.
    Opt-out: the "Don't record my visits" button in any footer, or a browser
@@ -303,6 +313,8 @@
 
   /* ---------- queue + send ---------- */
   var queue = [];
+  // Why we know a person is here ('act', 'time', 'exit', 'app'); '' sends nothing yet (#258).
+  var person = window.__DN_APP === 2 ? 'app' : '', HUMAN_MS = 2000;
   function track(ev, props, path){
     if (BOT || optedOut()) return;
     var id = ids(), x = {};
@@ -312,7 +324,7 @@
     if (queue.length >= MAX_BATCH) flush();
   }
   function flush(){
-    if (!queue.length) return;
+    if (!person || !queue.length) return;   // held until the page shows a person (below)
     var batch = queue.splice(0, MAX_BATCH);
     try {
       fetch(URL_, {
@@ -363,8 +375,37 @@
   var VIA = viaTag(), APP = inApp();
   if (VIA) pvProps.via = VIA;
   if (APP) pvProps.app = APP;
+  if (person) pvProps.seen = person;
   track('page_view', pvProps);
+  var pvItem = queue.length && queue[queue.length - 1].ev === 'page_view' ? queue[queue.length - 1] : null;
   flush();
+
+  /* ---------- a person, not a crawler (20 Dec 2026, #258) ----------
+     Everything waits in the queue, page_view first, until one of these. */
+  var ACTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  var shownAt = document.visibilityState === 'visible' ? Date.now() : 0, shownMs = 0, everShown = !!shownAt, humanT = 0;
+  function personHere(why, quiet){
+    if (person) return;
+    person = why;
+    if (pvItem) pvItem.x.seen = why;
+    clearTimeout(humanT);
+    ACTS.forEach(function(t){ window.removeEventListener(t, onAct, true); });
+    if (!quiet) flush();
+  }
+  function onAct(){ personHere('act'); }
+  function armTimer(){
+    clearTimeout(humanT);
+    if (!person && shownAt) humanT = setTimeout(function(){ personHere('time'); }, Math.max(0, HUMAN_MS - shownMs));
+  }
+  if (!person) {
+    ACTS.forEach(function(t){ window.addEventListener(t, onAct, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function(){
+      if (person) return;
+      if (document.visibilityState === 'visible') { if (!shownAt) shownAt = Date.now(); everShown = true; armTimer(); }
+      else { if (shownAt) shownMs += Date.now() - shownAt; shownAt = 0; clearTimeout(humanT); }
+    });
+    armTimer();
+  }
 
   /* ---------- time on page + depth, sent once when the page is first hidden ---------- */
   var visibleSince = document.visibilityState === 'visible' ? Date.now() : 0, activeMs = 0, maxDepth = 0, exited = 0;
@@ -374,6 +415,11 @@
   }
   window.addEventListener('scroll', function(){ var d = depthNow(); if (d > maxDepth) maxDepth = d; }, { passive: true });
   function exit(){
+    if (!person) {
+      // Left before anything showed a person: counted now, if it was ever on screen (#258).
+      if (!everShown) { queue.length = 0; return; }
+      personHere('exit', true);
+    }
     if (visibleSince) { activeMs += Date.now() - visibleSince; visibleSince = 0; }
     // Sent every time the page is hidden, with running totals: a reader who
     // switches apps and comes back is counted once, using the largest values.
