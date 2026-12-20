@@ -303,7 +303,8 @@ if($("pband"))$("pband").textContent=LAB?"Lab":"Medium";
 $("modalsub").textContent=PUZZLE.id;
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 function setMsg(t,bad){msgEl.textContent=t;msgEl.classList.toggle("bad",!!bad);}
-const score=()=>state.seen.length+2*state.wrong.length;
+/* a solved board reopened keeps its saved counts (state.done): before 20 Dec 2026 it showed "0 tests" */
+const score=()=>state.done?(state.done.sc||state.done.n+2*state.done.w):state.seen.length+2*state.wrong.length;
 
 /* ---------- clock ---------- */
 function startTimer(){
@@ -406,7 +407,7 @@ function finishSheet(fresh){
   const h2=document.querySelector("#modal h2");if(h2){h2.id="winTitle";h2.textContent="Solved";}
   let played=0;try{const s=readSave();played=s.done?Object.keys(s.done).length:0;}catch(e){}
   const st=streakGet()||{};
-  const n=state.seen.length,w=state.wrong.length;
+  const n=state.done?state.done.n:state.seen.length,w=state.done?state.done.w:state.wrong.length;
   const note=tests(n)+(w?" + 2 each for "+w+" wrong rule"+(w>1?"s":""):"")+" · par "+PUZZLE.par+" · "+timerEl.textContent.trim()+(fresh&&state.resumed?". Picked up where you left off.":"");
   const share={text:shareText};if(LAB)share.url="dailynoodle.co.uk"+location.pathname;
   window.dnFinish.show({type:"rule",id:PUZZLE.id,n:NUM,date:meta("dn:date"),
@@ -418,7 +419,7 @@ function finishSheet(fresh){
 function restoreDone(){
   const rec=window.dnCore.getDone(DONE_KEY,PUZZLE.id);if(!rec)return false;
   const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";
-  state.solved=true;
+  state.solved=true;state.done={n:+rec.n||0,w:+rec.w||0,sc:+rec.sc||0};
   stopTimer();timerEl.textContent=t;timerEl.classList.remove("waiting");
   $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=tests(+rec.sc||0);
   document.body.classList.add("win");draw();$("tests").textContent=+rec.sc||0;
