@@ -136,6 +136,11 @@ test('ARCHIVE-08: GIVEN the picker sheet WHEN opened THEN it is titled "Choose a
  await expect(p.locator('#ar-sheet .ar-tile')).toHaveCount(11);   // All, the nine dailies and the Lab (20 Nov 2026)
  await expect(p.locator('#ar-sheet .ar-tile[data-t=""]')).toBeFocused();
  await expect(p.locator('#ar-pick')).toHaveAttribute('aria-expanded','true');
+ // each tile shows its whole icon with the name underneath (20 Dec 2026: the card rule for .ar-tile cropped them)
+ const geo=await p.locator('#ar-sheet .ar-tile').evaluateAll(ts=>ts.map(t=>{const i=t.querySelector('.ar-ico').getBoundingClientRect(),
+   m=(t.querySelector('.ar-ico img,.ar-ico .ar-mark')).getBoundingClientRect(),l=t.lastChild;const r=document.createRange();r.selectNodeContents(l);const n=r.getBoundingClientRect();
+   return {box:Math.round(i.width),img:Math.round(m.width),below:n.top>=i.bottom-1};}));
+ for(const g of geo){expect(g.box).toBe(48);expect(g.img).toBe(48);expect(g.below).toBe(true);}
  await p.keyboard.press('Escape');
  await expect(p.locator('#ar-sheet')).toBeHidden();await expect(p.locator('#ar-pick')).toBeFocused();
  await H.tap(p,p.locator('#ar-pick'));await H.wait(p,100);
