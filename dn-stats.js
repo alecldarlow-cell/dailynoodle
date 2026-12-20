@@ -9,10 +9,10 @@
  if(typeof module==='object'&&module.exports)module.exports=factory();
  else if(!root.dnStats)root.dnStats=factory();
 })(typeof globalThis==='object'?globalThis:this,function(){
- const TYPES=['mini','doku','sweep','path','link','tangle','borders','reckon','tally'];
- const LABEL={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally'};
+ const TYPES=['mini','doku','sweep','path','link','tangle','borders','reckon','tally','tumbler'];   // Tumbler from 21 Dec 2026
+ const LABEL={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tumbler:'Tumbler'};
  const SCORED={tangle:1,borders:1,reckon:1};
- const STREAK_TYPES=['mini','doku','sweep','path','link','tally'];
+ const STREAK_TYPES=['mini','doku','sweep','path','link','tally','tumbler'];
  const DAY=/^\d{4}-\d{2}-\d{2}$/;
  const MIN_SHOW=3, MIN_TREND=5, MIN_YEAR=10;
 
@@ -47,7 +47,7 @@
    secs:null,won:null,score:null,mistakes:null,words:null,star:null,bulls:null,correct:null};
   switch(type){
    case 'mini':case 'doku':out.secs=num(r.s)?r.s:null;out.won=true;break;
-   case 'tally':out.secs=num(r.s)?r.s:clockSecs(r.t);out.won=true;break;
+   case 'tally':case 'tumbler':out.secs=num(r.s)?r.s:clockSecs(r.t);out.won=true;break;
    case 'path':out.secs=clockSecs(r.t);out.won=true;break;
    case 'sweep':out.won=r.o==='win';out.secs=out.won&&num(r.s)?r.s:null;break;
    case 'link':out.won=r.o==='win';out.secs=out.won?clockSecs(r.t):null;out.mistakes=num(r.m)?r.m:null;break;

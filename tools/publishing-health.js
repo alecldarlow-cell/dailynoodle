@@ -1,11 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {londonDay}=require('../dn-core');
-const TYPES={mini:'crossword-mini',doku:'logic-doku',sweep:'logic-sweep',path:'logic-path',link:'word-link',tangle:'word-tangle',borders:'geo-borders',reckon:'quiz-reckon',tally:'logic-tally'};
-const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY'};
+const TYPES={mini:'crossword-mini',doku:'logic-doku',sweep:'logic-sweep',path:'logic-path',link:'word-link',tangle:'word-tangle',borders:'geo-borders',reckon:'quiz-reckon',tally:'logic-tally',tumbler:'word-tumbler'};
+const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY',tumbler:'TUMB'};
 // Lab trials (27 Nov 2026): counted per day under `lab`, apart from the daily stock, so a trial running out
 // never makes the dailies' stock look short. A trial is live on a day it has a file. Add a new trial here.
-const LAB={tilt:'logic-tilt',tumbler:'word-tumbler',cryptic:'word-cryptic',redact:'word-redact'};
+const LAB={tilt:'logic-tilt',cryptic:'word-cryptic',redact:'word-redact'};   // Tumbler a daily from 21 Dec 2026
 const addDay=(day,n)=>{const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
 function snapshot(root,{now=new Date(),env=process.env}={}){
  const today=londonDay(now),days={};

@@ -12,13 +12,14 @@ const TYPES={
  tangle:{name:'Tangle',title:'Daily Word Finding Puzzle',rules:'Join touching letters to find as many words as you can in ninety seconds.'},
  borders:{name:'Borders',title:'Daily Country Outline Quiz',rules:'Identify ten countries from their outlines, with four answers to choose from.'},
  reckon:{name:'Reckon',title:'Daily Number Estimation Quiz',rules:'Estimate ten numbers from different topics. The closer you get, the more you score.'},
- tally:{name:'Tally',title:'Daily Number Logic Puzzle',rules:'Fill the four by four grid with 1 to 4 so no row or column repeats and each cage makes its number.'}
+ tally:{name:'Tally',title:'Daily Number Logic Puzzle',rules:'Fill the four by four grid with 1 to 4 so no row or column repeats and each cage makes its number.'},
+ tumbler:{name:'Tumbler',title:'Daily Hidden Word Puzzle',rules:'Turn four wheels of letters to make words, and use the clues each word gives to find the hidden four-letter word.'}
 };
 const HUBS={
  // dailynoodle.co.uk is puzzles only (22 Nov 2026): the bare address is the Puzzles front page.
  // index.html is a generated copy of puzzles.html (tools/sync-home.js); both name "/" as canonical.
- 'index.html':{title:'Daily Noodle | Free Daily Puzzles: Crosswords, Word & Logic Games',description:'Play nine free daily word, logic, number and geography puzzles: Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon and Tally. Compare results with friends in leagues.',canonical:ORIGIN+'/'},
- 'puzzles.html':{title:'Daily Puzzles: Crosswords, Words & Logic | Daily Noodle',description:'Play Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon and Tally. Nine daily word, logic, geography and number puzzles, with a how-to guide.',canonical:ORIGIN+'/'}
+ 'index.html':{title:'Daily Noodle | Free Daily Puzzles: Crosswords, Word & Logic Games',description:'Play ten free daily word, logic, number and geography puzzles: Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Compare results with friends in leagues.',canonical:ORIGIN+'/'},
+ 'puzzles.html':{title:'Daily Puzzles: Crosswords, Words & Logic | Daily Noodle',description:'Play Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Ten daily word, logic, geography and number puzzles, with a how-to guide.',canonical:ORIGIN+'/'}
 };
 function puzzleMeta(item,dated=false){
  if(item.kind!=='puzzle')return null;

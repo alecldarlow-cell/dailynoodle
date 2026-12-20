@@ -2,11 +2,19 @@
 // Stubbed admin data for the admin browser specs (27 Nov 2026 rebuild). Figures are shaped like the live
 // functions' answers (toolchain/sql/2026-11-27-admin-rebuild.sql, admin_lab, admin_archive_stats).
 const {TYPES,LAB,addDay}=require('../../publishing-health');
-const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY'};
-const LAB_IDS={tilt:'TILT',tumbler:'TUMB',cryptic:'CRYP'};
+const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY',tumbler:'TUMB'};
+const LAB_IDS={tilt:'TILT',cryptic:'CRYP'};
+/* The fixtures' world is 27 Nov 2026 with the line-up as it is now (20 Dec 2026): Tumbler a daily, the Lab trials
+   Tilt (review 29 Nov) and Cryptic (review 5 Dec), Redact retired. targets() is admin-targets.json with those reviews. */
+const RUNNING=['tilt','cryptic'];
+function targets(){
+ const t=JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../../admin-targets.json'),'utf8'));
+ delete t.lab.trials.tilt.retired;t.lab.trials.tilt.review='2026-11-29';t.lab.trials.cryptic.review='2026-12-05';
+ return t;
+}
 const TODAY='2026-11-27',Y='2026-11-26';
 const list=(today=TODAY)=>({today,items:Object.entries(TYPES).map(([type,slug])=>({type,id:'DP·'+IDS[type]+'·0001',path:'reports/'+today+'-'+slug+'-0001.html'}))});
-const feed=(today=TODAY)=>({items:['tilt','tumbler','cryptic'].map(t=>({kind:'puzzle',type:t,date:today,path:'reports/'+today+'-'+LAB[t]+'-0001.html',headline:t+' 1',badge:'In development'}))
+const feed=(today=TODAY)=>({items:RUNNING.map(t=>({kind:'puzzle',type:t,date:today,path:'reports/'+today+'-'+LAB[t]+'-0001.html',headline:t+' 1',badge:'In development'}))
  .concat([{kind:'puzzle',type:'link',date:'2026-11-10',path:'reports/2026-11-10-word-link-0094.html',headline:'Link 94'},{kind:'puzzle',type:'link',date:Y,path:'reports/'+Y+'-word-link-0110.html',headline:'Link 110'}])});
 /* Stock: every daily through `through`, except Link which stops at `link`; Lab through `lab`. */
 function stock({today=TODAY,through='2028-02-01',link='2027-07-21',lab=addDay(TODAY,22)}={}){
@@ -14,7 +22,7 @@ function stock({today=TODAY,through='2028-02-01',link='2027-07-21',lab=addDay(TO
  for(let d=today;d<=through;d=addDay(d,1)){
   const counts=Object.fromEntries(Object.keys(TYPES).filter(t=>t!=='link'||d<=link).map(t=>[t,1]));
   days[d]={counts,blocked:[]};
-  if(d<=lab)days[d].lab={tilt:1,tumbler:1,cryptic:1};
+  if(d<=lab)days[d].lab={tilt:1,cryptic:1};
  }
  return {version:1,today,builtAt:today+'T06:00:00Z',runId:'100',days};
 }
@@ -72,6 +80,8 @@ const runs={workflow_runs:[{id:102,status:'completed',conclusion:'success',updat
 const tests={workflow_runs:[{id:900,status:'completed',conclusion:'success',created_at:TODAY+'T03:17:00Z'}]};
 /** Sign in as an admin with these answers; `over` replaces any function's answer ({data} or {error}). */
 async function auth(phone,over={},mode='admin'){
+ if(!over.keepTargets)await phone.ctx.route('**/admin-targets.json',r=>r.fulfill({json:targets()}));
+ over={...over};delete over.keepTargets;
  const answers={admin_players:{data:players()},admin_scorecard:{data:scorecard()},admin_ops:{data:ops()},admin_lab:{data:lab()},
   admin_board:{data:{leagues:[]}},admin_archive_stats:{data:{weeks:[]}},admin_dashboard:{data:{range:{from:'2026-10-28',to:Y},generated_at:TODAY+'T12:00:00Z',kpis:{},items:[]}},
   admin_sources:{data:{first:[],visits:[],tags:[]}},admin_links:{data:[]},admin_refresh:{data:TODAY+'T17:00:00Z'},...over};
@@ -104,4 +114,4 @@ async function publishing(phone,{stockOver}={}){
  await phone.ctx.route('**/feed-lite.json*',r=>r.fulfill({json:{items:[{path:'reports/2026-11-23-logic-doku-0133.html',band:'hard'}]}}));
  return state;
 }
-module.exports={auth,publishing,TODAY,Y,stock,scorecard,players,ops,lab,labRow};
+module.exports={auth,publishing,TODAY,Y,stock,scorecard,players,ops,lab,labRow,targets};

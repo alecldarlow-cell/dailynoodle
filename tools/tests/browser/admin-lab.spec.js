@@ -4,19 +4,19 @@ const {test,expect,goto}=require('./support');
 const F=require('./admin-fixtures');
 async function at(phone){await phone.p.clock.setSystemTime(new Date('2026-11-27T17:40:00Z'));}
 
-test('ADMIN-LAB-WEB-01: GIVEN three trials WHEN the Lab tab opens THEN each gets a verdict against the bar, vote pace and the call for the review',async({phone})=>{
+test('ADMIN-LAB-WEB-01: GIVEN the running trials WHEN the Lab tab opens THEN each gets a verdict against the bar, vote pace and the call for the review; promoted and retired trials are listed apart',async({phone})=>{
  await F.auth(phone);await F.publishing(phone);await at(phone);await goto(phone,'admin.html#lab');
  const p=phone.p;
  await expect(p.locator('#labHead')).toContainText('Decision due Sun 29 Nov');
  await expect(p.locator('#labHead')).toContainText('Votes have stalled');
- await expect(p.locator('.trial[data-type="tumbler"] .vp')).toHaveText('Liked, fewer return');   // 65% come back against the dailies' 66%
+ await expect(p.locator('.trial')).toHaveCount(2);
+ await expect(p.locator('.trial[data-type="tumbler"]')).toHaveCount(0);   // a daily from 21 Dec 2026
  await expect(p.locator('.trial[data-type="tilt"] .vp')).toHaveText('Liked, fewer return');
  await expect(p.locator('.trial[data-type="cryptic"] .vp')).toHaveText('Too early');
- await expect(p.locator('.trial[data-type="tumbler"]')).toContainText('6 short of 20 · 2 in 7 days');
- await expect(p.locator('#labCall')).toContainText('65% against 66%');
- await expect(p.locator('.trial[data-type="tumbler"]')).toContainText('Promote or extend: close on coming back');
+ await expect(p.locator('.trial[data-type="tilt"]')).toContainText('6 short of 20 · 2 in 7 days');
  await expect(p.locator('.trial[data-type="cryptic"]')).toContainText('Extend: too early to call');
- await expect(p.locator('#labRetired')).toContainText('Redact');
+ await expect(p.locator('#labRetired')).toContainText('Promoted to a daily: Tumbler (21 Dec');
+ await expect(p.locator('#labRetired')).toContainText('Retired: Redact');
  // the 17 Nov read-out is kept under Trial detail
  await p.locator('#labStats summary').click();
  await expect(p.locator('#labRead [data-type="tilt"]')).toContainText('79% Yes from 14 voters');

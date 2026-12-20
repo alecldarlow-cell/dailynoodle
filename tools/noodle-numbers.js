@@ -54,7 +54,7 @@ const MIN = 20;   // no figure from fewer finished plays (issue #183)
 const MIN_PLAYERS = 10;   // and none from fewer different players: a few regulars could otherwise make a month's 20 plays
 const MAX_FACTS = 4;
 // Timed puzzles show a median solve time; scored rounds a median score. A new daily type goes in one or the other (NUMBERS-02).
-const TIMED = ['mini', 'doku', 'sweep', 'path', 'link', 'tally'];
+const TIMED = ['mini', 'doku', 'sweep', 'path', 'link', 'tally', 'tumbler'];
 const SCORED = { tangle: { max: 500, unit: n => fmt(n) + (n === 1 ? ' point' : ' points') },
   reckon: { max: 1000, unit: n => fmt(n) + (n === 1 ? ' point' : ' points') },
   borders: { max: 10, unit: n => n + ' of 10' } };

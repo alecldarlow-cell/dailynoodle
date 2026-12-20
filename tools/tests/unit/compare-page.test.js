@@ -68,8 +68,8 @@ test('COMPARE-03 every "If you like… try" pair leads to a real type page, and 
   const type=ours[0].match(/how-to-play\/([a-z]+)\.html/)[1];assert.match(li.replace(/<[^>]+>/g,''),new RegExp('Try '+(type==='mini'?'our ':'')+TYPES[type].name+'[:,] '),li);
  }
  for(const href of links(main).filter(h=>h.startsWith('how-to-play/')))assert.ok(known.has(href),href);
- // the "What you get" list names and links all nine, in the daily order
- const nine=links(main.match(/<li><b>Nine puzzles a day,[\s\S]*?<\/li>/)[0]);
+ // the "What you get" list names and links every daily, in the daily order (ten from 21 Dec 2026)
+ const nine=links(main.match(/<li><b>[A-Z][a-z]+ puzzles a day,[\s\S]*?<\/li>/)[0]);
  assert.deepEqual(nine,Object.keys(PAGES).map(rel));
  // every other link on the page is a page the site publishes
  for(const href of links(HTML).filter(h=>!/^(https?:|mailto:)/.test(h)&&!h.startsWith('how-to-play/')))

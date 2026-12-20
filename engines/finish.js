@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -188,7 +189,7 @@
     rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
     '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
  const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
-  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
  function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
  /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
     put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
@@ -263,7 +264,7 @@
   var ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];
   var SAVE = { mini: 'digi-mini-v1', doku: 'digi-doku-v1', sweep: 'digi-sweep-v1', path: 'digi-path-v1',
                link: 'digi-link-v1', tangle: 'digi-tangle-v1', borders: 'digi-borders-v1', reckon: 'digi-reckon-v1', tally: 'digi-tally-v1', tilt: 'digi-tilt-v1', redact: 'digi-redact-v1', tumbler: 'digi-tumbler-v1', cryptic: 'digi-cryptic-v1', prism: 'digi-prism-v1', queue: 'digi-queue-v1', rule: 'digi-rule-v1' };
-  var GUIDE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tangle: 1, borders: 1, reckon: 1, tally: 1 };   // panels in how-to-play.html
+  var GUIDE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tangle: 1, borders: 1, reckon: 1, tally: 1, tumbler: 1 };   // panels in how-to-play.html
   var NAME = { mini: 'Mini', doku: 'Doku', sweep: 'Sweep', path: 'Path', link: 'Link', tangle: 'Tangle', borders: 'Borders', reckon: 'Reckon', tally: 'Tally', tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic', prism: 'Prism', queue: 'Queue', rule: 'Rule' };
   var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   var TICK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

@@ -455,7 +455,8 @@ console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY
 // whole feed. One item per type, in the finish sheet's own order.
 {
   const TYPE_OF = { 'crossword-mini': 'mini', 'logic-doku': 'doku', 'logic-sweep': 'sweep', 'logic-path': 'path',
-                    'word-link': 'link', 'word-tangle': 'tangle', 'geo-borders': 'borders', 'quiz-reckon': 'reckon', 'logic-tally': 'tally' };
+                    'word-link': 'link', 'word-tangle': 'tangle', 'geo-borders': 'borders', 'quiz-reckon': 'reckon', 'logic-tally': 'tally',
+                    'word-tumbler': 'tumbler' };   // Tumbler: the tenth daily from 21 Dec 2026
   const today = [];
   for (const it of items) {
     if (it.kind !== 'puzzle' || it.date !== TODAY) continue;
@@ -467,7 +468,7 @@ console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY
     if (!id) { warnings.push(`puzzles-today: no puzzle id in ${it.path}`); continue; }
     today.push({ type, id, name: it.headline, path: it.path });
   }
-  const ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
+  const ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tumbler'];
   today.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
   fs.writeFileSync(path.join(ROOT, 'puzzles-today.json'), JSON.stringify({ today: TODAY, items: today }, null, 1) + '\n');
   console.log(`puzzles-today.json written — ${today.length} puzzle(s) for ${TODAY}`);

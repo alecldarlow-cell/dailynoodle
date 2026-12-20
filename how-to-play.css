@@ -18,6 +18,10 @@
   background:var(--tile-frame);border:3px solid var(--tile-frame);border-radius:5px;width:100%;max-width:224px}
 .guide-cells span{display:grid;place-items:center;aspect-ratio:1;background:var(--tile-cell);font-size:17px;font-weight:600}
 .guide-cells .given{background:var(--tile-lock)}
+/* Tumbler's submit example (20 Dec 2026): the player's clue colours */
+.guide-cells .g{background:#1E8E4E;color:#fff}
+.guide-cells .a{background:#E5A50A;color:#1A1300}
+.guide-cells .x{background:#7C8293;color:#fff}
 .guide-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:400px}
 .guide-words span{background:var(--accent-soft);color:var(--accent);padding:10px 3px;text-align:center;border-radius:4px;font-size:12px;font-weight:600}
 .guide-example figcaption{font-size:13px;color:var(--muted);margin-top:10px;max-width:500px}

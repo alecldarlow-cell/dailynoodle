@@ -93,8 +93,11 @@ test('ARCHIVE-06: GIVEN the archive opens WHEN nothing is chosen THEN it is a li
  await goto(phone,'archive.html');
  const p=phone.p;
  await expect(p.locator('#ar-listview')).toBeVisible();await expect(p.locator('#ar-cal')).toBeHidden();
+ // every daily before today, and every Tilt before today, played or not (retired 20 Dec 2026, Alec: its games in the Archive)
+ const tilts=(feed.items||[]).filter(it=>it.kind==='puzzle'&&it.badge&&it.type==='tilt'&&it.date<TODAY);
  const past=items.filter(it=>it.date<TODAY);
- await expect(p.locator('#ar-listview a.ar-row')).toHaveCount(past.length);
+ expect(tilts.length).toBeGreaterThan(0);
+ await expect(p.locator('#ar-listview a.ar-row')).toHaveCount(past.length+tilts.length);
  await expect(p.locator('#ar-listview .ar-sec').first()).toHaveText('October 2026');
  const first=await p.locator('#ar-listview a.ar-row').first().getAttribute('href');
  expect(first).toContain('2026-10-18');
@@ -133,7 +136,7 @@ test('ARCHIVE-08: GIVEN the picker sheet WHEN opened THEN it is titled "Choose a
  await H.tap(p,p.locator('#ar-pick'));await H.wait(p,100);
  await expect(p.locator('#ar-sheet')).toBeVisible();
  await expect(p.locator('#ar-sheet-title')).toHaveText('Choose a puzzle');
- await expect(p.locator('#ar-sheet .ar-tile')).toHaveCount(11);   // All, the nine dailies and the Lab (20 Nov 2026)
+ await expect(p.locator('#ar-sheet .ar-tile')).toHaveCount(12);   // All, the ten dailies (Tumbler from 21 Dec 2026) and the Lab (20 Nov 2026)
  await expect(p.locator('#ar-sheet .ar-tile[data-t=""]')).toBeFocused();
  await expect(p.locator('#ar-pick')).toHaveAttribute('aria-expanded','true');
  await p.keyboard.press('Escape');
@@ -147,10 +150,12 @@ test('ARCHIVE-08: GIVEN the picker sheet WHEN opened THEN it is titled "Choose a
 // ARCHIVE-LAB (20 Nov 2026, Alec, as the app): played Lab puzzles in All with a pink "Lab trial" label, a Lab choice
 // listing every Lab puzzle before today, retired trials marked, no calendar for the Lab.
 const LDAY='2026-11-21';
-const labItems=(feed.items||[]).filter(it=>it.kind==='puzzle'&&it.badge&&['tilt','redact','tumbler','cryptic'].includes(it.type)&&it.date<LDAY);
+const labItems=(feed.items||[]).filter(it=>it.kind==='puzzle'&&it.badge&&['tilt','redact','cryptic'].includes(it.type)&&it.date<LDAY);
 const newestOf=t=>labItems.filter(it=>it.type===t).sort((a,b)=>a.date<b.date?1:-1)[0];
-test('ARCHIVE-LAB-01: GIVEN a Lab puzzle finished and one part-played WHEN All shows THEN both are among the dailies with the Lab label, Hide done hides the finished one, and an unplayed one stays out',async({phone})=>{
- const red=newestOf('redact'),tilt=newestOf('tilt'),tum=newestOf('tumbler');
+test('ARCHIVE-LAB-01: GIVEN a Lab puzzle finished and one part-played WHEN All shows THEN both are among the dailies with the Lab label, Hide done hides the finished one, and an unplayed Redact stays out',async({phone})=>{
+ // (Tumbler went daily on 21 Dec 2026, so an older unplayed Redact is the trial that stays out of All)
+ const reds=labItems.filter(it=>it.type==='redact').sort((a,b)=>a.date<b.date?1:-1);
+ const red=reds[0],tilt=newestOf('tilt'),tum=reds[1];
  expect(red&&tilt&&tum,'Lab puzzles before '+LDAY).toBeTruthy();
  await phone.p.clock.setSystemTime(new Date(LDAY+'T12:00:00Z'));
  await phone.ctx.addInitScript(([r,t])=>{
@@ -168,19 +173,22 @@ test('ARCHIVE-LAB-01: GIVEN a Lab puzzle finished and one part-played WHEN All s
  await expect(tRow.locator('.ar-when')).not.toContainText('Retired');
  await expect(phone.p.locator('a.ar-row[data-id="'+tum.id+'"]')).toHaveCount(0);
  // a daily never carries the label
- await expect(phone.p.locator('a.ar-row:not([data-type="tilt"]):not([data-type="redact"]):not([data-type="tumbler"]):not([data-type="cryptic"]) .ar-lab')).toHaveCount(0);
+ await expect(phone.p.locator('a.ar-row:not([data-type="tilt"]):not([data-type="redact"]):not([data-type="cryptic"]) .ar-lab')).toHaveCount(0);
+ // Tumbler is a daily from 21 Dec 2026: its rows, Lab days included, carry no Lab label
+ await expect(phone.p.locator('a.ar-row[data-type="tumbler"] .ar-lab')).toHaveCount(0);
  await H.tap(phone.p,phone.p.locator('#ar-hide'));await H.wait(phone.p,100);
  await expect(rRow).toHaveCount(0);
  await expect(tRow).toBeVisible();
  expect(phone.errors).toEqual([]);
 });
 // ARCHIVE-LAB-03 (26 Nov 2026, Alec: unplayed Cryptics in All): every Cryptic before today is in All, played or not.
-test('ARCHIVE-LAB-03: GIVEN Cryptics before today, none played WHEN All shows THEN every one is among the dailies with the Lab label, today\'s is not, an unplayed Tilt stays out, and Hide done hides a finished one',async({phone})=>{
+test('ARCHIVE-LAB-03: GIVEN Cryptics before today, none played WHEN All shows THEN every one is among the dailies with the Lab label, today\'s is not, an unplayed Tilt is listed too (20 Dec 2026), an unplayed Redact stays out, and Hide done hides a finished one',async({phone})=>{
  const CDAY='2026-11-24';
  const cry=(feed.items||[]).filter(it=>it.kind==='puzzle'&&it.badge&&it.type==='cryptic');
  const past=cry.filter(it=>it.date<CDAY),now=cry.find(it=>it.date===CDAY);
  const tilt=(feed.items||[]).find(it=>it.kind==='puzzle'&&it.badge&&it.type==='tilt'&&it.date<CDAY);
- expect(past.length>=2&&now&&tilt,'Cryptics before '+CDAY).toBeTruthy();
+ const red=(feed.items||[]).find(it=>it.kind==='puzzle'&&it.badge&&it.type==='redact'&&it.date<CDAY);
+ expect(past.length>=2&&now&&tilt&&red,'Cryptics before '+CDAY).toBeTruthy();
  await phone.p.clock.setSystemTime(new Date(CDAY+'T12:00:00Z'));
  await phone.ctx.addInitScript(id=>{localStorage.setItem('digi-cryptic-v1',JSON.stringify({v:1,done:{[id]:{t:'0:48',s:48,h:1,d:'2026-11-22'}}}));},past[0].id);
  await goto(phone,'archive.html');
@@ -192,7 +200,8 @@ test('ARCHIVE-LAB-03: GIVEN Cryptics before today, none played WHEN All shows TH
  }
  await expect(phone.p.locator('#ar-listview a.ar-row[data-id="'+past[0].id+'"] .ar-res')).toHaveText('Solved in 0:48');
  await expect(phone.p.locator('a.ar-row[data-id="'+now.id+'"]')).toHaveCount(0);   // today's is on Puzzles
- await expect(phone.p.locator('a.ar-row[data-id="'+tilt.id+'"]')).toHaveCount(0);  // other trials: only once played
+ await expect(phone.p.locator('#ar-listview a.ar-row[data-id="'+tilt.id+'"]')).toBeVisible();   // every Tilt since its retirement (LAB_IN_ALL)
+ await expect(phone.p.locator('a.ar-row[data-id="'+red.id+'"]')).toHaveCount(0);   // other trials: only once played
  await H.tap(phone.p,phone.p.locator('#ar-hide'));await H.wait(phone.p,100);
  await expect(phone.p.locator('a.ar-row[data-id="'+past[0].id+'"]')).toHaveCount(0);
  await expect(phone.p.locator('a.ar-row[data-id="'+past[1].id+'"]')).toBeVisible();
