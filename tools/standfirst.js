@@ -29,6 +29,9 @@ const TEXT = {
   redact: "There's a crossword hiding in here. Black out the letters that don't belong to find it.",
   tumbler: "Today's word is hidden in four wheels of letters. Give them a spin and close in on it.",
   cryptic: 'One cryptic clue a day. Find the definition, crack the wordplay.',
+  prism: 'Three prisms are hidden in the box. Shine beams of light in and work out where they are.',
+  queue: 'Six people at a bus stop, and a handful of clues. Put the queue in order.',
+  rule: 'A hidden rule lights up some tiles. Test them, then name the rule.',
 };
 const WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 /* Link keeps its daily twist: how many tiles are bluffing (the traps). */
@@ -48,7 +51,8 @@ const TYPE_OF = [
   [/-logic-path-\d+\.html$/, 'path'], [/-word-link-\d+\.html$/, 'link'], [/-word-tangle-\d+\.html$/, 'tangle'],
   [/-geo-borders-\d+\.html$/, 'borders'], [/-quiz-reckon-\d+\.html$/, 'reckon'], [/-logic-tally-\d+\.html$/, 'tally'],
   [/-logic-tilt-\d+\.html$/, 'tilt'], [/-word-redact-\d+\.html$/, 'redact'], [/-word-tumbler-\d+\.html$/, 'tumbler'],
-  [/-word-cryptic-\d+\.html$/, 'cryptic'],
+  [/-word-cryptic-\d+\.html$/, 'cryptic'], [/-logic-prism-\d+\.html$/, 'prism'], [/-logic-queue-\d+\.html$/, 'queue'],
+  [/-logic-rule-\d+\.html$/, 'rule'],
   // three July 2026 pages from before the dated names
   [/^digi-path-\d+\.html$/, 'path'], [/^digi-doku-\d+\.html$/, 'doku'], [/^DP-SWEEP-\d{4}-\d{2}-\d{2}\.html$/, 'sweep'],
 ];

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="dn:headline"   content="Prism 0012">
+<meta name="dn:standfirst" content="Three prisms are hidden in the box. Shine beams of light in and work out where they are.">
+<meta name="dn:topic"      content="Logic">
+<meta name="dn:date"       content="2027-01-15">
+<meta name="dn:kind"       content="puzzle">
+<meta name="dn:read"       content="~2 min">
+<meta name="dn:thumb"      content="assets/prism-thumb.svg">
+<meta name="dn:badge"      content="In development">
+<meta name="theme-color" content="#2E5BFF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prism">
+<title>Prism — Noodle Puzzles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../engines/prism.css">
+</head>
+<body>
+<div class="app" id="app">
+<header>
+  <div class="masthead">
+    <div class="mono-mark">DP</div>
+    <div class="mh-text">
+      <div class="mh-name">Noodle<span class="accent">Puzzles</span></div>
+      <div class="mh-eyebrow">Prism</div>
+    </div>
+  </div>
+  <div class="streakbox">🔥 <b id="streakn">0</b></div>
+</header>
+<div class="meta">
+  <span class="tag">Prism</span>
+  <span id="pid">DP·PRSM·0012</span>
+  <span>·</span>
+  <span id="pband">medium</span>
+  <span id="timer">0:00</span>
+</div>
+<main>
+  <div class="play" id="board">
+    <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="box" id="box" aria-label="Prism box"></div>
+  </div>
+  <div class="counts"><div><b id="beams">0</b><span>score</span></div><div><b id="placed">0/3</b><span>prisms placed</span></div></div>
+  <div class="tools">
+    <button id="hintBtn" type="button">Show a prism <small>+5</small></button>
+    <button id="checkBtn" type="button" class="go">Check</button>
+  </div>
+  <p class="msg" id="msg">Tap an arrow to shine a beam in. Tap a square to place a prism, and tap again to turn it.</p>
+  <details class="howbeams" id="howBeams"><summary>How beams behave</summary><div id="demos"></div></details>
+  <button id="revealBtn" type="button" class="quiet">Reveal the answer</button>
+</main>
+<footer>SHELL — Prism v1 · DP·PRSM·0012 · verified in code, not by eye</footer>
+</div>
+
+<div class="modal" id="modal"><div class="modalcard">
+  <h2>Solved</h2>
+  <div class="sub" id="modalsub">DP·PRSM·0012 · MEDIUM</div>
+  <div class="statrow">
+    <div class="stat"><b id="statScore">0</b><span>Score</span></div>
+    <div class="stat"><b id="statTime">0:00</b><span>Time</span></div>
+    <div class="stat"><b id="statStreak">0</b><span>Streak</span></div>
+  </div>
+  <div class="modalbtns">
+    <button id="shareBtn">Share result</button>
+    <button class="primary" id="closeBtn">Nice</button>
+  </div>
+</div></div>
+
+<script>
+/* This puzzle's data. The player is ../engines/prism.js, shared by every prism. */
+window.DN_PUZZLE={type:"prism",id:"DP·PRSM·0012",band:"medium",n:6,k:3,p:[[0,1],[18,3],[29,1]],bot:9};
+</script>
+<script src="../engines/prism.js"></script>
+</body></html>
