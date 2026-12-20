@@ -224,7 +224,7 @@
   }
 
   var PUZZLE_TYPES = [['mini','Mini'],['doku','Doku'],['sweep','Sweep'],['path','Path'],
-                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tilt','Tilt'],['redact','Redact'],['tumbler','Tumbler'],['cryptic','Cryptic']];
+                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tilt','Tilt'],['redact','Redact'],['tumbler','Tumbler'],['cryptic','Cryptic'],['prism','Prism'],['queue','Queue'],['rule','Rule']];
   var TYPE_LABEL = {}, TYPE_RANK = {};
   PUZZLE_TYPES.forEach(function(t, i){ TYPE_LABEL[t[0]] = t[1]; TYPE_RANK[t[1]] = i; });
   function puzzleType(it){
@@ -571,7 +571,7 @@
      (Daily-noodle-app labTrials). Shown under the day's set on Puzzles and leading the Lab page. */
   // Every Lab trial type, running or retired (their older days stay hidden on the Lab page). Redact was retired on
   // 20 Nov 2026 (Alec, after the day-6 read-out: half its starters never finished) and Cryptic took its slot from 21 Nov.
-  var LAB_TYPES = ['tilt', 'redact', 'tumbler', 'cryptic'];
+  var LAB_TYPES = ['tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];   // Prism, Queue, Rule: Lab, Dec 2026
   var LAB_RETIRED = { redact: '2026-11-21' }; // type → the first London day it is no longer listed
   var LAB_LINE = 'New puzzles on trial, here for a few weeks. Vote after you play: your votes help decide which become permanent dailies.';
   function labCurrent(){
@@ -733,6 +733,12 @@
         t = shownClock(r.t) || clock(r.s); return t ? 'Solved in ' + t + (num(r.h) ? (r.h === 0 ? ', no hints' : ', ' + r.h + ' hint' + (r.h === 1 ? '' : 's')) : '') : '';
       case 'tilt':
         t = shownClock(r.t) || clock(r.s); return t ? 'Out in ' + t : '';
+      case 'prism':   // Lab, Dec 2026: the score (beams + extras), lower wins
+        return r.r ? 'Revealed' : num(r.sc) ? r.sc + ' point' + (r.sc === 1 ? '' : 's') : '';
+      case 'queue':
+        t = shownClock(r.t) || clock(r.s); return t ? 'Sorted in ' + t : '';
+      case 'rule':    // Lab, Dec 2026: tests used (plus 2 a wrong rule)
+        return num(r.sc) ? r.sc + ' test' + (r.sc === 1 ? '' : 's') : '';
     }
     return '';
   }
@@ -752,7 +758,7 @@
     }
     var d = s.days && s.days[it.id];
     if(it.type === 'tangle' && d && (d.state === 'playing' || d.state === 'suspended')) return { done:false };
-    if(/^(borders|reckon|tally|tilt|redact|tumbler|cryptic)$/.test(it.type) && ((s.cur && s.cur.id === it.id) || (s.rounds && s.rounds[it.id]))) return { done:false };   // rounds: one per puzzle (22 Nov 2026)
+    if(/^(borders|reckon|tally|tilt|redact|tumbler|cryptic|prism|queue|rule)$/.test(it.type) && ((s.cur && s.cur.id === it.id) || (s.rounds && s.rounds[it.id]))) return { done:false };   // rounds: one per puzzle (22 Nov 2026)
     return null;
   }
   function showPlayed(){

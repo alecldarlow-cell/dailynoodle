@@ -307,7 +307,7 @@
     } catch (e) { return ''; }
   }
   var PATH = pathOf(location.href);
-  var PTYPE = (PATH.match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|geo-borders|word-tangle|quiz-reckon|logic-tally|logic-tilt|word-redact|word-tumbler|word-cryptic|digi-doku|digi-path)/) || [])[1] || '';
+  var PTYPE = (PATH.match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|geo-borders|word-tangle|quiz-reckon|logic-tally|logic-tilt|word-redact|word-tumbler|word-cryptic|logic-prism|logic-queue|logic-rule|digi-doku|digi-path)/) || [])[1] || '';
   if (PTYPE === 'digi-doku') PTYPE = 'logic-doku';
   if (PTYPE === 'digi-path') PTYPE = 'logic-path';
 

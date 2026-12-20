@@ -220,11 +220,11 @@
   'use strict';
   var TYPES = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
   var LABEL = { mini: 'Mini', doku: 'Doku', sweep: 'Sweep', path: 'Path', link: 'Link', tangle: 'Tangle', borders: 'Borders', reckon: 'Reckon', tally: 'Tally',
-    tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic', lab: 'Lab' };
+    tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic', prism: 'Prism', queue: 'Queue', rule: 'Rule', lab: 'Lab' };
   /* The Lab in the Archive (20 Nov 2026, Alec, as the app): a Lab choice listing every Lab trial puzzle before today, and
      All also lists the Lab puzzles you've played (finished or part-played), each with a small pink "Lab trial" label on its
      tile. Retired trials are marked. Lab puzzles stay off the calendar. front.js LAB_RETIRED keeps the same list. */
-  var LAB = ['tilt', 'redact', 'tumbler', 'cryptic'];
+  var LAB = ['tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];
   var LAB_RETIRED = { redact: '2026-11-21' };
   /* Lab types whose every past puzzle is listed in All, played or not (26 Nov 2026, Alec: Cryptic's missed days
      should be easy to catch up on); the other trials still show in All only once played. Daily-noodle-app LAB_IN_ALL. */
