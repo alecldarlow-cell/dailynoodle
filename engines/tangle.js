@@ -614,16 +614,37 @@ function recapNode(found){
   let h=`<div class="fin-meter"><span>You found ${got.length} of ${P.main.length}</span><span>${score} of ${all} points</span></div>`+
     `<div class="fin-bar"><i style="width:${Math.round(100*got.length/P.main.length)}%"></i></div>`+
     `<div class="fin-key"><span><i class="fin-k-got"></i>Found</span><span><i class="fin-k-miss"></i>Missed</span><span><i class="fin-k-star"></i>Longest word, double points</span></div>`;
+  // the day's board (20 Dec 2026, Alec: players want to see it at the end); tap a word to trace it
+  h+=`<div class="fin-tg"><div class="fin-tg-grid" role="img" aria-label="Today’s board">`+
+    P.tiles.map((t,i)=>`<i data-i="${i}"${t==='QU'?' class="qu"':''}>${t==='QU'?'Qu':esc(t)}<b></b></i>`).join('')+
+    `</div><p class="fin-tg-cap" aria-live="polite">Tap a word to see it on the board.</p></div>`;
   for(const L of Object.keys(g).map(Number).sort((a,b)=>b-a)){
     const ws=g[L].slice().sort((a,b)=>(found.includes(b)-found.includes(a))||a.localeCompare(b)),n=ws.filter(w=>found.includes(w)).length,per=L-2;
     h+=`<div class="fin-wl"><h4><span>${L} letters, ${plural(per,'point','points')} each</span><span>${n} of ${ws.length}</span></h4><div class="fin-ws">`;
-    ws.forEach((w,i)=>{h+=`<span class="fin-w ${found.includes(w)?'got':'miss'}${w===P.star?' star':''}${i>=12?' over':''}">${esc(w)}<sup>${pts(w)}</sup></span>`;});
+    ws.forEach((w,i)=>{h+=`<span class="fin-w ${found.includes(w)?'got':'miss'}${w===P.star?' star':''}${i>=12?' over':''}" data-w="${esc(w)}" role="button" tabindex="0" aria-pressed="false">${esc(w)}<sup>${pts(w)}</sup></span>`;});
     h+='</div>'+(ws.length>12?`<button type="button" class="fin-more">Show ${ws.length-12} more</button>`:'')+'</div>';
   }
   const bf=found.filter(w=>BONUS.has(w));
   h+=`<details class="fin-rare"><summary>Rarer words: ${bf.length} of ${P.bonus.length} found</summary><p>${P.bonus.map(w=>esc(found.includes(w)?w+' ✓':w)).join(' \u00b7 ')}</p></details>`;
   const d=document.createElement('div');d.innerHTML=h;
-  d.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fin-more');if(b)b.parentNode.classList.add('open');});
+  const cells=[...d.querySelectorAll('.fin-tg-grid i')],cap=d.querySelector('.fin-tg-cap');
+  let shown=null;
+  const trace=chip=>{
+    const w=chip&&chip!==shown?chip.dataset.w:null,p=w?(findPath(w)||[]):[];
+    d.querySelectorAll('.fin-w.on').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false');});
+    cells.forEach((c,i)=>{const k=p.indexOf(i);c.classList.toggle('on',k>=0);c.classList.toggle('first',k===0);c.querySelector('b').textContent=k>=0?k+1:'';});
+    shown=w?chip:null;
+    if(w){chip.classList.add('on');chip.setAttribute('aria-pressed','true');}
+    cap.textContent=w?`${w.toUpperCase()}, ${plural(pts(w),'point','points')}${found.includes(w)?', found':', missed'}. Tap again to clear.`:'Tap a word to see it on the board.';
+    const tg=d.querySelector('.fin-tg');tg.classList.toggle('pin',!!w);   // while a word is traced the board stays in view above the lists
+    // a chip that the pinned board now covers is moved down into view below it
+    if(w)requestAnimationFrame(()=>{const gap=tg.getBoundingClientRect().bottom+8-chip.getBoundingClientRect().top,sc=$('winModal');if(gap>0&&sc)sc.scrollBy(0,-gap);});
+  };
+  d.addEventListener('click',e=>{const t=e.target.closest&&e.target;if(!t)return;
+    const b=t.closest('.fin-more');if(b){b.parentNode.classList.add('open');return;}
+    const c=t.closest('.fin-w[data-w]');if(c){trace(c);return;}
+    if(shown&&t.closest('.fin-tg.pin'))trace(shown);});   // a tap on the pinned board clears it too
+  d.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest&&e.target.closest('.fin-w[data-w]');if(c){e.preventDefault();trace(c);}});
   return d;
 }
 function wordsHTML(found){
