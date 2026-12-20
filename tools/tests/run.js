@@ -292,6 +292,16 @@ const TESTS = {
     ok(bank.got === words.length && bank.over === 0 && bank.more >= 1, `tangle: word bank shows ${bank.got} found, ${bank.miss} missed, long groups collapsed`);
     await tap(p, p.locator('.fin-more').first()); await wait(p, 200);
     ok(await p.locator('.fin-wl.open').count() === 1, 'tangle: Show more opens its group');
+    // TANGLE-BOARD (20 Dec 2026): the day's board shows at the end; a tapped word lights its trace in order, again clears it
+    const tiles = await p.evaluate(() => [...document.querySelectorAll('.fin-tg-grid i')].map(i => i.firstChild.textContent));
+    const P = await p.evaluate(() => window.DN_PUZZLE || PUZZLE);
+    ok(tiles.length === 16 && tiles.join('') === P.tiles.map(t => t === 'QU' ? 'Qu' : t).join(''), 'tangle: the finish sheet shows the day’s board');
+    const star = p.locator('.fin-w.star'); await tap(p, star); await wait(p, 150);
+    const lit = await p.evaluate(() => [...document.querySelectorAll('.fin-tg-grid i')].map((i, k) => [k, i.classList.contains('on'), i.querySelector('b').textContent]).filter(x => x[1]).sort((a, b) => a[2] - b[2]).map(x => x[0]));
+    ok(JSON.stringify(lit) === JSON.stringify(P.starPath) && await star.getAttribute('aria-pressed') === 'true', `tangle: tapping the longest word traces it on the board (${lit})`);
+    ok(/^[A-Z]+, \d+ points, (found|missed)\./.test(await text(p, '.fin-tg-cap')) && await p.locator('.fin-tg.pin').count() === 1, 'tangle: the caption names the word and the board stays in view');
+    await tap(p, star); await wait(p, 150);
+    ok(await p.locator('.fin-tg-grid i.on').count() === 0 && await p.locator('.fin-tg.pin').count() === 0, 'tangle: tapping it again clears the trace');
     await shareClipboard(p, ctx, 'tangle', 'Can you beat me?');
     await reopen(p, ev, 'tangle');
     ok(await text(p, '#winTitle') === 'Your score', 'tangle: reopened later, the title says Your score, not Time’s up');
