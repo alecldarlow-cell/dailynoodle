@@ -53,7 +53,10 @@ const TYPES = {
   "logic-tilt":     { key: "tilt",    id: "TILT",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab from 6 Nov 2026
   "word-redact":    { key: "redact",  id: "REDA",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab from 6 Nov 2026
   "word-tumbler":   { key: "tumbler", id: "TUMB",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab from 6 Nov 2026
-  "word-cryptic":   { key: "cryptic", id: "CRYP",  serial: true,  topic: "Word",      gridMask: false, lab: true }   // Lab, built 12 Nov 2026 (first day 22 Nov)
+  "word-cryptic":   { key: "cryptic", id: "CRYP",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab, built 12 Nov 2026 (first day 22 Nov)
+  "logic-prism":    { key: "prism",   id: "PRSM",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab, built 20 Dec 2026
+  "logic-queue":    { key: "queue",   id: "QUEU",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab, built 20 Dec 2026
+  "logic-rule":     { key: "rule",    id: "RULE",  serial: true,  topic: "Logic",     gridMask: false, lab: true }   // Lab, built 20 Dec 2026
 };
 const PUZZLE_TOPICS = new Set(Object.values(TYPES).map(t => t.topic));
 const FNAME = new RegExp(`^(\\d{4}-\\d{2}-\\d{2})-(${Object.keys(TYPES).join("|")})(?:-(\\d{4}))?\\.html$`);
@@ -279,7 +282,7 @@ for (const f of files.sort()) {
   else if (!rec.id.includes(`·${t.id}·`) && !rec.id.includes(`-${t.id}-`)) note("ERROR", t.key, f, `puzzle id ${rec.id} is not a DP·${t.id}· id`);
   else if (t.serial && !rec.id.endsWith(String(serial))) note("ERROR", t.key, f, `visible id ${rec.id} disagrees with filename serial ${serial}`);
   else if (!t.serial && !rec.id.endsWith(date)) note("ERROR", t.key, f, `visible id ${rec.id} disagrees with filename date ${date}`);
-  if (t.key !== "borders" && t.key !== "reckon" && t.key !== "tally" && t.key !== "tilt" && t.key !== "redact" && t.key !== "tumbler" && t.key !== "cryptic" && !rec.d4) note("WARN", t.key, f, "could not compute a dedup key (solution literal unreadable)");
+  if (t.key !== "borders" && t.key !== "reckon" && t.key !== "tally" && t.key !== "tilt" && t.key !== "redact" && t.key !== "tumbler" && t.key !== "cryptic" && t.key !== "prism" && t.key !== "queue" && t.key !== "rule" && !rec.d4) note("WARN", t.key, f, "could not compute a dedup key (solution literal unreadable)");
   if (rec.hasGridLiteral && (t.key === "mini" || t.key === "doku") && badShape(r.grid))
     note("ERROR", t.key, f, "grid layout reads as a swastika (letters or black squares) — never ship");
   if (rec.hasGridLiteral && (t.key === "mini" || t.key === "doku") && spinning(r.grid)) {

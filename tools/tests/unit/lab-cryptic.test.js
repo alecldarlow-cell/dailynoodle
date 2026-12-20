@@ -12,7 +12,7 @@ const READOUT = fs.readFileSync(path.join(dir, '2026-11-17-lab-readout.sql'), 'u
 const CRYPTIC = fs.readFileSync(path.join(dir, '2026-11-20-lab-cryptic.sql'), 'utf8');
 const A = n => `00000000-0000-4000-8000-00000000000${n}`;
 
-async function db() {
+async function db(extra) {
   const d = new PGlite();
   await d.exec(`
     create role anon; create role authenticated;
@@ -30,6 +30,7 @@ async function db() {
   await d.exec(READOUT);
   await d.exec(CRYPTIC);
   await d.exec(CRYPTIC); // safe to re-run
+  if (extra) { await d.exec(extra); await d.exec(extra); }   // and the next migration, twice
   return d;
 }
 
@@ -67,6 +68,46 @@ test('LAB-CRYPTIC-03: GIVEN the Cryptic migration WHEN a signed-in player syncs 
   const d = await db();
   try {
     await d.exec(`insert into sync.saves values ('${A(1)}', 'digi-cryptic-v1', '{}'), ('${A(1)}', 'digi-cryptic-streak', '{}')`);
+    await assert.rejects(d.exec(`insert into sync.saves values ('${A(1)}', 'digi-nope-v1', '{}')`), /sync_key_allowed/);
+  } finally { await d.close(); }
+});
+
+// Prism, Queue and Rule (20 Dec 2026): 2026-12-20-lab-prism-queue-rule.sql on top of the Cryptic one.
+const TRIO = fs.readFileSync(path.join(dir, '2026-12-20-lab-prism-queue-rule.sql'), 'utf8');
+
+test('LAB-TRIO-01: GIVEN the Prism/Queue/Rule migration WHEN players vote on each THEN the votes are kept, and an unknown type is still refused', async () => {
+  const d = await db(TRIO);
+  try {
+    for (const [i, t] of ['prism', 'queue', 'rule', 'cryptic'].entries()) await d.query(`select public.lab_vote('${A(i + 1)}', '${t}', true, 'app')`);
+    try { await d.query(`select public.lab_vote('${A(9)}', 'nonsense', true, 'web')`); } catch (e) { /* refused */ }
+    const rows = (await d.query(`select type from insights.lab_votes order by type`)).rows.map(r => r.type);
+    assert.deepEqual(rows, ['cryptic', 'prism', 'queue', 'rule']);
+  } finally { await d.close(); }
+});
+
+test('LAB-TRIO-02: GIVEN plays of each WHEN the admin reads the Lab THEN each is counted under its own type and Cryptic still is', async () => {
+  const d = await db(TRIO);
+  try {
+    await d.exec(`insert into insights.page_loads values
+      ('reports/2026-12-16-logic-prism-0001.html', 'puzzles', '${A(1)}', '2026-12-20', true, 'solved', 90),
+      ('reports/2026-12-16-logic-queue-0001.html', 'puzzles', '${A(2)}', '2026-12-20', true, 'solved', 60),
+      ('reports/2026-12-17-logic-queue-0002.html', 'puzzles', '${A(2)}', '2026-12-21', true, 'solved', 50),
+      ('reports/2026-12-16-logic-rule-0001.html', 'puzzles', '${A(3)}', '2026-12-20', true, 'solved', 40),
+      ('reports/2026-12-20-word-cryptic-0030.html', 'puzzles', '${A(4)}', '2026-12-20', true, 'solved', 40)`);
+    await d.query(`insert into auth.who values (null, 'alec@example.com')`);
+    const out = (await d.query(`select public.admin_lab('2026-12-01', '2026-12-31') v`)).rows[0].v;
+    const by = Object.fromEntries(out.types.map(t => [t.type, t]));
+    assert.deepEqual(Object.keys(by).sort(), ['cryptic', 'prism', 'queue', 'redact', 'rule', 'tilt', 'tumbler']);
+    for (const t of ['prism', 'queue', 'rule', 'cryptic']) assert.equal(by[t].starters, 1, t);
+    assert.equal(by.queue.returners, 1);
+    assert.equal(by.prism.returners, 0);
+  } finally { await d.close(); }
+});
+
+test('LAB-TRIO-03: GIVEN the migration WHEN a signed-in player syncs THEN the new keys are accepted and unknown keys still refused', async () => {
+  const d = await db(TRIO);
+  try {
+    for (const t of ['prism', 'queue', 'rule', 'cryptic']) await d.exec(`insert into sync.saves values ('${A(1)}', 'digi-${t}-v1', '{}'), ('${A(1)}', 'digi-${t}-streak', '{}')`);
     await assert.rejects(d.exec(`insert into sync.saves values ('${A(1)}', 'digi-nope-v1', '{}')`), /sync_key_allowed/);
   } finally { await d.close(); }
 });

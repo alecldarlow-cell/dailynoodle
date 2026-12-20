@@ -54,7 +54,7 @@ try {
   const perm=debt.filter(d=>d.permanent).length;
   console.log('Registry: no new errors; '+errors.length+' exact archive exceptions ('+perm+' accepted history, '+(debt.length-perm)+' dated; see test-results/registry.log).');
   const {G:link}=require('../build-link-batch'),{G:pg,grade}=require('../build-path-batch'),sweep=require('../build-sweep-batch');
-  const {broadAlts}=require('../doku-broad-check'),reckon=require('../build-reckon-batch'),tally=require('../tally'),tilt=require('../tilt'),redact=require('../redact'),tumbler=require('../tumbler'),cryptic=require('../cryptic');
+  const {broadAlts}=require('../doku-broad-check'),reckon=require('../build-reckon-batch'),tally=require('../tally'),tilt=require('../tilt'),redact=require('../redact'),tumbler=require('../tumbler'),cryptic=require('../cryptic'),prism=require('../prism'),queue=require('../queue'),rule=require('../rule');
   const {tangleQuality}=require('../tangle-quality');   // dead-tile rule (Alec, 28 Nov 2026; boards rebuilt 29 Nov)
   const dokuGrade=require('../doku-grade');   // Doku rule: no trial and error, and the letter cap (Alec, 28 Nov 2026; stock fixed 29 Nov, #216/#227)
   const veto=require('../word-veto'),banned=new Set([...veto.BLOCKED,...veto.SENSITIVE,...veto.VETO]);
@@ -73,7 +73,7 @@ try {
   let through=today;const n=new Date(today+'T12:00Z');n.setUTCDate(n.getUTCDate()+7);through=n.toISOString().slice(0,10);
   let checked=0;
   for(const file of fs.readdirSync(path.join(ROOT,'reports')).sort()){
-    if(!/^\d{4}-\d{2}-\d{2}-(crossword-mini|logic-(doku|sweep|path|tally|tilt)|word-(link|tangle|redact|tumbler|cryptic)|geo-borders|quiz-reckon)/.test(file))continue;
+    if(!/^\d{4}-\d{2}-\d{2}-(crossword-mini|logic-(doku|sweep|path|tally|tilt|prism|queue|rule)|word-(link|tangle|redact|tumbler|cryptic)|geo-borders|quiz-reckon)/.test(file))continue;
     const day=file.slice(0,10);if(day<today||(!all&&day>through))continue;
     const p=read(path.join(ROOT,'reports',file));let gate;
     if(file.includes('crossword-mini')){
@@ -94,6 +94,9 @@ try {
     else if(file.includes('word-tumbler')){const errs=tumbler.check(p);gate={pass:!errs.length,checks:errs};}   // Tumbler (Lab, 6 Nov 2026): tools/tumbler.js
     else if(file.includes('word-redact')){const errs=redact.check(p);gate={pass:!errs.length,checks:errs};}   // Redact (Lab, 6 Nov 2026): tools/redact.js
     else if(file.includes('logic-tilt')){const errs=tilt.check(p);gate={pass:!errs.length,checks:errs};}   // Tilt (Lab, 6 Nov 2026): tools/tilt.js
+    else if(file.includes('logic-prism')){const errs=prism.check(p);gate={pass:!errs.length,checks:errs};}   // Prism (Lab, Dec 2026): tools/prism.js
+    else if(file.includes('logic-queue')){const errs=queue.check(p);gate={pass:!errs.length,checks:errs};}   // Queue (Lab, Dec 2026): tools/queue.js
+    else if(file.includes('logic-rule')){const errs=rule.check(p);gate={pass:!errs.length,checks:errs};}   // Rule (Lab, Dec 2026): tools/rule.js
     else {assert.equal(p.qs.length,10,file);for(const q of p.qs)assert.ok(q.o.includes(q.n),file+' has no correct answer');gate={pass:true};}
     assert.ok(gate&&gate.pass,file+' fails its ship gate: '+JSON.stringify(gate?.checks));checked++;
   }
