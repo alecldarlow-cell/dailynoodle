@@ -36,7 +36,7 @@
   function slides(y) {
     var out = [], max, bars;
     out.push({ k: 'intro', c: 'green', h: '<p class="yr-lead">Your year in Noodle</p><p class="yr-serif yr-huge">' + y.year + '</p>' + NOODLE +
-      '<p class="yr-body">Nine puzzles a day, one noodle-shaped year. Here’s how yours went.</p>' });
+      '<p class="yr-body">Puzzles every day, one noodle-shaped year. Here’s how yours went.</p>' });
     out.push({ k: 'finished', c: 'gold', h: '<p class="yr-lead">You finished</p><p class="yr-num">' + fmt(y.finished) + '</p><p class="yr-serif yr-it yr-word">puzzle' + s(y.finished) + '</p>' +
       '<p class="yr-rule"><b>' + fmt(y.days) + '</b> day' + s(y.days) + ' with at least one</p>' });
     if (y.longest >= 2) {

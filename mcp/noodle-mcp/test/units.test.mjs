@@ -20,7 +20,10 @@ test('GIVEN the site\'s house lines in tools/standfirst.js THEN the server uses 
 });
 
 test('GIVEN puzzles-today.json THEN the nine daily types match the site\'s daily set, in order', () => {
-  assert.deepEqual(TODAY.items.map((i) => i.type), TYPES);
+  // Tumbler, the site's tenth daily from 21 Dec 2026, isn't offered in chat until the frozen schemas are widened
+  // (src/site.js leaves it out), so the site's set is the nine plus, from then, Tumbler at the end.
+  const site = TODAY.items.map((i) => i.type);
+  assert.deepEqual(site.filter((t) => t !== 'tumbler'), TYPES);
   for (const t of TYPES) assert.ok(NAMES[t]);
 });
 

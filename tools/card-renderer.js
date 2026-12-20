@@ -11,7 +11,7 @@
   }
 
   var PUZZLE_TYPES = [['mini','Mini'],['doku','Doku'],['sweep','Sweep'],['path','Path'],
-                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tilt','Tilt'],['redact','Redact'],['tumbler','Tumbler'],['cryptic','Cryptic'],['prism','Prism'],['queue','Queue'],['rule','Rule']];
+                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tumbler','Tumbler'],['tilt','Tilt'],['redact','Redact'],['cryptic','Cryptic'],['prism','Prism'],['queue','Queue'],['rule','Rule']];
   var TYPE_LABEL = {}, TYPE_RANK = {};
   PUZZLE_TYPES.forEach(function(t, i){ TYPE_LABEL[t[0]] = t[1]; TYPE_RANK[t[1]] = i; });
   function puzzleType(it){
@@ -119,7 +119,7 @@
   }
 
   /* Puzzles' order (7 Nov 2026): the day's set first, in the daily order (Mini, Doku, Sweep, Path, Link,
-     Tangle, Borders, Reckon, Tally), then every older card in feed order. The day is the newest released
+     Tangle, Borders, Reckon, Tally, Tumbler), then every older card in feed order. The day is the newest released
      day up to today, so before today's build it is still yesterday's. Shared by the build and front.js. */
   function daySet(items, today){
     var day = '';

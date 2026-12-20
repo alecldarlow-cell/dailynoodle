@@ -34,11 +34,11 @@ test('GUIDE-PAGES-03 the full guide gains one link per section and is otherwise 
  assert.equal(text(once.replace(/<p class="guide-links">[\s\S]*?<\/p>/g,'')),text(GUIDE));
  for(const type of Object.keys(PAGES))assert.equal((once.match(new RegExp('id="'+type+'"','g'))||[]).length,1);
 });
-test('GUIDE-PAGES-04 write() makes nine pages beside the guide, and nothing without one',t=>{
+test('GUIDE-PAGES-04 write() makes a page per daily (ten from 21 Dec 2026) beside the guide, and nothing without one',t=>{
  const site=fs.mkdtempSync(path.join(os.tmpdir(),'gp-'));t.after(()=>fs.rmSync(site,{recursive:true,force:true}));
  assert.equal(write(site),0);
  fs.writeFileSync(path.join(site,'how-to-play.html'),GUIDE);
- assert.equal(write(site),9);assert.equal(write(site),9);
+ assert.equal(write(site),10);assert.equal(write(site),10);
  assert.deepEqual(fs.readdirSync(path.join(site,'how-to-play')).sort(),Object.keys(PAGES).map(t=>t+'.html').sort());
  assert.equal(fs.readFileSync(path.join(site,'how-to-play.html'),'utf8'),linkGuide(GUIDE));
  assert.doesNotMatch(fs.readFileSync(path.join(site,rel('mini')),'utf8'),/More about Mini/,'pages are built from the guide before its links are added');

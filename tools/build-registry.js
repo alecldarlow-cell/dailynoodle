@@ -50,9 +50,9 @@ const TYPES = {
   "quiz-reckon":    { key: "reckon",  id: "RECK",  serial: true,  topic: "Quiz",      gridMask: false },
   "word-tangle":    { key: "tangle",  id: "TANG",  serial: true,  topic: "Word",      gridMask: true, gridChars: /^[.]*$/ },
   "logic-tally":    { key: "tally",   id: "TALLY", serial: true,  topic: "Logic",     gridMask: false },  // daily from 5 Nov 2026
-  "logic-tilt":     { key: "tilt",    id: "TILT",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab from 6 Nov 2026
-  "word-redact":    { key: "redact",  id: "REDA",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab from 6 Nov 2026
-  "word-tumbler":   { key: "tumbler", id: "TUMB",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab from 6 Nov 2026
+  "logic-tilt":     { key: "tilt",    id: "TILT",  serial: true,  topic: "Logic",     gridMask: false, lab: true, retired: "2026-12-21" },  // Lab 6 Nov–20 Dec 2026; retired, its pages kept for the Archive
+  "word-redact":    { key: "redact",  id: "REDA",  serial: true,  topic: "Word",      gridMask: false, lab: true, retired: "2026-11-21" },  // Lab 6–20 Nov 2026; retired
+  "word-tumbler":   { key: "tumbler", id: "TUMB",  serial: true,  topic: "Word",      gridMask: false },  // Lab from 6 Nov 2026; the tenth daily from 21 Dec 2026
   "word-cryptic":   { key: "cryptic", id: "CRYP",  serial: true,  topic: "Word",      gridMask: false, lab: true },  // Lab, built 12 Nov 2026 (first day 22 Nov)
   "logic-prism":    { key: "prism",   id: "PRSM",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab, built 20 Dec 2026
   "logic-queue":    { key: "queue",   id: "QUEU",  serial: true,  topic: "Logic",     gridMask: false, lab: true },  // Lab, built 20 Dec 2026
@@ -351,7 +351,8 @@ for (const [type, rows] of Object.entries(byType)) {
     bands: rows.reduce((a, r) => (a[r.band] = (a[r.band] || 0) + 1, a), {})
   };
   if (gaps.length) note("ERROR", type, "-", `${gaps.length} missing day(s); first is ${gaps[0]}`);
-  if (runway < 30) note(Object.values(TYPES).some(t => t.key === type && t.lab) ? "WARN" : "ERROR", type, "-", `only ${runway} days of runway left — goes dark ${firstMissing}`);
+  // a retired Lab trial (Redact, Tilt) has no runway to keep: its pages stay for the Archive
+  if (runway < 30 && !Object.values(TYPES).some(t => t.key === type && t.retired)) note(Object.values(TYPES).some(t => t.key === type && t.lab) ? "WARN" : "ERROR", type, "-", `only ${runway} days of runway left — goes dark ${firstMissing}`);
 }
 
 /* --- answer repetition (Mini), against the length ladder --------------- */

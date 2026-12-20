@@ -1,10 +1,10 @@
 # The Daily Noodle
 
-**Nine free daily puzzles in British English, new every morning**, at
+**Ten free daily puzzles in British English, new every morning**, at
 **https://dailynoodle.co.uk**: Mini (a small crossword), Doku (letter logic), Sweep (minesweeper
 you can always solve without guessing), Path (a number trail), Link (four hidden word groups),
 Tangle (a 90-second word grid), Borders (name the country from its outline), Reckon (estimate ten
-numbers) and Tally (a small calcudoku). Everyone gets the same puzzles each day, with streaks,
+numbers), Tally (a small calcudoku) and Tumbler (a word hidden in four wheels of letters). Everyone gets the same puzzles each day, with streaks,
 an archive and private leagues for friends and family. No adverts, and no account needed to play.
 The Android app, Daily Noodle, is on
 [Google Play](https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app)

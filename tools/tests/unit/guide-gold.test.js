@@ -11,11 +11,11 @@ const text=s=>s.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 // one record per type that is gold at exactly its threshold, and the words its target must use
 const AT={
  mini:[{s:40},['0:40','Check','Reveal']],doku:[{s:30},['0:30']],sweep:[{o:'win',s:30},['0:30']],
- path:[{s:20},['0:20']],tally:[{s:60},['1:00']],link:[{o:'win',m:0,s:60},['no mistakes','1:00']],
+ path:[{s:20},['0:20']],tally:[{s:60},['1:00']],tumbler:[{s:20},['0:20']],link:[{o:'win',m:0,s:60},['no mistakes','1:00']],
  tangle:[{s:40},['40 points or more']],borders:[{c:10,p:1000},['all ten','Show on map','1,000']],
  reckon:[{p:750},['750 points or more']],
 };
-const NAME={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally'};
+const NAME={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tumbler:'Tumbler'};
 function panelLine(type){
  const sec=HTML.match(new RegExp('<section class="guide-panel" id="'+type+'"[\\s\\S]*?</section>'));
  assert.ok(sec,'no section for '+type);
@@ -38,7 +38,7 @@ test('GUIDE-GOLD-01: GIVEN each daily guide WHEN its gold line is read THEN it n
   if(t)assert.ok(line.includes(t[0]),type+': the guide and the finish sheet ("'+reason+'") use the same time');
  }
 });
-test('GUIDE-GOLD-02: GIVEN the list under the guides WHEN read THEN it has the nine dailies in pill order, each as its own section says',()=>{
+test('GUIDE-GOLD-02: GIVEN the list under the guides WHEN read THEN it has the dailies (ten from 21 Dec 2026) in pill order, each as its own section says',()=>{
  const rows=listRows(),pills=[...HTML.matchAll(/<a class="chip" href="#(\w+)"/g)].map(m=>m[1]);
  assert.deepEqual(rows.map(r=>r[0]),pills.map(t=>NAME[t]));
  for(const [name,line] of rows)assert.equal(line,panelLine(name.toLowerCase()),name);

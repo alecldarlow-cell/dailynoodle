@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -188,7 +189,7 @@
     rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
     '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
  const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
-  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
  function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
  /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
     put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
@@ -248,12 +249,13 @@
     { id: 'tangle',  tv: 'word-tangle',    name: 'Tangle',  emoji: '🧶' },
     { id: 'borders', tv: 'geo-borders',    name: 'Borders', emoji: '🌍' },
     { id: 'reckon',  tv: 'quiz-reckon',    name: 'Reckon',  emoji: '🎯' },
-    { id: 'tally',   tv: 'logic-tally',    name: 'Tally',   emoji: '🧮' }
+    { id: 'tally',   tv: 'logic-tally',    name: 'Tally',   emoji: '🧮' },
+    { id: 'tumbler', tv: 'word-tumbler',   name: 'Tumbler', emoji: '🎛️' }   // from 21 Dec 2026
   ];
   var BY_TV = {}, BY_ID = {};
   TYPES.forEach(function (t) { BY_TV[t.tv] = t; BY_ID[t.id] = t; });
   function typeOfPath(p) {
-    var m = String(p || '').match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|word-tangle|geo-borders|quiz-reckon|logic-tally)/);
+    var m = String(p || '').match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|word-tangle|geo-borders|quiz-reckon|logic-tally|word-tumbler)/);
     return m ? BY_TV[m[1]] : null;
   }
   function dateOfPath(p) {
@@ -404,7 +406,8 @@
     { key: 'digi-tangle-v1',  code: 'TANG',  t: 'tangle',  read: function (r) { return { outcome: 'scored', score: r.s }; } },
     { key: 'digi-borders-v1', code: 'BORD',  t: 'borders', read: function (r) { return { outcome: 'scored', score: r.p, secs: r.secs }; } },
     { key: 'digi-reckon-v1',  code: 'RECK',  t: 'reckon',  read: function (r) { return { outcome: 'scored', score: r.p, secs: r.secs }; } },
-    { key: 'digi-tally-v1',   code: 'TALLY', t: 'tally',   read: function (r) { return { outcome: 'solved', secs: r.s }; } }
+    { key: 'digi-tally-v1',   code: 'TALLY', t: 'tally',   read: function (r) { return { outcome: 'solved', secs: r.s }; } },
+    { key: 'digi-tumbler-v1', code: 'TUMB',  t: 'tumbler', read: function (r) { return { outcome: 'solved', secs: r.s }; } }
   ];
   function clock(v) {
     var m = String(v || '').match(/^(\d{1,4}):(\d{2})$/);
@@ -488,7 +491,7 @@
      without overwriting newer progress, and the board id is adopted (or, if
      that browser is already in a league as someone else, offered as a choice
      here). The link is the player's key, so the page calls it personal.   */
-  var PUZZLE_KEY = /^digi-(mini|doku|sweep|path|link|tangle|borders|reckon|tally)-(v1|streak)$/;
+  var PUZZLE_KEY = /^digi-(mini|doku|sweep|path|link|tangle|borders|reckon|tally|tumbler)-(v1|streak)$/;
   var GAME_BUDGET = 40000;   // characters of game saves; puzzle saves always go
   function b64e(s) {
     return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

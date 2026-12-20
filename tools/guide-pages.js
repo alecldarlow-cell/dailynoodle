@@ -104,7 +104,12 @@ const PAGES = {
     time: CLOCK + 'the board is right.',
     ask: ['Is there only one answer?', 'Yes. Every Tally has exactly one solution, and it can be finished by logic alone, without a guess.'],
     history: { text: 'Calcudoku was invented in 2004 by Tetsuya Miyamoto, a Japanese maths teacher.',
-      src: 'https://en.wikipedia.org/wiki/KenKen', label: 'KenKen, Wikipedia' } }
+      src: 'https://en.wikipedia.org/wiki/KenKen', label: 'KenKen, Wikipedia' } },
+  tumbler: { h1: 'Tumbler: a daily hidden word puzzle', title: 'Tumbler: Daily Hidden Word Puzzle, Rules and How to Play',
+    lede: 'Tumbler is a free daily word puzzle: find the four-letter word hidden in four wheels of letters, from the clues each word you make gives.',
+    facts: [['Wheels', 'Four, with seven letters each'], ['Clues', 'Green, amber and grey, for each word you submit'], ['Scored by', 'Your time']], aka: 'hidden word puzzle, word wheel puzzle, word lock puzzle',
+    time: CLOCK + 'you find the hidden word.',
+    ask: ['What counts as a word?', 'Any everyday English word you can make on the outlined line. Made-up words, names and repeats aren’t counted, so they never cost you a clue.'] }
 };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rel = type => DIR + '/' + type + '.html';

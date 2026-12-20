@@ -2,7 +2,7 @@
 <html lang="en" data-section="admin">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-t4rwHmVE+VxsfWudUGwD2tMMwlaravi0tHuruPpVBFI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ooDTb/utTmKTIXswidxx2pj5GrA9TomnQ0SLjLnh4hE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
@@ -775,7 +775,7 @@
   ];
   var KEY = {}, SLUG = {}, NAME = {};
   TYPES.forEach(function(t){ KEY[t[0]] = t[1]; SLUG[t[1]] = t[0]; NAME[t[0]] = t[2]; NAME[t[1]] = t[2]; });
-  var DAILY = ['mini','doku','path','link','sweep','tangle','borders','reckon','tally'];
+  var DAILY = ['mini','doku','path','link','sweep','tangle','borders','reckon','tally','tumbler'];   // Tumbler from 21 Dec 2026
   var SCORED = { tangle:1, borders:1, reckon:1 }, WON = { link:1, sweep:1 };
   var TYPE_RX = new RegExp('(' + TYPES.map(function(t){ return t[0]; }).join('|') + ')');
   function ptype(path){ var m = String(path).match(TYPE_RX); return m ? m[1] : ''; }
@@ -1284,7 +1284,7 @@
           short.slice(0, 3).map(function(r){ return NAME[r.type]+' ends '+(r.last ? fmtDate(r.last)+' ('+r.days+' '+plural(r.days,'day')+')' : 'now'); }).join(' · ')+(short.length > 3 ? ' · and '+(short.length-3)+' more' : ''), 'today', 'runway');
       }
       // Lab decisions due: a trial's review date within a few days, or passed with no decision recorded.
-      var dueIn = (TARGETS && TARGETS.lab_decision_warn_days) || 3, due = Object.keys(tr).filter(function(k){ var t = tr[k]; return !t.retired && !t.decided && t.review && daysBetween(londonToday(), t.review) <= dueIn; });
+      var dueIn = (TARGETS && TARGETS.lab_decision_warn_days) || 3, due = Object.keys(tr).filter(function(k){ var t = tr[k]; return !t.retired && !t.promoted && !t.decided && t.review && daysBetween(londonToday(), t.review) <= dueIn; });
       if (due.length) {
         var rv = due.map(function(k){ return tr[k].review; }).sort()[0], late = rv < londonToday();
         act(late ? 'bad' : 'warn', (late ? 'Lab decision overdue: ' : 'Decide on ')+due.map(function(k){ return NAME[k]; }).join(', ')+(late ? '' : ' by '+fmtWeekday(rv)), 'Promote, extend or retire. The Lab tab has a suggestion for each.', 'lab');
@@ -1538,7 +1538,7 @@
 
   /* ---------------- LAB ---------------- */
   var LAB = { rows:{}, ops:null, score:null, ready:false };
-  function trials(){ var t = TARGETS && TARGETS.lab && TARGETS.lab.trials || {}; return Object.keys(t).map(function(k){ return { type:k, from:t[k].from, review:t[k].review, retired:t[k].retired }; }); }
+  function trials(){ var t = TARGETS && TARGETS.lab && TARGETS.lab.trials || {}; return Object.keys(t).map(function(k){ return { type:k, from:t[k].from, review:t[k].review, retired:t[k].retired || t[k].promoted, promoted:t[k].promoted }; }); }   // promoted (Tumbler, 21 Dec 2026): off the Lab tab like a retired trial, listed as promoted
   function loadLab(){
     var y = addDays(londonToday(), -1), live = trials().filter(function(t){ return !t.retired; }), froms = {};
     live.forEach(function(t){ (froms[t.from] = froms[t.from] || []).push(t.type); });
@@ -1637,8 +1637,9 @@
       {key:'median_solve_secs', label:'Median time', fmt:function(t){ return clock(t.median_solve_secs); }},
       {key:'yes', label:'Votes', def:'labvotes', fmt:function(t){ var v=(t.yes||0)+(t.no||0); return v ? n(t.yes)+' yes · '+n(t.no)+' no<span class="meta">'+t.pct_yes+'% yes · app '+n(t.app.yes)+'/'+n(t.app.no)+' · web '+n(t.web.yes)+'/'+n(t.web.no)+'</span>' : '–'; }}
     ], rows, { sortKey:'type', sortDir:'asc' });
-    var ret = trials().filter(function(t){ return t.retired; });
-    $('#labRetired').textContent = ret.length ? 'Retired: ' + ret.map(function(t){ var p = pace[t.type]; return NAME[t.type]+' ('+fmtDay(t.retired)+(p ? ', '+p.yes+' Yes of '+p.total : '')+')'; }).join(', ') + '.' : '';
+    var ended = function(list){ return list.map(function(t){ var p = pace[t.type]; return NAME[t.type]+' ('+fmtDay(t.promoted || t.retired)+(p ? ', '+p.yes+' Yes of '+p.total : '')+')'; }).join(', '); };
+    var ret = trials().filter(function(t){ return t.retired && !t.promoted; }), pro = trials().filter(function(t){ return t.promoted; });
+    $('#labRetired').textContent = (pro.length ? 'Promoted to a daily: ' + ended(pro) + '. ' : '') + (ret.length ? 'Retired: ' + ended(ret) + '.' : '');
   }
   // The 17 Nov plain-language read-out, per trial.
   function labRead(t){

@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -188,7 +189,7 @@
     rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
     '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
  const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
-  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
  function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
  /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
     put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
@@ -245,7 +246,7 @@
 'use strict';
 
 const OFF = false;
-const VERSION = 'nn-12-year';   // 13 Dec 2026: dn-stats.js, dn-year.js and year.css join CORE (the year story)
+const VERSION = 'nn-13-tumbler';   // 20 Dec 2026: Tumbler goes daily (its thumb joins CORE); 13 Dec 2026: dn-stats.js, dn-year.js and year.css join CORE (the year story)
 const PAGES = 'nn-pages-' + VERSION;      // this site's files
 const FONTS = 'nn-fonts-' + VERSION;      // Google Fonts (stylesheets and font files)
 const MAX_ENTRIES = 400;                  // pages cache trimmed past this, oldest first
@@ -258,7 +259,7 @@ const CORE = [
   '/front.css', '/front.js', '/dn-nav.js', '/dn-track.js', '/dn-app.js', '/dn-board.js', '/dn-sync.js', '/dn-stats.js', '/dn-year.js', '/year.css',
   '/feed.json', '/feed-today.json', '/puzzles-today.json', '/manifest.webmanifest',
   '/icons/favicon.svg', '/icons/favicon-32.png', '/icons/icon-192.png',
-  '/assets/borders-thumb.svg', '/assets/tangle-thumb.svg', '/assets/reckon-thumb.svg', '/assets/tally-thumb.svg',
+  '/assets/borders-thumb.svg', '/assets/tangle-thumb.svg', '/assets/reckon-thumb.svg', '/assets/tally-thumb.svg', '/assets/tumbler-thumb.svg',
   '/assets/mini-thumb.svg', '/assets/doku-thumb.svg', '/assets/path-thumb.svg', '/assets/sweep-thumb.svg', '/assets/link-thumb.svg',
   '/engines/finish.css', '/engines/finish.js', '/engines/house.css', '/engines/house.js'
 ];

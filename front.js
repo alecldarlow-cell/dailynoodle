@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -188,7 +189,7 @@
     rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
     '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
  const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
-  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
  function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
  /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
     put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
@@ -224,7 +225,7 @@
   }
 
   var PUZZLE_TYPES = [['mini','Mini'],['doku','Doku'],['sweep','Sweep'],['path','Path'],
-                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tilt','Tilt'],['redact','Redact'],['tumbler','Tumbler'],['cryptic','Cryptic'],['prism','Prism'],['queue','Queue'],['rule','Rule']];
+                      ['link','Link'],['tangle','Tangle'],['borders','Borders'],['reckon','Reckon'],['tally','Tally'],['tumbler','Tumbler'],['tilt','Tilt'],['redact','Redact'],['cryptic','Cryptic'],['prism','Prism'],['queue','Queue'],['rule','Rule']];
   var TYPE_LABEL = {}, TYPE_RANK = {};
   PUZZLE_TYPES.forEach(function(t, i){ TYPE_LABEL[t[0]] = t[1]; TYPE_RANK[t[1]] = i; });
   function puzzleType(it){
@@ -332,7 +333,7 @@
   }
 
   /* Puzzles' order (7 Nov 2026): the day's set first, in the daily order (Mini, Doku, Sweep, Path, Link,
-     Tangle, Borders, Reckon, Tally), then every older card in feed order. The day is the newest released
+     Tangle, Borders, Reckon, Tally, Tumbler), then every older card in feed order. The day is the newest released
      day up to today, so before today's build it is still yesterday's. Shared by the build and front.js. */
   function daySet(items, today){
     var day = '';
@@ -571,8 +572,10 @@
      (Daily-noodle-app labTrials). Shown under the day's set on Puzzles and leading the Lab page. */
   // Every Lab trial type, running or retired (their older days stay hidden on the Lab page). Redact was retired on
   // 20 Nov 2026 (Alec, after the day-6 read-out: half its starters never finished) and Cryptic took its slot from 21 Nov.
-  var LAB_TYPES = ['tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];   // Prism, Queue, Rule: Lab, Dec 2026
-  var LAB_RETIRED = { redact: '2026-11-21' }; // type → the first London day it is no longer listed
+  // 20 Dec 2026 (Alec): Tumbler went daily from 21 Dec (its pages lost the badge, so it is no longer a Lab type) and
+  // Tilt was retired the same day, its pages kept for the Archive.
+  var LAB_TYPES = ['tilt', 'redact', 'cryptic', 'prism', 'queue', 'rule'];   // Prism, Queue, Rule: Lab, Dec 2026
+  var LAB_RETIRED = { redact: '2026-11-21', tilt: '2026-12-21' }; // type → the first London day it is no longer listed
   var LAB_LINE = 'New puzzles on trial, here for a few weeks. Vote after you play: your votes help decide which become permanent dailies.';
   function labCurrent(){
     var today = londonDay(), y = window.dnCore.dayBefore(today), out = [];
@@ -635,8 +638,8 @@
      Consecutive London days with at least one puzzle finished, from the
      players' own saves; the same count the finish sheet shows. */
   function showRun(){
-    var KEYS = ['digi-mini-v1','digi-doku-v1','digi-sweep-v1','digi-path-v1','digi-link-v1','digi-tangle-v1','digi-borders-v1','digi-reckon-v1','digi-tally-v1'],
-        STREAKS = ['digi-mini-streak','digi-doku-streak','digi-link-streak','digi-sweep-streak','digi-path-streak','digi-tally-streak'], days = {};
+    var KEYS = ['digi-mini-v1','digi-doku-v1','digi-sweep-v1','digi-path-v1','digi-link-v1','digi-tangle-v1','digi-borders-v1','digi-reckon-v1','digi-tally-v1','digi-tumbler-v1'],
+        STREAKS = ['digi-mini-streak','digi-doku-streak','digi-link-streak','digi-sweep-streak','digi-path-streak','digi-tally-streak','digi-tumbler-streak'], days = {};
     function read(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
     KEYS.forEach(function(k){ var s = read(k); if (s && s.done) for (var id in s.done) { var d = s.done[id] && (s.done[id].d || s.done[id].on); if (d) days[d] = 1; } });
     STREAKS.forEach(function(k){ var s = read(k); if (s && Array.isArray(s.dates)) s.dates.forEach(function(d){ days[d] = 1; }); });

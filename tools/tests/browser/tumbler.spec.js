@@ -1,7 +1,7 @@
 'use strict';
-/* Tumbler (engines/tumbler.js; reports/*-word-tumbler-NNNN.html, Lab from 6 Nov 2026): the house start card, real turns,
+/* Tumbler (engines/tumbler.js; reports/*-word-tumbler-NNNN.html, Lab from 6 Nov 2026, the tenth daily from 21 Dec 2026): the house start card, real turns,
    a non-word refused, a wrong word's clues, a repeat refused, resume after a reload, the finish sheet with the share
-   line and Lab address, the saved record and streak, a reopened board that logs no second finish, and the tracker. */
+   line and short link, the saved record and streak, a reopened board that logs no second finish, and the tracker. */
 const {test,expect,H,goto}=require('./support');
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const T=require('../../tumbler');
@@ -45,8 +45,10 @@ test('TUMBLER-E2E-01: start card, turns, a non-word, a clue, a repeat, resume af
  await expect(sheet.locator('.fin-kick')).toHaveText('Tumbler 10');await expect(sheet.locator('.fin-title')).toHaveText('Solved');
  const secs=await p.evaluate(()=>document.getElementById('statTime').textContent);
  expect(await sheet.locator('.fin-share-text').textContent()).toBe('🎛️ Tumbler #10 — '+secs+' · 2 submits');
- expect(await sheet.locator('.fin-share-url').textContent()).toBe('dailynoodle.co.uk/'+FILE);
- await expect(sheet.locator('.fin-clock')).toContainText('In development');
+ // a daily from 21 Dec 2026 (no Lab badge): the short link and the countdown, as every daily
+ expect(await sheet.locator('.fin-share-url').textContent()).toBe('dailynoodle.co.uk/tumbler');
+ await expect(sheet.locator('.fin-clock')).toContainText('New Tumbler in');
+ await expect(sheet.locator('.fin-vote')).toHaveCount(0);   // no Lab vote on a daily
  await expect(sheet.locator('.fin-tumbler .word b')).toHaveCount(4);
  const save=await p.evaluate(()=>JSON.parse(localStorage.getItem('digi-tumbler-v1')));
  expect(save.done['DP·TUMB·0010'].t).toBe(secs);expect(save.done['DP·TUMB·0010'].n).toBe(2);expect(save.cur).toBeUndefined();

@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -188,7 +189,7 @@
     rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
     '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
  const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
-  tally:'under 1:00',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
  function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
  /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
     put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
@@ -218,17 +219,17 @@
    (as the app's Archive tab, AF-030). Records archive_open and archive_play {type, id}. */
 (function () {
   'use strict';
-  var TYPES = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
+  var TYPES = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tumbler'];   // Tumbler: the tenth daily from 21 Dec 2026
   var LABEL = { mini: 'Mini', doku: 'Doku', sweep: 'Sweep', path: 'Path', link: 'Link', tangle: 'Tangle', borders: 'Borders', reckon: 'Reckon', tally: 'Tally',
     tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic', prism: 'Prism', queue: 'Queue', rule: 'Rule', lab: 'Lab' };
   /* The Lab in the Archive (20 Nov 2026, Alec, as the app): a Lab choice listing every Lab trial puzzle before today, and
      All also lists the Lab puzzles you've played (finished or part-played), each with a small pink "Lab trial" label on its
      tile. Retired trials are marked. Lab puzzles stay off the calendar. front.js LAB_RETIRED keeps the same list. */
-  var LAB = ['tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];
-  var LAB_RETIRED = { redact: '2026-11-21' };
+  var LAB = ['tilt', 'redact', 'cryptic', 'prism', 'queue', 'rule'];   // Tumbler left the Lab on 21 Dec 2026: its pages lost the badge, so they list as a daily
+  var LAB_RETIRED = { redact: '2026-11-21', tilt: '2026-12-21' };
   /* Lab types whose every past puzzle is listed in All, played or not (26 Nov 2026, Alec: Cryptic's missed days
      should be easy to catch up on); the other trials still show in All only once played. Daily-noodle-app LAB_IN_ALL. */
-  var LAB_IN_ALL = ['cryptic'];
+  var LAB_IN_ALL = ['cryptic', 'tilt'];   // Tilt (20 Dec 2026, Alec: retired, "allow its games to go into the archives"): every Tilt, played or not
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   /* the gold coin (21 Nov 2026, Alec: one design everywhere): a shaded gold face, a darker rim, a small shine
      and a dark star; each drawing gets its own gradient id, so one inside a hidden card can't blank the rest */

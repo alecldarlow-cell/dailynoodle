@@ -10,11 +10,11 @@ test('ADMIN-TODAY-01: GIVEN live puzzles, a passed release, a Lab review in 2 da
  await F.auth(phone);const state=await F.publishing(phone,{stockOver:{link:'2027-01-26'}});await at(phone);await phone.p.setViewportSize({width:360,height:780});await goto(phone,'admin.html');
  const p=phone.p;
  await expect(p.locator('#todayHead')).toContainText('2 things need you');
- await expect(p.locator('#todayHead')).toContainText('Decide on Tumbler, Tilt by Sun 29 Nov');
+ await expect(p.locator('#todayHead')).toContainText('Decide on Tilt by Sun 29 Nov');
  await expect(p.locator('#todayHead')).toContainText('Make more Link puzzles');
  await expect(p.locator('#todayHead')).toContainText('Link ends 26 Jan 2027 (60 days)');
  // Lab files run past the review (19 Dec against 29 Nov), so Lab stock is not a problem
- await expect(p.locator('#lamps')).toContainText('12 of 12 responding: 9 dailies and 3 Lab');
+ await expect(p.locator('#lamps')).toContainText('12 of 12 responding: 10 dailies and 2 Lab');
  await expect(p.locator('#lamps')).toContainText('No app errors in 7 days');
  await expect(p.locator('#lamps')).toContainText('Passed');
  await expect(p.locator('#lamps')).toContainText('Nightly tests passed');
@@ -66,7 +66,7 @@ test('ADMIN-TODAY-03: GIVEN everything live, released, stocked and no Lab review
 test('ADMIN-TODAY-04: GIVEN Lab files that end before the review WHEN Today opens THEN that is red',async({phone})=>{
  await F.auth(phone);await F.publishing(phone,{stockOver:{lab:'2026-11-28'}});await at(phone);await goto(phone,'admin.html');
  await expect(phone.p.locator('#todayHead')).toContainText('Lab puzzles run out before the review');
- await expect(phone.p.locator('#rwList .rw.bad')).toHaveCount(3);
+ await expect(phone.p.locator('#rwList .rw.bad')).toHaveCount(2);   // the two running trials (Tumbler a daily from 21 Dec 2026)
  expect(phone.errors).toEqual([]);
 });
 

@@ -94,6 +94,12 @@ const TYPES = {
     data: /\nconst PUZZLE=(\{[^\n]*\});\n/,
     dataDecl: '\nconst PUZZLE=window.DN_PUZZLE;\n',
   },
+  // Tumbler (daily from 21 Dec 2026): thin from birth (tools/build-tumbler-batch.js); listed so every daily is checked the same way.
+  tumbler: {
+    match: /^\d{4}-\d{2}-\d{2}-word-tumbler-\d+\.html$/,
+    data: /\nconst PUZZLE=(\{[^\n]*\});\n/,
+    dataDecl: '\nconst PUZZLE=window.DN_PUZZLE;\n',
+  },
 };
 
 const STYLE = /<style>([\s\S]*?)<\/style>/;

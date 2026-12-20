@@ -43,6 +43,10 @@ const NAMES = new Set(['erie', 'laos', 'york', 'etna', 'exec', 'yeah', 'iowa', '
 const NASTY = new Set(['scag', 'skag', 'turd', 'piss', 'crap', 'smut', 'puke', 'shag', 'knob', 'cock', 'toke', 'wank', 'slut', 'twat', 'jizz', 'bums', 'poof', 'spaz', 'homo', 'fags', 'muff', 'pube', 'pimp', 'porn', 'meth', 'coke', 'damn', 'hell', 'fag', 'nazi', 'kkk', 'dong']);
 /* UNKIND words a player still can't submit: the rest are ordinary words, only kept out of secrets */
 const GUESS_NO = new Set(['lynch', 'prof', 'papa', 'mama', 'nope', 'yeah', 'okay', 'nazi', 'tire', 'mold', 'plow', 'curb', 'mom', 'moms']);
+/* Kept out of secrets from Tumbler 475 on (20 Dec 2026, the daily bank to 18 Aug 2028): words that read as a
+   contraction without its apostrophe (WONT, as Tumbler 387's swap), names, abbreviations, slang and insults that
+   slipped the screens above. Checked after every draw, so the boards already made (1–474) are unchanged. */
+const SECRET_NO = new Set(['wont', 'cant', 'dont', 'isnt', 'aint', 'dope', 'lame', 'dumb', 'jerk', 'khan', 'olds', 'comp', 'mars']);
 const EXTRA = require('./tumbler-extra-words.json').words;
 const FREQ = 'eeeeeeaaaaarrrriiiooootttnnnsssllcuudpmhgbfywkvxzjq';
 
@@ -116,6 +120,7 @@ function generate(seed, opts) {
     const words = makeable(wheels, known);
     const p = { n: N, wheels, secret, words, seed };
     if (check(p).length) continue;
+    if (SECRET_NO.has(secret)) continue;
     p.grade = grade(p);
     return p;
   }

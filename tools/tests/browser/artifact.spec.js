@@ -234,8 +234,8 @@ test('SEO/CRAWLER-TEXT: today\'s puzzle pages look, read and tab exactly as they
    expect(now.facts.about.tab,at).toBe(-1);expect(now.facts.tabbedIn,at+': Tab never lands in the line').toBe(false);
    expect(fs.existsSync(path.join(H.REPO,'reports',now.facts.about.href)),at+' '+now.facts.about.href).toBe(true);
    expect(now.facts.wide,at+': no sideways scroll').toBe(false);
-   // the six grid types' engines open on the house start screen; Tangle, Borders, Reckon and the old pages start on their own page
-   expect(now.facts.screens,at+': the start screen and the board').toBe(/<script src="\.\.\/engines\/(mini|doku|sweep|path|link|tally)\.js">/.test(built)?2:1);
+   // the grid types' engines (and Tumbler's, a daily from 21 Dec 2026) open on the house start screen; Tangle, Borders, Reckon and the old pages start on their own page
+   expect(now.facts.screens,at+': the start screen and the board').toBe(/<script src="\.\.\/engines\/(mini|doku|sweep|path|link|tally|tumbler)\.js">/.test(built)?2:1);
    const {about,...read}=now.facts,{about:none,...was}=then.facts;
    expect(read,at+': the players\' text once loaded').toEqual(was);
    now.shots.forEach((shot,i)=>expect.soft(shot.equals(then.shots[i]),at+', '+['start screen','board'][i]+': drawn pixel for pixel as before').toBe(true));

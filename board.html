@@ -2,7 +2,7 @@
 <html lang="en" data-section="puzzles">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-aiNO1m9L674y7BZfOeL8FIO8yiV3hBRdbYEmwS+TfhU=' 'sha256-NaIMjAp2jbmDx1QRhLVjVxBVdr7yKFXr5x33S23F2AE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-aiNO1m9L674y7BZfOeL8FIO8yiV3hBRdbYEmwS+TfhU=' 'sha256-KIYtROiZ3v4M3kNOB+zD1giyLQL3QJDAQWd6qgnxnmU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>
 /* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
@@ -719,7 +719,7 @@
     if (d.ranked.length) h += shareBtn('share');
     $app.innerHTML = h;
   }
-  /* ---------- all nine puzzles (24 Oct 2026): the day and its Monday-to-Sunday week ---------- */
+  /* ---------- all the daily puzzles (24 Oct 2026): the day and its Monday-to-Sunday week ---------- */
   function pts(n) { return n + (n === 1 ? ' pt' : ' pts'); }
   /* under a board, one small line (7 Nov 2026, as the app): who hasn't played yet */
   function notes(rows) {
@@ -738,7 +738,7 @@
     var o = { day: 'numeric', month: 'short', timeZone: 'UTC' };
     return f.toLocaleDateString('en-GB', o) + ' – ' + t.toLocaleDateString('en-GB', o);
   }
-  function dayCount(day) { return day >= '2026-11-05' ? 9 : 8; }   // Tally joined the leagues on 5 Nov 2026
+  function dayCount(day) { return day >= '2026-12-21' ? 10 : day >= '2026-11-05' ? 9 : 8; }   // Tally joined the leagues on 5 Nov 2026, Tumbler on 21 Dec 2026
   function weekDays(d) {   // puzzles so far this week, up to the chosen day
     var n = Math.round((new Date(S.date + 'T12:00:00Z') - new Date(d.week_from + 'T12:00:00Z')) / 864e5) + 1, sum = 0;
     n = Math.max(1, Math.min(7, n));
@@ -747,7 +747,7 @@
   }
   function renderOverall(L, d) {
     var h = topCard(L);
-    h += dayBar('🏆 All nine puzzles · ' + longDay(S.date), d.first || S.date);
+    h += dayBar('🏆 All puzzles · ' + longDay(S.date), d.first || S.date);
     if (!d.day.length) h += '<p class="nobody">Nobody in ' + esc(L.name) + ' has played ' + (S.date === NB.today() ? 'yet today' : 'on this day') + '.</p>';
     else h += '<ol class="rows">' + d.day.map(function (r) { return allRow(r, dayCount(S.date)); }).join('') + '</ol>';
     h += notes(d.not_yet);

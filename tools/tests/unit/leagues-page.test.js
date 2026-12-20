@@ -23,7 +23,7 @@ test('LEAGUES-01 one page, addressed to itself, answer first, in the site\'s hou
  // the first paragraph answers the question: what a league is, free, private, for family or friends, in 35 words or fewer
  const lede=text(main.match(/<p class="lede">([\s\S]*?)<\/p>/)[1]);
  assert.ok(lede.split(' ').length<=35,lede);
- for(const must of ['Daily Noodle league','free','private','family or friends','same nine puzzles'])assert.ok(lede.includes(must),'lede says '+must);
+ for(const must of ['Daily Noodle league','free','private','family or friends','same ten puzzles'])assert.ok(lede.includes(must),'lede says '+must);
  assert.ok(main.indexOf('class="lede"')<main.indexOf('<h2'),'the answer comes before any section');
  // no hash-only links, no pictures (so no real player's name can appear in one), nothing loaded from another site
  assert.doesNotMatch(HTML,/href="#/);

@@ -35,6 +35,21 @@ test('GIVEN today\'s set on the site WHEN list_todays_puzzles is called with no 
   assert.deepEqual(h.fetch.calls.map((c) => c.url), ['https://dailynoodle.co.uk/puzzles-today.json']);
 });
 
+test('GIVEN the site lists a daily this server does not offer (Tumbler, from 21 Dec 2026) WHEN listing or playing THEN site.js leaves it out and the result still fits the frozen schema', async () => {
+  // GIVEN today's set with a Tumbler item added, as the site's puzzles-today.json has from 21 Dec 2026
+  const files = siteFiles(), today = JSON.parse(files['/puzzles-today.json']);
+  today.items.push({ type: 'tumbler', id: 'DP·TUMB·0065', name: 'Tumbler 65', path: 'reports/2026-12-21-word-tumbler-0065.html' });
+  const h = harness({ files: { ...files, '/puzzles-today.json': JSON.stringify(today) } });
+  // WHEN the day is listed
+  const r = await call(h, 'list_todays_puzzles', {});
+  // THEN the result is the offered types only, in order, with no error
+  assert.equal(r.isError, undefined, JSON.stringify(r));
+  assert.deepEqual(r.structuredContent.puzzles.map((p) => p.type), TYPES);
+  // AND a past day's Lab trials or later dailies in the feed are left out the same way
+  const past = await call(harness(), 'list_todays_puzzles', { date: yesterday });
+  assert.ok(past.structuredContent.puzzles.every((p) => TYPES.includes(p.type)));
+});
+
 test('GIVEN a past date WHEN list_todays_puzzles is called with it THEN it lists that day from the archive', async () => {
   const h = harness();
   const r = await call(h, 'list_todays_puzzles', { date: yesterday });
