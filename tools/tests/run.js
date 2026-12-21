@@ -335,15 +335,28 @@ const TESTS = {
      a reopened puzzle and Sound off play nothing. From 7 Nov 2026 the Sound switch is on account.html
      (dn-sound), not on the start card or the sheet */
   async 'finish:jingle'(b) {
-    const stub = () => { window.__notes = 0; const A = function () { return { state: 'running', currentTime: 0, destination: {}, resume: () => Promise.resolve(),
-      createOscillator: () => { window.__notes++; return { type: '', frequency: { setValueAtTime() {} }, connect: x => x, start() {}, stop() {} }; },
-      createGain: () => ({ gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: x => x }) }; };
+    /* a stand-in AudioContext that counts what the jingle builds (from 21 Dec 2026 the "Marimba hop": nine mallet
+       notes of four sine partials and a struck click each, in one room, faded out by 1.09 s) */
+    const stub = () => { window.__notes = 0; window.__clicks = 0; window.__rooms = 0; window.__fadeEnd = 0; window.__waves = {};
+      const param = () => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime(v, t) { if (v === 0) window.__fadeEnd = t; } });
+      const node = extra => Object.assign({ connect: x => x }, extra);
+      const A = function () { return { state: 'running', currentTime: 0, sampleRate: 22050, destination: {}, resume: () => Promise.resolve(),
+      createOscillator: () => { window.__notes++; const o = node({ frequency: param(), start() {}, stop() {} });
+        Object.defineProperty(o, 'type', { set(v) { window.__waves[v] = (window.__waves[v] || 0) + 1; } }); return o; },
+      createGain: () => node({ gain: param() }), createStereoPanner: () => node({ pan: param() }),
+      createBiquadFilter: () => node({ type: '', frequency: param(), Q: param() }),
+      createConvolver: () => { window.__rooms++; return node({ normalize: true, buffer: null }); },
+      createBuffer: (ch, n) => { const x = new Float32Array(n); return { getChannelData: () => x }; },
+      createBufferSource: () => { window.__clicks++; return node({ buffer: null, start() {} }); } }; };
       window.AudioContext = A; window.webkitAudioContext = A; };
     const jingles = p => p.evaluate(() => +(document.documentElement.getAttribute('data-dn-jingle') || 0));
     let { ctx, p } = await open(b, F.mini, {}); await ctx.addInitScript(stub); await p.reload(); await wait(p, 800);
     ok(await p.locator('#dnSound').count() === 0 && await p.locator('.dn-sound').count() === 0, 'jingle: no Sound switch on the Mini start card (Account settings)');
     await play.grid(p); await wait(p, 600);
-    ok(await jingles(p) === 1 && await p.evaluate(() => window.__notes) === 6, `jingle: a fresh Mini win plays the jingle once (${await jingles(p)})`);
+    const built = await p.evaluate(() => ({ notes: window.__notes, clicks: window.__clicks, rooms: window.__rooms, fadeEnd: window.__fadeEnd, waves: window.__waves }));
+    ok(await jingles(p) === 1 && built.notes === 36 && built.clicks === 9 && built.rooms === 1,
+      `jingle: a fresh Mini win plays the jingle once: 9 mallet notes (36 sine partials, 9 clicks) in one room (${await jingles(p)}, ${JSON.stringify(built)})`);
+    ok(Object.keys(built.waves).join() === 'sine' && Math.abs(built.fadeEnd - 1.12) < 0.001, `jingle: sine partials only, silent 1.09 s after it starts (${JSON.stringify(built)})`);
     ok(await p.locator('.fin-sound').count() === 0, 'jingle: no Sound switch on the sheet (Account settings)');
     await p.reload(); await wait(p, 1500);
     ok(await jingles(p) === 0, 'jingle: reopening the finished Mini plays nothing');
