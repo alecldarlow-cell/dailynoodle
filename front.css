@@ -78,6 +78,13 @@
     font-weight:800;font-size:17px;display:grid;place-content:center;border-radius:4px;letter-spacing:-1px}
   /* The noodle n (7 Nov 2026): the app's mark drawn in the tile's ink, its marigold dot ringed in the same ink. */
   .mono .noodle{display:block;width:18px;height:23px}
+  /* Christmas Day hats (21 Dec 2026, Alec's pick of mock B; front.js adds html.dn-xmas on 25 Dec, London time).
+     The hat's bobble hangs at the back; its white fur has a grey edge in light mode (inside the SVG). */
+  html.dn-xmas .mono{position:relative;overflow:visible}
+  html.dn-xmas .mono::before{content:"";position:absolute;width:34px;height:31px;left:3px;top:-21px;
+    background:url(assets/santa-hat.svg) no-repeat center/contain;transform:rotate(-12deg);pointer-events:none}
+  html.dn-xmas li.puzzle-card::before{content:"";position:absolute;z-index:1;width:44px;height:40px;left:3px;top:-2px;
+    background:url(assets/santa-hat.svg) no-repeat center/contain;transform:rotate(-14deg);pointer-events:none}
   .word{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em}
   .word b{color:var(--accent)}
   .mast .kick{margin-left:auto;font-weight:600;font-size:11px;letter-spacing:.08em;
