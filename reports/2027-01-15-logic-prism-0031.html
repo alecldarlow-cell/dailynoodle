@@ -50,15 +50,13 @@
 </div>
 <main>
   <div class="play" id="board">
-    <div class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="box" id="box" aria-label="Prism box"></div>
   </div>
   <div class="counts"><div><b id="beams">0</b><span>score</span></div><div><b id="placed">0/3</b><span>prisms placed</span></div></div>
   <div class="tools">
-    <button id="hintBtn" type="button">Show a prism <small>+5</small></button>
     <button id="checkBtn" type="button" class="go">Check</button>
   </div>
-  <p class="msg" id="msg">Tap an arrow to shine a beam in. Tap a square to place a prism, and tap again to turn it.</p>
+  <p class="msg" id="msg"></p>
   <details class="howbeams" id="howBeams"><summary>How beams behave</summary><div id="demos"></div></details>
   <button id="revealBtn" type="button" class="quiet">Reveal the answer</button>
 </main>

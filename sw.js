@@ -246,7 +246,7 @@
 'use strict';
 
 const OFF = false;
-const VERSION = 'nn-13-tumbler';   // 20 Dec 2026: Tumbler goes daily (its thumb joins CORE); 13 Dec 2026: dn-stats.js, dn-year.js and year.css join CORE (the year story)
+const VERSION = 'nn-14-lab-polish';   // 21 Dec 2026: new Prism, Queue, Rule, Cryptic and Tumbler icons and Lab player polish; 20 Dec 2026: Tumbler goes daily (its thumb joins CORE); 13 Dec 2026: dn-stats.js, dn-year.js and year.css join CORE (the year story)
 const PAGES = 'nn-pages-' + VERSION;      // this site's files
 const FONTS = 'nn-fonts-' + VERSION;      // Google Fonts (stylesheets and font files)
 const MAX_ENTRIES = 400;                  // pages cache trimmed past this, oldest first
