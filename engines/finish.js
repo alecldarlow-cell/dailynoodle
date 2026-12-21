@@ -542,30 +542,74 @@
     paint(); clearInterval(clockTimer); clockTimer = setInterval(function () { paint(); if (!document.hidden) refreshNext(); }, 30000);
   }
 
-  /* ---------- the celebration jingle (AF-013, 29 Oct 2026) ----------
-     Mini, Doku, Sweep, Path, Link and Tally play one short jingle on a fresh win only: never when a finished
-     puzzle is reopened (the engine adds the tracker's "on" only on a real finish, so that is the signal).
-     Web Audio, no files. Each note is the same tone() the Tangle/Borders/Reckon engines use:
-     an oscillator of `type` at f Hz from t s, gain 0.0001 → g over 12 ms, → 0.0001 at t + dur, stopped
-     50 ms later. The app renders exactly these notes to a file (scripts/make-sounds.js), so keep them in step.
+  /* ---------- the celebration jingle (AF-013, 29 Oct 2026; the "Marimba hop" from 21 Dec 2026) ----------
+     Every type in JINGLE_TYPES plays one short jingle on a fresh win only: never when a finished puzzle is
+     reopened (the engine adds the tracker's "on" only on a real finish, so that is the signal).
+     Web Audio, no files. Alec picked it on 21 Dec 2026 from six options (it replaced six triangle tones):
+     G4 C5 E5 G5 struck up on a marimba, landing on C3 C4 E5 G5 C6, in a small room. Each note is a mallet:
+     four sine partials (JINGLE.partials, each an exponential attack and decay like the engines' tone()) and a
+     20 ms band-passed noise click; every note also feeds one convolver whose impulse is seeded noise
+     (mulberry32, so the room is the same each time), low-passed. The run moves left to right; the master
+     gain (JINGLE.gain) puts it at the old jingle's loudness on a phone speaker, and it fades out by 1.09 s.
+     Each play varies the run's timing by up to 8 ms and its loudness by up to 8% (and the top C's), so it
+     never sounds machine-identical; the notes never change. The app renders exactly this spec, centred and
+     unvaried, to a mono file (scripts/make-sounds.js `JINGLE`, `renderJingle`), so keep them in step.
      One setting, dn-sound ("0" = off; on by default), set by the Sound switch on account.html (7 Nov 2026;
      it was on the start card and this sheet). Tangle, Borders and Reckon take it too (it overrides their own). */
   var JINGLE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tally: 1, tilt: 1, redact: 1, tumbler: 1, cryptic: 1, prism: 1, queue: 1, rule: 1 };
-  var JINGLE = [[523.25, 0, 0.16, 'triangle', 0.12], [659.25, 0.09, 0.16, 'triangle', 0.12], [783.99, 0.18, 0.16, 'triangle', 0.12],
-                [1046.5, 0.27, 0.6, 'triangle', 0.13], [783.99, 0.27, 0.6, 'triangle', 0.08], [1318.51, 0.36, 0.5, 'sine', 0.05]];
+  var JINGLE = {
+    gain: 0.235,
+    notes: [[392, 0, 0.28, 0.35, -0.3], [523.25, 0.08, 0.28, 0.35, -0.12], [659.25, 0.16, 0.28, 0.35, 0.1], [783.99, 0.24, 0.28, 0.35, 0.3],
+            [130.81, 0.36, 0.2, 0.8, 0], [261.63, 0.36, 0.26, 0.8, 0], [659.25, 0.36, 0.18, 0.8, -0.15], [783.99, 0.36, 0.16, 0.8, 0.15], [1046.5, 0.36, 0.32, 0.9, 0.05]],
+    partials: [[1, 1, 1, 0, 0.004], [1.003, 0.4, 0.9, 0, 0.004], [3.93, 0.3, 0, 0.07, 0.002], [9.2, 0.08, 0, 0.025, 0.001]],
+    click: [0.02, 2, 2, 0.6],
+    room: [1, 0.254, 4500, 20261221],
+    fade: [1, 1.09]
+  };
   var SOUND_KEY = 'dn-sound';
   function soundOn() { try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { return true; } }
+  function mulberry(seed) {
+    var a = seed >>> 0;
+    return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function noiseBuffer(ctx, secs, seed, shape) {
+    var sr = ctx.sampleRate, n = Math.max(1, Math.round(secs * sr)), buf = ctx.createBuffer(1, n, sr), x = buf.getChannelData(0), r = mulberry(seed);
+    for (var i = 0; i < n; i++) x[i] = (r() * 2 - 1) * shape(i / n, sr);
+    return buf;
+  }
   var actx = null;
   function jingle() {
     if (!soundOn()) return false;
     try {
       if (!actx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return false; actx = new A(); }
       if (actx.state === 'suspended' && actx.resume) actx.resume().catch(function () {});
-      JINGLE.forEach(function (n) {
-        var o = actx.createOscillator(), v = actx.createGain(), t0 = actx.currentTime + n[1];
-        o.type = n[3]; o.frequency.setValueAtTime(n[0], t0); v.gain.setValueAtTime(0.0001, t0);
-        v.gain.exponentialRampToValueAtTime(n[4], t0 + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
-        o.connect(v).connect(actx.destination); o.start(t0); o.stop(t0 + n[2] + 0.05);
+      var J = JINGLE, t0 = actx.currentTime + 0.03, ctx = actx;
+      var out = ctx.createGain();                       // the fade, then out
+      out.gain.setValueAtTime(J.gain, ctx.currentTime); out.gain.setValueAtTime(J.gain, t0 + J.fade[0]); out.gain.linearRampToValueAtTime(0, t0 + J.fade[1]);
+      out.connect(ctx.destination);
+      var dry = ctx.createGain(); dry.gain.value = Math.SQRT2; dry.connect(out);   // centred panner = 1/sqrt2 a side
+      var room = ctx.createConvolver(); room.normalize = false;
+      room.buffer = noiseBuffer(ctx, J.room[0], J.room[3], function (u, sr) { return Math.pow(1 - u, 3) * J.room[1] / Math.sqrt(sr); });
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = J.room[2]; lp.Q.value = 1;
+      room.connect(lp); lp.connect(out);
+      var nudge = (Math.random() * 2 - 1) * 0.008;
+      J.notes.forEach(function (n, k) {
+        var chord = n[1] >= 0.36, top = k === J.notes.length - 1;
+        var t = t0 + n[1] + (chord ? nudge : (Math.random() * 2 - 1) * 0.008);
+        var g = n[2] * (!chord || top ? 1 + (Math.random() * 2 - 1) * 0.08 : 1);
+        var note = ctx.createGain(); note.connect(room);
+        if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = n[4]; note.connect(p); p.connect(dry); }
+        else { var c = ctx.createGain(); c.gain.value = Math.SQRT1_2; note.connect(c); c.connect(dry); }
+        J.partials.forEach(function (q) {
+          var dur = q[2] * n[3] + q[3], o = ctx.createOscillator(), v = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(n[0] * q[0], t);
+          v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g * q[1], t + q[4]); v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(v); v.connect(note); o.start(t); o.stop(t + dur + 0.05);
+        });
+        var s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), cg = ctx.createGain();
+        s.buffer = noiseBuffer(ctx, J.click[0], J.room[3] + k + 1, function (u) { return 1 - u; });
+        bp.type = 'bandpass'; bp.frequency.value = n[0] * J.click[1]; bp.Q.value = J.click[2]; cg.gain.value = g * J.click[3];
+        s.connect(bp); bp.connect(cg); cg.connect(note); s.start(t);
       });
       try { document.documentElement.setAttribute('data-dn-jingle', String((+document.documentElement.getAttribute('data-dn-jingle') || 0) + 1)); } catch (e) {}
       return true;
