@@ -2,7 +2,7 @@
 <html lang="en" data-section="admin">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-ooDTb/utTmKTIXswidxx2pj5GrA9TomnQ0SLjLnh4hE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Z4Zj8WratiM+yt8AO0gBZKVMmoHDOM6nXgxzFtzUtpg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
@@ -1541,7 +1541,7 @@
   function trials(){ var t = TARGETS && TARGETS.lab && TARGETS.lab.trials || {}; return Object.keys(t).map(function(k){ return { type:k, from:t[k].from, review:t[k].review, retired:t[k].retired || t[k].promoted, promoted:t[k].promoted }; }); }   // promoted (Tumbler, 21 Dec 2026): off the Lab tab like a retired trial, listed as promoted
   function loadLab(){
     var y = addDays(londonToday(), -1), live = trials().filter(function(t){ return !t.retired; }), froms = {};
-    live.forEach(function(t){ (froms[t.from] = froms[t.from] || []).push(t.type); });
+    live.forEach(function(t){ if (t.from <= y) (froms[t.from] = froms[t.from] || []).push(t.type); });   // a trial that starts today has no figures yet
     var calls = Object.keys(froms).map(function(f){
       return call('admin_lab', { p_from: f <= y ? f : y, p_to: y }).then(function(r){
         if (r && r.data) (r.data.types || []).forEach(function(row){ if (froms[f].indexOf(row.type) >= 0) LAB.rows[row.type] = row; });
@@ -1588,23 +1588,31 @@
     hd.innerHTML = '<h1>'+(next ? 'Decision due '+esc(fmtWeekday(next)) : 'Lab')+'</h1>' +
       '<p>Each trial is short by design and ends with a decision: <b>promote</b> it to a daily, <b>extend</b> the trial, or <b>retire</b> it.</p>' +
       '<p>Each trial is read over its own window.'+(lend ? ' Lab files run to '+esc(fmtDay(lend.last))+'; extending a trial past that needs more puzzles.' : '')+'</p>' +
-      (stalled.length ? '<p><b>Votes have stalled:</b> '+esc(stalled.map(function(t){ return NAME[t.type]+' ('+((pace[t.type]||{}).new_7d||0)+')'; }).join(', '))+' new in the last 7 days. With about '+esc(String(Math.round(median(live.map(function(t){ return (LAB.rows[t.type]||{}).starters || 0; })) || 0)))+' players per trial, '+(L.votes||20)+' votes may never come, so coming back carries more weight.</p>' : '') +
+      (stalled.length ? '<p><b>Votes have stalled:</b> '+esc(stalled.map(function(t){ return NAME[t.type]+' ('+((pace[t.type]||{}).new_7d||0)+')'; }).join(', '))+' new in the last 7 days. '+(function(){ var k = Math.round(median(stalled.map(function(t){ return (LAB.rows[t.type]||{}).starters || 0; })) || 0); return 'With about '+k+' '+plural(k,'player')+' a trial'; })()+', '+(L.votes||20)+' votes may never come, so coming back carries more weight.</p>' : '') +
       '<p style="font-size:12.5px">To go daily: '+(L.votes||20)+'+ votes with '+(L.yes||70)+'%+ Yes · comes back at least as often as the dailies ('+(med != null ? med+'%' : '–')+') · '+(L.finished||85)+'%+ finished · median '+clock((L.secs||[30])[0])+'–'+clock((L.secs||[0,180])[1])+' '+defLink('labbar')+'</p>';
     if (LAB.err && !Object.keys(LAB.rows).length) { $('#trials').innerHTML = '<p class="empty">'+esc(setupMsg(LAB.err, 'admin_lab', 'lab_readout'))+'</p>'; return; }
     var calls = [];
     $('#trials').innerHTML = live.map(function(t){
+      var title = '<h2 style="font-size:17px">'+esc(typeName(t.type))+'</h2>';
+      if (t.from > londonToday()) return '';   // not started
+      if (t.from > y) {   // 21 Dec 2026: on day one the window would be the day before the trial
+        calls.push({ t:t, V:{ v:'Too early' } });
+        return '<section class="card trial" data-type="'+t.type+'"><div style="display:flex;align-items:center;gap:8px">'+title+'<span class="vp">Just started</span></div>' +
+          '<p class="sub">Trial from '+esc(fmtDay(t.from))+(t.review ? ' to '+esc(fmtDay(t.review)) : '')+' · first figures tomorrow</p></section>';
+      }
       var row = LAB.rows[t.type]; if (!row) return '';
       var V = labVerdict(t, row, st[t.type], pace[t.type], med), p = pace[t.type] || {}, s = st[t.type];
       calls.push({ t:t, row:row, V:V });
-      var vt = V.votes ? num(row.yes)+' Yes · '+num(row.no)+' No' : 'No votes';
-      var vs = (row.pct_yes != null ? row.pct_yes+'% Yes · ' : '') + ((L.votes||20) - V.votes > 0 ? ((L.votes||20) - V.votes)+' short of '+(L.votes||20)+' · ' : '') + (p.new_7d||0)+' in 7 days';
-      return '<section class="card trial" data-type="'+t.type+'"><div style="display:flex;align-items:center;gap:8px"><h2 style="font-size:17px">'+esc(NAME[t.type])+'</h2><span class="vp '+V.tone+'">'+esc(V.v)+'</span></div>' +
-        '<p class="sub">Trial from '+esc(fmtDay(t.from))+' · '+num(row.starters)+' players'+(s ? ', '+s.pct_of_players+'% of all players (dailies '+(minShare < 999 ? minShare+'%+' : '–')+')' : '')+'</p>' +
+      var vt = V.votes ? num(row.yes)+' Yes · '+num(row.no)+' No' : 'No votes yet';
+      var vs = (row.pct_yes != null ? row.pct_yes+'% Yes · ' : '') + (V.votes && (L.votes||20) - V.votes > 0 ? ((L.votes||20) - V.votes)+' short of '+(L.votes||20)+' · ' : (V.votes ? '' : 'bar '+(L.votes||20)+' · ')) + (p.new_7d||0)+' in 7 days';
+      var few = (row.starters || 0) < 5, fp = function(x){ return few ? '<span class="dash">too few</span>' : pct(x); };
+      return '<section class="card trial" data-type="'+t.type+'"><div style="display:flex;align-items:center;gap:8px">'+title+'<span class="vp '+V.tone+'">'+esc(V.v)+'</span></div>' +
+        '<p class="sub">Trial from '+esc(fmtDay(t.from))+' · '+num(row.starters)+' '+plural(row.starters,'player')+(s ? ', '+s.pct_of_players+'% of all players (dailies '+(minShare < 999 ? minShare+'%+' : '–')+')' : '')+'</p>' +
         '<div class="grid2">' +
           '<div><b>'+esc(vt)+'</b><span class="'+(V.checks.votes ? 'ok' : 'no')+'">'+esc(vs)+'</span></div>' +
-          '<div><b>'+pct(row.pct_returned)+'</b><span class="'+(V.checks.back ? 'ok' : 'no')+'">come back (bar '+(med != null ? med+'%' : '–')+')'+(V.checks.back ? ' · met' : '')+'</span></div>' +
-          '<div><b>'+pct(row.pct_finished)+'</b><span class="'+(V.checks.fin ? 'ok' : 'no')+'">finished'+(V.checks.fin ? ' · met' : '')+'</span></div>' +
-          '<div><b>'+clock(row.median_solve_secs)+'</b><span class="'+(V.checks.time ? 'ok' : 'no')+'">median'+(V.checks.time ? ' · met' : '')+'</span></div>' +
+          '<div><b>'+fp(row.pct_returned)+'</b><span class="'+(V.checks.back ? 'ok' : 'no')+'">come back (bar '+(med != null ? med+'%' : '–')+')'+(V.checks.back ? ' · met' : '')+'</span></div>' +
+          '<div><b>'+fp(row.pct_finished)+'</b><span class="'+(V.checks.fin ? 'ok' : 'no')+'">finished'+(V.checks.fin ? ' · met' : '')+'</span></div>' +
+          '<div><b>'+(few ? '<span class="dash">too few</span>' : clock(row.median_solve_secs))+'</b><span class="'+(V.checks.time ? 'ok' : 'no')+'">median'+(V.checks.time ? ' · met' : '')+'</span></div>' +
         '</div>' +
         '<p style="margin-top:10px;font-size:13.5px"><b>Suggested at the review'+(t.review ? ' ('+esc(fmtDay(t.review))+')' : '')+':</b> '+esc(V.d)+'</p></section>';
     }).join('') || '<p class="empty">No Lab trials running.</p>';
@@ -1612,15 +1620,17 @@
     var c = $('#labCall');
     if (calls.length) {
       c.hidden = false;
-      c.innerHTML = '<h2>The decision'+(next ? ' on '+esc(fmtWeekday(next)) : '')+'</h2><p class="sub" style="font-size:13px;margin-top:4px">'+calls.map(function(x){
-        var nm = '<b style="color:var(--ink)">'+esc(NAME[x.t.type])+'</b> ';
+      var early = {}, rest = calls.filter(function(x){ if (x.V.v !== 'Too early') return true; var k = x.t.review || ''; (early[k] = early[k] || []).push(typeName(x.t.type)); return false; });
+      var andList = function(a){ return a.length < 2 ? a.join('') : a.slice(0,-1).join(', ')+' and '+a[a.length-1]; };
+      var earlyTxt = Object.keys(early).sort().map(function(k){ var a = early[k]; return '<b style="color:var(--ink)">'+esc(andList(a))+'</b> '+(a.length > 1 ? 'need their' : 'needs its')+' full trial'+(k ? ', to '+esc(fmtDay(k)) : '')+'.'; });
+      c.innerHTML = '<h2>The decision'+(next ? ' on '+esc(fmtWeekday(next)) : '')+'</h2><p class="sub" style="font-size:13px;margin-top:4px">'+rest.map(function(x){
+        var nm = '<b style="color:var(--ink)">'+esc(typeName(x.t.type))+'</b> ';
         if (x.V.v === 'Ready to go daily') return nm+'clears every bar.';
         if (x.V.v === 'Nearly there') return nm+'meets every bar but votes'+(x.V.votes ? ' ('+x.V.votes+' of '+(L.votes||20)+')' : '')+'.';
         if (x.V.v === 'Liked, fewer return') return nm+'is liked but returned to less ('+x.row.pct_returned+'% against '+med+'%).';
-        if (x.V.v === 'Too early') return nm+'needs its full trial'+(x.t.review ? ', to '+esc(fmtDay(x.t.review)) : '')+'.';
         if (x.V.v === 'Retire candidate') return nm+'is below the vote bar and few come back.';
         return nm+'is mixed: check the detail.';
-      }).join(' ')+'</p>';
+      }).concat(earlyTxt).join(' ')+'</p>';
     } else c.hidden = true;
     // detail (the 17 Nov read-out)
     var rows = live.map(function(t){ return LAB.rows[t.type]; }).filter(Boolean);
@@ -2036,6 +2046,21 @@
   if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'), redraw = function(){ if (S.loaded.other && S.data) renderVisitors(); }; if (mq.addEventListener) mq.addEventListener('change', redraw); else if (mq.addListener) mq.addListener(redraw); }
 
   /* ---------------- boot ---------------- */
+  // A stale copy of this page (21 Dec 2026): Chrome on Android restored an admin.html from before 20 Dec
+  // out of its cache while admin-targets.json came fresh, so the new trials had no names and promoted
+  // Tumbler still showed. Compare the cached copy with the server's; if they differ, reload once.
+  (function(){
+    try {
+      if (sessionStorage.getItem('digiAdmin.fresh') === '1') { sessionStorage.removeItem('digiAdmin.fresh'); return; }
+      var u = location.pathname;
+      Promise.all([fetch(u, { cache: 'force-cache' }), fetch(u, { cache: 'reload' })]).then(function(rs){
+        if (!rs[0].ok || !rs[1].ok) return;
+        return Promise.all([rs[0].text(), rs[1].text()]).then(function(t){
+          if (t[0] !== t[1]) { sessionStorage.setItem('digiAdmin.fresh', '1'); location.reload(); }
+        });
+      }).catch(function(){});
+    } catch (x) {}
+  })();
   var e0 = store('digiAdmin.email'); if (e0) $('#email').value = e0;
   setRange(S.range);
   var h0 = location.hash.slice(1);
