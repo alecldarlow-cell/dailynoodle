@@ -77,7 +77,11 @@ test('ABUSE-CAPS-04: GIVEN ordinary play WHEN events are logged THEN validation 
     await assert.rejects(() => d.query(`select public.log_events($1::jsonb)`, [batch(26)]), /bad batch/);
     const r = (await d.query(`select ip_hash, action, n from board.rate`)).rows;
     assert.equal(r.length, 1); assert.equal(r[0].action, 'events'); assert.equal(r[0].n, 2, 'counted before validation');
-    assert.match(r[0].ip_hash, /^[0-9a-f]{64}$/); assert.ok(!r[0].ip_hash.includes('203'));
+    assert.match(r[0].ip_hash, /^[0-9a-f]{64}$/);
+    // 21 Dec 2026: was !ip_hash.includes('203'), which a random hex hash fails about 1 time in 70 (it blocked a
+    // deploy). The claim is that the address itself is stored nowhere: its dotted form can't appear in hex by chance.
+    const stored = JSON.stringify((await d.query(`select * from board.rate`)).rows) + JSON.stringify((await d.query(`select * from public.events`)).rows);
+    assert.ok(!stored.includes('203.0.113'), 'the address is not stored');
   } finally { await d.close(); }
 });
 
