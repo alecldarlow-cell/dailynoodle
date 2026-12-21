@@ -68,7 +68,8 @@ a{color:#2F5BD3}
   try{
     fetch('/puzzles-today.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(done)return; done=true; clearTimeout(timer);
-      var it=j&&Array.isArray(j.items)?j.items.filter(function(x){return x&&x.type===TYPE&&x.path;})[0]:null;
+      var list=j&&Array.isArray(j.items)?j.items.concat(Array.isArray(j.added)?j.added:[]):[];   // added: Tumbler and later dailies (21 Dec 2026)
+      var it=list.filter(function(x){return x&&x.type===TYPE&&x.path;})[0]||null;
       go(it?'/'+String(it.path).replace(/^\\/+/,'')+'?'+tag:fallback);
     },function(){if(!done){done=true;clearTimeout(timer);go(fallback);}});
   }catch(e){done=true;clearTimeout(timer);go(fallback);}

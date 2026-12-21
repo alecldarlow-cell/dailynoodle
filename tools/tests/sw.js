@@ -82,7 +82,8 @@ const ORIGIN = `http://localhost:${srv.address().port}`;
   let warmed = false;
   for (let i = 0; i < 40 && !warmed; i++) { await p.waitForTimeout(250); k = await keys(); warmed = k.includes('/__nn/warmed'); }
   ok(warmed, "today's puzzles warmed once the worker is ready");
-  ok(today.items.every(i => k.includes('/' + i.path)), `every puzzle in puzzles-today.json cached (${today.items.length})`);
+  const all = today.items.concat(today.added || []);   // added: Tumbler and later dailies (21 Dec 2026)
+  ok(all.every(i => k.includes('/' + i.path)), `every puzzle in puzzles-today.json cached, added too (${all.length})`);
   ok(k.includes('/engines/mini.js') && k.includes('/engines/mini.css'), "today's engines cached");
 
   // 3. offline
