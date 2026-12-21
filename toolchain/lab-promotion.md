@@ -50,7 +50,7 @@ Do the work in this order: database first (it is additive and harmless until a c
   - order: `tools/card-renderer.js` (then `node tools/sync-cards.js`)
   - `front.js`: out of `LAB_TYPES`, saves in the overall run
   - `archive.js`: `TYPES`, out of `LAB`
-  - `tools/build-feed.js`: `puzzles-today.json` `TYPE_OF` and `ORDER`
+  - `tools/build-feed.js`: `puzzles-today.json` `TYPE_OF` and `ORDER`, and the name in the headline list that drops leading zeros ("Tumbler 0065" → "Tumbler 65"; FEED-ZEROS, #301)
   - `tools/build-registry.js`: drop `lab`
   - `tools/prepare-site.js` and `engine-shells.js`
   - `tools/seo-check.js`, `tools/search-meta.js`, `tools/guide-pages.js` (the type page; lede 25 words or fewer)

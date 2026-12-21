@@ -330,7 +330,7 @@ for (const { dir, kind } of DIRS) {
       firstMatch(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i) ||
       firstMatch(head, /<title[^>]*>([\s\S]*?)<\/title>/i).replace(/\s*[—–-]\s*(?:Digi|Noodle) News\s*$/i, '').replace(/^\s*(?:Digi|Noodle) News\s*[—–-]\s*/i, '') ||
       titleCase(fn.slug)
-    ).replace(/^(Mini|Doku|Sweep|Path|Link|Borders|Tangle|Reckon|Tally)\s+0*(\d+)$/, '$1 $2');
+    ).replace(/^(Mini|Doku|Sweep|Path|Link|Borders|Tangle|Reckon|Tally|Tumbler)\s+0*(\d+)$/, '$1 $2');   // every daily in ORDER (FEED-ZEROS)
 
     const standfirst =
       meta(head, 'dn:standfirst') ||
