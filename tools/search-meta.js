@@ -18,8 +18,8 @@ const TYPES={
 const HUBS={
  // dailynoodle.co.uk is puzzles only (22 Nov 2026): the bare address is the Puzzles front page.
  // index.html is a generated copy of puzzles.html (tools/sync-home.js); both name "/" as canonical.
- 'index.html':{title:'Daily Noodle | Free Daily Puzzles: Crosswords, Word & Logic Games',description:'Play ten free daily word, logic, number and geography puzzles: Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Compare results with friends in leagues.',canonical:ORIGIN+'/'},
- 'puzzles.html':{title:'Daily Puzzles: Crosswords, Words & Logic | Daily Noodle',description:'Play Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Ten daily word, logic, geography and number puzzles, with a how-to guide.',canonical:ORIGIN+'/'}
+ 'index.html':{title:'Daily Noodle | Free Daily Puzzles: Crosswords, Word & Logic Games',description:'Play free daily word, logic, number and geography puzzles: Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Compare results with friends in leagues.',canonical:ORIGIN+'/'},
+ 'puzzles.html':{title:'Daily Puzzles: Crosswords, Words & Logic | Daily Noodle',description:'Play Mini crosswords, Doku, Sweep, Path, Link, Tangle, Borders, Reckon, Tally and Tumbler. Daily word, logic, geography and number puzzles, with a how-to guide.',canonical:ORIGIN+'/'}
 };
 function puzzleMeta(item,dated=false){
  if(item.kind!=='puzzle')return null;

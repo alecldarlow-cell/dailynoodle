@@ -1,6 +1,6 @@
 # The Daily Noodle
 
-**Ten free daily puzzles in British English, new every morning**, at
+**Free daily puzzles in British English, new every morning**, at
 **https://dailynoodle.co.uk**: Mini (a small crossword), Doku (letter logic), Sweep (minesweeper
 you can always solve without guessing), Path (a number trail), Link (four hidden word groups),
 Tangle (a 90-second word grid), Borders (name the country from its outline), Reckon (estimate ten

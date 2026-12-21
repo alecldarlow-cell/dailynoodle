@@ -30,7 +30,7 @@ const path = require('path');
 
 const ORIGIN = 'https://dailynoodle.co.uk';
 const IMAGE = ORIGIN + '/assets/share-card-v2.png';
-const IMAGE_ALT = 'The Daily Noodle: nine daily puzzles';
+const IMAGE_ALT = 'The Daily Noodle: daily puzzles';
 // Per-section link-preview banners (issue #152). Add a section's own card here as
 // { file: 'assets/<name>.png', alt: '…' }: 1200x630, well under 300 KB, and always a NEW
 // file name (WhatsApp keeps an image by its address). Change the matching front page's
