@@ -73,7 +73,7 @@ function page({ serial, date, board, lab }) {
     <div class="tiles" id="tiles" aria-label="Sixteen tiles"></div>
   </div>
   <div class="counts"><b id="tests">0</b><span id="parline">tests</span></div>
-  <p class="msg" id="msg">A hidden rule lights some tiles. Tap a tile to test it. Cross out rules with ✕ as you rule them out, then pick the one left.</p>
+  <p class="msg" id="msg"></p>
   <p class="lead">A tile lights if it…</p>
   <div class="opts" id="opts"></div>
   <div class="tools"><button id="lockBtn" type="button" class="go">Lock in</button></div>

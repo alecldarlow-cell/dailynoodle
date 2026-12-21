@@ -233,12 +233,16 @@ document.write('<link rel="stylesheet" href="../engines/finish.css"><link rel="s
 (function(){
 "use strict";
 const PUZZLE=window.DN_PUZZLE;
-const N=PUZZLE.n, K=PUZZLE.k, CS=40, W=(N+2)*CS;
+const N=PUZZLE.n, K=PUZZLE.k, CS=40, PR=28, W=N*CS+2*PR;   // PR: the ring of edge strips (21 Dec 2026, Alec: a bigger box; was a 40-wide ring)
 const SVGNS="http://www.w3.org/2000/svg";
 const $=id=>document.getElementById(id);
 const boxEl=$("box"),msgEl=$("msg"),timerEl=$("timer");
 const meta=n=>{const m=document.querySelector('meta[name="'+n+'"]');return m?m.content:"";};
 const LAB=!!meta("dn:badge");
+/* 21 Dec 2026 (Alec's playtest): no colour band, no Show a prism, and no rules line under the buttons
+   (How to play says it). Older pages still carry them, so they go here; their saved rounds' shown prisms still load. */
+(()=>{const b=document.querySelector(".spectrum");if(b)b.remove();const h=$("hintBtn");if(h)h.remove();
+  if(/^Tap an arrow to shine/.test(msgEl.textContent))msgEl.textContent="";})();
 const PAIRC=["#E53935","#FB8C00","#FDD835","#43A047","#1E88E5","#3949AB","#8E24AA"];   // the spectrum, in order
 const onPair=i=>i%7===2?"#141726":"#fff";
 
@@ -366,26 +370,33 @@ function restoreCur(){
 
 /* ---------- drawing ---------- */
 function node(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
-function portXY(port,cs,n){const s=port[0],i=+port.slice(1);return [s==="L"?cs/2:s==="R"?(n+1.5)*cs:(i+1.5)*cs,s==="T"?cs/2:s==="B"?(n+1.5)*cs:(i+1.5)*cs];}
+/* drawing units: squares cs wide inside a ring pr deep (the box's edge strips); a beam's grid point (row or column v,
+   -1 and n in the ring, halves on an edge) to its place */
+const at=(v,cs,n,pr)=>v<=-1?pr/2:v>=n?pr+n*cs+pr/2:pr+(v+.5)*cs;
+function portXY(port,cs,n,pr){pr=pr===undefined?cs:pr;const s=port[0],i=+port.slice(1);return [s==="L"?-1:s==="R"?n:i,s==="T"?-1:s==="B"?n:i].map(v=>at(v,cs,n,pr));}
 /* a prism in the square at (x0,y0): the triangle with its right angle in corner o */
 function prismPts(x0,y0,cs,o){
   const p=cs*.07,L=x0+p,R=x0+cs-p,T=y0+p,B=y0+cs-p;
   return [[[L,T],[L,B],[R,B]],[[L,B],[L,T],[R,T]],[[L,T],[R,T],[R,B]],[[R,T],[R,B],[L,B]]][o].map(q=>q.join(",")).join(" ");
 }
 function prism(svg,x0,y0,cs,o,cls){return node("polygon",{class:"pz "+cls,points:prismPts(x0,y0,cs,o)},svg);}
-function beam(svg,P,port,cs,colour,cls,n){
-  const f=fire(P,port,n),pts=f.path.map(([r,c])=>((c+1.5)*cs)+","+((r+1.5)*cs));
+function beam(svg,P,port,cs,colour,cls,n,pr){
+  pr=pr===undefined?cs:pr;n=n||N;
+  const f=fire(P,port,n),pts=f.path.map(([r,c])=>at(c,cs,n,pr)+","+at(r,cs,n,pr));
   return node("polyline",{class:"beam "+(cls||""),points:pts.join(" "),stroke:colour},svg);
 }
-function grid(svg,cs,n){
-  node("rect",{class:"floor",x:cs,y:cs,width:n*cs,height:n*cs,rx:6},svg);
-  let d="";for(let i=1;i<n;i++)d+="M"+(cs+i*cs)+" "+cs+"V"+(cs+n*cs)+"M"+cs+" "+(cs+i*cs)+"H"+(cs+n*cs);
+function grid(svg,cs,n,pr){
+  pr=pr===undefined?cs:pr;
+  node("rect",{class:"floor",x:pr,y:pr,width:n*cs,height:n*cs,rx:6},svg);
+  let d="";for(let i=1;i<n;i++)d+="M"+(pr+i*cs)+" "+pr+"V"+(pr+n*cs)+"M"+pr+" "+(pr+i*cs)+"H"+(pr+n*cs);
   node("path",{class:"gridline",d},svg);
 }
+/* a port's strip: as long as its square (less a gap) and nearly as deep as the ring */
+function strip(port,cs,n,pr){const [x,y]=portXY(port,cs,n,pr),side="TB".includes(port[0]),w=side?cs-6:pr-6,h=side?pr-6:cs-6;return {x:x-w/2,y:y-h/2,width:w,height:h,rx:6};}
 function marker(svg,port,cs,n,m){
-  const [x,y]=portXY(port,cs,n);
-  if(m==="R"){node("circle",{class:"mk-r",cx:x,cy:y,r:14},svg);const t=node("text",{class:"mk-t mk-rt",x,y:y+5},svg);t.textContent="R";}
-  else{const c=node("circle",{class:"mk-n",cx:x,cy:y,r:14,fill:PAIRC[(m-1)%7]},svg);const t=node("text",{class:"mk-t",x,y:y+5,fill:onPair(m-1)},svg);t.textContent=m;}
+  const [x,y]=portXY(port,cs,n,PR);
+  if(m==="R"){node("rect",Object.assign({class:"mk-r"},strip(port,cs,n,PR)),svg);const t=node("text",{class:"mk-t mk-rt",x,y:y+5},svg);t.textContent="R";}
+  else{node("rect",Object.assign({class:"mk-n",fill:PAIRC[(m-1)%7]},strip(port,cs,n,PR)),svg);const t=node("text",{class:"mk-t",x,y:y+5,fill:onPair(m-1)},svg);t.textContent=m;}
 }
 /* beams your placed prisms can't explain: both of their ends get a red ring */
 function misfits(){
@@ -398,10 +409,10 @@ function arrowPath(side,x,y){const [dx,dy]={T:[0,1],B:[0,-1],L:[1,0],R:[-1,0]}[s
   return "M"+(x-dx*4+px*5)+" "+(y-dy*4+py*5)+"L"+(x+dx*4)+" "+(y+dy*4)+"L"+(x-dx*4-px*5)+" "+(y-dy*4-py*5);}
 function draw(){
   const svg=node("svg",{viewBox:"0 0 "+W+" "+W,role:"img","aria-label":"Prism box, "+N+" by "+N});
-  grid(svg,CS,N);
+  grid(svg,CS,N,PR);
   const done=state.solved||state.revealed,bad=done?new Set():misfits();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-    const id=r*N+c,x=CS+c*CS,y=CS+r*CS,g=state.guess.get(id),real=ATOMS.get(id);
+    const id=r*N+c,x=PR+c*CS,y=PR+r*CS,g=state.guess.get(id),real=ATOMS.get(id);
     node("rect",{class:"cell","data-cell":id,x:x+1,y:y+1,width:CS-2,height:CS-2},svg);
     if(done){
       if(real!==undefined)prism(svg,x,y,CS,real,g===real?"pz-right":"pz-real");
@@ -409,19 +420,19 @@ function draw(){
     }else if(state.hinted.has(id))prism(svg,x,y,CS,real,"pz-real");
     else if(g!==undefined)prism(svg,x,y,CS,g,"pz-mine");
   }
-  if(done)state.fired.forEach(port=>{const m=state.marks[port];beam(svg,ATOMS,port,CS,typeof m==="number"?PAIRC[(m-1)%7]:"var(--ink-soft)");});
+  if(done)state.fired.forEach(port=>{const m=state.marks[port];beam(svg,ATOMS,port,CS,typeof m==="number"?PAIRC[(m-1)%7]:"var(--ink-soft)","",N,PR);});
   for(const port of PORTS){
-    const m=state.marks[port],[x,y]=portXY(port,CS,N);
+    const m=state.marks[port],[x,y]=portXY(port,CS,N,PR),side="TB".includes(port[0]);
     if(!m){
       const g=node("g",{class:"port","data-port":port,role:"button","aria-label":"Shine a beam in from "+({T:"the top",B:"the bottom",L:"the left",R:"the right"}[port[0]])+", "+(+port.slice(1)+1)},svg);
-      node("rect",{x:x-CS/2,y:y-CS/2,width:CS,height:CS,fill:"transparent"},g);
-      node("circle",{class:"pt",cx:x,cy:y,r:11},g);node("path",{class:"pt-a",d:arrowPath(port[0],x,y)},g);
+      node("rect",{x:x-(side?CS:PR)/2,y:y-(side?PR:CS)/2,width:side?CS:PR,height:side?PR:CS,fill:"transparent"},g);
+      node("rect",Object.assign({class:"pt"},strip(port,CS,N,PR)),g);node("path",{class:"pt-a",d:arrowPath(port[0],x,y)},g);
     }else marker(svg,port,CS,N,m);
-    if(bad.has(port))node("circle",{class:"ring",cx:x,cy:y,r:18},svg);
+    if(bad.has(port)){const b=strip(port,CS,N,PR);node("rect",{class:"ring",x:b.x-3,y:b.y-3,width:b.width+6,height:b.height+6,rx:8},svg);}
   }
   boxEl.innerHTML="";boxEl.appendChild(svg);
   $("beams").textContent=score();$("placed").textContent=state.guess.size+"/"+K;
-  const off=done;$("hintBtn").disabled=off;$("checkBtn").disabled=off;$("revealBtn").hidden=off;
+  const off=done;if($("hintBtn"))$("hintBtn").disabled=off;$("checkBtn").disabled=off;$("revealBtn").hidden=off;
   return bad;
 }
 function feedback(){
@@ -443,7 +454,7 @@ boxEl.addEventListener("click",e=>{
     else if(cur<3)state.guess.set(id,cur+1);else state.guess.delete(id);
     draw();feedback();saveCur();}
 });
-$("hintBtn").addEventListener("click",()=>{
+if($("hintBtn"))$("hintBtn").addEventListener("click",()=>{
   if(state.solved||state.revealed)return;
   const unshown=[...ATOMS.keys()].filter(a=>!state.hinted.has(a));
   if(unshown.length<=1){setMsg("That would give the last prism away. Check instead, or reveal.",true);return;}
@@ -511,7 +522,7 @@ function finish(){
   const secs=Math.round(state.secs),t=fmt(secs);timerEl.textContent=t;
   state.streak=streakBump();$("streakn").textContent=state.streak;
   $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=pts(score());
-  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,sc:score()});clearCur();
+  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,sc:score(),f:state.fired.slice()});clearCur();
   draw();setMsg("Solved: "+pts(score())+" in "+t+". Each beam you shone is drawn on the board.");
   finishSheet(true);
   try{document.documentElement.setAttribute("data-dn-done","");}catch(e){}
@@ -521,7 +532,7 @@ function reveal(){
   stopTimer();state.revealed=true;document.body.classList.add("win");
   const secs=Math.round(state.secs),t=fmt(secs);timerEl.textContent=t;
   $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent="Revealed";
-  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,r:1});clearCur();
+  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,r:1,f:state.fired.slice()});clearCur();
   draw();setMsg("Green prisms you found, black ones you missed, dashed red ones were wrong.");
   finishSheet(true);
   try{document.documentElement.setAttribute("data-dn-done","");}catch(e){}
@@ -529,9 +540,9 @@ function reveal(){
 }
 function recapNode(){
   const wrap=document.createElement("div");wrap.className="fin-prism";
-  const svg=node("svg",{viewBox:"0 0 "+W+" "+W,"aria-hidden":"true"});grid(svg,CS,N);
-  for(const [cell,o] of ATOMS)prism(svg,CS+(cell%N)*CS,CS+Math.floor(cell/N)*CS,CS,o,"pz-real");
-  state.fired.forEach(port=>{const m=state.marks[port];beam(svg,ATOMS,port,CS,typeof m==="number"?PAIRC[(m-1)%7]:"var(--ink-soft)");});
+  const svg=node("svg",{viewBox:"0 0 "+W+" "+W,"aria-hidden":"true"});grid(svg,CS,N,PR);
+  for(const [cell,o] of ATOMS)prism(svg,PR+(cell%N)*CS,PR+Math.floor(cell/N)*CS,CS,o,"pz-real");
+  state.fired.forEach(port=>{const m=state.marks[port];beam(svg,ATOMS,port,CS,typeof m==="number"?PAIRC[(m-1)%7]:"var(--ink-soft)","",N,PR);});
   for(const port of PORTS)if(state.marks[port])marker(svg,port,CS,N,state.marks[port]);
   wrap.appendChild(svg);return wrap;
 }
@@ -551,6 +562,8 @@ function restoreDone(){
   const rec=window.dnCore.getDone(DONE_KEY,PUZZLE.id);if(!rec)return false;
   const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";
   if(rec.r)state.revealed=true;else state.solved=true;
+  // the beams shone (kept with the result from 21 Dec 2026; older results have none, so show the prisms alone)
+  for(const port of (Array.isArray(rec.f)?rec.f:[]))if(PORTS.includes(port)&&!state.marks[port])shine(port);
   state.beams=+rec.b||0;state.wrong=+rec.w||0;state.hints=+rec.h||0;
   if(!rec.r)for(const [cell,o] of ATOMS)state.guess.set(cell,o);   // a solved board shows its prisms found; a revealed one, missed
   stopTimer();timerEl.textContent=t;timerEl.classList.remove("waiting");

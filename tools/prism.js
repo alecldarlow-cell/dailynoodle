@@ -12,7 +12,7 @@
      - meeting nothing it carries on; a beam may turn off several prisms on its way out.
    The player sees where each beam comes out (both ends get the same number) or that it
    came back, places prisms (square and which way round), and checks. Score: beams shone,
-   plus 5 for each wrong check or prism shown. Lowest wins; the clock is shown too.
+   plus 5 for each wrong check (a "Show a prism" hint, +5, was removed on 21 Dec 2026). Lowest wins; the clock is shown too.
 
    Puzzle record (the page's window.DN_PUZZLE, plain data):
      { type:"prism", id, band, n, k, p:[[cell, o]…], bot }
