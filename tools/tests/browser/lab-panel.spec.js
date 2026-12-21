@@ -84,12 +84,19 @@ test('LAB-PANEL-WEB-04: GIVEN Redact retired on 21 Nov 2026 WHEN Puzzles opens t
  expect(phone.errors).toEqual([]);
 });
 
-test('LAB-PANEL-WEB-05: GIVEN Tilt retired on 21 Dec 2026 WHEN Puzzles opens that day THEN only Cryptic runs, though Tilt\'s last puzzle was yesterday\'s',async({phone})=>{
- const D3='2026-12-21';
+// 21 Dec 2026: Prism, Queue and Rule start their trials the day Tilt retires (#303/#306). The expected rows come
+// from feed.json, as LAB-PANEL-WEB-01's do, because a PR is tested with the committed feed and a release with the
+// one it rebuilds: a trial runs on D3 when the feed has a Lab puzzle of it dated D3 or the day before.
+test('LAB-PANEL-WEB-05: GIVEN Tilt retired on 21 Dec 2026 WHEN Puzzles opens that day THEN Cryptic and the day\'s other trials run, and Tilt doesn\'t, though its last puzzle was yesterday\'s',async({phone})=>{
+ const D3='2026-12-21',D2='2026-12-20';
+ const runs=['cryptic','prism','queue','rule'].filter(t=>(feed.items||[]).some(it=>it.type===t&&/in development/i.test(it.badge||'')&&(it.date===D3||it.date===D2)));
+ expect(runs[0]).toBe('cryptic');
+ expect(lab('tilt')[0].date).toBe(D2);
  await phone.p.clock.setSystemTime(new Date(D3+'T12:00:00Z'));
  await goto(phone,'puzzles.html');
  const rows=phone.p.locator('#labpanel a.lp-row');
- await expect(rows).toHaveCount(1);
- expect(await rows.evaluateAll(a=>a.map(x=>x.dataset.type))).toEqual(['cryptic']);
+ await expect(rows).toHaveCount(runs.length);
+ expect(await rows.evaluateAll(a=>a.map(x=>x.dataset.type))).toEqual(runs);
+ await expect(phone.p.locator('#labpanel a.lp-row[data-type="tilt"]')).toHaveCount(0);
  expect(phone.errors).toEqual([]);
 });
