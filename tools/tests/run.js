@@ -794,8 +794,10 @@ const TESTS = {
     await play.sweep(p, { boom: true });
     ok(await text(p, '#winTitle') === 'Boom.' && ends(ev)[0] && ends(ev)[0].x.outcome === 'failed', 'sweep: loss keeps the exact title and logs failed');
     ok(/^💥 Sweep 18 Oct — boom$/.test(await text(p, '.fin-share-text')) && await p.locator('.fin-grid.sw i.boom').count() === 1, 'sweep: boom share line and the mine marked');
-    await tap(p, p.locator('.fin > .fin-link').first()); await wait(p, 800);
-    ok(!(await p.evaluate(() => document.getElementById('winModal').classList.contains('fin-open'))) && await text(p, '#rank') === '· replay', 'sweep: Play again closes the sheet and marks the replay');
+    await tap(p, p.locator('.fin > .fin-link').first());
+    // wait for the result (up to 5 s) rather than a fixed 800 ms, which the parallel release suite sometimes outran (#302, 21 Dec 2026)
+    const replayed = await p.waitForFunction(() => !document.getElementById('winModal').classList.contains('fin-open') && (document.getElementById('rank') || {}).textContent.trim() === '· replay', null, { timeout: 5000 }).then(() => true, () => false);
+    ok(replayed, 'sweep: Play again closes the sheet and marks the replay');
     await ctx.close();
   },
   async 'finish:path'(b) {
