@@ -475,7 +475,7 @@ console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY
   // 21 Dec 2026: an app before Daily-noodle-app#320 (every Play build to 0.6.0) refuses the whole list if any item's
   // type is one it doesn't know, and showed "Nearly ready" all day when Tumbler joined. So `items` holds only the
   // nine dailies every app knows, and a daily added since goes in `added`, which those apps ignore. Readers that
-  // know about `added` (engines/finish.js, how-to-play.js, admin-health.js, the app from #326) read both.
+  // know about `added` (engines/finish.js, how-to-play.js, admin-health.js, the app from Daily-noodle-app#325) read both.
   const FIRST_NINE = ORDER.slice(0, 9);
   const out = { today: TODAY, items: today.filter((it) => FIRST_NINE.includes(it.type)), added: today.filter((it) => !FIRST_NINE.includes(it.type)) };
   fs.writeFileSync(path.join(ROOT, 'puzzles-today.json'), JSON.stringify(out, null, 1) + '\n');
