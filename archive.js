@@ -326,7 +326,7 @@
   /* One row of controls (7 Nov 2026, as the app's option F): the type picker, "Hide done" (list only), the calendar. */
   function icon(t) {
     // the Lab's face is Redact's tile, as in the app's picker
-    return t ? '<img src="assets/' + (t === 'lab' ? 'redact' : t) + '-thumb.svg" alt="" width="26" height="26">' : '<span class="ar-mark">' + $('ar-mark').innerHTML + '</span>';
+    return t ? '<img src="assets/' + t + '-thumb.svg" alt="" width="26" height="26">' : '<span class="ar-mark">' + $('ar-mark').innerHTML + '</span>';
   }
   function renderBar() {
     $('ar-pick-ico').innerHTML = icon(state.type);
