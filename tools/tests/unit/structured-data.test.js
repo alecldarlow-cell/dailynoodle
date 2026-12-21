@@ -21,7 +21,7 @@ assert.deepEqual([...map.keys()],['index.html','puzzles.html','reports/tally.htm
  const today=map.get('index.html')['@graph'][2];
  assert.equal(today.url,'https://dailynoodle.co.uk/');
  assert.deepEqual(today.itemListElement.map(e=>e.name),['Mini 122','Tally 15'],'the daily order, whatever the feed order');
- assert.match(map.get('index.html')['@graph'][0].description,/^Ten free daily puzzles/);   // the count follows search-meta TYPES (Tumbler the tenth from 21 Dec 2026)
+ assert.match(map.get('index.html')['@graph'][0].description,/^Free daily puzzles/);   // no puzzle count in copy (20 Dec 2026)
  assert.deepEqual(map.get('index.html')['@graph'][1].founder,{'@type':'Person',name:'Alec'},'the maker named on About (28 Nov 2026)');
 });
 test('STRUCT-02 a puzzle is a free Game with its type and rules line; a game and a news piece keep their own words',()=>{

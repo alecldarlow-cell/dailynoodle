@@ -42,7 +42,7 @@ function page(type, name) {
 <meta property="og:image" content="${ORIGIN}/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EDEEF2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
@@ -109,7 +109,7 @@ function gamePage(link, file, name) {
 <meta property="og:image" content="${ORIGIN}/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
 <noscript><meta http-equiv="refresh" content="0;url=${target}?via=share"></noscript>
 </head>
@@ -142,7 +142,7 @@ function directPage(d) {
 <meta property="og:image" content="${ORIGIN}/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
 <noscript><meta http-equiv="refresh" content="0;url=${d.url}?via=share"></noscript>
 </head>
