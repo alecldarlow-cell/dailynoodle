@@ -84,12 +84,15 @@ test('LAB-PANEL-WEB-04: GIVEN Redact retired on 21 Nov 2026 WHEN Puzzles opens t
  expect(phone.errors).toEqual([]);
 });
 
-test('LAB-PANEL-WEB-05: GIVEN Tilt retired on 21 Dec 2026 WHEN Puzzles opens that day THEN only Cryptic runs, though Tilt\'s last puzzle was yesterday\'s',async({phone})=>{
+// 21 Dec 2026: Prism, Queue and Rule start their trials the day Tilt retires (#303/#306), so the day's running
+// trials are Cryptic and those three; Tilt is not among them though its last puzzle was yesterday's.
+test('LAB-PANEL-WEB-05: GIVEN Tilt retired on 21 Dec 2026 WHEN Puzzles opens that day THEN Cryptic, Prism, Queue and Rule run and Tilt doesn\'t, though its last puzzle was yesterday\'s',async({phone})=>{
  const D3='2026-12-21';
  await phone.p.clock.setSystemTime(new Date(D3+'T12:00:00Z'));
  await goto(phone,'puzzles.html');
  const rows=phone.p.locator('#labpanel a.lp-row');
- await expect(rows).toHaveCount(1);
- expect(await rows.evaluateAll(a=>a.map(x=>x.dataset.type))).toEqual(['cryptic']);
+ await expect(rows).toHaveCount(4);
+ expect(await rows.evaluateAll(a=>a.map(x=>x.dataset.type))).toEqual(['cryptic','prism','queue','rule']);
+ await expect(phone.p.locator('#labpanel a.lp-row[data-type="tilt"]')).toHaveCount(0);
  expect(phone.errors).toEqual([]);
 });
