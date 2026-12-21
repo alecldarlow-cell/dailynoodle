@@ -40,7 +40,7 @@
     });
     fetch('/puzzles-today.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
       if(!j||!Array.isArray(j.items))return;
-      j.items.forEach(function(it){
+      j.items.concat(Array.isArray(j.added)?j.added:[]).forEach(function(it){   // added: Tumbler and later dailies (21 Dec 2026)
         var panel=panels.filter(function(p){return p.id===it.type;})[0];
         if(panel&&/^reports\/[\w.-]+\.html$/.test(it.path||''))
           panel.querySelector('.guide-play').setAttribute('href','/'+it.path+'?via=how-to-play');

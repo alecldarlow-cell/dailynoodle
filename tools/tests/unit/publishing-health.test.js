@@ -34,3 +34,13 @@ test('PUBLISH: malformed stock and stale, duplicated or unsafe daily lists never
  }
  for(const s of [{},{version:1,today:d,builtAt:new Date().toISOString(),days:{[d]:{counts:{mini:-1},blocked:[]}}}])assert.throws(()=>analyse(s,d));
 });
+// 21 Dec 2026: puzzles-today.json keeps the first nine dailies in items and Tumbler (and any later daily) in added,
+// because app builds to 0.6.0 refuse a list with a type they don't know. Admin reads both, as strictly as before.
+test('PUBLISH-ADDED: GIVEN Tumbler in added WHEN the daily list is read THEN it counts with the nine, and missing or doubled it fails',()=>{
+ const d='2026-10-20',j=list(d);
+ const split={today:j.today,items:j.items.filter(i=>i.type!=='tumbler'),added:j.items.filter(i=>i.type==='tumbler')};
+ assert.equal(split.added.length,1,'the fixture has a Tumbler to move');
+ assert.deepEqual(dailyList(split,d).map(i=>i.type),dailyList(j,d).map(i=>i.type));
+ assert.throws(()=>dailyList({...split,added:[]},d),'Tumbler missing from both');
+ assert.throws(()=>dailyList({...split,added:[...split.added,...split.added]},d),'Tumbler twice');
+});

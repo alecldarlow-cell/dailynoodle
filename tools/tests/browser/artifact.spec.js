@@ -46,7 +46,7 @@ test('SEO/FRONT: static cards and the enhanced list have identical markup',async
 test('SEO/GUIDES: static guide buttons point directly to the published daily files',async()=>{
  test.skip(!process.env.DN_TEST_ROOT,'Published artifact is checked in the artifact group');
  const html=fs.readFileSync(path.join(H.REPO,'how-to-play.html'),'utf8'),list=JSON.parse(fs.readFileSync(path.join(H.REPO,'puzzles-today.json'),'utf8'));
- for(const it of list.items){
+ for(const it of list.items.concat(list.added||[])){   // added: Tumbler and later dailies (21 Dec 2026)
   expect(html).toContain('href="/'+it.path+'?via=how-to-play"');
   expect(fs.existsSync(path.join(H.REPO,it.path)),it.path).toBe(true);
  }

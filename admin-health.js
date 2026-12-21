@@ -50,6 +50,7 @@
  }
  function dailyList(j,today){
   if(j?.today!==today)throw Error('Daily list is out of date; expected '+today+'.');
+  if(Array.isArray(j.added))j={...j,items:[...(j.items||[]),...j.added]};   // Tumbler and later dailies sit in added (21 Dec 2026)
   if(!Array.isArray(j.items)||j.items.length!==TYPES.length||new Set(j.items.map(i=>i.type)).size!==TYPES.length)throw Error('Daily list must contain exactly one of each of the '+TYPES.length+' puzzle types.');
   for(const i of j.items){
    if(!TYPES.includes(i.type)||typeof i.id!=='string'||!i.id.startsWith('DP·'+IDS[i.type]+'·')||typeof i.path!=='string'||!new RegExp('^reports/'+today+'-'+SLUGS[i.type]+'(?:-\\d+)?\\.html$').test(i.path))throw Error('Daily list contains an invalid puzzle entry.');

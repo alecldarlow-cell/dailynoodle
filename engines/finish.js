@@ -461,6 +461,7 @@
       fetch('../puzzles-today.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           if (!isToday(j)) { if (!isToday(todayList)) cb(null); return; }
+          if (Array.isArray(j.added)) j = { today: j.today, items: (j.items || []).concat(j.added) };   // Tumbler and later dailies (21 Dec 2026)
           todayList = j; try { localStorage.setItem(CACHE, JSON.stringify(j)); } catch (e) {}
           if (JSON.stringify(j.items) !== painted) cb(j);
         }, function () { if (!isToday(todayList)) cb(null); });
