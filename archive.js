@@ -293,6 +293,7 @@
       case 'link': return r.o === 'win' ? (num(r.m) ? 'Solved, ' + r.m + ' mistake' + (r.m === 1 ? '' : 's') : 'Solved') : 'Out of mistakes';
       case 'path': return solved(shown(r.t));
       case 'tally': return solved(num(r.s) ? clock(r.s) : shown(r.t));
+      case 'tumbler': return num(r.s) || shown(r.t) ? 'Found in ' + (num(r.s) ? clock(r.s) : shown(r.t)) : 'Played';   // as the Puzzles page's mark and the app's (21 Dec 2026)
       case 'tangle': case 'reckon': return num(r.s) || num(r.p) ? (num(r.p) ? r.p : r.s) + ' points' : 'Played';
       case 'borders': return num(r.p) ? r.p + ' points · ' + r.c + '/10' : num(r.c) ? 'Scored ' + r.c + '/10' : 'Played';
       default: return solved(num(r.s) ? clock(r.s) : '');

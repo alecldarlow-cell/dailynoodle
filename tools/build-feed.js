@@ -324,13 +324,15 @@ for (const { dir, kind } of DIRS) {
     const fn = fromFilename(file);
 
     // Puzzle numbers display without leading zeros ("Mini 0021" -> "Mini 21");
-    // the dn:headline meta and puzzle ids keep the padded serial.
-    const headline = (
+    // the dn:headline meta and puzzle ids keep the padded serial. Every puzzle type, not a list of them
+    // (21 Dec 2026: Tumbler went daily as "Tumbler 0065", and the Lab trials' cards read "Cryptic 0031").
+    const named = (
       meta(head, 'dn:headline') ||
       firstMatch(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i) ||
       firstMatch(head, /<title[^>]*>([\s\S]*?)<\/title>/i).replace(/\s*[—–-]\s*(?:Digi|Noodle) News\s*$/i, '').replace(/^\s*(?:Digi|Noodle) News\s*[—–-]\s*/i, '') ||
       titleCase(fn.slug)
-    ).replace(/^(Mini|Doku|Sweep|Path|Link|Borders|Tangle|Reckon|Tally)\s+0*(\d+)$/, '$1 $2');
+    );
+    const headline = named.replace(/^([A-Z][A-Za-z]*)\s+0*(\d+)$/, '$1 $2');
 
     const standfirst =
       meta(head, 'dn:standfirst') ||
