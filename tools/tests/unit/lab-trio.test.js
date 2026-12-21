@@ -78,3 +78,14 @@ test('LAB3-rule-03: GIVEN a broken Rule board WHEN gated THEN the gate refuses i
   assert.ok(R.check(q).some(e => /fewest/.test(e)));
   assert.ok(['not', 'and', 'or'].includes(p.options[p.a][0]), 'the right rule is never a single word');
 });
+
+test('LAB3-04: GIVEN the trial WHEN its pages are listed THEN boards 1–3 are the Archive days 16–18 Dec and the trial runs from 21 Dec with no page on 19–20 Dec', () => {
+  for (const B of [PB, QB, RB]) {
+    const dates = B.existing().map((e) => e.date);
+    assert.deepStrictEqual(dates.slice(0, 3), ['2026-12-16', '2026-12-17', '2026-12-18']);
+    assert.ok(!dates.includes('2026-12-19') && !dates.includes('2026-12-20'), 'no back-filled days');
+    const fourth = B.existing()[3];
+    assert.strictEqual(fourth.date, '2026-12-21');
+    assert.strictEqual(fourth.serial, 4);
+  }
+});

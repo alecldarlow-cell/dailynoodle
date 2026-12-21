@@ -2,7 +2,7 @@
 /* Prism pages: a 6×6 box with three hidden right-angle prisms a day, from tools/prism.js (Lab, Dec 2026).
 
      node tools/build-prism-batch.js --check                    # exit 1 if any Prism page fails the gate, repeats a board or differs from its seed
-     node tools/build-prism-batch.js --through D [--from D0]    # continue from the newest page to date D (from D0, serial 1, when there are none); never touches an existing page
+     node tools/build-prism-batch.js --through D [--from D0]    # continue from the newest page to date D (from D0, serial 1, when there are none; a later D0 leaves a gap); never touches an existing page
      add --lab to write pages with the "In development" badge (Lab cards; the Puzzles page is untouched)
 
    Every board passes tools/prism.js's gate (SITE.md › Prism): one layout fits the beams,
@@ -138,7 +138,12 @@ function writeThrough(through, opts) {
     seen.add(T.fingerprint(p));
   }
   let serial, date;
-  if (list.length) { const last = list[list.length - 1]; serial = last.serial + 1; date = addDay(last.date, 1); }
+  if (list.length) {
+    const last = list[list.length - 1]; serial = last.serial + 1; date = addDay(last.date, 1);
+    // --from later than the next day leaves a gap and the serials carry on (21 Dec 2026: the trial starts on a
+    // day of its own, after Archive-only boards 1–3, without back-filling days no player saw it running)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(opts.from || '') && opts.from > date) date = opts.from;
+  }
   else { if (!/^\d{4}-\d{2}-\d{2}$/.test(opts.from || '')) throw new Error('no Prism pages yet: --from D0 names the first day'); serial = 1; date = opts.from; }
   for (; date <= through; serial++, date = addDay(date, 1)) {
     const board = boardFor(serial, seen), file = date + '-logic-prism-' + pad(serial) + '.html';

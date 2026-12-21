@@ -2,7 +2,7 @@
 /* Queue pages: six people at a bus stop and a handful of clues a day, from tools/queue.js (Lab, Dec 2026).
 
      node tools/build-queue-batch.js --check                    # exit 1 if any Queue page fails the gate, repeats a queue or differs from its seed
-     node tools/build-queue-batch.js --through D [--from D0]    # continue from the newest page to date D (from D0, serial 1, when there are none); never touches an existing page
+     node tools/build-queue-batch.js --through D [--from D0]    # continue from the newest page to date D (from D0, serial 1, when there are none; a later D0 leaves a gap); never touches an existing page
      add --lab to write pages with the "In development" badge (Lab cards; the Puzzles page is untouched)
 
    Every queue passes tools/queue.js's gate (SITE.md › Queue): one order fits the clues,
@@ -135,7 +135,12 @@ function writeThrough(through, opts) {
     seen.add(T.fingerprint(p));
   }
   let serial, date;
-  if (list.length) { const last = list[list.length - 1]; serial = last.serial + 1; date = addDay(last.date, 1); }
+  if (list.length) {
+    const last = list[list.length - 1]; serial = last.serial + 1; date = addDay(last.date, 1);
+    // --from later than the next day leaves a gap and the serials carry on (21 Dec 2026: the trial starts on a
+    // day of its own, after Archive-only boards 1–3, without back-filling days no player saw it running)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(opts.from || '') && opts.from > date) date = opts.from;
+  }
   else { if (!/^\d{4}-\d{2}-\d{2}$/.test(opts.from || '')) throw new Error('no Queue pages yet: --from D0 names the first day'); serial = 1; date = opts.from; }
   for (; date <= through; serial++, date = addDay(date, 1)) {
     const board = boardFor(serial, seen), file = date + '-logic-queue-' + pad(serial) + '.html';
