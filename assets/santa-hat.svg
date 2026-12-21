@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 58">
+  <!-- Christmas Day Santa hat (dn-xmas.js). Bobble at the back (left), Alec's call. The white fur
+       carries a grey edge in light mode so it reads on the pale page; dark mode drops it. -->
+  <style>.fur{fill:#FFFFFF;stroke:#8E95A3;stroke-width:1.6}.shade{fill:#DADDE5}@media(prefers-color-scheme:dark){.fur{stroke:none}}</style>
+  <g transform="translate(64 0) scale(-1 1)">
+    <path d="M9 43C10 25 20 9 37 7c11-1 18 5 18 13-5-4-11-3-12 4l7 19z" fill="#D7263D"/>
+    <path d="M37 7c11-1 18 5 18 13-5-4-11-3-12 4l7 19H38c3-10 2-22 3-28 0-4-2-7-4-8z" fill="#B01C30"/>
+    <rect class="fur" x="4" y="39" width="54" height="15" rx="7.5"/>
+    <path class="shade" d="M5.5 49c10 4 41 4 51 0v-.5c0 3-3 5.2-7 5.2h-37c-4 0-7-2-7-4.7z"/>
+    <circle class="fur" cx="55" cy="21" r="7.5"/>
+    <path class="shade" d="M60 16.6a7 7 0 0 1-9.2 10.2A7 7 0 0 0 60 16.6z"/>
+  </g>
+</svg>

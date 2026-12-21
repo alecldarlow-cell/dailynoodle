@@ -439,6 +439,17 @@
   // Today's date in London, YYYY-MM-DD: the site's day, whatever the phone's time zone.
   function londonDay(){return window.dnCore.londonDay();}
 
+  /* Christmas Day hats (21 Dec 2026, Alec's pick of mock B): on 25 December, London time, the
+     masthead's noodle tile and every daily puzzle card's icon wear a Santa hat (assets/santa-hat.svg,
+     drawn by front.css under html.dn-xmas). ?xmas previews it on any day. Decoration only: no
+     markup, ids or saved progress change, and the class goes again when the London day moves on. */
+  function xmasHats(){
+    var on=false;
+    try{ on=/(^|[?&])xmas(=1)?(&|$)/.test(location.search.slice(1)) || londonDay().slice(5)==='12-25'; }catch(e){}
+    document.documentElement.classList.toggle('dn-xmas',on);
+  }
+  xmasHats();
+
   /* ---------- load ----------
      A lighter first screen (#150, 4 Dec 2026, Alec's go-ahead): Puzzles (and index.html, its copy)
      reads feed-today.json, feed.json cut down to the day's set, the day before it and the Lab
@@ -855,7 +866,7 @@
   window.addEventListener('pagehide', remember);
   document.addEventListener('visibilitychange', function(){
     if(document.visibilityState === 'hidden') remember();
-    else freshen();
+    else { xmasHats(); freshen(); }
   });
 
   // search toggle: the icon opens the field and focuses it; it closes on a
