@@ -9,12 +9,12 @@
 })(typeof globalThis==='object'?globalThis:this,function(){
  'use strict';
  const TYPES=['mini','doku','sweep','path','link','tangle','borders','reckon','tally','tumbler'];   // Reckon from 20 Oct 2026, Tally from 5 Nov 2026, Tumbler from 21 Dec 2026
- const NAMES={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tilt:'Tilt',tumbler:'Tumbler',cryptic:'Cryptic',redact:'Redact'};
+ const NAMES={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tilt:'Tilt',tumbler:'Tumbler',cryptic:'Cryptic',redact:'Redact',prism:'Prism',queue:'Queue',rule:'Rule'};
  const SLUGS={mini:'crossword-mini',doku:'logic-doku',sweep:'logic-sweep',path:'logic-path',link:'word-link',tangle:'word-tangle',borders:'geo-borders',reckon:'quiz-reckon',tally:'logic-tally',tumbler:'word-tumbler'};
  const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY',tumbler:'TUMB'};
  // Lab trials (must match LAB in tools/publishing-health.js)
- const LAB={tilt:'logic-tilt',cryptic:'word-cryptic',redact:'word-redact'};   // Tumbler a daily from 21 Dec 2026
- const LAB_IDS={tilt:'TILT',cryptic:'CRYP',redact:'REDA'};
+ const LAB={tilt:'logic-tilt',cryptic:'word-cryptic',redact:'word-redact',prism:'logic-prism',queue:'logic-queue',rule:'logic-rule'};   // Tumbler a daily from 21 Dec 2026
+ const LAB_IDS={tilt:'TILT',cryptic:'CRYP',redact:'REDA',prism:'PRSM',queue:'QUEU',rule:'RULE'};   // Prism, Queue, Rule: Lab trials 21 Dec 2026–19 Jan 2027
  // Runway notice (Alec, 27 Nov 2026: about 3 months' notice is enough; no end-date goal). admin-targets.json › runway can override.
  const RUNWAY={warn:90,bad:30};
  const REPO='https://github.com/alecldarlow-cell/dailynoodle';
