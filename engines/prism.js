@@ -562,7 +562,7 @@ function finishSheet(fresh){
     box:"modal",title:"winTitle",hero:oldPts===null&&!state.revealed?"statTime":"statScore",note:state.revealed?"Revealed after "+state.beams+" beam"+(state.beams===1?"":"s")+".":note(fresh),share,lab:LAB,
     stats:[{id:"statStreak",label:"day streak"},{value:Math.max(st.best||0,state.streak||0),label:"best streak"},{value:played,label:"boards played"}],
     keep:oldPts===null&&!state.revealed?[]:["statTime"],
-    recap:{title:"The prisms",sub:state.fired.length?"Every beam you shone, drawn through the box.":"Where the three prisms were.",node:recapNode()}});
+    recap:{title:"The prisms",sub:state.fired.length?"Every beam you shone, drawn through the box.":"Where the prisms were.",node:recapNode()}});
 }
 function restoreDone(){
   const rec=window.dnCore.getDone(DONE_KEY,PUZZLE.id);if(!rec)return false;
