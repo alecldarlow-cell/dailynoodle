@@ -89,7 +89,17 @@ async function newPhone(browser, { width = 390, height = 844, scheme = 'light', 
     const fix = u => { try { const x = new URL(String(u), location.href); if (/\.supabase\.co$/.test(x.hostname)) { x.hostname = x.hostname.replace(/\.supabase\.co$/, '.supabase.invalid'); return x.href; } } catch (e) {} return u; };
     const f = window.fetch;
     window.fetch = function (input, init) {
-      if (typeof Request !== 'undefined' && input instanceof Request) { const u = fix(input.url); if (u !== input.url) input = new Request(u, input); }
+      if (typeof Request !== 'undefined' && input instanceof Request) {
+        const u = fix(input.url);
+        if (u !== input.url) {
+          // Copy the body as bytes. new Request(u, input) hands the body over as a stream, which
+          // WebKit can't upload: it rejected the call before sending it (ISOLATION-01, 22 Dec 2026).
+          const r = input, self = this;
+          const body = /^(GET|HEAD)$/i.test(r.method) ? Promise.resolve(undefined) : r.arrayBuffer();
+          return body.then(b => f.call(self, new Request(u, { method: r.method, headers: r.headers, body: b, mode: r.mode,
+            credentials: r.credentials, redirect: r.redirect, keepalive: r.keepalive, signal: r.signal }), init));
+        }
+      }
       else input = fix(input);
       return f.call(this, input, init);
     };
