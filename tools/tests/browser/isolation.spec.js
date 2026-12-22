@@ -21,16 +21,19 @@ test('ISOLATION-01: pages from the harness address Supabase only by a name that 
   // the page as a reader would: the tracker's own request (the keepalive fetch that leaked in
   // October) is checked along with the rest. Before, its page_view went at load, unasked.
   await H.tap(phone.p, phone.p.locator('h1').first());
-  // Each other way a page can call Supabase, tagged so a failure names the one that went unseen.
-  await phone.p.evaluate(async () => {
-    const u = 'https://gnehttjheoyutrfsvslq.supabase.co/rest/v1/rpc/log_events?via=';
-    await fetch(u + 'keepalive', { method: 'POST', keepalive: true, body: '{"batch":[]}' }).catch(() => {});
-    await fetch(new Request(u + 'request', { method: 'POST', body: '{}' })).catch(() => {});
-    navigator.sendBeacon && navigator.sendBeacon(u + 'beacon', '{}');
+  // Each other way a page can call Supabase, tagged so a failure names the one that went unseen,
+  // with what the page itself got back (in WebKit the Request object was once refused unsent).
+  const inPage = await phone.p.evaluate(async () => {
+    const u = 'https://gnehttjheoyutrfsvslq.supabase.co/rest/v1/rpc/log_events?via=', got = {};
+    const note = (k, call) => call.then(r => { got[k] = 'answered ' + r.status; }, e => { got[k] = 'failed: ' + e; });
+    await note('keepalive', fetch(u + 'keepalive', { method: 'POST', keepalive: true, body: '{"batch":[]}' }));
+    await note('request', fetch(new Request(u + 'request', { method: 'POST', body: '{}' })));
+    got.beacon = navigator.sendBeacon ? (navigator.sendBeacon(u + 'beacon', '{}') ? 'queued' : 'refused') : 'no sendBeacon';
+    return got;
   });
   const want = ['tracker', 'keepalive', 'request', 'beacon'];
   await expect.configure({ soft: true }).poll(() => want.filter(v => !seen.some(s => s.via === v)),
-    { message: 'Supabase calls the browser never reported as requests', timeout: 5000 }).toEqual([]);
+    { message: 'Supabase calls the browser never reported as requests (in the page: ' + JSON.stringify(inPage) + ')', timeout: 5000 }).toEqual([]);
   expect(seen.filter(s => !s.host.endsWith('.supabase.invalid')), 'requests to a live Supabase name').toEqual([]);
 });
 
