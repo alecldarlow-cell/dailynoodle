@@ -1,8 +1,8 @@
 /* Digi Puzzles — prism engine. One copy serves every prism page in reports/.
-   Prism (Lab, Dec 2026): three right-angle prisms hidden in a 6×6 box, found by shining
+   Prism (Lab, Dec 2026): right-angle prisms hidden in a 6×6 box (three; 3–5 from board 6), found by shining
    beams in from the edge. Alec's design over four prototype rounds (19–20 Dec 2026).
    The page supplies its puzzle as window.DN_PUZZLE before loading this file:
-   {type:"prism", id:"DP·PRSM·0001", band, n:6, k:3, p:[[cell,o]…], bot}. cell = r*n+c;
+   {type:"prism", id:"DP·PRSM·0001", band, r (2 from board 6), n:6, k:3, p:[[cell,o]…], bot}. cell = r*n+c;
    o = the corner holding the prism's right angle (0 bottom-left, 1 top-left, 2 top-right,
    3 bottom-right). bot = beams the solver needed. Generator and gate: tools/prism.js
    (the light rules here and there must stay the same).
@@ -243,6 +243,10 @@ const LAB=!!meta("dn:badge");
    (How to play says it). Older pages still carry them, so they go here; their saved rounds' shown prisms still load. */
 (()=>{const b=document.querySelector(".spectrum");if(b)b.remove();const h=$("hintBtn");if(h)h.remove();
   if(/^Tap an arrow to shine/.test(msgEl.textContent))msgEl.textContent="";})();
+/* 22 Dec 2026 (Alec, after playing a test page): the time is the score, beams are only counted, red rings wait for a
+   wrong check, and Reveal sits beside Check. Older pages carry the old label and place, so both are put right here. */
+(()=>{const l=$("beams").nextElementSibling,r=$("revealBtn"),t=$("checkBtn").parentNode;if(l)l.textContent="beams used";
+  if(r.parentNode!==t){r.classList.remove("quiet");t.appendChild(r);}r.textContent="Reveal";})();
 const PAIRC=["#E53935","#FB8C00","#FDD835","#43A047","#1E88E5","#3949AB","#8E24AA"];   // the spectrum, in order
 const onPair=i=>i%7===2?"#141726":"#fff";
 
@@ -316,7 +320,7 @@ function streakBump(){
 }
 
 /* ---------- state ---------- */
-const state={marks:{},fired:[],pairs:0,beams:0,guess:new Map(),hinted:new Set(),wrong:0,hints:0,
+const state={marks:{},fired:[],pairs:0,beams:0,guess:new Map(),hinted:new Set(),rings:new Set(),wrong:0,hints:0,
   secs:0,t0:null,timer:null,solved:false,revealed:false,streak:streakLive(),resumed:false};
 $("streakn").textContent=state.streak;
 const NUM=parseInt(String(PUZZLE.id).split("·").pop(),10);
@@ -325,7 +329,7 @@ if($("pband"))$("pband").textContent=LAB?"Lab":"Medium";
 $("modalsub").textContent=PUZZLE.id;
 function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 function setMsg(t,bad){msgEl.textContent=t;msgEl.classList.toggle("bad",!!bad);}
-const score=()=>state.beams+5*(state.wrong+state.hints);
+let oldPts=null;   // a result from before 22 Dec 2026 was scored in points (its record has sc) and keeps them
 
 /* ---------- clock ---------- */
 function startTimer(){
@@ -348,7 +352,7 @@ function readSave(){try{const s=JSON.parse(localStorage.getItem(DONE_KEY)||"null
 function saveCur(){
   if(state.solved||state.revealed||window.dnCore.getDone(DONE_KEY,PUZZLE.id))return;
   try{const s=readSave();
-    if(state.beams||state.guess.size)window.dnCore.keepRound(s,{id:PUZZLE.id,f:state.fired.slice(),g:[...state.guess],hi:[...state.hinted],w:state.wrong,s:Math.round(state.secs+(state.t0?(Date.now()-state.t0)/1000:0))});
+    if(state.beams||state.guess.size)window.dnCore.keepRound(s,{id:PUZZLE.id,f:state.fired.slice(),g:[...state.guess],hi:[...state.hinted],rg:[...state.rings],w:state.wrong,s:Math.round(state.secs+(state.t0?(Date.now()-state.t0)/1000:0))});
     else return;
     if(!s.v)s.v=1;localStorage.setItem(DONE_KEY,JSON.stringify(s));
   }catch(e){}
@@ -365,6 +369,7 @@ function restoreCur(){
   for(const port of (c.f||[]))if(PORTS.includes(port)&&!state.marks[port])shine(port);
   for(const [cell,o] of (c.g||[]))if(Number.isInteger(cell)&&cell>=0&&cell<N*N&&[0,1,2,3].includes(o))state.guess.set(cell,o);
   for(const cell of (c.hi||[]))if(ATOMS.has(cell)){state.hinted.add(cell);state.guess.set(cell,ATOMS.get(cell));}
+  for(const port of (Array.isArray(c.rg)?c.rg:[]))if(state.marks[port])state.rings.add(port);
   state.hints=state.hinted.size;state.wrong=+c.w||0;state.secs=+c.s||0;state.resumed=true;timerEl.textContent=fmt(state.secs);
 }
 
@@ -398,7 +403,7 @@ function marker(svg,port,cs,n,m){
   if(m==="R"){node("rect",Object.assign({class:"mk-r"},strip(port,cs,n,PR)),svg);const t=node("text",{class:"mk-t mk-rt",x,y:y+5},svg);t.textContent="R";}
   else{node("rect",Object.assign({class:"mk-n",fill:PAIRC[(m-1)%7]},strip(port,cs,n,PR)),svg);const t=node("text",{class:"mk-t",x,y:y+5,fill:onPair(m-1)},svg);t.textContent=m;}
 }
-/* beams your placed prisms can't explain: both of their ends get a red ring */
+/* beams your placed prisms can't explain: a wrong check rings both of their ends in red, until the next check */
 function misfits(){
   const out=new Set();if(!state.guess.size)return out;
   for(const port of state.fired){const real=fire(ATOMS,port),mine=fire(state.guess,port);
@@ -410,7 +415,7 @@ function arrowPath(side,x,y){const [dx,dy]={T:[0,1],B:[0,-1],L:[1,0],R:[-1,0]}[s
 function draw(){
   const svg=node("svg",{viewBox:"0 0 "+W+" "+W,role:"img","aria-label":"Prism box, "+N+" by "+N});
   grid(svg,CS,N,PR);
-  const done=state.solved||state.revealed,bad=done?new Set():misfits();
+  const done=state.solved||state.revealed,bad=done?new Set():state.rings;
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
     const id=r*N+c,x=PR+c*CS,y=PR+r*CS,g=state.guess.get(id),real=ATOMS.get(id);
     node("rect",{class:"cell","data-cell":id,x:x+1,y:y+1,width:CS-2,height:CS-2},svg);
@@ -431,28 +436,23 @@ function draw(){
     if(bad.has(port)){const b=strip(port,CS,N,PR);node("rect",{class:"ring",x:b.x-3,y:b.y-3,width:b.width+6,height:b.height+6,rx:8},svg);}
   }
   boxEl.innerHTML="";boxEl.appendChild(svg);
-  $("beams").textContent=score();$("placed").textContent=state.guess.size+"/"+K;
+  $("beams").textContent=state.beams;$("placed").textContent=state.guess.size+"/"+K;
   const off=done;if($("hintBtn"))$("hintBtn").disabled=off;$("checkBtn").disabled=off;$("revealBtn").hidden=off;
-  return bad;
 }
-function feedback(){
-  if(state.solved||state.revealed)return;
-  const bad=misfits().size;
-  if(!state.guess.size)return;
-  setMsg(bad?"Ringed beams don’t fit your prisms.":state.guess.size===K?"Every beam fits your prisms. Check?":"So far your prisms fit every beam.",!!bad);
-}
+const WORDS=["","One prism is","Two prisms are","Three prisms are","Four prisms are","Five prisms are","Six prisms are"];
+const startMsg=()=>(WORDS[K]||K+" prisms are")+" hidden. None of them touch.";
 
 /* ---------- play ---------- */
 boxEl.addEventListener("click",e=>{
   if(state.solved||state.revealed)return;
   const p=e.target.closest("[data-port]"),c=e.target.closest("[data-cell]");
   if(p){startTimer();const f=shine(p.getAttribute("data-port"));draw();
-    if(!state.guess.size)setMsg(f.kind==="R"?"R: it came straight back.":"It came out at the other "+state.pairs+".");else feedback();saveCur();return;}
+    setMsg(f.kind==="R"?"R: it came straight back.":"It came out at the other "+state.pairs+".");saveCur();return;}
   if(c){startTimer();const id=+c.getAttribute("data-cell");if(state.hinted.has(id))return;
     const cur=state.guess.get(id);
     if(cur===undefined){if(state.guess.size>=K){setMsg("You’ve placed "+K+" already. Tap one round to empty it.",true);return;}state.guess.set(id,0);}
     else if(cur<3)state.guess.set(id,cur+1);else state.guess.delete(id);
-    draw();feedback();saveCur();}
+    draw();setMsg(state.guess.size===K?"All "+K+" placed. Check when you’re ready.":"");saveCur();}
 });
 if($("hintBtn"))$("hintBtn").addEventListener("click",()=>{
   if(state.solved||state.revealed)return;
@@ -470,12 +470,13 @@ $("checkBtn").addEventListener("click",()=>{
   startTimer();
   const right=[...state.guess].filter(([id,o])=>ATOMS.get(id)===o).length;
   if(right===K){finish();return;}
-  state.wrong++;draw();setMsg(right+" of "+K+" right, in the right square and the right way round. +5.",true);saveCur();
+  state.wrong++;state.rings=misfits();draw();
+  setMsg(right+" of "+K+" right. "+(state.rings.size?"Ringed beams didn’t fit this check.":"Every beam so far fits, so shine more."),true);saveCur();
   boxEl.classList.remove("shake");void boxEl.offsetWidth;boxEl.classList.add("shake");
 });
 $("revealBtn").addEventListener("click",()=>{
   if(state.solved||state.revealed)return;
-  if(!$("revealBtn").classList.contains("sure")){$("revealBtn").classList.add("sure");$("revealBtn").textContent="Tap again to reveal";return;}
+  if(!$("revealBtn").classList.contains("sure")){$("revealBtn").classList.add("sure");$("revealBtn").textContent="Tap again";return;}
   reveal();
 });
 
@@ -497,7 +498,7 @@ function demos(){
   d.appendChild(demo([[9,0]],"T1","Turn.","The long, slanted face turns a beam 90°."));
   d.appendChild(demo([[9,1]],"T1","R · back.","A flat face sends the beam straight back."));
   d.appendChild(demo([[9,0],[11,2]],"T1","Twice.","A beam can turn off several prisms on its way out."));
-  const p=document.createElement("p");p.textContent="Each prism fills half its square, its right angle in one corner. Tap a square to place one and keep tapping to turn it: four ways round, then empty. Any beam your prisms can’t explain is ringed in red.";
+  const p=document.createElement("p");p.textContent="Each prism fills half its square, its right angle in one corner. Tap a square to place one and keep tapping to turn it: four ways round, then empty. Prisms never touch, not even at a corner. After a wrong check, the beams that didn’t fit are ringed in red.";
   const wrap=document.createElement("div");wrap.appendChild(d);wrap.appendChild(p);return wrap;
 }
 $("demos").appendChild(demos());
@@ -509,9 +510,14 @@ function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>
 const pts=n=>n+" point"+(n===1?"":"s");
 function shareText(){
   if(state.revealed)return "🌈 Prism #"+NUM+" — revealed";
-  return "🌈 Prism #"+NUM+" — "+pts(score())+" · "+timerEl.textContent.trim()+dnStreak(String(state.streak));
+  return "🌈 Prism #"+NUM+" — "+(oldPts===null?"":pts(oldPts)+" · ")+timerEl.textContent.trim()+dnStreak(String(state.streak));
 }
 function note(fresh){
+  if(oldPts===null){   // few beams get a word of praise; a high count is never remarked on
+    const b=state.beams,few=b<PUZZLE.bot?", fewer than our solver needed.":b===PUZZLE.bot?", as few as our solver needed.":"";
+    return (few?"Just "+b+" beam"+(b===1?"":"s")+few:"All "+K+" prisms found"+(state.wrong?"":" at the first check")+".")
+      +(state.wrong?" "+state.wrong+" wrong check"+(state.wrong>1?"s":"")+".":"")+(fresh&&state.resumed?" Picked up where you left off.":"");
+  }
   const extra=[];
   if(state.wrong)extra.push(state.wrong+" wrong check"+(state.wrong>1?"s":""));
   if(state.hints)extra.push(state.hints+" prism"+(state.hints>1?"s":"")+" shown");
@@ -521,9 +527,9 @@ function finish(){
   stopTimer();state.solved=true;document.body.classList.add("win");
   const secs=Math.round(state.secs),t=fmt(secs);timerEl.textContent=t;
   state.streak=streakBump();$("streakn").textContent=state.streak;
-  $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=pts(score());
-  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,sc:score(),f:state.fired.slice()});clearCur();
-  draw();setMsg("Solved: "+pts(score())+" in "+t+". Each beam you shone is drawn on the board.");
+  $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=state.beams;
+  window.dnCore.putDone(DONE_KEY,PUZZLE.id,{t,s:secs,b:state.beams,w:state.wrong,h:state.hints,f:state.fired.slice()});clearCur();
+  draw();setMsg("Solved in "+t+". Each beam you shone is drawn on the board.");
   finishSheet(true);
   try{document.documentElement.setAttribute("data-dn-done","");}catch(e){}
   $("modal").classList.add("on");
@@ -553,9 +559,9 @@ function finishSheet(fresh){
   const share={text:shareText};
   if(LAB)share.url="dailynoodle.co.uk"+location.pathname;
   window.dnFinish.show({type:"prism",id:PUZZLE.id,n:NUM,date:meta("dn:date"),solved:!state.revealed,
-    box:"modal",title:"winTitle",hero:"statScore",note:state.revealed?"Revealed after "+state.beams+" beam"+(state.beams===1?"":"s")+".":note(fresh),share,lab:LAB,
+    box:"modal",title:"winTitle",hero:oldPts===null&&!state.revealed?"statTime":"statScore",note:state.revealed?"Revealed after "+state.beams+" beam"+(state.beams===1?"":"s")+".":note(fresh),share,lab:LAB,
     stats:[{id:"statStreak",label:"day streak"},{value:Math.max(st.best||0,state.streak||0),label:"best streak"},{value:played,label:"boards played"}],
-    keep:["statTime"],
+    keep:oldPts===null&&!state.revealed?[]:["statTime"],
     recap:{title:"The prisms",sub:state.fired.length?"Every beam you shone, drawn through the box.":"Where the three prisms were.",node:recapNode()}});
 }
 function restoreDone(){
@@ -565,11 +571,12 @@ function restoreDone(){
   // the beams shone (kept with the result from 21 Dec 2026; older results have none, so show the prisms alone)
   for(const port of (Array.isArray(rec.f)?rec.f:[]))if(PORTS.includes(port)&&!state.marks[port])shine(port);
   state.beams=+rec.b||0;state.wrong=+rec.w||0;state.hints=+rec.h||0;
+  if(!rec.r&&Number.isFinite(rec.sc))oldPts=rec.sc;
   if(!rec.r)for(const [cell,o] of ATOMS)state.guess.set(cell,o);   // a solved board shows its prisms found; a revealed one, missed
   stopTimer();timerEl.textContent=t;timerEl.classList.remove("waiting");
-  $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=rec.r?"Revealed":pts(+rec.sc||score());
+  $("statTime").textContent=t;$("statStreak").textContent=state.streak;$("statScore").textContent=rec.r?"Revealed":oldPts===null?state.beams:pts(oldPts);
   document.body.classList.add("win");draw();
-  setMsg(rec.r?"Revealed.":"Solved: "+pts(+rec.sc||score())+" in "+t+".");
+  setMsg(rec.r?"Revealed.":oldPts===null?"Solved in "+t+".":"Solved: "+pts(oldPts)+" in "+t+".");
   try{document.documentElement.setAttribute("data-dn-done","");}catch(e){}
   finishSheet(false);
   return true;
@@ -578,7 +585,7 @@ $("closeBtn").addEventListener("click",()=>{$("modal").classList.remove("on");wi
 $("shareBtn").addEventListener("click",()=>{const text=shareText();if(navigator.share)navigator.share({text}).catch(()=>{});else setMsg(text);});
 
 if(!restoreDone()){
-  restoreCur();draw();
+  restoreCur();draw();setMsg(startMsg());
   if(state.resumed)setMsg("Carrying on where you left off.");
   let any=false;try{const s=readSave();any=!!(s.done&&Object.keys(s.done).length);}catch(e){}
   $("howBeams").open=!any&&!state.resumed;   // first board ever: the pictures are open under the box

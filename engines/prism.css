@@ -76,6 +76,7 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .tools button small{font-weight:400;color:var(--ink-soft);margin-left:4px}
 .tools button.go{background:var(--dn-go,#0E7A4B);border-color:var(--dn-go,#0E7A4B);color:#fff;min-width:110px}
 .tools button[disabled]{opacity:.45;cursor:default}
+.tools button.go:hover{background:var(--dn-go,#0E7A4B)!important}   /* the house hover sticks after a tap on phones, and hid the white word on a wrong check */
 .msg{margin:6px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.3;text-align:center;min-height:2.6em;max-width:36ch}
 .msg.bad{color:var(--bad)}
 .howbeams{width:min(100%,420px);background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:10px 14px;margin-top:6px;font-size:14px}
@@ -85,7 +86,8 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .demo{margin:0}.demo svg{width:100%;max-width:140px;display:block;margin:0 auto}
 .demo figcaption{font-size:13px;color:var(--ink-soft);line-height:1.35}.demo b{color:var(--ink)}
 .quiet{border:0;background:transparent;color:var(--ink-soft);font-size:14px;min-height:40px;padding:0 14px;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
-.quiet.sure{color:var(--bad)}
+.quiet.sure,.tools button.sure{color:var(--bad);border-color:var(--bad)}
+.tools button[hidden]{display:none}
 body.win .tools,body.win .counts{opacity:.55}
 
 /* short landscape: the box on the left, the rest beside it */
