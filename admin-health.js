@@ -14,7 +14,7 @@
  const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY',tumbler:'TUMB'};
  // Lab trials (must match LAB in tools/publishing-health.js)
  const LAB={tilt:'logic-tilt',cryptic:'word-cryptic',redact:'word-redact',prism:'logic-prism',queue:'logic-queue',rule:'logic-rule'};   // Tumbler a daily from 21 Dec 2026
- const LAB_IDS={tilt:'TILT',cryptic:'CRYP',redact:'REDA',prism:'PRSM',queue:'QUEU',rule:'RULE'};   // Prism, Queue, Rule: Lab trials 21 Dec 2026–19 Jan 2027
+ const LAB_IDS={tilt:'TILT',cryptic:'CRYP',redact:'REDA',prism:'PRSM',queue:'QUEU',rule:'RULE'};   // Prism, Queue, Rule: Lab trials 21 Dec 2026–31 Jan 2027 (review 19 Jan)
  // Runway notice (Alec, 27 Nov 2026: about 3 months' notice is enough; no end-date goal). admin-targets.json › runway can override.
  const RUNWAY={warn:90,bad:30};
  const REPO='https://github.com/alecldarlow-cell/dailynoodle';
