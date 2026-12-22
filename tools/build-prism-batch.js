@@ -1,13 +1,14 @@
 'use strict';
-/* Prism pages: a 6×6 box with three hidden right-angle prisms a day, from tools/prism.js (Lab, Dec 2026).
+/* Prism pages: a 6×6 box with hidden right-angle prisms a day, from tools/prism.js (Lab, Dec 2026).
+   Three prisms on boards 1–5; from board 6 (23 Dec 2026, r:2) the weekday sets how many and how they turn (WEEK).
 
      node tools/build-prism-batch.js --check                    # exit 1 if any Prism page fails the gate, repeats a board or differs from its seed
      node tools/build-prism-batch.js --through D [--from D0]    # continue from the newest page to date D (from D0, serial 1, when there are none; a later D0 leaves a gap); never touches an existing page
      add --lab to write pages with the "In development" badge (Lab cards; the Puzzles page is untouched)
 
    Every board passes tools/prism.js's gate (SITE.md › Prism): one layout fits the beams,
-   no prisms touching, two or more beams back, one turning twice, a solver needing 6–9
-   beams. Seeds are fixed per serial ("prism-0001", then "prism-0001-<k>" until one
+   no prisms touching, two or more beams back. Seeds are fixed per serial ("prism-0001",
+   from board 6 "prism2-0006", then "-<k>" until one
    passes and repeats no earlier board), so --check proves no page was edited by hand. */
 const fs = require('fs'), path = require('path');
 const T = require('./prism.js');
@@ -16,9 +17,18 @@ const pad = n => String(n).padStart(4, '0');
 const addDay = (d, k) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function boardFor(serial, seen) {
-  for (let k = 0; k < 4000; k++) {
-    const p = T.generate('prism-' + pad(serial) + (k ? '-' + k : ''));
+/* The week from board 6 (Alec, 22 Dec 2026): mostly 3 and 4 prisms, a triple turn on Thursdays and Saturdays,
+   five prisms every second Sunday from 10 Jan 2027. Sunday first, as getUTCDay counts. */
+const R2_FROM = 6, WEEK = [{ k: 4, turns: '112' }, { k: 3, turns: '111' }, { k: 3, turns: '12' }, { k: 4, turns: '112' }, { k: 3, turns: '3' }, { k: 4, turns: '22' }, { k: 4, turns: '13' }];
+function specFor(date) {
+  const t = Date.parse(date + 'T12:00:00Z'), weeks = (t - Date.parse('2027-01-10T12:00:00Z')) / 6048e5;
+  if (weeks >= 0 && weeks % 2 === 0) return { k: 5, turns: '122' };
+  return WEEK[new Date(t).getUTCDay()];
+}
+function boardFor(serial, seen, date) {
+  const r2 = serial >= R2_FROM, spec = r2 && specFor(date);
+  for (let k = 0; k < (r2 ? 60000 : 4000); k++) {
+    const seed = (r2 ? 'prism2-' : 'prism-') + pad(serial) + (k ? '-' + k : ''), p = r2 ? T.generate2(seed, spec) : T.generate(seed);
     if (!p) continue;
     const fp = T.fingerprint(p); if (seen && seen.has(fp)) continue;
     if (seen) seen.add(fp);
@@ -29,7 +39,7 @@ function boardFor(serial, seen) {
 function page({ serial, date, board, lab }) {
   const id = 'DP·PRSM·' + pad(serial), num = pad(serial);
   const stand = require('./standfirst').TEXT.prism;
-  const data = '{type:"prism",id:"' + id + '",band:"medium",n:' + board.n + ',k:' + board.k + ',p:[' + board.p.map(x => '[' + x.join(',') + ']').join(',') + '],bot:' + board.bot + '}';
+  const data = '{type:"prism",id:"' + id + '",band:"medium",' + (board.r ? 'r:' + board.r + ',' : '') + 'n:' + board.n + ',k:' + board.k + ',p:[' + board.p.map(x => '[' + x.join(',') + ']').join(',') + '],bot:' + board.bot + '}';
   return `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="dn:headline"   content="Prism ${num}">
@@ -71,13 +81,13 @@ function page({ serial, date, board, lab }) {
   <div class="play" id="board">
     <div class="box" id="box" aria-label="Prism box"></div>
   </div>
-  <div class="counts"><div><b id="beams">0</b><span>score</span></div><div><b id="placed">0/3</b><span>prisms placed</span></div></div>
+  <div class="counts"><div><b id="beams">0</b><span>beams used</span></div><div><b id="placed">0/${board.k}</b><span>prisms placed</span></div></div>
   <div class="tools">
     <button id="checkBtn" type="button" class="go">Check</button>
+    <button id="revealBtn" type="button">Reveal</button>
   </div>
   <p class="msg" id="msg"></p>
   <details class="howbeams" id="howBeams"><summary>How beams behave</summary><div id="demos"></div></details>
-  <button id="revealBtn" type="button" class="quiet">Reveal the answer</button>
 </main>
 <footer>SHELL — Prism v1 · ${id} · verified in code, not by eye</footer>
 </div>
@@ -122,7 +132,7 @@ function check() {
     for (const x of T.check(p)) errs.push(e.file + ': ' + x);
     if (p.id !== 'DP·PRSM·' + pad(e.serial)) errs.push(e.file + ' id ' + p.id);
     const fp = T.fingerprint(p); if (seen.has(fp)) errs.push(e.file + ' repeats an earlier board'); seen.add(fp);
-    if (!same(boardFor(e.serial, wanted), p)) errs.push(e.file + ' differs from its seed');
+    if (!same(boardFor(e.serial, wanted, e.date), p)) errs.push(e.file + ' differs from its seed');
     const html = fs.readFileSync(path.join(REPORTS, e.file), 'utf8');
     if (!html.includes('content="' + e.date + '"')) errs.push(e.file + ' dn:date mismatch');
   }
@@ -146,11 +156,11 @@ function writeThrough(through, opts) {
   }
   else { if (!/^\d{4}-\d{2}-\d{2}$/.test(opts.from || '')) throw new Error('no Prism pages yet: --from D0 names the first day'); serial = 1; date = opts.from; }
   for (; date <= through; serial++, date = addDay(date, 1)) {
-    const board = boardFor(serial, seen), file = date + '-logic-prism-' + pad(serial) + '.html';
+    const board = boardFor(serial, seen, date), file = date + '-logic-prism-' + pad(serial) + '.html';
     const errs = T.check(board); if (errs.length) throw new Error(file + ': ' + errs.join('; '));
     fs.writeFileSync(path.join(REPORTS, file), page({ serial, date, board, lab: !!opts.lab }), { flag: 'wx' });
     const s = T.structure(board);
-    out.push(file + ' solver ' + board.bot + ' backs ' + s.backs + ' twice ' + s.twice + ' (' + board.seed + ')');
+    out.push(file + ' solver ' + board.bot + ' backs ' + s.backs + ' prisms ' + board.k + ' twice ' + s.twice + ' (' + board.seed + ')');
   }
   return out;
 }
@@ -164,4 +174,4 @@ if (require.main === module) {
   }
   else { console.log('usage: --check | --through D [--from D0] [--lab]'); process.exit(2); }
 }
-module.exports = { boardFor, page, check, existing, readPage, writeThrough };
+module.exports = { specFor, boardFor, page, check, existing, readPage, writeThrough };

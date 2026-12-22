@@ -747,8 +747,9 @@
         t = shownClock(r.t) || clock(r.s); return t ? 'Solved in ' + t + (num(r.h) ? (r.h === 0 ? ', no hints' : ', ' + r.h + ' hint' + (r.h === 1 ? '' : 's')) : '') : '';
       case 'tilt':
         t = shownClock(r.t) || clock(r.s); return t ? 'Out in ' + t : '';
-      case 'prism':   // Lab, Dec 2026: the score (beams + extras), lower wins
-        return r.r ? 'Revealed' : num(r.sc) ? r.sc + ' point' + (r.sc === 1 ? '' : 's') : '';
+      case 'prism':   // Lab, Dec 2026: the time; results from before 22 Dec 2026 keep their points (sc)
+        if (r.r) return 'Revealed'; if (num(r.sc)) return r.sc + ' point' + (r.sc === 1 ? '' : 's');
+        t = shownClock(r.t) || clock(r.s); return t ? 'Solved in ' + t : '';
       case 'queue':
         t = shownClock(r.t) || clock(r.s); return t ? 'Sorted in ' + t : '';
       case 'rule':    // Lab, Dec 2026: tests used (plus 2 a wrong rule)

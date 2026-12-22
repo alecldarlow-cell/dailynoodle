@@ -11,15 +11,22 @@
      - meeting a flat face head-on it goes straight back the way it came ("R");
      - meeting nothing it carries on; a beam may turn off several prisms on its way out.
    The player sees where each beam comes out (both ends get the same number) or that it
-   came back, places prisms (square and which way round), and checks. Score: beams shone,
-   plus 5 for each wrong check (a "Show a prism" hint, +5, was removed on 21 Dec 2026). Lowest wins; the clock is shown too.
+   came back, places prisms (square and which way round), and checks. The time is the score
+   (22 Dec 2026, Alec; before that, beams shone plus 5 for each wrong check).
 
    Puzzle record (the page's window.DN_PUZZLE, plain data):
-     { type:"prism", id, band, n, k, p:[[cell, o]…], bot }
+     { type:"prism", id, band, n, k, p:[[cell, o]…], bot }            boards 1–5
+     { type:"prism", id, band, r:2, n, k, p:[[cell, o]…], bot }       boards from 6 (23 Dec 2026): 3, 4 or 5 prisms
    cell = r*n + c; o = the corner holding the right angle: 0 bottom-left, 1 top-left,
    2 top-right, 3 bottom-right. bot = the beams a greedy solver needs (shown on the finish).
 
-   Gates (SITE.md › Prism):
+   Gates for boards with r:2 (check2 below; SITE.md › Prism):
+   - players are told how many prisms there are and that none touch, so exactly one layout of
+     k prisms with none touching fits every beam (proved by following the beams, solutions());
+   - 2+ beams straight back, and turned beams in one of SPECS' patterns for its count;
+   - bot is what the r:2 solver (bot2) needs, 4 to 12 beams.
+
+   Gates for boards 1–5 (SITE.md › Prism):
    - exactly one layout of k prisms (any squares, any way round) gives every beam's result:
      the board can be solved, by reasoning, from the beams alone;
    - no two prisms touch (side or corner), so every bounce reads clearly;
@@ -42,8 +49,8 @@ function portStart(n, port) {
 /* where a beam shone in at `port` goes. P: Map cell -> o (or a plain object).
    Returns { kind: 'X' (out elsewhere) | 'R' (straight back), exit, path, turns }.
    path holds [r, c] points, with a half-square point where a beam bounces off a flat face. */
-function fire(n, P, port) {
-  const get = P instanceof Map ? id => P.get(id) : id => P[id];
+function fire(n, P, port) { return fireOn(n, P instanceof Map ? id => P.get(id) : id => P[id], port); }
+function fireOn(n, get, port) {
   let [r, c, dr, dc] = portStart(n, port);
   const path = [[r, c]]; let turns = 0;
   for (let s = 0; s < 4 * n * n + 8; s++) {
@@ -133,9 +140,112 @@ function structure(p) {
   const n = p.n, P = toMap(p.p), res = ports(n).map(port => fire(n, P, port));
   return { backs: res.filter(f => f.kind === 'R').length, twice: res.filter(f => f.kind === 'X' && f.turns >= 2).length };
 }
+/* ---------- r:2 boards (22 Dec 2026, Alec: vary the number of prisms and the turns) ---------- */
+/* The patterns a board may have: k prisms, and how many prisms each turned beam meets, sorted.
+   "111" three beams turning once each (gentlest), "3" one beam off all three. */
+const SPECS = { 3: ['111', '12', '3'], 4: ['112', '22', '13'], 5: ['122'] };
+const BAND2 = { n: 6, bot: [4, 12], backs: 2 };
+/* the turned beams of a layout, each counted once, as a pattern: "112" */
+function pattern(n, P) {
+  const PS = ports(n), out = [];
+  PS.forEach((port, j) => { const f = fire(n, P, port); if (f.kind === 'X' && f.turns && PS.indexOf(f.exit) > j) out.push(f.turns); });
+  return out.sort().join('');
+}
+/* Every layout of k prisms, none touching, that gives `want` (port -> result) for the ports in it: follows each
+   beam and, at a square not yet settled, tries it empty and then each way round. Stops once it has `cap`.
+   Prisms no beam in `want` can see are counted too, so a hidden prism never passes as solved. */
+function solutions(n, k, want, cap) {
+  const jobs = Object.keys(want), S = new Int8Array(n * n).fill(-2), out = [];   // -2 unsettled, -1 empty, 0–3 a prism
+  const near = Array.from({ length: n * n }, (_, a) => Array.from({ length: n * n }, (_, b) => b).filter(b => b !== a && touching(n, a, b)));
+  let used = 0;
+  const rest = from => {   // every beam agrees: place what is left in the unsettled squares
+    if (used === k) { out.push([...S].map((o, c) => [c, o]).filter(x => x[1] >= 0)); return; }
+    for (let c = from; c < n * n && out.length < cap; c++) {
+      if (S[c] !== -2 || near[c].some(b => S[b] >= 0)) continue;
+      used++; for (let o = 0; o < 4 && out.length < cap; o++) { S[c] = o; rest(c + 1); } S[c] = -2; used--;
+    }
+  };
+  const step = j => {
+    if (out.length >= cap) return;
+    if (j === jobs.length) { rest(0); return; }
+    let ask = -1;
+    const view = { get: c => { if (S[c] === -2) { ask = c; throw view; } return S[c] < 0 ? undefined : S[c]; } };
+    let r; try { r = result(fireOn(n, view.get, jobs[j])); } catch (e) { if (e !== view) throw e; }
+    if (ask < 0) { if (r === want[jobs[j]]) step(j + 1); return; }
+    S[ask] = -1; step(j);
+    if (used < k && !near[ask].some(b => S[b] >= 0)) { used++; for (let o = 0; o < 4; o++) { S[ask] = o; step(j); } used--; }
+    S[ask] = -2;
+  };
+  step(0); return out;
+}
+/* 60,000 seeded layouts of k prisms, none touching, with every beam's result: what bot2 chooses its beams from */
+const samples = new Map();
+function sample(n, k) {
+  const key = n + 'x' + k; if (samples.has(key)) return samples.get(key);
+  const r = T.rng(T.hashSeed('prism-sample-' + key)), out = [];
+  while (out.length < 60000) { const p = scatter(n, k, r); if (p) out.push(signature(n, toMap(p))); }
+  samples.set(key, out); return out;
+}
+function scatter(n, k, r) {
+  const cells = []; let tries = 0;
+  while (cells.length < k && tries++ < 500) { const c = Math.floor(r() * n * n); if (!cells.some(x => x === c || touching(n, x, c))) cells.push(c); }
+  return cells.length < k ? null : cells.sort((x, y) => x - y).map(c => [c, Math.floor(r() * 4)]);
+}
+/* our solver on an r:2 board: always the beam that splits the layouts still possible most evenly, judged on the
+   sample while plenty of it fits and on every layout that fits once it runs low. Returns the beams shone. */
+function bot2(p, n, k) {
+  const PS = ports(n), target = signature(n, toMap(p)), want = {};
+  let live = sample(n, k), exact = false, beams = 0;
+  for (;;) {
+    if (!exact && live.length < 60) { live = solutions(n, k, want, Infinity).map(q => signature(n, toMap(q))); exact = true; }
+    if (exact && live.length === 1) return beams;
+    let best = -1, worst = Infinity;
+    PS.forEach((port, j) => {
+      if (want[port] !== undefined) return;
+      const cnt = new Map(); let w = 0;
+      for (const s of live) { const c = (cnt.get(s[j]) || 0) + 1; cnt.set(s[j], c); if (c > w) w = c; }
+      if (w < worst) { worst = w; best = j; }
+    });
+    if (best < 0) return beams;   // every beam shone and still more than one layout: check2 refuses the board
+    want[PS[best]] = target[best]; if (target[best] !== 'R') want[target[best]] = PS[best];
+    beams++; live = live.filter(s => s[best] === target[best]);
+  }
+}
+function check2(p, opts) {
+  const errs = [], b = BAND2;
+  if (p.n !== b.n || !SPECS[p.k] || p.p.length !== p.k) errs.push('board is not ' + b.n + '×' + b.n + ' with ' + Object.keys(SPECS).join(', ') + ' prisms');
+  const cells = p.p.map(x => x[0]);
+  if (p.p.some(([cell, o]) => !Number.isInteger(cell) || cell < 0 || cell >= p.n * p.n || ![0, 1, 2, 3].includes(o))) errs.push('a prism is off the board or the wrong way round');
+  if (new Set(cells).size !== cells.length) errs.push('two prisms share a square');
+  for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) if (touching(p.n, cells[i], cells[j])) errs.push('two prisms touch');
+  if (errs.length) return errs;
+  const P = toMap(p.p), sig = signature(p.n, P), pat = pattern(p.n, P), backs = sig.filter(x => x === 'R').length;
+  if (!SPECS[p.k].includes(pat)) errs.push('turned beams ' + (pat || 'none') + ' are not a pattern for ' + p.k + ' prisms');
+  if (backs < b.backs) errs.push('only ' + backs + ' beams come back (needs ' + b.backs + '+)');
+  if (!opts.quick && !errs.length) {
+    const want = {}; ports(p.n).forEach((port, j) => { want[port] = sig[j]; });
+    if (solutions(p.n, p.k, want, 2).length !== 1) { errs.push('more than one layout fits the beams (must be exactly 1)'); return errs; }
+    const bt = bot2(p.p, p.n, p.k);
+    if (bt < b.bot[0] || bt > b.bot[1]) errs.push('the solver needs ' + bt + ' beams (band ' + b.bot.join('–') + ')');
+    if (p.bot !== undefined && p.bot !== bt) errs.push('bot ' + p.bot + ' is not the solver\'s count (' + bt + ')');
+  }
+  return errs;
+}
+/* an r:2 board from a seed for a day's { k, turns }, or null when the seed's board isn't one */
+function generate2(seed, spec) {
+  const n = BAND2.n, q = scatter(n, spec.k, T.rng(T.hashSeed(seed)));
+  if (!q || pattern(n, toMap(q)) !== spec.turns) return null;
+  const p = { r: 2, n, k: spec.k, p: q };
+  const want = {}, sig = signature(n, toMap(q)); ports(n).forEach((port, j) => { want[port] = sig[j]; });
+  if (solutions(n, spec.k, want, 2).length !== 1) return null;
+  p.bot = bot2(q, n, spec.k);
+  if (check2(p, { quick: true }).length || p.bot < BAND2.bot[0] || p.bot > BAND2.bot[1]) return null;
+  p.seed = seed; return p;
+}
 /* the gate: [] when the board is fine, else what's wrong */
 function check(p, opts) {
   opts = opts || {};
+  if (p && p.r === 2 && Array.isArray(p.p)) return check2(p, opts);
   const errs = [], b = BAND;
   if (!p || !Number.isInteger(p.n) || !Array.isArray(p.p)) return ['malformed board'];
   if (p.n !== b.n || p.k !== b.k || p.p.length !== b.k) errs.push('board is not ' + b.n + '×' + b.n + ' with ' + b.k + ' prisms');
@@ -170,4 +280,4 @@ function generate(seed) {
   if (p.bot < b.bot[0] || p.bot > b.bot[1]) return null;
   p.seed = seed; return p;
 }
-module.exports = { LEGS, HYP, BAND, ports, fire, result, signature, table, fits, bot, structure, check, fingerprint, generate };
+module.exports = { LEGS, HYP, BAND, ports, fire, result, signature, table, fits, bot, structure, check, fingerprint, generate, SPECS, pattern, solutions, bot2, generate2 };

@@ -29,7 +29,7 @@ const TEXT = {
   redact: "There's a crossword hiding in here. Black out the letters that don't belong to find it.",
   tumbler: "Today's word is hidden in four wheels of letters. Give them a spin and close in on it.",
   cryptic: 'One cryptic clue a day. Find the definition, crack the wordplay.',
-  prism: 'Three prisms are hidden in the box. Shine beams of light in and work out where they are.',
+  prism: 'Prisms are hidden in the box. Shine beams of light in and work out where they are.',
   queue: 'Six people at a bus stop, and a handful of clues. Put the queue in order.',
   rule: 'A hidden rule lights up some tiles. Test them, then name the rule.',
 };

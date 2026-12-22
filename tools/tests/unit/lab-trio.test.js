@@ -48,6 +48,32 @@ test('LAB3-prism-03: GIVEN a broken Prism board WHEN gated THEN the gate says wh
   assert.ok(P.check(q).some(e => /not the solver/.test(e)));
 });
 
+test('LAB3-prism-05: GIVEN boards from Prism 6 WHEN read THEN each has its day\'s prisms and turns, and 1–5 keep three', () => {
+  for (const e of PB.existing()) {
+    const p = PB.readPage(e.file);
+    if (e.serial < 6) { assert.strictEqual(p.r, undefined, e.file); assert.strictEqual(p.k, 3, e.file); continue; }
+    const spec = PB.specFor(e.date);
+    assert.strictEqual(p.r, 2, e.file); assert.strictEqual(p.k, spec.k, e.file);
+    assert.strictEqual(P.pattern(p.n, new Map(p.p)), spec.turns, e.file);
+  }
+  assert.deepStrictEqual([PB.specFor('2027-01-03').k, PB.specFor('2027-01-10').k, PB.specFor('2027-01-17').k, PB.specFor('2027-01-24').k], [4, 5, 4, 5]);
+});
+
+test('LAB3-prism-06: GIVEN a broken r:2 board WHEN gated THEN it is refused, and solutions() finds every layout that fits', () => {
+  const p = PB.readPage(PB.existing().find(e => e.serial === 6).file), quick = { quick: true };
+  let q = clone(p); q.p[1][0] = q.p[0][0]; assert.ok(P.check(q, quick).some(e => /share a square/.test(e)));
+  q = clone(p); q.p.pop(); assert.ok(P.check(q, quick).length > 0);
+  q = clone(p); q.bot = p.bot + 1; assert.ok(P.check(q).some(e => /not the solver/.test(e)));
+  // against every layout of three prisms, none touching, that a brute count finds from a few beams
+  const three = PB.readPage(PB.existing()[0].file), M = new Map(three.p.map(([c, o]) => [c, o])), want = {};
+  for (const port of ['T0', 'T1', 'L3', 'B4', 'R1', 'T5']) want[port] = P.result(P.fire(6, M, port));
+  const apart = (a, b) => Math.abs(a % 6 - b % 6) > 1 || Math.abs(Math.floor(a / 6) - Math.floor(b / 6)) > 1;
+  let brute = 0;
+  for (let a = 0; a < 36; a++) for (let b = a + 1; b < 36; b++) if (apart(a, b)) for (let c = b + 1; c < 36; c++) if (apart(a, c) && apart(b, c))
+    for (let t = 0; t < 64; t++) { const L = new Map([[a, t & 3], [b, t >> 2 & 3], [c, t >> 4]]); if (Object.keys(want).every(x => P.result(P.fire(6, L, x)) === want[x])) brute++; }
+  assert.ok(brute > 1); assert.strictEqual(P.solutions(6, 3, want, Infinity).length, brute);
+});
+
 test('LAB3-prism-04: GIVEN any beam WHEN fired THEN it leaves the box and the reverse beam retraces it', () => {
   const p = PB.readPage(PB.existing()[0].file), n = p.n, M = new Map(p.p.map(([c, o]) => [c, o])), ports = P.ports(n);
   for (const port of ports) {
