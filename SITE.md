@@ -13,6 +13,7 @@ in `toolchain/site-sections-and-tracking.md`.
 - `alecldarlow-cell/digi-news` is now a separate, tiny **forwarding repo** for old links. Never build in it or publish to it. It must stay public with Pages on.
 - Audience: about ten friends and family who compare puzzle results in a WhatsApp group. A hobby site, not a public publication.
 - **Puzzles only from 22 Nov 2026** (Alec's call): this site mirrors the app. News and Games moved to their own sites and repos, which publish on their own, outside this site's test gate: **https://news.dailynoodle.co.uk** (`alecldarlow-cell/dailynoodle-news`) and **https://games.dailynoodle.co.uk** (`alecldarlow-cell/dailynoodle-games`). This site links to neither. Never publish a news piece or a game here.
+- **Design system** (23 Dec 2026): `design/` holds the style guide, colours, text styles, shared pieces and ready-made prompts for the site and the app. Read `design/README.md` before changing how a page looks. It is never published, and until its prompts 1 and 2 have been run the live site still differs from it as that file lists.
 
 ## Sections
 | Page | Desk | `dn:kind` | Wordmark |
