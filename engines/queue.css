@@ -7,8 +7,8 @@
 @import url("house.css");
 
 :root{
-  --paper:#FCFCFB; --card:#FFFFFF; --ink:#141726; --ink-soft:#5A5F73;
-  --line:#141726; --line-soft:#D3D6E0; --brand:#2E5BFF; --brand-deep:#1B3B9E;
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#15171C; --ink-soft:#5A5F73;
+  --line:#15171C; --line-soft:#D3D6E0; --brand:#2E5BFF; --brand-deep:#1B3B9E;
   --active:#FFD54A; --active-word:#FFF0B8; --good:#1F9E6B; --bad:#E4483B;
   --radius:14px;
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -58,7 +58,7 @@ main{justify-content:flex-start;gap:8px;padding-top:2px}   /* 21 Dec 2026, Alec:
 body.win .tools{visibility:hidden}
 
 /* ---- the result box the finish sheet is built in ---- */
-.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,23,38,.42)}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(21,23,28,.42)}
 .modal.on{display:flex}
 .modalcard{width:100%;max-width:340px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px 20px;text-align:center}
 .modalcard h2{font-size:25px;margin:0 0 3px}

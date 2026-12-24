@@ -12,10 +12,10 @@
    grid numbers, IDs), Space Grotesk for clues & UI. One bold move: the
    marigold active cell. Everything else stays quiet. */
 :root{
-  --paper:#FCFCFB; --card:#FFFFFF; --ink:#141726; --ink-soft:#5A5F73;
-  --line:#141726; --brand:#2E5BFF; --brand-deep:#1B3B9E;
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#15171C; --ink-soft:#5A5F73;
+  --line:#15171C; --brand:#2E5BFF; --brand-deep:#1B3B9E;
   --active:#FFD54A; --active-word:#FFF0B8; --good:#1F9E6B; --bad:#E4483B;
-  --block:#141726; --radius:14px;
+  --block:#15171C; --radius:14px;
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
@@ -96,13 +96,13 @@ button.primary:hover{background:var(--brand-deep)}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
 .confetti.on{display:block}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;
-  background:rgba(20,23,38,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  background:rgba(21,23,28,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal.on{display:flex}
 .modalcard{width:100%;max-width:340px;background:var(--card);border:2px solid var(--ink);border-radius:16px;
-  padding:22px 20px 18px;text-align:center;box-shadow:0 10px 0 var(--brand-deep),0 26px 44px rgba(20,23,38,.30);
+  padding:22px 20px 18px;text-align:center;box-shadow:0 10px 0 var(--brand-deep),0 26px 44px rgba(21,23,28,.30);
   animation:rise .48s cubic-bezier(.2,.9,.25,1.12)}
 @keyframes rise{from{transform:translateY(20px) scale(.95);opacity:0}to{transform:none;opacity:1}}
-.modalcard .check{width:54px;height:54px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;line-height:1;box-shadow:0 4px 0 #157a52}
+.modalcard .check{width:54px;height:54px;border-radius:50%;background:var(--good);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:30px;line-height:1;box-shadow:0 4px 0 #0e7a4b}
 .modalcard h2{font-family:var(--sans);font-size:25px;margin:0 0 3px;color:var(--ink);letter-spacing:-.01em}
 .modalcard .sub{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:15px}
 .statrow{display:flex;gap:10px;justify-content:center;margin-bottom:16px}

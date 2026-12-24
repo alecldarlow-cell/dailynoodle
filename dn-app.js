@@ -72,7 +72,7 @@
     if (styled) return; styled = true;
     var s = document.createElement('style');
     s.textContent =
-      '.dn-getapp{margin:12px 0 4px;padding:14px 16px;border:1px solid var(--hair,#E6E6E2);border-radius:14px;background:var(--paper,#fff);color:var(--ink,#15171C)}' +
+      '.dn-getapp{margin:12px 0 4px;padding:14px 16px;border:1px solid var(--hair,#DCDBD5);border-radius:14px;background:var(--paper,#fff);color:var(--ink,#15171C)}' +
       '.dn-getapp b{display:block;font:700 16px/1.3 var(--display,Arial,sans-serif)}' +
       '.dn-getapp p{margin:4px 0 12px;font:14px/1.45 var(--body,Arial,sans-serif);color:var(--muted,#5F636B)}' +
       '.dn-getapp p a{color:inherit}' +

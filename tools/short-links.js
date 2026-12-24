@@ -44,12 +44,12 @@ function page(type, name) {
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EDEEF2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/icons/icon-192.png">
 <style>
 :root{color-scheme:light dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EDEEF2;color:#141726;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F4F3EF;color:#15171C;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 @media (prefers-color-scheme:dark){body{background:#11131A;color:#ECEEF4}a{color:#9DB8FF}}
 p{margin:0 16px;text-align:center}
 a{color:#2F5BD3}

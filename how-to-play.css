@@ -80,7 +80,7 @@
    option B of 8 Dec), as one inline SVG since it never changes: faint lines inside cages, cage walls
    5 wide with square ends so they join cleanly at every turn, drawn signs (÷ a bar with two clear dots)
    and the Tally colours in light and dark. */
-.guide-tally{--t-cell:#FFFFFF;--t-wall:#141726;--t-soft:#E2E5EC;--t-sign:#1B3B9E;--t-num:#5A5F73;display:block;width:100%;max-width:264px;height:auto}
+.guide-tally{--t-cell:#FFFFFF;--t-wall:#15171C;--t-soft:#E2E5EC;--t-sign:#1B3B9E;--t-num:#5A5F73;display:block;width:100%;max-width:264px;height:auto}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .guide-tally{--t-cell:#1E2230;--t-wall:#D5D9E6;--t-soft:#2E3346;--t-sign:#8EA6FF;--t-num:#A6ABBD}}
 :root[data-theme="dark"] .guide-tally{--t-cell:#1E2230;--t-wall:#D5D9E6;--t-soft:#2E3346;--t-sign:#8EA6FF;--t-num:#A6ABBD}
 .guide-tally .t-cell{fill:var(--t-cell)}

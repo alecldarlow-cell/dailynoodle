@@ -356,14 +356,14 @@ function validateSweep(mines,start){
 const SAMPLE=window.DN_PUZZLE;
 
 const FLAG_SVG=`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-  <path d="M7.6 3.4v17.2" stroke="#141726" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M7.6 3.4v17.2" stroke="#15171C" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M9 5.1 19.4 8.9 9 12.7Z" fill="#1B3B9E"/>
   <path d="M9 3.8 19.4 7.6 9 11.4Z" fill="#2E5BFF" stroke="rgba(255,255,255,.35)" stroke-width=".7" stroke-linejoin="round"/>
 </svg>`;
 const MINE_SVG=`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
   <g stroke="#fff" stroke-width="2.1" stroke-linecap="round">
     <path d="M12 2.8v18.4M2.8 12h18.4M5.5 5.5l13 13M18.5 5.5l-13 13"/></g>
-  <circle cx="12" cy="12" r="5.1" fill="#fff"/><circle cx="10.2" cy="10.2" r="1.5" fill="#141726"/>
+  <circle cx="12" cy="12" r="5.1" fill="#fff"/><circle cx="10.2" cy="10.2" r="1.5" fill="#15171C"/>
 </svg>`;
 
 /* ================= The Digi Sweep player =========================== */

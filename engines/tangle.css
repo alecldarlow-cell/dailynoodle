@@ -7,7 +7,7 @@
 @import url("finish.css");
 
 :root{
-  /*@PALETTE*/--bg:#EDEEF2; --ink:#141726; --ink2:#5A5F73; --paper:#FFFFFF; --line:#D3D6E0; --edge:#141726; --soft:#E1E4EC;
+  /*@PALETTE*/--bg:#EDEEF2; --ink:#15171C; --ink2:#5A5F73; --paper:#FFFFFF; --line:#D3D6E0; --edge:#15171C; --soft:#E1E4EC;
   --primary:#2E5BFF; --onPrimary:#FFFFFF; --thread:#2E5BFF; --threadT:#D9E2FF; --onThread:#FFFFFF;
   --ok:#1F9E6B; --okT:#D3F0E3; --gold:#FFC21A; --goldT:#FFF0B8; --goldInk:#4D3800;/*@PALETTE_END*/
   --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;

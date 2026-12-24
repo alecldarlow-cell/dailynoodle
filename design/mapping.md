@@ -1,27 +1,27 @@
 # Names in the code and names here
 
-Keep the names in the code. Only the values change. Checked against the website at 27cc68d and the app at 90250de.
+Keep the names in the code. Only the values change. Checked against the website at 27cc68d and the app at 90250de; the website rows again after prompt 1 (dailynoodle#322, 24 December 2026).
 
 ## Website: `front.css`
 
 | In the code | Here | Change needed |
 | --- | --- | --- |
-| `--canvas` | `canvas` | light: #fcfcfb → #f4f3ef |
+| `--canvas` | `canvas` | none |
 | `--paper` | `paper` | none |
 | `--ink` | `ink` | none |
 | `--muted` | `muted` | none |
-| `--faint` | `faint` | light: #6e737b → #63686f |
-| `--hair` | `hair` | light: #e6e6e2 → #dcdbd5 |
+| `--faint` | `faint` | none |
+| `--hair` | `hair` | none |
 | `--play` | `play` | none |
 | `--puzzles` | `accent` | none |
 | `--puzzles-soft` | `accent-soft` | none |
-| `--lab` | `lab` | dark: #ff7fae → #f48fb8 |
-| `--lab-soft` | `lab-soft` | light: #fce7ef → #fbeaf1; dark: #3a1a29 → #2a1621 |
+| `--lab` | `lab` | none |
+| `--lab-soft` | `lab-soft` | none |
 | `--bad` | `bad` | none |
 | `--on-play` | `on-play` | none |
 | `--started-ink` | `started-ink` | none |
 
-`engines/house.css`, `engines/finish.css` and each `engines/<type>.css` declare some of the same colours again. The old values also appear outside CSS: `theme-color` tags on the root pages, `manifest.webmanifest`, `sw.js`, `tools/short-links.js` and `tools/tests/run.js`.
+`engines/house.css`, `engines/finish.css` and each `engines/<type>.css` declare some of the same colours again; the light `canvas` is the puzzle pages’ `--paper` and the finish sheet’s `--f-bg`. It is also repeated outside CSS: `theme-color` tags on the root pages, `admin.html`, `manifest.webmanifest`, `sw.js` (the offline page), `tools/short-links.js` and `tools/tests/run.js` (`front:dark`). Change them together. The in-chat app (`mcp/noodle-mcp/src/view.js`) has its own copy and is not covered here.
 
 ## App: `src/shared/theme/tokens.ts`
 

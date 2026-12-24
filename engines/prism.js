@@ -248,7 +248,7 @@ const LAB=!!meta("dn:badge");
 (()=>{const l=$("beams").nextElementSibling,r=$("revealBtn"),t=$("checkBtn").parentNode;if(l)l.textContent="beams used";
   if(r.parentNode!==t){r.classList.remove("quiet");t.appendChild(r);}r.textContent="Reveal";})();
 const PAIRC=["#E53935","#FB8C00","#FDD835","#43A047","#1E88E5","#3949AB","#8E24AA"];   // the spectrum, in order
-const onPair=i=>i%7===2?"#141726":"#fff";
+const onPair=i=>i%7===2?"#15171C":"#fff";
 
 /* ---------- the light: the same rules as tools/prism.js (keep the two in step) ----------
    Each prism fills half its square, its right angle in corner o (0 bottom-left, 1 top-left,

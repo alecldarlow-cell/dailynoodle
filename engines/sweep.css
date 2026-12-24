@@ -9,10 +9,10 @@
 
 /* ---------- Digi Puzzles house style (shared chrome, unchanged) ---------- */
 :root{
-  --paper:#FCFCFB; --card:#FFFFFF; --ink:#141726; --ink-soft:#5A5F73;
-  --line:#141726; --brand:#2E5BFF; --brand-deep:#1B3B9E;
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#15171C; --ink-soft:#5A5F73;
+  --line:#15171C; --brand:#2E5BFF; --brand-deep:#1B3B9E;
   --active:#FFD54A; --active-word:#FFF0B8; --good:#1F9E6B; --bad:#E4483B;
-  --block:#141726; --radius:14px;
+  --block:#15171C; --radius:14px;
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
@@ -44,7 +44,7 @@ main{position:relative;display:flex;flex-direction:column;align-items:center;gap
 .cell{position:relative;min-width:0;min-height:0;background:var(--card);border:1px solid #cfd3dc;display:flex;align-items:center;justify-content:center;
   cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:background .12s;touch-action:none}
 /* hidden cell: the one raised surface in the house — it asks to be pressed */
-.cell.hid{background:#DDE1EA;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 -3px 0 rgba(20,23,38,.10)}
+.cell.hid{background:#DDE1EA;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75),inset 0 -3px 0 rgba(21,23,28,.10)}
 .cell.hid:hover{background:#E7EAF1}
 .cell.hid:active{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
 /* locked: every cell but the start, before the player has dug it. Visibly
@@ -105,10 +105,10 @@ button.primary:hover{background:var(--brand-deep)}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
 .confetti.on{display:block}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;
-  background:rgba(20,23,38,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  background:rgba(21,23,28,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal.on{display:flex}
 .modalcard{width:100%;max-width:340px;background:var(--card);border:2px solid var(--ink);border-radius:16px;
-  padding:22px 20px 18px;text-align:center;box-shadow:0 10px 0 var(--brand-deep),0 26px 44px rgba(20,23,38,.30);
+  padding:22px 20px 18px;text-align:center;box-shadow:0 10px 0 var(--brand-deep),0 26px 44px rgba(21,23,28,.30);
   animation:rise .48s cubic-bezier(.2,.9,.25,1.12)}
 @keyframes rise{from{transform:translateY(22px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .modalcard .check.miss{background:var(--bad)}
@@ -122,7 +122,7 @@ button.primary:hover{background:var(--brand-deep)}
 .stat span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
 .modalbtns{display:flex;gap:8px}
 .modalbtns button{flex:1;margin:0}
-@media(prefers-reduced-motion:reduce){.grid.celebrate .cell{animation:none}.modalcard{animation:none}.cell.hint{animation:none;outline:3px solid var(--active);outline-offset:-3px}.cell.flag.hint{outline-color:#141726}.cell.start.hid{animation:none;outline:3px solid var(--active);outline-offset:-3px}}
+@media(prefers-reduced-motion:reduce){.grid.celebrate .cell{animation:none}.modalcard{animation:none}.cell.hint{animation:none;outline:3px solid var(--active);outline-offset:-3px}.cell.flag.hint{outline-color:#15171C}.cell.start.hid{animation:none;outline:3px solid var(--active);outline-offset:-3px}}
 footer{font-family:var(--mono);font-size:11px;color:var(--ink-soft);letter-spacing:.05em;margin-top:6px;text-align:center}
 .gridwrap{display:contents}
 /* ---------- APP MODE — no keyboard to fit, so the board takes the room ---------- */

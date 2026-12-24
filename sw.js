@@ -386,7 +386,7 @@ function offlinePage() {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Offline — The Daily Noodle</title>
 <style>
-:root{--bg:#FCFCFB;--ink:#16181D;--faint:#6E737B;--acc:#0E7A4B;color-scheme:light dark}
+:root{--bg:#F4F3EF;--ink:#16181D;--faint:#63686F;--acc:#0E7A4B;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#11131A;--ink:#ECEDEF;--faint:#9AA0A8;--acc:#4CC38A}}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);
 font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px;box-sizing:border-box;text-align:center}

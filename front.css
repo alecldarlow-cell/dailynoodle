@@ -4,10 +4,11 @@
      Neutrals, type and layout are shared, so the three read as one family.
      ========================================================================== */
   :root{
-    --canvas:#FCFCFB; --paper:#FFFFFF; --ink:#15171C; --muted:#5F636B;
+    --canvas:#F4F3EF; --paper:#FFFFFF; --ink:#15171C; --muted:#5F636B;
     /* --faint was #9AA0A6 (2.6:1 on the canvas) until 19 Oct 2026; darkened to
-       pass 4.5:1 for the dates, counts, kickers and footers it sets at 11-12px */
-    --faint:#6E737B; --hair:#E6E6E2;
+       pass 4.5:1 for the dates, counts, kickers and footers it sets at 11-12px;
+       #63686F from 24 Dec 2026 (design system, #322): 5.1:1 on the canvas */
+    --faint:#63686F; --hair:#DCDBD5;
     /* the one borrowed token: Digi Puzzles' marigold active cell. On News it
        appears nowhere else, so a puzzle tile is the only thing that glows. */
     --play:#FFD54A;
@@ -17,7 +18,7 @@
     --news:#1C46C2;    --news-soft:#ECF0FC;
     --puzzles:#0E7A4B; --puzzles-soft:#E4F4EB;
     --games:#6A2BC9;   --games-soft:#F1EAFC;
-    --lab:#C2185B;     --lab-soft:#FCE7EF;
+    --lab:#C2185B;     --lab-soft:#FBEAF1;
     --accent:var(--news); --accent-soft:var(--news-soft);
     --mono-bg:var(--accent); --mono-ink:#fff;
     /* text on the ink and accent fills, the puzzle-tile previews, the loading
@@ -25,7 +26,7 @@
     --on-ink:#fff; --on-accent:#fff; --skel:#F2F2EF; --bad:#B3261E;
     --tile-frame:var(--ink); --tile-cell:var(--paper); --tile-lock:var(--news-soft);
     /* played marks on puzzle cards (21 Oct 2026): ink on the marigold dot, and
-       the "In progress" words (5.9:1 on the canvas; the marigold itself on dark) */
+       the "In progress" words (5.8:1 on the canvas; the marigold itself on dark) */
     --on-play:#15171C; --started-ink:#7A5A00;
   }
   /* Dark mode (18 Oct 2026): follows the phone, like the puzzle players, so
@@ -37,7 +38,7 @@
     --news:#8EA6FF;    --news-soft:#1C2440;
     --puzzles:#4CC793; --puzzles-soft:#142C24;
     --games:#B794FF;   --games-soft:#2A2043;
-    --lab:#FF7FAE;     --lab-soft:#3A1A29;
+    --lab:#F48FB8;     --lab-soft:#2A1621;
     --mono-ink:#11131A; --on-ink:#11131A; --on-accent:#0B0D12; --skel:#1F2330; --bad:#FF7A6E;
     --tile-frame:#050608; --tile-cell:#2E3344; --tile-lock:#3A4466;
     --started-ink:#FFD54A;
@@ -47,7 +48,7 @@
     --news:#8EA6FF;    --news-soft:#1C2440;
     --puzzles:#4CC793; --puzzles-soft:#142C24;
     --games:#B794FF;   --games-soft:#2A2043;
-    --lab:#FF7FAE;     --lab-soft:#3A1A29;
+    --lab:#F48FB8;     --lab-soft:#2A1621;
     --mono-ink:#11131A; --on-ink:#11131A; --on-accent:#0B0D12; --skel:#1F2330; --bad:#FF7A6E;
     --tile-frame:#050608; --tile-cell:#2E3344; --tile-lock:#3A4466;
     --started-ink:#FFD54A;

@@ -4,7 +4,7 @@
 #dn-year-banner{display:flex;align-items:stretch;margin:14px 0 0;border-radius:16px;background:#FFD54A;color:#15171C;overflow:hidden}
 #dn-year-banner[hidden]{display:none}
 .yb-go{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 4px 12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.yb-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#0F7A4E}
+.yb-mark{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#0E7A4B}
 .yb-text{display:flex;flex-direction:column;gap:2px;min-width:0}
 .yb-text b{font:800 17px/1.2 var(--display,'Archivo',sans-serif)}
 .yb-text span{font:500 13px/1.3 var(--body,'Inter',sans-serif)}
@@ -13,7 +13,7 @@
 .yb-go:focus-visible,.yb-x:focus-visible{outline:3px solid #15171C;outline-offset:-3px}
 html.yr-open,html.yr-open body{overflow:hidden}
 .yr{position:fixed;inset:0;z-index:1000;display:flex;justify-content:center;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;
-  --bg:#0F7A4E;--fg:#fff;--dim:rgba(255,255,255,.32);background:var(--bg);color:var(--fg)}
+  --bg:#0E7A4B;--fg:#fff;--dim:rgba(255,255,255,.32);background:var(--bg);color:var(--fg)}
 .yr[data-c="gold"]{--bg:#FFD54A;--fg:#15171C;--dim:rgba(21,23,28,.25)}
 .yr[data-c="ink"]{--bg:#15171C;--fg:#fff;--dim:rgba(255,255,255,.25)}
 .yr[data-c="blue"]{--bg:#2E5BFF;--fg:#fff}
@@ -27,7 +27,7 @@ html.yr-open,html.yr-open body{overflow:hidden}
 .yr-top{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
 .yr-kick{display:flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 /* the noodle mark on every card, so a screenshot of any one carries it (Alec, 13 Dec 2026) */
-.yr-logo{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#0F7A4E}
+.yr-logo{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#0E7A4B}
 .yr-logo svg{width:13px;height:17px}
 .yr[data-c="green"] .yr-logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.55)}
 .yr button{font-family:inherit;color:inherit}
@@ -70,7 +70,7 @@ html.yr-open,html.yr-open body{overflow:hidden}
 .yr-bars .on b{background:#15171C}
 .yr-bars .on span{font-weight:800}
 .yr-m b{background:#FFD54A}
-.yr-m .on b{background:#0F7A4E}
+.yr-m .on b{background:#0E7A4B}
 .yr-m .nil b{background:#DCDBD5}
 .yr-m span{color:#5F636B}
 .yr-m .on span{color:#15171C}
@@ -96,7 +96,7 @@ html.yr-open,html.yr-open body{overflow:hidden}
 .yr-card{background:#fff;color:#15171C;border-radius:24px;padding:22px}
 .yr-cardtop{display:flex;justify-content:space-between;align-items:flex-start}
 .yr-cardtop p{font-size:44px;line-height:1}
-.yr-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#0F7A4E}
+.yr-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#0E7A4B}
 .yr-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:14px 0 0;padding-top:14px;border-top:1px solid #DCDBD5}
 .yr-card dt{font-weight:800;font-size:32px;line-height:1.1}
 .yr-card dd{margin:0;font-weight:500;font-size:13px;color:#5F636B}

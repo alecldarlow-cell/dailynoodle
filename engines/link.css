@@ -9,19 +9,19 @@
 
 /* ---------- Digi Puzzles house style (shared chrome, unchanged) ---------- */
 :root{
-  --paper:#FCFCFB; --card:#FFFFFF; --ink:#141726; --ink-soft:#5A5F73;
-  --line:#141726; --brand:#2E5BFF; --brand-deep:#1B3B9E;
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#15171C; --ink-soft:#5A5F73;
+  --line:#15171C; --brand:#2E5BFF; --brand-deep:#1B3B9E;
   --active:#FFD54A; --active-word:#FFF0B8; --good:#1F9E6B; --bad:#E4483B;
   --radius:14px; --r:11px;
   /* one shadow language: a resting chip barely leaves the paper, a hovered one
      lifts. Nothing on this page is outlined in ink except the header rule and
      the four mistake pips. */
-  --sh-rest:0 1px 2px rgba(20,23,38,.07),0 0 0 1px rgba(20,23,38,.055);
-  --sh-hover:0 4px 12px rgba(20,23,38,.11),0 0 0 1px rgba(20,23,38,.07);
+  --sh-rest:0 1px 2px rgba(21,23,28,.07),0 0 0 1px rgba(21,23,28,.055);
+  --sh-hover:0 4px 12px rgba(21,23,28,.11),0 0 0 1px rgba(21,23,28,.07);
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   /* the four group colours, easiest → hardest */
-  --g1:#1F9E6B; --g2:#2E5BFF; --g3:#FFD54A; --g4:#141726;
+  --g1:#1F9E6B; --g2:#2E5BFF; --g3:#FFD54A; --g4:#15171C;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -131,12 +131,12 @@ main{position:relative;display:flex;flex-direction:column;align-items:center;gap
   font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:16px}
 .pips{display:flex;gap:6px}
 .pip{width:9px;height:9px;border-radius:50%;background:var(--ink);transition:background .25s ease,transform .25s cubic-bezier(.2,.9,.25,1.1)}
-.pip.gone{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(20,23,38,.18);transform:scale(.8)}
+.pip.gone{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(21,23,28,.18);transform:scale(.8)}
 .pip.lost{animation:piplost .62s ease both}
 @keyframes piplost{
   0%{background:var(--bad);box-shadow:none;transform:scale(1.65)}
   45%{background:var(--bad);box-shadow:none;transform:scale(.7)}
-  100%{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(20,23,38,.18);transform:scale(.8)}}
+  100%{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(21,23,28,.18);transform:scale(.8)}}
 .msg{min-height:18px;margin:14px 0 0;font-size:14px;color:var(--ink-soft);text-align:center;
   font-family:var(--mono);letter-spacing:.04em;transition:color .15s}
 .msg.wait{color:var(--ink-soft);opacity:.85}
@@ -159,21 +159,21 @@ html[data-theme="dark"] .msg .verdict{background:rgba(255,122,110,.16)}
 html[data-theme="dark"] .msg.near .verdict{background:rgba(255,181,71,.16)}
 .controls{display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0;width:min(100%,420px)}
 button{font-family:var(--sans);font-size:13.5px;font-weight:600;letter-spacing:.01em;
-  border:1px solid rgba(20,23,38,.16);background:var(--card);color:var(--ink);
+  border:1px solid rgba(21,23,28,.16);background:var(--card);color:var(--ink);
   border-radius:999px;padding:11px 18px;cursor:pointer;
   transition:background .15s,border-color .15s,color .15s,opacity .15s}
-button:hover{border-color:rgba(20,23,38,.34)}
+button:hover{border-color:rgba(21,23,28,.34)}
 button.primary{background:var(--brand);color:#fff;border-color:var(--brand);padding:11px 26px}
 button.primary:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
 /* Submit only turns cobalt when there is something to submit — a washed-out
    filled button reads as broken, an outline reads as waiting. */
-button[disabled]{color:rgba(20,23,38,.42);cursor:not-allowed}
-button.primary[disabled],button.primary[disabled]:hover{background:var(--card);border-color:rgba(20,23,38,.16);color:rgba(20,23,38,.42)}
-button[disabled]:hover{border-color:rgba(20,23,38,.16);background:var(--card)}
+button[disabled]{color:rgba(21,23,28,.42);cursor:not-allowed}
+button.primary[disabled],button.primary[disabled]:hover{background:var(--card);border-color:rgba(21,23,28,.16);color:rgba(21,23,28,.42)}
+button[disabled]:hover{border-color:rgba(21,23,28,.16);background:var(--card)}
 :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px}
 /* How to play stays folded away: the board is the page, and the rules are
    there for the first visit, not every visit. */
-.how{width:min(100%,420px);margin-top:26px;border-top:1px solid rgba(20,23,38,.10);padding-top:12px}
+.how{width:min(100%,420px);margin-top:26px;border-top:1px solid rgba(21,23,28,.10);padding-top:12px}
 .how summary{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink-soft);cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px}
 .how summary::-webkit-details-marker{display:none}
@@ -198,13 +198,13 @@ button[disabled]:hover{border-color:rgba(20,23,38,.16);background:var(--card)}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;display:none}
 .confetti.on{display:block}
 .modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;
-  background:rgba(20,23,38,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  background:rgba(21,23,28,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .modal.on{display:flex}
 /* the results card was still speaking the old hard-shadow dialect — it now uses
    the same one shadow language as the chips and bands */
 .modalcard{width:100%;max-width:344px;background:var(--card);border:0;border-radius:18px;
   padding:24px 22px 20px;text-align:center;
-  box-shadow:0 24px 64px rgba(20,23,38,.32),0 0 0 1px rgba(20,23,38,.06);
+  box-shadow:0 24px 64px rgba(21,23,28,.32),0 0 0 1px rgba(21,23,28,.06);
   animation:rise .44s cubic-bezier(.2,.9,.25,1.1)}
 @keyframes rise{from{transform:translateY(22px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .modalcard .check{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;background:var(--good);color:#fff;
@@ -225,7 +225,7 @@ button[disabled]:hover{border-color:rgba(20,23,38,.16);background:var(--card)}
   .pip.lost{animation:none}
   .tile,.pip,button{transition:none}
 }
-footer{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,23,38,.30);margin-top:18px;text-align:center}
+footer{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(21,23,28,.30);margin-top:18px;text-align:center}
 
 /* ---------- APP MODE — no keyboard to fit, so the board takes the room ---------- */
 html.app-mode,html.app-mode body{height:100%;overflow:hidden;overscroll-behavior:none}

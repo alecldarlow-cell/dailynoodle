@@ -68,24 +68,20 @@ A small set of daily puzzles for friends and family. The look is a tidy printed 
 
 This guide follows the app where the two disagree, because its light theme is the newer choice (29 November 2026) and its code says the website is to follow. Until it does, match the live site if you are editing the site.
 
+The website’s colours were brought into line on 24 December 2026 (prompt 1, dailynoodle#322): `canvas`, `faint`, `hair`, `lab` and `lab-soft` now match in both themes. What still differs:
+
 | What | Website now | This guide and the app |
 | --- | --- | --- |
-| `canvas`, light | #fcfcfb | #f4f3ef |
-| `faint`, light | #6e737b | #63686f |
-| `hair`, light | #e6e6e2 | #dcdbd5 |
-| `lab`, dark | #ff7fae | #f48fb8 |
-| `lab-soft`, light | #fce7ef | #fbeaf1 |
-| `lab-soft`, dark | #3a1a29 | #2a1621 |
 | Start card, light | #f1f0ec, no shadow | #ffffff with `shadow-card` |
 | Button label | Inter 600, 14px | Archivo 700, 15px |
 | Second button | White or green-tinted, with an outline | `accent-soft`, no outline |
 | Text field corners | 8px | 10px |
 
-The main green, marigold, ink and white already match in both.
+The colours match in both, apart from the start card’s own background.
 
 ## Shades merged on purpose
 
-These near-duplicates are still in the code. Replace them as you touch each file.
+These near-duplicates are gone from the website’s stylesheets and `engines/` (24 December 2026, dailynoodle#322); the puzzle pages in `reports/`, the puzzle icons and the logo keep them. They are still in the app until prompt 3 is run. Replace them as you touch each file.
 
 | In the code | Use instead |
 | --- | --- |

@@ -6,9 +6,9 @@
 @import url("house.css");
 
 :root{
-  --paper:#FCFCFB; --card:#FFFFFF; --ink:#141726; --ink-soft:#5A5F73;
-  --line:#141726; --line-soft:#D3D6E0; --brand:#2E5BFF; --brand-deep:#1B3B9E;
-  --active:#FFD54A; --active-word:#FFF0B8; --good:#157A52; --bad:#E4483B; --block:#141726;
+  --paper:#F4F3EF; --card:#FFFFFF; --ink:#15171C; --ink-soft:#5A5F73;
+  --line:#15171C; --line-soft:#D3D6E0; --brand:#2E5BFF; --brand-deep:#1B3B9E;
+  --active:#FFD54A; --active-word:#FFF0B8; --good:#0E7A4B; --bad:#E4483B; --block:#15171C;
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
@@ -40,14 +40,14 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .cell{min-width:0;min-height:0;border:1px solid var(--line-soft);background:var(--card);display:grid;place-items:center;padding:0;color:var(--ink);
   font-weight:600;font-size:calc(var(--side) / var(--n) * .5);line-height:1;user-select:none;-webkit-user-select:none;transition:background .12s,color .12s}
 .cell.black{background:var(--block);border-color:var(--block);color:transparent}
-.cell.hit{background:var(--active);color:#141726}
+.cell.hit{background:var(--active);color:#15171C}
 .cell.good{color:var(--good)}
 html.dn-house .cell.black{border-color:var(--block)}
 .grid.shake{animation:dn-shake .32s}
 @keyframes dn-shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 /* the win beat (engines/redact.js winBeat): each letter of the crossword pops in a wave */
 .grid.celebrate .cell:not(.black){animation:dn-redact-win .6s ease both}
-@keyframes dn-redact-win{0%{transform:scale(1)}35%{transform:scale(1.14);background:var(--active);color:#141726}70%{background:var(--active-word)}100%{transform:scale(1)}}
+@keyframes dn-redact-win{0%{transform:scale(1)}35%{transform:scale(1.14);background:var(--active);color:#15171C}70%{background:var(--active-word)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.grid.shake,.grid.celebrate .cell{animation:none}.cell{transition:none}}
 
 .tools{display:flex;align-items:center;gap:10px;width:var(--side,min(100%,500px));max-width:100%}
@@ -67,7 +67,7 @@ body.win .tools button{visibility:hidden}
 }
 
 /* ---- the result box the finish sheet is built in ---- */
-.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,23,38,.42)}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(21,23,28,.42)}
 .modal.on{display:flex}
 .modalcard{width:100%;max-width:340px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:22px 20px;text-align:center}
 .modalcard h2{font-size:25px;margin:0 0 3px}
