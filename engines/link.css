@@ -55,12 +55,15 @@ main{position:relative;display:flex;flex-direction:column;align-items:center;gap
 /* ---------- the board ---------- */
 /* --tf is the ONE tile font size, set once in JS from the longest tile in the
    set. Every tile shares it — ragged per-word sizing reads as a bug, not a
-   design. */
+   design. The words are Archivo semi-condensed (font-stretch 87.5%, from the
+   wdth axis house.js loads) with no letter spacing, so a long word holds the
+   board ~1-2px bigger (Alec, 9 Dec 2026: 58% of boards sat at the 12px floor
+   on his phone). */
 .board{width:min(100%,420px);display:flex;flex-direction:column;gap:7px;--tf:14px}
 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tile{position:relative;min-width:0;aspect-ratio:1/.74;border:0;border-radius:var(--r);
   background:var(--card);color:var(--ink);font-family:var(--sans);font-weight:700;
-  font-size:var(--tf);line-height:1.05;letter-spacing:.025em;
+  font-size:var(--tf);line-height:1.05;letter-spacing:0;font-stretch:87.5%;
   display:flex;align-items:center;justify-content:center;text-align:center;padding:2px 5px;
   overflow:hidden;
   cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;

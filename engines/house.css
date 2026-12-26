@@ -158,3 +158,8 @@ html.dn-house.dn-link .pip{width:12px;height:12px}
 html.dn-house.dn-path .cell .num{position:relative;z-index:6;background:inherit;border-radius:4px;padding:0 3px;line-height:1.1}
 /* Doku: bank tiles 44px wide (were 30px), seven to a row on a phone */
 html.dn-house.dn-doku .bank .tile{width:44px;min-width:44px}
+
+/* Gold star row on the start card (4 Dec 2026, Alec, option C: the rule, no count; dnCore.goldRow) */
+.dn-gold-row{display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:15px;line-height:20px;color:var(--ink)}
+.dn-gold-row svg{flex:none;display:block}
+.dn-gold-row b{font-weight:600}

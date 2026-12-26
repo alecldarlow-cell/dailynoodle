@@ -19,6 +19,15 @@ test('BOARD-COUNT: the day and week totals follow the 5 Nov change', () => {
   c.S.date = '2026-11-15'; assert.equal(c.weekDays({ week_from: '2026-11-09' }), 63);
 });
 
+test('BOARD-COUNT-TUMBLER: GIVEN Tumbler joins the leagues on Mon 21 Dec 2026 WHEN days and weeks are counted THEN it is 10 a day from then', () => {
+  const start = html.indexOf('function dayCount'), end = html.indexOf('function renderOverall');
+  const c = { S: {} }; vm.createContext(c); vm.runInContext(html.slice(start, end), c);
+  assert.equal(c.dayCount('2026-12-20'), 9);
+  assert.equal(c.dayCount('2026-12-21'), 10);
+  // the week of 21 Dec is a full ten-a-day week (63 + 7 = 70)
+  c.S.date = '2026-12-27'; assert.equal(c.weekDays({ week_from: '2026-12-21' }), 70);
+});
+
 test('BOARD-BATCH: a long history goes in batches the server accepts', () => {
   // GIVEN dn-board.js's batching
   const src = fs.readFileSync(path.join(__dirname, '../../../dn-board.js'), 'utf8');

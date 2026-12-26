@@ -45,6 +45,7 @@ function loadGate() {
 const G = loadGate();
 
 /* ---- live Links ---- */
+const { linkQuality } = require('./link-quality.js'); // R8/R9, 28 Nov 2026
 const live = () => fs.readdirSync(REPORTS).filter(f => /^\d{4}-\d{2}-\d{2}-word-link-\d{4}\.html$/.test(f)).sort();
 const PZ_RE = /window\.DN_PUZZLE=\{[\s\S]*?\n\};/;
 function parse(s) { return Function('return ' + s.match(PZ_RE)[0].replace(/^window\.DN_PUZZLE=/, '').replace(/;$/, ''))(); }
@@ -93,6 +94,7 @@ function gateBatch(batch, liveP) {
     if (!v.pass) errs.push(`${tag}: ${Object.keys(v.checks).filter(c => !v.checks[c]).join(', ')}`);
     if (!bandOk(p)) errs.push(`${tag}: band ${p.band} with ${(p.traps || []).length} traps`);
     if (!(p.traps || []).length) errs.push(`${tag}: no trap ledger`);
+    { const q = linkQuality(p); if (!q.ok) errs.push(`${tag}: quality ${q.reasons.join('; ')}`); }
     if (seenParts.has(partKey(p))) errs.push(`${tag}: same partition as an earlier Link`);
     seenParts.add(partKey(p));
     p.groups.forEach(g => {

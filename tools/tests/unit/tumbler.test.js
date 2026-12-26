@@ -46,12 +46,12 @@ test('TUMBLER-05: the line can never spell anything rude, and only words a solve
   for (const w of ['scar', 'pots', 'yarn', 'neon', 'loot', 'oboe', 'dead', 'sick', 'yurt']) assert.ok(L.known.has(w), w + ' is accepted');   // oboe, dead: refused until 7 Nov 2026
 });
 
-test('TUMBLER-04: the pages are thin Lab puzzle pages on the engine', () => {
+test('TUMBLER-04: the pages are thin daily puzzle pages on the engine, with no Lab badge (daily from 21 Dec 2026)', () => {
   for (const e of B.existing()) {
     const html = fs.readFileSync(path.join(ROOT, 'reports', e.file), 'utf8');
     const meta = n => (html.match(new RegExp('<meta name="' + n + '"\\s+content="([^"]*)"')) || [])[1];
     assert.strictEqual(meta('dn:kind'), 'puzzle', e.file);
-    assert.strictEqual(meta('dn:badge'), 'In development', e.file);
+    assert.strictEqual(meta('dn:badge'), undefined, e.file + ': no Lab badge');
     assert.strictEqual(meta('dn:thumb'), 'assets/tumbler-thumb.svg', e.file);
     assert.strictEqual(meta('dn:topic'), 'Word', e.file);
     assert.strictEqual(meta('dn:headline'), 'Tumbler ' + String(e.serial).padStart(4, '0'), e.file);

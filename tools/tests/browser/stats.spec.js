@@ -72,6 +72,8 @@ test('STATS-WEB-05: GIVEN a small phone in dark mode WHEN stats open THEN stats_
  await seed(ctx,{'digi-mini-v1':{v:1,done},'digi-tangle-v1':{v:1,done:{x:{o:'played',s:40,w:12,st:true,d:'2026-10-10'}}}});
  await p.clock.install({time:new Date('2026-10-19T12:00:00+01:00')});
  await p.goto('https://dailynoodle.co.uk/stats.html?from=puzzles');await H.wait(p,1500);
+ // The reader touches the page: from 20 Dec 2026 nothing is sent before a person shows up (#258).
+ await H.tap(p,p.locator('h1.st-h1'));
  await p.evaluate(()=>window.digi&&window.digi.flush());await H.wait(p,200);
  const open=events.find(e=>e.ev==='stats_open');
  expect(open&&open.x.from).toBe('puzzles');
@@ -82,9 +84,9 @@ test('STATS-WEB-05: GIVEN a small phone in dark mode WHEN stats open THEN stats_
 });
 
 test('FEATURES-01: GIVEN features.json switches archive and stats off WHEN the pages open THEN their links hide and the pages go to Puzzles',async({phone})=>{
- // As published: two on/off switches (stats off since 6 Nov 2026, Alec).
+ // As published: three on/off switches (stats off since 6 Nov 2026, Alec; signInCode, read only by the app, on since 28 Nov 2026, Alec).
  const pub=require('../../../features.json');
- expect(Object.keys(pub).sort()).toEqual(['archive','stats']);
+ expect(Object.keys(pub).sort()).toEqual(['archive','signInCode','stats']);
  for(const v of Object.values(pub))expect(typeof v).toBe('boolean');
  await phone.ctx.route('**/features.json',r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({archive:false,stats:false})}));
  await phone.ctx.addInitScript(m=>localStorage.setItem('digi-mini-v1',JSON.stringify({v:1,done:{[m]:{s:40,d:'2026-10-18'}}})),minis[0].id);

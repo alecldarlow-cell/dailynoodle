@@ -8,13 +8,13 @@
  else {root.dnPublishingHealth=api;api.mount();}
 })(typeof globalThis==='object'?globalThis:this,function(){
  'use strict';
- const TYPES=['mini','doku','sweep','path','link','tangle','borders','reckon','tally'];   // Reckon from 20 Oct 2026, Tally from 5 Nov 2026
- const NAMES={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tilt:'Tilt',tumbler:'Tumbler',cryptic:'Cryptic',redact:'Redact'};
- const SLUGS={mini:'crossword-mini',doku:'logic-doku',sweep:'logic-sweep',path:'logic-path',link:'word-link',tangle:'word-tangle',borders:'geo-borders',reckon:'quiz-reckon',tally:'logic-tally'};
- const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY'};
+ const TYPES=['mini','doku','sweep','path','link','tangle','borders','reckon','tally','tumbler'];   // Reckon from 20 Oct 2026, Tally from 5 Nov 2026, Tumbler from 21 Dec 2026
+ const NAMES={mini:'Mini',doku:'Doku',sweep:'Sweep',path:'Path',link:'Link',tangle:'Tangle',borders:'Borders',reckon:'Reckon',tally:'Tally',tilt:'Tilt',tumbler:'Tumbler',cryptic:'Cryptic',redact:'Redact',prism:'Prism',queue:'Queue',rule:'Rule'};
+ const SLUGS={mini:'crossword-mini',doku:'logic-doku',sweep:'logic-sweep',path:'logic-path',link:'word-link',tangle:'word-tangle',borders:'geo-borders',reckon:'quiz-reckon',tally:'logic-tally',tumbler:'word-tumbler'};
+ const IDS={mini:'MINI',doku:'LEXI',sweep:'SWEEP',path:'PATH',link:'LINK',tangle:'TANG',borders:'BORD',reckon:'RECK',tally:'TALLY',tumbler:'TUMB'};
  // Lab trials (must match LAB in tools/publishing-health.js)
- const LAB={tilt:'logic-tilt',tumbler:'word-tumbler',cryptic:'word-cryptic',redact:'word-redact'};
- const LAB_IDS={tilt:'TILT',tumbler:'TUMB',cryptic:'CRYP',redact:'REDA'};
+ const LAB={tilt:'logic-tilt',cryptic:'word-cryptic',redact:'word-redact',prism:'logic-prism',queue:'logic-queue',rule:'logic-rule'};   // Tumbler a daily from 21 Dec 2026
+ const LAB_IDS={tilt:'TILT',cryptic:'CRYP',redact:'REDA',prism:'PRSM',queue:'QUEU',rule:'RULE'};   // Prism, Queue, Rule: Lab trials 21 Dec 2026–31 Jan 2027 (review 19 Jan)
  // Runway notice (Alec, 27 Nov 2026: about 3 months' notice is enough; no end-date goal). admin-targets.json › runway can override.
  const RUNWAY={warn:90,bad:30};
  const REPO='https://github.com/alecldarlow-cell/dailynoodle';
@@ -50,6 +50,7 @@
  }
  function dailyList(j,today){
   if(j?.today!==today)throw Error('Daily list is out of date; expected '+today+'.');
+  if(Array.isArray(j.added))j={...j,items:[...(j.items||[]),...j.added]};   // Tumbler and later dailies sit in added (21 Dec 2026)
   if(!Array.isArray(j.items)||j.items.length!==TYPES.length||new Set(j.items.map(i=>i.type)).size!==TYPES.length)throw Error('Daily list must contain exactly one of each of the '+TYPES.length+' puzzle types.');
   for(const i of j.items){
    if(!TYPES.includes(i.type)||typeof i.id!=='string'||!i.id.startsWith('DP·'+IDS[i.type]+'·')||typeof i.path!=='string'||!new RegExp('^reports/'+today+'-'+SLUGS[i.type]+'(?:-\\d+)?\\.html$').test(i.path))throw Error('Daily list contains an invalid puzzle entry.');

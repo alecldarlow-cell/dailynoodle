@@ -38,7 +38,8 @@ const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 
 /* ---- atlas, by anchor ---- */
 function loadData() {
-  const s = fs.readFileSync(path.join(REPORTS, '2026-10-05-quiz-borderline.html'), 'utf8');
+  // Borderline moved to the games repo on 22 Nov 2026; its page is kept in tools/data (see README there)
+  const s = fs.readFileSync(path.join(__dirname, 'data', 'borderline.html'), 'utf8');
   const i = s.indexOf('const DATA=');
   if (i < 0) throw new Error('const DATA= not found in Borderline');
   let j = s.indexOf('{', i), d = 0, k = j, str = false;

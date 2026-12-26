@@ -18,6 +18,10 @@
   background:var(--tile-frame);border:3px solid var(--tile-frame);border-radius:5px;width:100%;max-width:224px}
 .guide-cells span{display:grid;place-items:center;aspect-ratio:1;background:var(--tile-cell);font-size:17px;font-weight:600}
 .guide-cells .given{background:var(--tile-lock)}
+/* Tumbler's submit example (20 Dec 2026): the player's clue colours */
+.guide-cells .g{background:#1E8E4E;color:#fff}
+.guide-cells .a{background:#E5A50A;color:#1A1300}
+.guide-cells .x{background:#7C8293;color:#fff}
 .guide-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:400px}
 .guide-words span{background:var(--accent-soft);color:var(--accent);padding:10px 3px;text-align:center;border-radius:4px;font-size:12px;font-weight:600}
 .guide-example figcaption{font-size:13px;color:var(--muted);margin-top:10px;max-width:500px}
@@ -43,8 +47,46 @@
 .guide-links a:hover{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:560px){.guide-heading h1{font-size:26px}}
 .dn-in-app .guide-links{display:none}
+/* Type pages v2 (28 Nov 2026, #179): other names under the first sentence, then common
+   questions and a sourced fact. Only the generated type pages use these classes. */
+.guide-aka{font-size:14px;color:var(--muted);margin-top:6px}
+.guide-more+.guide-more{margin-top:24px}
+.guide-faq h3{font:600 16px/1.35 var(--display);margin:18px 0 4px}
+.guide-faq h2+h3{margin-top:0}
+.guide-faq p,.guide-history p{font-size:15px;color:var(--muted)}
+.guide-faq a,.guide-history a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.guide-source{font-size:14px;margin-top:8px}
+/* the type's median from Noodle numbers (tools/guide-pages.js, #183): only on the type pages, and only once there are figures */
+.guide-numbers{font-size:15px;color:var(--muted);margin:0 0 14px}
+.guide-numbers b{color:var(--ink)}
+.guide-numbers a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.guide-onward{padding-top:10px}
 /* Cryptic's "Learn the clue types" (Lab, 12 Nov 2026): one example per type */
 .guide-types{margin:0;display:grid;gap:4px 0}
 .guide-types dt{font-weight:700;margin-top:10px}
 .guide-types dd{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
 .guide-types i{color:var(--ink,inherit);font-style:italic}
+/* Gold stars (4 Dec 2026, Alec): each guide's own target, then every puzzle's target under the guide */
+.guide-gold-all{border-top:1px solid var(--hair);padding-top:22px;margin-top:28px}
+.guide-gold-all h2{display:flex;align-items:center;gap:10px;font:700 20px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 10px}
+.guide-gold-all h2 .dn-coin{flex:none}
+.guide-gold-all p{font-size:15px;color:var(--muted)}
+.guide-golds{border:1px solid var(--hair);border-radius:12px;background:var(--paper);margin:16px 0 0}
+.guide-golds div{display:flex;gap:14px;padding:11px 14px;font-size:14px}
+.guide-golds div+div{border-top:1px solid var(--hair)}
+.guide-golds dt{flex:0 0 64px;font-weight:700}
+.guide-golds dd{margin:0;color:var(--muted)}
+/* Tally's finished example (9 Dec 2026, Alec): a solved 4×4 drawn like the player (engines/tally.css,
+   option B of 8 Dec), as one inline SVG since it never changes: faint lines inside cages, cage walls
+   5 wide with square ends so they join cleanly at every turn, drawn signs (÷ a bar with two clear dots)
+   and the Tally colours in light and dark. */
+.guide-tally{--t-cell:#FFFFFF;--t-wall:#141726;--t-soft:#E2E5EC;--t-sign:#1B3B9E;--t-num:#5A5F73;display:block;width:100%;max-width:264px;height:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .guide-tally{--t-cell:#1E2230;--t-wall:#D5D9E6;--t-soft:#2E3346;--t-sign:#8EA6FF;--t-num:#A6ABBD}}
+:root[data-theme="dark"] .guide-tally{--t-cell:#1E2230;--t-wall:#D5D9E6;--t-soft:#2E3346;--t-sign:#8EA6FF;--t-num:#A6ABBD}
+.guide-tally .t-cell{fill:var(--t-cell)}
+.guide-tally .t-thin{stroke:var(--t-soft);stroke-width:1;fill:none}
+.guide-tally .t-wall{stroke:var(--t-wall);stroke-width:5;stroke-linecap:square;fill:none}
+.guide-tally .t-frame{stroke:var(--t-wall);stroke-width:3;fill:none}
+.guide-tally .t-num{fill:var(--t-num);font:700 14px var(--body)}
+.guide-tally .t-sign{fill:var(--t-sign)}
+.guide-tally .t-digit{fill:var(--ink);font:600 24px var(--body);text-anchor:middle}

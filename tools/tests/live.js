@@ -24,7 +24,7 @@ function searchTags(html,meta,canonical){
   assert.equal(r.status,200,'apple-app-site-association');
   assert.ok(JSON.parse(await r.text()).applinks.details[0].appIDs[0].endsWith('.uk.co.dailynoodle.app'),'apple-app-site-association names the app');console.log('LIVE .well-known/apple-app-site-association OK');}
  const list=await fetch(base+'/puzzles-today.json',{signal:AbortSignal.timeout(20000)}).then(r=>{assert.equal(r.status,200);return r.json();});
- const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());assert.equal(list.today,today,'Daily list is stale');assert.equal(list.items.length,require('../../admin-health').TYPES.length);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());assert.equal(list.today,today,'Daily list is stale');assert.equal(list.items.length+(list.added||[]).length,require('../../admin-health').TYPES.length);   // 21 Dec 2026: later dailies (Tumbler) sit in added
  require('../../admin-health').dailyList(list,today);
  const health=await fetch(base+'/publishing-health.json?publishing-check=1',{signal:AbortSignal.timeout(20000),cache:'no-store'}).then(r=>{assert.equal(r.status,200,'Publishing snapshot');return r.json();});
  assert.equal(health.today,today,'Publishing snapshot is stale');require('../../admin-health').analyse(health,today);

@@ -1,0 +1,2700 @@
+[
+ {
+  "serial": 261,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "B",
+  "themes": [
+   "drinks",
+   "food wordplay",
+   "royalty",
+   "scotland",
+   "titles"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Scottish islands",
+    "members": [
+     "SKYE",
+     "MULL",
+     "ISLAY",
+     "ARRAN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Like royalty",
+    "members": [
+     "REGAL",
+     "MAJESTIC",
+     "KINGLY",
+     "PRINCELY"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Titles",
+    "members": [
+     "LORD",
+     "LADY",
+     "SIR",
+     "BARON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a beverage",
+    "members": [
+     "DAME",
+     "MACHO",
+     "CRIED",
+     "COAL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "DAME",
+    "not": "Titles"
+   },
+   {
+    "tile": "REGAL",
+    "not": "Rearrange for a beverage"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 262,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "composers",
+   "hosting",
+   "hotels",
+   "peaks",
+   "things you can"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Composers",
+    "members": [
+     "BACH",
+     "MOZART",
+     "ELGAR",
+     "HOLST"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Highest part",
+    "members": [
+     "CREST",
+     "APEX",
+     "ACME",
+     "BROW"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Parts of a hotel",
+    "members": [
+     "LOBBY",
+     "BAR",
+     "SPA",
+     "RECEPTION"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can host",
+    "members": [
+     "SUMMIT",
+     "PARASITE",
+     "PARTY",
+     "QUIZ"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SUMMIT",
+    "not": "Highest part"
+   },
+   {
+    "tile": "RECEPTION",
+    "not": "Things you can host"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 263,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "INTO",
+  "themes": [
+   "entertainers",
+   "maths",
+   "reds",
+   "shyness",
+   "statistics"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Shy",
+    "members": [
+     "BASHFUL",
+     "DEMURE",
+     "TIMID",
+     "MODEST"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Shades of red",
+    "members": [
+     "SCARLET",
+     "CLARET",
+     "VERMILION",
+     "CRIMSON"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Entertainers",
+    "members": [
+     "JUGGLER",
+     "ACROBAT",
+     "CLOWN",
+     "STRONGMAN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A statistical measure hides in each",
+    "members": [
+     "MEANDER",
+     "MODERN",
+     "COMEDIAN",
+     "ORANGE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MODEST",
+    "not": "A statistical measure hides in each"
+   },
+   {
+    "tile": "COMEDIAN",
+    "not": "Entertainers"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 264,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "looks",
+   "ships",
+   "sound-alike",
+   "transport",
+   "travel",
+   "wine"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Fortified wines",
+    "members": [
+     "SHERRY",
+     "MADEIRA",
+     "MARSALA",
+     "PORT"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Good-looking",
+    "members": [
+     "DISHY",
+     "COMELY",
+     "STUNNING",
+     "FETCHING"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Parts of a ship",
+    "members": [
+     "BOW",
+     "STERN",
+     "DECK",
+     "HULL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like forms of transport",
+    "members": [
+     "PLAIN",
+     "SLAY",
+     "HANDSOME",
+     "SKULL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PORT",
+    "not": "Parts of a ship"
+   },
+   {
+    "tile": "HANDSOME",
+    "not": "Good-looking"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 265,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "B",
+  "themes": [
+   "booing",
+   "gases",
+   "instruments",
+   "music",
+   "weddings"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "WEDDING ___",
+    "members": [
+     "CAKE",
+     "RING",
+     "VOWS",
+     "BREAKFAST"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Disapproving noises",
+    "members": [
+     "BOO",
+     "HISS",
+     "JEER",
+     "CATCALL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Gases",
+    "members": [
+     "OXYGEN",
+     "NITROGEN",
+     "HYDROGEN",
+     "ARGON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a musical instrument",
+    "members": [
+     "GROAN",
+     "BULGE",
+     "RELY",
+     "ALTERING"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ARGON",
+    "not": "Rearrange for a musical instrument"
+   },
+   {
+    "tile": "GROAN",
+    "not": "Disapproving noises"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 266,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "INTO",
+  "themes": [
+   "children's books",
+   "cockney",
+   "days",
+   "london",
+   "slang"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Mr Men",
+    "members": [
+     "TICKLE",
+     "BUMP",
+     "GREEDY",
+     "MESSY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "___ DAYS",
+    "members": [
+     "SALAD",
+     "HALCYON",
+     "GLORY",
+     "DOG"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "London boroughs",
+    "members": [
+     "CAMDEN",
+     "HACKNEY",
+     "ISLINGTON",
+     "CROYDON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rhyming slang",
+    "members": [
+     "LOAF",
+     "APPLES",
+     "BARNET",
+     "PLATES"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "DOG",
+    "not": "Rhyming slang"
+   },
+   {
+    "tile": "BARNET",
+    "not": "London boroughs"
+   }
+  ],
+  "from": "drafter D (run 11)"
+ },
+ {
+  "serial": 267,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "babies",
+   "childhood",
+   "lizards",
+   "rain",
+   "seabirds"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Seabirds",
+    "members": [
+     "PUFFIN",
+     "GANNET",
+     "TERN",
+     "GUILLEMOT"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Rainfall",
+    "members": [
+     "DRIZZLE",
+     "DOWNPOUR",
+     "DELUGE",
+     "CLOUDBURST"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Lizards",
+    "members": [
+     "GECKO",
+     "IGUANA",
+     "CHAMELEON",
+     "MONITOR"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "BABY ___",
+    "members": [
+     "GRAND",
+     "SHOWER",
+     "BOOM",
+     "BLUES"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SHOWER",
+    "not": "Rainfall"
+   },
+   {
+    "tile": "MONITOR",
+    "not": "BABY ___"
+   }
+  ],
+  "from": "drafter A (run 11) spare"
+ },
+ {
+  "serial": 268,
+  "band": "medium",
+  "r4kind": "reversal",
+  "shape": "B",
+  "pin": [
+   268,
+   268
+  ],
+  "themes": [
+   "backwards",
+   "bank holiday",
+   "cars",
+   "food wordplay",
+   "industrial action",
+   "may day",
+   "strike"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "May Day folk customs",
+    "members": [
+     "MAYPOLE",
+     "MAY QUEEN",
+     "MORRIS",
+     "GARLAND"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Forms of industrial action",
+    "members": [
+     "STRIKE",
+     "WALKOUT",
+     "GO-SLOW",
+     "SIT-IN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Old British car makes",
+    "members": [
+     "AUSTIN",
+     "HILLMAN",
+     "TRIUMPH",
+     "ROVER"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Backwards, a thing to eat",
+    "members": [
+     "IRON",
+     "MAY",
+     "MAPS",
+     "STUN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MAY",
+    "not": "May Day folk customs"
+   },
+   {
+    "tile": "MORRIS",
+    "not": "Old British car makes"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 269,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "C",
+  "themes": [
+   "fish",
+   "history",
+   "spices",
+   "war",
+   "weapons"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "River fish",
+    "members": [
+     "PIKE",
+     "BREAM",
+     "TENCH",
+     "CHUB"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Medieval weapons",
+    "members": [
+     "LANCE",
+     "HALBERD",
+     "CROSSBOW",
+     "MACE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Spices",
+    "members": [
+     "CLOVE",
+     "SAFFRON",
+     "PAPRIKA",
+     "STAR ANISE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "WAR___",
+    "members": [
+     "DEN",
+     "LOCK",
+     "RANT",
+     "FARE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PIKE",
+    "not": "Medieval weapons"
+   },
+   {
+    "tile": "MACE",
+    "not": "Spices"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 270,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "B",
+  "themes": [
+   "cats",
+   "greek",
+   "greek gods",
+   "horses",
+   "myths",
+   "riding",
+   "trousers"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Breeds of cat",
+    "members": [
+     "SIAMESE",
+     "PERSIAN",
+     "BURMESE",
+     "MANX"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Equestrian kit",
+    "members": [
+     "SADDLE",
+     "STIRRUP",
+     "GIRTH",
+     "CROP"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Trousers",
+    "members": [
+     "JEANS",
+     "CORDS",
+     "JODHPURS",
+     "SLACKS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A Greek god hides in each",
+    "members": [
+     "SHADES",
+     "EROSION",
+     "SPANIEL",
+     "FLARES"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "FLARES",
+    "not": "Trousers"
+   },
+   {
+    "tile": "JODHPURS",
+    "not": "Equestrian kit"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 271,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "add letter front",
+   "add-letter-front",
+   "animal noises",
+   "laughing",
+   "pantomime",
+   "sport"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Pantomimes",
+    "members": [
+     "ALADDIN",
+     "CINDERELLA",
+     "PETER PAN",
+     "SNOW WHITE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Laughing",
+    "members": [
+     "GIGGLING",
+     "CHUCKLING",
+     "CHORTLING",
+     "CACKLING"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Farm animal noises",
+    "members": [
+     "MOOING",
+     "BLEATING",
+     "OINKING",
+     "NEIGHING"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for a sport",
+    "members": [
+     "HOOTING",
+     "ARTS",
+     "OWING",
+     "AILING"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CACKLING",
+    "not": "Farm animal noises"
+   },
+   {
+    "tile": "HOOTING",
+    "not": "Laughing"
+   }
+  ],
+  "from": "drafter B (run 11)",
+  "pin": [
+   266,
+   300
+  ]
+ },
+ {
+  "serial": 272,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "INTO",
+  "themes": [
+   "books",
+   "ducks",
+   "female animals",
+   "mushrooms",
+   "teal",
+   "writing"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kinds of duck",
+    "members": [
+     "AYLESBURY",
+     "MUSCOVY",
+     "MALLARD",
+     "TEAL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Female animals",
+    "members": [
+     "VIXEN",
+     "NANNY",
+     "HIND",
+     "EWE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Kinds of mushroom",
+    "members": [
+     "BUTTON",
+     "OYSTER",
+     "CHESTNUT",
+     "PORTOBELLO"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a kind of writing",
+    "members": [
+     "DAIRY",
+     "DOE",
+     "MOPE",
+     "SPORE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "TEAL",
+    "not": "Rearrange for a kind of writing"
+   },
+   {
+    "tile": "DOE",
+    "not": "Female animals"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 273,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "batman",
+   "comedy",
+   "film crew",
+   "films",
+   "signing",
+   "things you can"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Funny person",
+    "members": [
+     "WAG",
+     "WIT",
+     "HOOT",
+     "JOKER"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Batman foes",
+    "members": [
+     "PENGUIN",
+     "RIDDLER",
+     "BANE",
+     "TWO-FACE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Film crew jobs",
+    "members": [
+     "GAFFER",
+     "GRIP",
+     "BEST BOY",
+     "RUNNER"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can sign",
+    "members": [
+     "CAST",
+     "WILL",
+     "TREATY",
+     "CARD"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CARD",
+    "not": "Funny person"
+   },
+   {
+    "tile": "JOKER",
+    "not": "Batman foes"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 274,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "INTO",
+  "themes": [
+   "art",
+   "gestures",
+   "lose first letter",
+   "pencil case",
+   "sport venues"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Sports venues",
+    "members": [
+     "COURT",
+     "PITCH",
+     "COURSE",
+     "RINK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Silent signals",
+    "members": [
+     "NOD",
+     "WAVE",
+     "SHRUG",
+     "BECKON"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a pencil case",
+    "members": [
+     "SHARPENER",
+     "RUBBER",
+     "SET SQUARE",
+     "GLUE STICK"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Lose the first letter for an art supply",
+    "members": [
+     "WEASEL",
+     "FOILS",
+     "OPEN",
+     "WINK"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "RINK",
+    "not": "Lose the first letter for an art supply"
+   },
+   {
+    "tile": "WINK",
+    "not": "Silent signals"
+   }
+  ],
+  "from": "drafter C (run 11)",
+  "pin": [
+   270,
+   300
+  ]
+ },
+ {
+  "serial": 275,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "B",
+  "themes": [
+   "flowers",
+   "gloom",
+   "kitchen",
+   "nature",
+   "seas"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kitchen appliances",
+    "members": [
+     "KETTLE",
+     "BLENDER",
+     "MICROWAVE",
+     "FRIDGE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Gloomy",
+    "members": [
+     "SULLEN",
+     "GLUM",
+     "DOUR",
+     "SOMBRE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ SEA",
+    "members": [
+     "NORTH",
+     "DEAD",
+     "CORAL",
+     "IRISH"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A flower hides in each",
+    "members": [
+     "MOROSE",
+     "VIOLATE",
+     "DISASTER",
+     "LIVESTOCK"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "IRISH",
+    "not": "A flower hides in each"
+   },
+   {
+    "tile": "MOROSE",
+    "not": "Gloomy"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 276,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "abandoning",
+   "cheese",
+   "food wordplay",
+   "london",
+   "meals",
+   "monopoly",
+   "sound-alike"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Italian cheeses",
+    "members": [
+     "MOZZARELLA",
+     "RICOTTA",
+     "PARMESAN",
+     "GORGONZOLA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Leave behind",
+    "members": [
+     "MAROON",
+     "STRAND",
+     "DUMP",
+     "FORSAKE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Monopoly properties",
+    "members": [
+     "MAYFAIR",
+     "PICCADILLY",
+     "WHITEHALL",
+     "PALL MALL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like parts of a meal",
+    "members": [
+     "MANE",
+     "SUITE",
+     "DESERT",
+     "SIGHED"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "DESERT",
+    "not": "Leave behind"
+   },
+   {
+    "tile": "STRAND",
+    "not": "Monopoly properties"
+   }
+  ],
+  "from": "drafter A (run 11)",
+  "pin": [
+   266,
+   286
+  ]
+ },
+ {
+  "serial": 277,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "C",
+  "themes": [
+   "animals",
+   "condiments",
+   "enjoying",
+   "monkeys",
+   "yellows"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Enjoy",
+    "members": [
+     "SAVOUR",
+     "ADORE",
+     "LOVE",
+     "LAP UP"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Shades of yellow",
+    "members": [
+     "LEMON",
+     "MUSTARD",
+     "CANARY",
+     "PRIMROSE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Condiments",
+    "members": [
+     "KETCHUP",
+     "MAYONNAISE",
+     "PICCALILLI",
+     "RELISH"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "MONKEY ___",
+    "members": [
+     "PUZZLE",
+     "BARS",
+     "NUT",
+     "BUSINESS"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MUSTARD",
+    "not": "Condiments"
+   },
+   {
+    "tile": "RELISH",
+    "not": "Enjoy"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 278,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "B",
+  "themes": [
+   "childhood",
+   "exclamations",
+   "gold",
+   "puzzles",
+   "toys"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Forms of gold",
+    "members": [
+     "BULLION",
+     "INGOT",
+     "NUGGET",
+     "LEAF"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "A puzzle",
+    "members": [
+     "RIDDLE",
+     "ENIGMA",
+     "POSER",
+     "CONUNDRUM"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Exclamations",
+    "members": [
+     "GOSH",
+     "CRUMBS",
+     "CRIPES",
+     "BLIMEY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A toy hides in each",
+    "members": [
+     "DOLLAR",
+     "BALLOT",
+     "TOPAZ",
+     "WHOOPS"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "WHOOPS",
+    "not": "Exclamations"
+   },
+   {
+    "tile": "CONUNDRUM",
+    "not": "A toy hides in each"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 279,
+  "band": "medium",
+  "r4kind": "reversal",
+  "shape": "B",
+  "themes": [
+   "backwards",
+   "berkshire",
+   "hobbies",
+   "music",
+   "pasta",
+   "towns"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kinds of pasta",
+    "members": [
+     "FARFALLE",
+     "LINGUINE",
+     "RAVIOLI",
+     "MACARONI"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Hobbies",
+    "members": [
+     "KNITTING",
+     "GARDENING",
+     "BAKING",
+     "FISHING"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Berkshire towns",
+    "members": [
+     "ASCOT",
+     "WINDSOR",
+     "BRACKNELL",
+     "READING"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Backwards, a music word",
+    "members": [
+     "DEER",
+     "PAR",
+     "HOD",
+     "ETON"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "READING",
+    "not": "Hobbies"
+   },
+   {
+    "tile": "ETON",
+    "not": "Berkshire towns"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 280,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "alphabets",
+   "dinosaurs",
+   "greek",
+   "greek letters",
+   "rays",
+   "small amounts"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Dinosaurs",
+    "members": [
+     "DIPLODOCUS",
+     "IGUANODON",
+     "T REX",
+     "RAPTOR"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "A tiny amount",
+    "members": [
+     "JOT",
+     "WHIT",
+     "SMIDGEN",
+     "IOTA"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ RAY",
+    "members": [
+     "MANTA",
+     "DEATH",
+     "COSMIC",
+     "HEAT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Greek letters",
+    "members": [
+     "DELTA",
+     "SIGMA",
+     "OMEGA",
+     "GAMMA"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "IOTA",
+    "not": "Greek letters"
+   },
+   {
+    "tile": "GAMMA",
+    "not": "___ RAY"
+   }
+  ],
+  "from": "drafter D (run 11)"
+ },
+ {
+  "serial": 281,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "B",
+  "themes": [
+   "cartoon cats",
+   "cats",
+   "chocolate",
+   "flooring",
+   "sweets",
+   "telling off"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Cartoon cats",
+    "members": [
+     "TOM",
+     "GARFIELD",
+     "SYLVESTER",
+     "FELIX"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Tell off",
+    "members": [
+     "SCOLD",
+     "CHIDE",
+     "BERATE",
+     "REBUKE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Kinds of flooring",
+    "members": [
+     "PARQUET",
+     "LAMINATE",
+     "TILES",
+     "CARPET"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a chocolate bar",
+    "members": [
+     "ARMS",
+     "BOOTS",
+     "LINO",
+     "MAID"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "LINO",
+    "not": "Kinds of flooring"
+   },
+   {
+    "tile": "CARPET",
+    "not": "Tell off"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 282,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "add-letter-end",
+   "cars",
+   "history",
+   "names",
+   "rivers",
+   "titles"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Boys' names",
+    "members": [
+     "LIAM",
+     "NOAH",
+     "OLIVER",
+     "JACK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "On a river",
+    "members": [
+     "WEIR",
+     "LOCK",
+     "FORD",
+     "TOWPATH"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Car makers",
+    "members": [
+     "VAUXHALL",
+     "NISSAN",
+     "SKODA",
+     "KIA"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the end for a title",
+    "members": [
+     "EAR",
+     "KIN",
+     "LAD",
+     "DAM"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "DAM",
+    "not": "On a river"
+   },
+   {
+    "tile": "FORD",
+    "not": "Car makers"
+   }
+  ],
+  "from": "drafter C (run 11) spare"
+ },
+ {
+  "serial": 283,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "INTO",
+  "themes": [
+   "bowling",
+   "replies",
+   "staging",
+   "strike",
+   "theatre",
+   "things you can"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "In ten-pin bowling",
+    "members": [
+     "SPARE",
+     "LANE",
+     "GUTTER",
+     "STRIKE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Sharp reply",
+    "members": [
+     "RIPOSTE",
+     "RETORT",
+     "REJOINDER",
+     "PUT-DOWN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Parts of a theatre",
+    "members": [
+     "STALLS",
+     "CIRCLE",
+     "WINGS",
+     "BOX"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can stage",
+    "members": [
+     "COUP",
+     "WALKOUT",
+     "COMEBACK",
+     "RALLY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "STRIKE",
+    "not": "Things you can stage"
+   },
+   {
+    "tile": "COMEBACK",
+    "not": "Sharp reply"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 284,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "add letter front",
+   "drinks",
+   "food wordplay",
+   "male animals",
+   "metals",
+   "overturning"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Precious metals",
+    "members": [
+     "GOLD",
+     "SILVER",
+     "PLATINUM",
+     "PALLADIUM"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Overturn",
+    "members": [
+     "ANNUL",
+     "REVOKE",
+     "RESCIND",
+     "OVERRULE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Male animals",
+    "members": [
+     "BULL",
+     "STAG",
+     "BOAR",
+     "RAM"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for a drink",
+    "members": [
+     "HANDY",
+     "TOUT",
+     "ILK",
+     "QUASH"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "QUASH",
+    "not": "Overturn"
+   },
+   {
+    "tile": "RAM",
+    "not": "Add a letter to the front for a drink"
+   }
+  ],
+  "from": "drafter A (run 11) spare",
+  "pin": [
+   266,
+   300
+  ]
+ },
+ {
+  "serial": 285,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "B",
+  "themes": [
+   "ballet",
+   "dance",
+   "golf",
+   "jewellery",
+   "rodents",
+   "sport"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kinds of rodent",
+    "members": [
+     "SQUIRREL",
+     "GERBIL",
+     "HAMSTER",
+     "CHIPMUNK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Jewellery",
+    "members": [
+     "BANGLE",
+     "BROOCH",
+     "PENDANT",
+     "EARRING"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Ballet words",
+    "members": [
+     "TUTU",
+     "BARRE",
+     "PIROUETTE",
+     "ARABESQUE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A golf term hides in each",
+    "members": [
+     "CUFFLINKS",
+     "BEAGLE",
+     "BOROUGH",
+     "STEEPLE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CHIPMUNK",
+    "not": "A golf term hides in each"
+   },
+   {
+    "tile": "CUFFLINKS",
+    "not": "Jewellery"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 286,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "INTO",
+  "themes": [
+   "birds",
+   "castles",
+   "coats",
+   "disgust",
+   "sound-alike"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Disgusting",
+    "members": [
+     "VILE",
+     "REVOLTING",
+     "REPULSIVE",
+     "SICKENING"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Parts of a castle",
+    "members": [
+     "MOAT",
+     "KEEP",
+     "TURRET",
+     "PORTCULLIS"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___COAT",
+    "members": [
+     "WAIST",
+     "GREAT",
+     "UNDER",
+     "TURN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like birds",
+    "members": [
+     "STALK",
+     "MINER",
+     "PIDGIN",
+     "FOUL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "FOUL",
+    "not": "Disgusting"
+   },
+   {
+    "tile": "TURN",
+    "not": "Sound like birds"
+   }
+  ],
+  "from": "drafter D (run 11)",
+  "pin": [
+   275,
+   300
+  ]
+ },
+ {
+  "serial": 287,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "B",
+  "themes": [
+   "lights",
+   "london",
+   "parks",
+   "shapes",
+   "transport",
+   "tube"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Solid shapes",
+    "members": [
+     "CUBE",
+     "CONE",
+     "SPHERE",
+     "PYRAMID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "___ PARK",
+    "members": [
+     "HYDE",
+     "THEME",
+     "SAFARI",
+     "CENTRAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ LIGHTS",
+    "members": [
+     "FAIRY",
+     "TRAFFIC",
+     "HAZARD",
+     "FOG"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "London Underground lines",
+    "members": [
+     "CIRCLE",
+     "JUBILEE",
+     "DISTRICT",
+     "NORTHERN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CENTRAL",
+    "not": "London Underground lines"
+   },
+   {
+    "tile": "NORTHERN",
+    "not": "___ LIGHTS"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 288,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "books",
+   "coins",
+   "dances",
+   "typing",
+   "watches",
+   "work"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Latin dances",
+    "members": [
+     "SALSA",
+     "RUMBA",
+     "SAMBA",
+     "CHA-CHA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Parts of a watch",
+    "members": [
+     "STRAP",
+     "HANDS",
+     "CROWN",
+     "BUCKLE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Historic British coins",
+    "members": [
+     "GUINEA",
+     "FLORIN",
+     "SHILLING",
+     "GROAT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "TYPE___",
+    "members": [
+     "CAST",
+     "FACE",
+     "SET",
+     "WRITER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "FACE",
+    "not": "Parts of a watch"
+   },
+   {
+    "tile": "CROWN",
+    "not": "Historic British coins"
+   }
+  ],
+  "from": "drafter C (run 11) spare"
+ },
+ {
+  "serial": 289,
+  "band": "medium",
+  "r4kind": "reversal",
+  "shape": "C",
+  "themes": [
+   "backwards",
+   "games",
+   "post",
+   "sea mammals",
+   "speeches"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "A speech",
+    "members": [
+     "LECTURE",
+     "SERMON",
+     "ORATION",
+     "TALK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Sea mammals",
+    "members": [
+     "WALRUS",
+     "DOLPHIN",
+     "PORPOISE",
+     "SEAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "On an envelope",
+    "members": [
+     "STAMP",
+     "POSTCODE",
+     "FLAP",
+     "ADDRESS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Backwards, a game",
+    "members": [
+     "LOOP",
+     "FLOG",
+     "PANS",
+     "STRAD"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SEAL",
+    "not": "On an envelope"
+   },
+   {
+    "tile": "ADDRESS",
+    "not": "A speech"
+   }
+  ],
+  "from": "drafter D (run 11)"
+ },
+ {
+  "serial": 290,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "art",
+   "brass",
+   "french",
+   "ice cream",
+   "painters"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Impressionist painters",
+    "members": [
+     "MONET",
+     "MANET",
+     "DEGAS",
+     "RENOIR"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Brass instruments",
+    "members": [
+     "TRUMPET",
+     "TUBA",
+     "TROMBONE",
+     "CORNET"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Frozen treats",
+    "members": [
+     "CHOC ICE",
+     "LOLLY",
+     "SORBET",
+     "SUNDAE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "FRENCH ___",
+    "members": [
+     "TOAST",
+     "HORN",
+     "WINDOW",
+     "DRESSING"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "HORN",
+    "not": "Brass instruments"
+   },
+   {
+    "tile": "CORNET",
+    "not": "Frozen treats"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 291,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "C",
+  "themes": [
+   "avoiding",
+   "hoods",
+   "roads",
+   "sweets",
+   "things with"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Sweets",
+    "members": [
+     "TOFFEE",
+     "NOUGAT",
+     "HUMBUG",
+     "FUDGE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Avoid",
+    "members": [
+     "DODGE",
+     "SHIRK",
+     "ELUDE",
+     "BYPASS"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Kinds of road",
+    "members": [
+     "MOTORWAY",
+     "RING ROAD",
+     "CUL-DE-SAC",
+     "HIGHWAY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things with a hood",
+    "members": [
+     "COBRA",
+     "PRAM",
+     "ANORAK",
+     "COOKER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "FUDGE",
+    "not": "Avoid"
+   },
+   {
+    "tile": "BYPASS",
+    "not": "Kinds of road"
+   }
+  ],
+  "from": "drafter D (run 11)"
+ },
+ {
+  "serial": 292,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "B",
+  "themes": [
+   "food wordplay",
+   "fruit",
+   "names",
+   "poetry",
+   "tea"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Herbal teas",
+    "members": [
+     "CAMOMILE",
+     "PEPPERMINT",
+     "NETTLE",
+     "FENNEL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Old-fashioned girls' names",
+    "members": [
+     "PEARL",
+     "MABEL",
+     "DORIS",
+     "EDNA"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Verse forms",
+    "members": [
+     "SONNET",
+     "HAIKU",
+     "BALLAD",
+     "ELEGY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A fruit hides in each",
+    "members": [
+     "LIMERICK",
+     "IMPEACH",
+     "MANDATE",
+     "PLUMMET"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "LIMERICK",
+    "not": "Verse forms"
+   },
+   {
+    "tile": "PEARL",
+    "not": "A fruit hides in each"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 293,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "cities",
+   "councils",
+   "greetings",
+   "horses",
+   "lose-last",
+   "places"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Breeds of horse",
+    "members": [
+     "SHIRE",
+     "ARAB",
+     "SHETLAND",
+     "CLYDESDALE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Informal greetings",
+    "members": [
+     "HIYA",
+     "HOWDY",
+     "G'DAY",
+     "HULLO"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ COUNCIL",
+    "members": [
+     "TOWN",
+     "COUNTY",
+     "CITY",
+     "SECURITY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Lose the last letter for a European city",
+    "members": [
+     "PARISH",
+     "ROMEO",
+     "NICER",
+     "BONNY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "HULLO",
+    "not": "Lose the last letter for a European city"
+   },
+   {
+    "tile": "PARISH",
+    "not": "___ COUNCIL"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 294,
+  "band": "medium",
+  "r4kind": "hidden",
+  "shape": "C",
+  "themes": [
+   "bathroom",
+   "cheese",
+   "fish",
+   "somerset"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Cheeses",
+    "members": [
+     "BRIE",
+     "STILTON",
+     "EDAM",
+     "CAMEMBERT"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "In the bathroom",
+    "members": [
+     "BASIN",
+     "SHOWER",
+     "TOWEL",
+     "MIRROR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Somerset places",
+    "members": [
+     "BATH",
+     "WELLS",
+     "CHEDDAR",
+     "TAUNTON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Hidden fish",
+    "members": [
+     "CARPENTER",
+     "FEELING",
+     "SOLEMN",
+     "SHAKE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CHEDDAR",
+    "not": "Cheeses"
+   },
+   {
+    "tile": "BATH",
+    "not": "In the bathroom"
+   }
+  ],
+  "from": "kept (live)"
+ },
+ {
+  "serial": 295,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "doctors",
+   "questions",
+   "sherlock holmes",
+   "time",
+   "tv"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Units of time",
+    "members": [
+     "FORTNIGHT",
+     "DECADE",
+     "CENTURY",
+     "MINUTE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Sherlock Holmes characters",
+    "members": [
+     "MORIARTY",
+     "MYCROFT",
+     "HUDSON",
+     "WATSON"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Question words",
+    "members": [
+     "WHAT",
+     "WHERE",
+     "WHEN",
+     "HOW"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "DOCTOR ___",
+    "members": [
+     "WHO",
+     "FOSTER",
+     "STRANGE",
+     "NO"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "WHO",
+    "not": "Question words"
+   },
+   {
+    "tile": "WATSON",
+    "not": "DOCTOR ___"
+   }
+  ],
+  "from": "drafter A (run 11)"
+ },
+ {
+  "serial": 296,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "INTO",
+  "themes": [
+   "beach",
+   "beauty",
+   "boxing",
+   "science",
+   "scientists",
+   "seaside",
+   "sound-alike"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Beach kit",
+    "members": [
+     "BUCKET",
+     "SPADE",
+     "WINDBREAK",
+     "LILO"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Stunner",
+    "members": [
+     "LOOKER",
+     "VISION",
+     "CRACKER",
+     "BELLE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Boxing punches",
+    "members": [
+     "JAB",
+     "CROSS",
+     "UPPERCUT",
+     "HAYMAKER"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like famous scientists",
+    "members": [
+     "BOIL",
+     "HOOK",
+     "BORE",
+     "PLANK"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "BELLE",
+    "not": "Sound like famous scientists"
+   },
+   {
+    "tile": "HOOK",
+    "not": "Boxing punches"
+   }
+  ],
+  "pin": [
+   296,
+   296
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 297,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "cricket",
+   "garden",
+   "jumping",
+   "queues",
+   "sport",
+   "things you can"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Garden tools",
+    "members": [
+     "RAKE",
+     "HOE",
+     "TROWEL",
+     "SHEARS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Line of people",
+    "members": [
+     "FILE",
+     "COLUMN",
+     "CROCODILE",
+     "QUEUE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Cricket words",
+    "members": [
+     "STUMP",
+     "CREASE",
+     "DUCK",
+     "MAIDEN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can jump",
+    "members": [
+     "SHIP",
+     "GUN",
+     "LIGHTS",
+     "BAIL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "QUEUE",
+    "not": "Things you can jump"
+   },
+   {
+    "tile": "BAIL",
+    "not": "Cricket words"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 298,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "athletics",
+   "books",
+   "fights",
+   "films",
+   "rugby",
+   "titles"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Field events",
+    "members": [
+     "HIGH JUMP",
+     "POLE VAULT",
+     "SHOT PUT",
+     "DISCUS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Brawl",
+    "members": [
+     "SCUFFLE",
+     "RUCK",
+     "SET-TO",
+     "FRACAS"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Rugby terms",
+    "members": [
+     "MAUL",
+     "TRY",
+     "SCRUM",
+     "KNOCK-ON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "TITLE ___",
+    "members": [
+     "DEED",
+     "TRACK",
+     "PAGE",
+     "FIGHT"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "FIGHT",
+    "not": "Brawl"
+   },
+   {
+    "tile": "RUCK",
+    "not": "Rugby terms"
+   }
+  ],
+  "from": "drafter C (run 11)"
+ },
+ {
+  "serial": 299,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "C",
+  "themes": [
+   "animals",
+   "birds",
+   "cattle",
+   "knitwear",
+   "teal",
+   "towns",
+   "wales"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Breeds of cattle",
+    "members": [
+     "ANGUS",
+     "LONGHORN",
+     "HIGHLAND",
+     "JERSEY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Knitwear",
+    "members": [
+     "PULLOVER",
+     "TWINSET",
+     "SWEATER",
+     "CARDIGAN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Welsh towns",
+    "members": [
+     "TENBY",
+     "BARRY",
+     "LLANDUDNO",
+     "RHYL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a bird",
+    "members": [
+     "GREET",
+     "ROGUES",
+     "SPINE",
+     "LATE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "JERSEY",
+    "not": "Knitwear"
+   },
+   {
+    "tile": "CARDIGAN",
+    "not": "Welsh towns"
+   }
+  ],
+  "from": "drafter B (run 11)"
+ },
+ {
+  "serial": 300,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "add letter front",
+   "art",
+   "cooking",
+   "food wordplay",
+   "kitchen",
+   "speed"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kitchen utensils",
+    "members": [
+     "WHISK",
+     "LADLE",
+     "SPATULA",
+     "TONGS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Move quickly",
+    "members": [
+     "DART",
+     "DASH",
+     "ZIP",
+     "WHIZZ"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Artists' media",
+    "members": [
+     "ACRYLIC",
+     "PASTEL",
+     "CHARCOAL",
+     "CRAYON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for a way to cook",
+    "members": [
+     "OIL",
+     "TEAM",
+     "RAISE",
+     "EAR"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "OIL",
+    "not": "Artists' media"
+   },
+   {
+    "tile": "WHISK",
+    "not": "Move quickly"
+   }
+  ],
+  "from": "drafter A (run 11)",
+  "pin": [
+   266,
+   300
+  ]
+ }
+]

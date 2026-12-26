@@ -199,7 +199,7 @@ function heroStat(html) {
 // digi-doku-0004) predate the naming pattern. A new type needs a line here and
 // a label in front.js's PUZZLE_TYPES, or its cards show under All puzzles only.
 const TYPE_OF_ID = { MINI: 'mini', LEXI: 'doku', SWEEP: 'sweep', PATH: 'path',
-                     LINK: 'link', TANG: 'tangle', BORD: 'borders', RECK: 'reckon', TALLY: 'tally', TILT: 'tilt', REDA: 'redact', TUMB: 'tumbler', CRYP: 'cryptic' };
+                     LINK: 'link', TANG: 'tangle', BORD: 'borders', RECK: 'reckon', TALLY: 'tally', TILT: 'tilt', REDA: 'redact', TUMB: 'tumbler', CRYP: 'cryptic', PRSM: 'prism', QUEU: 'queue', RULE: 'rule' };
 function puzzleType(html, rel, warnings) {
   const m = html.match(/\bid\s*:\s*"DP·([A-Z]+)·/) || html.match(/DP·([A-Z]+)·[0-9]/);
   const type = m && TYPE_OF_ID[m[1]];
@@ -244,6 +244,8 @@ function puzzleMask(html, rel, warnings) {
   if (/\bwindow\.DN_PUZZLE=\{type:"tumbler"/.test(html)) return '';
   // Cryptic (Lab, 12 Nov 2026): one clue; nothing of it travels to the card, which uses the fixed dn:thumb.
   if (/\bwindow\.DN_PUZZLE=\{type:"cryptic"/.test(html)) return '';
+  // Prism, Queue and Rule (Lab, Dec 2026): their boards would give the answer away; the cards use the fixed dn:thumb.
+  if (/\bwindow\.DN_PUZZLE=\{type:"(prism|queue|rule)"/.test(html)) return '';
   if (/\bwindow\.DN_PUZZLE=\{id:"DP\u00b7RECK\u00b7/.test(html)) {
     const qs = (html.match(/"lo":/g) || []).length;
     if (qs !== 10) warnings.push(`${rel} — Reckon puzzle parsed as ${qs} question(s), expected 10`);
@@ -322,13 +324,15 @@ for (const { dir, kind } of DIRS) {
     const fn = fromFilename(file);
 
     // Puzzle numbers display without leading zeros ("Mini 0021" -> "Mini 21");
-    // the dn:headline meta and puzzle ids keep the padded serial.
-    const headline = (
+    // the dn:headline meta and puzzle ids keep the padded serial. Every puzzle type, not a list of them
+    // (21 Dec 2026: Tumbler went daily as "Tumbler 0065", and the Lab trials' cards read "Cryptic 0031").
+    const named = (
       meta(head, 'dn:headline') ||
       firstMatch(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i) ||
       firstMatch(head, /<title[^>]*>([\s\S]*?)<\/title>/i).replace(/\s*[—–-]\s*(?:Digi|Noodle) News\s*$/i, '').replace(/^\s*(?:Digi|Noodle) News\s*[—–-]\s*/i, '') ||
       titleCase(fn.slug)
-    ).replace(/^(Mini|Doku|Sweep|Path|Link|Borders|Tangle|Reckon|Tally)\s+0*(\d+)$/, '$1 $2');
+    );
+    const headline = named.replace(/^([A-Z][A-Za-z]*)\s+0*(\d+)$/, '$1 $2');
 
     const standfirst =
       meta(head, 'dn:standfirst') ||
@@ -440,12 +444,21 @@ fs.writeFileSync(path.join(ROOT, 'feed.json'), JSON.stringify(feed, null, 2) + '
 
 console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY} (${TZ})`);
 
+// feed-today.json: feed.json cut down to the front pages' first screen (the day's set and the
+// Lab panel; #150, 4 Dec 2026). Same item shape; see tools/feed-today.js.
+{
+  const front = require('./feed-today').frontFeed(feed);
+  fs.writeFileSync(path.join(ROOT, 'feed-today.json'), JSON.stringify(front, null, 1) + '\n');
+  console.log(`feed-today.json written — ${front.count} item(s) from ${front.from || 'nothing'} (day ${front.day || 'none'})`);
+}
+
 // puzzles-today.json: today's puzzles, for the finish sheet's "Next" row
 // (engines/finish.js). Small on purpose; the finish sheet must not pull the
 // whole feed. One item per type, in the finish sheet's own order.
 {
   const TYPE_OF = { 'crossword-mini': 'mini', 'logic-doku': 'doku', 'logic-sweep': 'sweep', 'logic-path': 'path',
-                    'word-link': 'link', 'word-tangle': 'tangle', 'geo-borders': 'borders', 'quiz-reckon': 'reckon', 'logic-tally': 'tally' };
+                    'word-link': 'link', 'word-tangle': 'tangle', 'geo-borders': 'borders', 'quiz-reckon': 'reckon', 'logic-tally': 'tally',
+                    'word-tumbler': 'tumbler' };   // Tumbler: the tenth daily from 21 Dec 2026
   const today = [];
   for (const it of items) {
     if (it.kind !== 'puzzle' || it.date !== TODAY) continue;
@@ -457,10 +470,16 @@ console.log(`feed.json written — ${items.length} item(s) live; today = ${TODAY
     if (!id) { warnings.push(`puzzles-today: no puzzle id in ${it.path}`); continue; }
     today.push({ type, id, name: it.headline, path: it.path });
   }
-  const ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally'];
+  const ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tumbler'];
   today.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
-  fs.writeFileSync(path.join(ROOT, 'puzzles-today.json'), JSON.stringify({ today: TODAY, items: today }, null, 1) + '\n');
-  console.log(`puzzles-today.json written — ${today.length} puzzle(s) for ${TODAY}`);
+  // 21 Dec 2026: an app before Daily-noodle-app#320 (every Play build to 0.6.0) refuses the whole list if any item's
+  // type is one it doesn't know, and showed "Nearly ready" all day when Tumbler joined. So `items` holds only the
+  // nine dailies every app knows, and a daily added since goes in `added`, which those apps ignore. Readers that
+  // know about `added` (engines/finish.js, how-to-play.js, admin-health.js, the app from Daily-noodle-app#325) read both.
+  const FIRST_NINE = ORDER.slice(0, 9);
+  const out = { today: TODAY, items: today.filter((it) => FIRST_NINE.includes(it.type)), added: today.filter((it) => !FIRST_NINE.includes(it.type)) };
+  fs.writeFileSync(path.join(ROOT, 'puzzles-today.json'), JSON.stringify(out, null, 1) + '\n');
+  console.log(`puzzles-today.json written — ${today.length} puzzle(s) for ${TODAY} (${out.added.length} in added)`);
 }
 if (INCLUDE_FUTURE) console.log('  WARNING: FEED_INCLUDE_FUTURE=1 — forward-dated items were published.');
 for (const w of warnings) console.log('  note: ' + w);

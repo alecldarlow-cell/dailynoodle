@@ -51,6 +51,12 @@ const EXTRA = path.join(__dirname, 'reckon-extra-facts.json');
    than 15%, or that can't be worded fairly. Add the id and the reason. First list: the fact check of
    20 Oct 2026 (tools/reckon-fact-fixes-2026-10-20.json). */
 const EXCLUDE = {
+  'science:r50': "duplicate of weather:r8 (water boils at 212 °F)",
+  'weather:r32': "duplicate of weather:r13 (Edinburgh's longest day)",
+  'places:r32': "duplicate of places:r8 (Russia against the UK)",
+  'weather:r12': "same fact as weather:24 (thunder's speed), only per mile",
+  'food:r10': "same fact as food:7 (sugar in a can of cola), only in teaspoons",
+  'body:r15': "same fact as body:16 (body temperature); identical once the imperial switch is on",
   'science:35': "atom vs nucleus: sources run from about 23,000x to 145,000x depending on the atom and how its size is defined",
   'weather:88': "fresh snow: 50 to 150 kg per cubic metre depending on the snow",
   'science:36': "atoms across a hair: depends on which hair width and atom size you take",
@@ -107,6 +113,11 @@ const EXCLUDE = {
   'weather:92': "unguessable: rated or played as nearly always over 3× out",
   'weather:97': "unguessable: rated or played as nearly always over 3× out",
   'body:78': "face muscles: counts vary by source, with no agreed number",
+  // the full forward check of 17 Dec 2026 (tools/reckon-fact-fixes-2026-12-17.json)
+  'weather:57': "CO2 a tree soaks up: 22 kg is widely repeated without a study behind it; published ranges run from 10 to 40 kg",
+  'space:52': "stars in the Milky Way: estimates run from 100 to 400 billion",
+  'body:85': "hairs in an eyebrow: counts run from about 250 to over 500",
+  'everyday:61': "how far a ballpoint writes: 2 km and over 3 km are both quoted, depending on the pen",
   'animals:99': "elephant’s trunk: a 2021 study measured about 5.5 litres but popular sources say 8 to 10; the wording that pins the study can’t go in yet, because apply-ballpark-fixes.js can’t edit the last fact in a pack",
 };
 
@@ -121,9 +132,9 @@ function loadBank(file) {
     f: p.k + ':' + i, k: p.k, q: f[0],
     u: f[1] || (/^How many people/.test(f[0]) ? 'people' : ''),   // as the game's fact()
     a: f[2], n: f[3] || '', i: f[4] & 2 ? 1 : 0, e: f[4] & 1 ? 1 : 0 }));
-  // Reckon's own easy facts (3 Nov 2026): Ballpark's packs stay at 100, so these live beside the bank, ids "<pack>:r<n>"
+  // Reckon's own facts (3 Nov 2026; more on 17 Dec): Ballpark's packs stay at 100, so these live beside the bank, ids "<pack>:r<n>"; easy unless marked hard
   const extra = JSON.parse(fs.readFileSync(EXTRA, 'utf8')).facts;
-  for (const [k, list] of Object.entries(extra)) list.forEach((x, n) => { facts.push({ f: `${k}:r${n}`, k, q: x.q, u: x.u, a: x.a, n: x.n, i: x.whole ? 1 : 0, e: 0 }); EASY.add(`${k}:r${n}`); });
+  for (const [k, list] of Object.entries(extra)) list.forEach((x, n) => { facts.push({ f: `${k}:r${n}`, k, q: x.q, u: x.u, a: x.a, n: x.n, i: x.whole ? 1 : 0, e: 0 }); if (!x.hard) EASY.add(`${k}:r${n}`); });
   return { packs: packs.map(p => ({ k: p.k, name: p.name, sh: p.sh || '', c: p.c, ic: p.ic })), facts };
 }
 const BANK = loadBank();

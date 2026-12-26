@@ -1,0 +1,67 @@
+[
+ {
+  "serial": 137,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "furniture",
+   "poets",
+   "beef",
+   "nativity"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Furniture",
+    "members": [
+     "WARDROBE",
+     "SETTEE",
+     "DRESSER",
+     "OTTOMAN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Poets",
+    "members": [
+     "KEATS",
+     "BYRON",
+     "SHELLEY",
+     "WORDSWORTH"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Cuts of beef",
+    "members": [
+     "SIRLOIN",
+     "BRISKET",
+     "RUMP",
+     "RIB"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for a nativity word",
+    "members": [
+     "ANGER",
+     "TABLE",
+     "TAR",
+     "OLD"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "TABLE",
+    "not": "Furniture"
+   },
+   {
+    "tile": "RIB",
+    "not": "Add a letter to the front for a nativity word"
+   }
+  ],
+  "from": "drafter (run 7, cold-solved: fair and good)"
+ }
+]

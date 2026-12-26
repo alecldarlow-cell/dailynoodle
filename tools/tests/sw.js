@@ -76,13 +76,14 @@ const ORIGIN = `http://localhost:${srv.address().port}`;
   ok(await p.evaluate(() => !!navigator.serviceWorker.controller), 'controls the page after a reload');
   const keys = async () => p.evaluate(async () => { const c = await caches.open((await caches.keys()).find(k => k.startsWith('nn-pages-'))); return (await c.keys()).map(r => new URL(r.url).pathname); });
   let k = await keys();
-  ok(['/', '/puzzles.html', '/front.js', '/feed.json', '/engines/finish.js'].every(x => k.includes(x)), `core files cached (${k.length} entries)`);
+  ok(['/', '/puzzles.html', '/front.js', '/feed.json', '/feed-today.json', '/engines/finish.js'].every(x => k.includes(x)), `core files cached (${k.length} entries)`);
 
   // 2. today's puzzles
   let warmed = false;
   for (let i = 0; i < 40 && !warmed; i++) { await p.waitForTimeout(250); k = await keys(); warmed = k.includes('/__nn/warmed'); }
   ok(warmed, "today's puzzles warmed once the worker is ready");
-  ok(today.items.every(i => k.includes('/' + i.path)), `every puzzle in puzzles-today.json cached (${today.items.length})`);
+  const all = today.items.concat(today.added || []);   // added: Tumbler and later dailies (21 Dec 2026)
+  ok(all.every(i => k.includes('/' + i.path)), `every puzzle in puzzles-today.json cached, added too (${all.length})`);
   ok(k.includes('/engines/mini.js') && k.includes('/engines/mini.css'), "today's engines cached");
 
   // 3. offline

@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -184,10 +185,30 @@
   const m=/^(\d+):(\d\d)(?::(\d\d))?$/.exec(String(r.t||''));
   return m?(m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]):null;
  }
+ /* What earns gold, in a few words, for the start card's Gold star row (4 Dec 2026, Alec: "just the
+    rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
+    '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
+ const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+ function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
+ /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
+    put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
+    by .dn-gold-row in each engine's css. Each coin gets its own gradient id. */
+ let goldRows=0;
+ function goldRow(type){
+  const t=goldTarget(type);if(!t)return '';
+  const g='dnGoldRow'+(++goldRows);
+  return '<p class="dn-gold-row"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
+   '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBA3"/><stop offset=".45" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs>'+
+   '<circle cx="16" cy="16" r="15.6" fill="url(#'+g+')" stroke="#B07A06" stroke-width=".8"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#A87508" stroke-width="1.2"/>'+
+   '<ellipse cx="11.5" cy="9.8" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-25 11.5 9.8)"/>'+
+   '<path transform="translate(5.2 5.6) scale(.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#5A4300"/></svg>'+
+   '<span><b>Gold star</b> · '+t+'</span></p>';
+ }
  function gold(type,r){
   try{return object(r)&&GOLD[type]?GOLD[type](r):'';}catch(e){return '';}
  }
- return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,roundFor,keepRound,dropRound,mergeRounds};
+ return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,goldTarget,goldRow,roundFor,keepRound,dropRound,mergeRounds};
 });
 /* dn-core:end */
 /* ---------------------------------------------------------------------------
@@ -240,11 +261,11 @@
   'use strict';
   var queued = (window.dnFinish && window.dnFinish.q) || [];
 
-  var ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tilt', 'redact', 'tumbler', 'cryptic'];
+  var ORDER = ['mini', 'doku', 'sweep', 'path', 'link', 'tangle', 'borders', 'reckon', 'tally', 'tilt', 'redact', 'tumbler', 'cryptic', 'prism', 'queue', 'rule'];
   var SAVE = { mini: 'digi-mini-v1', doku: 'digi-doku-v1', sweep: 'digi-sweep-v1', path: 'digi-path-v1',
-               link: 'digi-link-v1', tangle: 'digi-tangle-v1', borders: 'digi-borders-v1', reckon: 'digi-reckon-v1', tally: 'digi-tally-v1', tilt: 'digi-tilt-v1', redact: 'digi-redact-v1', tumbler: 'digi-tumbler-v1', cryptic: 'digi-cryptic-v1' };
-  var GUIDE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tangle: 1, borders: 1, reckon: 1, tally: 1 };   // panels in how-to-play.html
-  var NAME = { mini: 'Mini', doku: 'Doku', sweep: 'Sweep', path: 'Path', link: 'Link', tangle: 'Tangle', borders: 'Borders', reckon: 'Reckon', tally: 'Tally', tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic' };
+               link: 'digi-link-v1', tangle: 'digi-tangle-v1', borders: 'digi-borders-v1', reckon: 'digi-reckon-v1', tally: 'digi-tally-v1', tilt: 'digi-tilt-v1', redact: 'digi-redact-v1', tumbler: 'digi-tumbler-v1', cryptic: 'digi-cryptic-v1', prism: 'digi-prism-v1', queue: 'digi-queue-v1', rule: 'digi-rule-v1' };
+  var GUIDE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tangle: 1, borders: 1, reckon: 1, tally: 1, tumbler: 1 };   // panels in how-to-play.html
+  var NAME = { mini: 'Mini', doku: 'Doku', sweep: 'Sweep', path: 'Path', link: 'Link', tangle: 'Tangle', borders: 'Borders', reckon: 'Reckon', tally: 'Tally', tilt: 'Tilt', redact: 'Redact', tumbler: 'Tumbler', cryptic: 'Cryptic', prism: 'Prism', queue: 'Queue', rule: 'Rule' };
   var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   var TICK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var CHEVRON = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -342,7 +363,7 @@
   function overallRun() {
     var days = {};
     ORDER.forEach(function (t) { var d = done(t); for (var id in d) { var day = d[id] && (d[id].d || d[id].on); if (day) days[day] = 1; } });   // Borders records its day as "on"
-    ['digi-mini-streak', 'digi-doku-streak', 'digi-link-streak', 'digi-sweep-streak', 'digi-path-streak', 'digi-tally-streak', 'digi-tilt-streak', 'digi-redact-streak', 'digi-tumbler-streak', 'digi-cryptic-streak'].forEach(function (k) {
+    ['digi-mini-streak', 'digi-doku-streak', 'digi-link-streak', 'digi-sweep-streak', 'digi-path-streak', 'digi-tally-streak', 'digi-tilt-streak', 'digi-redact-streak', 'digi-tumbler-streak', 'digi-cryptic-streak', 'digi-prism-streak', 'digi-queue-streak', 'digi-rule-streak'].forEach(function (k) {
       var s = read(k); if (s && Array.isArray(s.dates)) s.dates.forEach(function (d) { days[d] = 1; });
     });
     var t = londonDate(), d = days[t] ? t : dayBefore(t), n = 0;
@@ -371,6 +392,20 @@
      site's short-link page sends on tagged ?via=share; taps are recorded as share_click / share_done
      (props method native|copy, type). The on-screen line stays the result alone; the link sits under it. */
   function shortLink(type) { return 'dailynoodle.co.uk/' + type; }
+  /* The shared message's second line (#285, Alec, 4 Dec 2026), between the result and the short link and never on
+     the sheet: "Can you beat me?" after solving today's puzzle (London day) with no help (Mini's save marks checks
+     or reveals as h), "Have a go:" after losing today's round (Sweep boom or revealed, Link out of mistakes),
+     nothing on an archive puzzle, after help, or on a Lab puzzle. The app's shareInvite() gives the same answers. */
+  function invite(cfg) {
+    if (cfg.lab || !cfg.date || cfg.date !== londonDate()) return '';
+    var r = done(cfg.type)[cfg.id];
+    if (r && r.h) return '';
+    return solvedOf(cfg) ? 'Can you beat me?' : 'Have a go:';
+  }
+  function message(cfg, url) {
+    var i = invite(cfg);
+    return tagged(cfg.share.text()) + (i ? '\n' + i : '') + '\n' + url;
+  }
   function shareButton(btn, live, getText, label, type) {
     function log(ev, method) { try { if (window.digi && window.digi.track) window.digi.track(ev, { method: method, type: type || '' }); } catch (e) {} }
     var lab = btn.querySelector('.fin-share-label');
@@ -426,22 +461,59 @@
       fetch('../puzzles-today.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           if (!isToday(j)) { if (!isToday(todayList)) cb(null); return; }
+          if (Array.isArray(j.added)) j = { today: j.today, items: (j.items || []).concat(j.added) };   // Tumbler and later dailies (21 Dec 2026)
           todayList = j; try { localStorage.setItem(CACHE, JSON.stringify(j)); } catch (e) {}
           if (JSON.stringify(j.items) !== painted) cb(j);
         }, function () { if (!isToday(todayList)) cb(null); });
     } catch (e) { if (!isToday(todayList)) cb(null); }
   }
+  /* A first day (28 Nov 2026, Alec's pick of mock B; SITE.md › First day: the Mini next): every finished
+     result in this browser is from today. Website only (not in the app's web view). */
+  function firstDay() {
+    if (window.__DN_APP === 2 || /[?&]via=app\b/.test(location.search)) return false;
+    var today = londonDate(), other = false;
+    ORDER.forEach(function (t) { var d = done(t); for (var id in d) { var day = d[id] && (d[id].d || d[id].on); if (day && day !== today) other = true; } });
+    ['digi-mini-streak', 'digi-doku-streak', 'digi-link-streak', 'digi-sweep-streak', 'digi-path-streak', 'digi-tally-streak', 'digi-tilt-streak', 'digi-redact-streak', 'digi-tumbler-streak', 'digi-cryptic-streak', 'digi-prism-streak', 'digi-queue-streak', 'digi-rule-streak'].forEach(function (k) {
+      var s = read(k); if (s && Array.isArray(s.dates)) s.dates.forEach(function (d) { if (d !== today) other = true; });
+    });
+    return !other;
+  }
+  /* On a first day, while today's Mini isn't done: a short note above Play more, which points at the Mini,
+     and "See all N ›" under it. Players who stopped after one puzzle on their first day rarely came back
+     (claude/DAILY_NOODLE_COMMERCIAL_STRATEGY.md). Sent once a sheet: first_next_view, first_next_tap {act}. */
+  function firstNote(row, on, n) {
+    var intro = row.previousElementSibling, all = row.nextElementSibling;
+    if (!(intro && intro.classList.contains('fin-first'))) intro = null;
+    if (!(all && all.classList.contains('fin-first-all'))) all = null;
+    if (!on) { if (intro) intro.remove(); if (all) all.remove(); return; }
+    if (!intro) {
+      intro = el('div', 'fin-first', '<h2></h2><p>All free, fresh every morning. Try the Mini next: a 5×5 crossword that takes about a minute.</p>');
+      row.parentNode.insertBefore(intro, row);
+      all = el('a', 'fin-first-all'); all.href = '../puzzles.html';
+      row.parentNode.insertBefore(all, row.nextSibling);
+      all.addEventListener('click', function () { firstTrack('first_next_tap', { act: 'all' }); });
+      row.addEventListener('click', function () { if (row.previousElementSibling === intro) firstTrack('first_next_tap', { act: 'mini' }); });
+      firstTrack('first_next_view', { type: nextType });
+    }
+    intro.querySelector('h2').textContent = 'There are ' + n + ' new puzzles every day';
+    all.textContent = 'See all ' + n + ' \u203a';
+  }
+  function firstTrack(ev, x) { try { if (window.digi) { window.digi.track(ev, x); window.digi.flush(); } } catch (e) {} }
   function fillNext(row, type) {
     loadToday(function (j) {
       var main = row.querySelector('.fin-next-main'), sub = row.querySelector('.fin-next-sub');
       row.classList.remove('fin-next-done');
-      if (!j) { row.querySelector('.fin-next-ico').hidden = true; main.textContent = 'Today’s puzzles'; sub.textContent = '\u00a0'; row.href = '../puzzles.html'; return; }
+      if (!j) { firstNote(row, false); row.querySelector('.fin-next-ico').hidden = true; main.textContent = 'Today’s puzzles'; sub.textContent = '\u00a0'; row.href = '../puzzles.html'; return; }
       var items = j.items, playedN = 0, next = null, start = ORDER.indexOf(type);
       items.forEach(function (it) { if (done(it.type)[it.id]) playedN++; });
+      var mini = null; items.forEach(function (it) { if (!mini && it.type === 'mini' && !done('mini')[it.id]) mini = it; });
+      var first = !!mini && firstDay();
+      if (first) next = mini;
       for (var k = 1; k <= ORDER.length && !next; k++) {
         var t = ORDER[(start + k) % ORDER.length];
         items.forEach(function (it) { if (!next && it.type === t && !done(t)[it.id]) next = it; });
       }
+      firstNote(row, first, items.length);
       var ico = row.querySelector('.fin-next-ico'); ico.hidden = !next; if (next) ico.src = '../assets/' + next.type + '-thumb.svg';
       if (next) { main.textContent = 'Play ' + next.name; sub.textContent = playedN + ' of ' + items.length + ' done today'; row.href = '../' + next.path; }
       else {   // AF-019: once all are done, a quiet line to the archive instead of a button
@@ -470,30 +542,74 @@
     paint(); clearInterval(clockTimer); clockTimer = setInterval(function () { paint(); if (!document.hidden) refreshNext(); }, 30000);
   }
 
-  /* ---------- the celebration jingle (AF-013, 29 Oct 2026) ----------
-     Mini, Doku, Sweep, Path, Link and Tally play one short jingle on a fresh win only: never when a finished
-     puzzle is reopened (the engine adds the tracker's "on" only on a real finish, so that is the signal).
-     Web Audio, no files. Each note is the same tone() the Tangle/Borders/Reckon engines use:
-     an oscillator of `type` at f Hz from t s, gain 0.0001 → g over 12 ms, → 0.0001 at t + dur, stopped
-     50 ms later. The app renders exactly these notes to a file (scripts/make-sounds.js), so keep them in step.
+  /* ---------- the celebration jingle (AF-013, 29 Oct 2026; the "Marimba hop" from 21 Dec 2026) ----------
+     Every type in JINGLE_TYPES plays one short jingle on a fresh win only: never when a finished puzzle is
+     reopened (the engine adds the tracker's "on" only on a real finish, so that is the signal).
+     Web Audio, no files. Alec picked it on 21 Dec 2026 from six options (it replaced six triangle tones):
+     G4 C5 E5 G5 struck up on a marimba, landing on C3 C4 E5 G5 C6, in a small room. Each note is a mallet:
+     four sine partials (JINGLE.partials, each an exponential attack and decay like the engines' tone()) and a
+     20 ms band-passed noise click; every note also feeds one convolver whose impulse is seeded noise
+     (mulberry32, so the room is the same each time), low-passed. The run moves left to right; the master
+     gain (JINGLE.gain) puts it at the old jingle's loudness on a phone speaker, and it fades out by 1.09 s.
+     Each play varies the run's timing by up to 8 ms and its loudness by up to 8% (and the top C's), so it
+     never sounds machine-identical; the notes never change. The app renders exactly this spec, centred and
+     unvaried, to a mono file (scripts/make-sounds.js `JINGLE`, `renderJingle`), so keep them in step.
      One setting, dn-sound ("0" = off; on by default), set by the Sound switch on account.html (7 Nov 2026;
      it was on the start card and this sheet). Tangle, Borders and Reckon take it too (it overrides their own). */
-  var JINGLE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tally: 1, tilt: 1, redact: 1, tumbler: 1, cryptic: 1 };
-  var JINGLE = [[523.25, 0, 0.16, 'triangle', 0.12], [659.25, 0.09, 0.16, 'triangle', 0.12], [783.99, 0.18, 0.16, 'triangle', 0.12],
-                [1046.5, 0.27, 0.6, 'triangle', 0.13], [783.99, 0.27, 0.6, 'triangle', 0.08], [1318.51, 0.36, 0.5, 'sine', 0.05]];
+  var JINGLE_TYPES = { mini: 1, doku: 1, sweep: 1, path: 1, link: 1, tally: 1, tilt: 1, redact: 1, tumbler: 1, cryptic: 1, prism: 1, queue: 1, rule: 1 };
+  var JINGLE = {
+    gain: 0.235,
+    notes: [[392, 0, 0.28, 0.35, -0.3], [523.25, 0.08, 0.28, 0.35, -0.12], [659.25, 0.16, 0.28, 0.35, 0.1], [783.99, 0.24, 0.28, 0.35, 0.3],
+            [130.81, 0.36, 0.2, 0.8, 0], [261.63, 0.36, 0.26, 0.8, 0], [659.25, 0.36, 0.18, 0.8, -0.15], [783.99, 0.36, 0.16, 0.8, 0.15], [1046.5, 0.36, 0.32, 0.9, 0.05]],
+    partials: [[1, 1, 1, 0, 0.004], [1.003, 0.4, 0.9, 0, 0.004], [3.93, 0.3, 0, 0.07, 0.002], [9.2, 0.08, 0, 0.025, 0.001]],
+    click: [0.02, 2, 2, 0.6],
+    room: [1, 0.254, 4500, 20261221],
+    fade: [1, 1.09]
+  };
   var SOUND_KEY = 'dn-sound';
   function soundOn() { try { return localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { return true; } }
+  function mulberry(seed) {
+    var a = seed >>> 0;
+    return function () { a = (a + 0x6d2b79f5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function noiseBuffer(ctx, secs, seed, shape) {
+    var sr = ctx.sampleRate, n = Math.max(1, Math.round(secs * sr)), buf = ctx.createBuffer(1, n, sr), x = buf.getChannelData(0), r = mulberry(seed);
+    for (var i = 0; i < n; i++) x[i] = (r() * 2 - 1) * shape(i / n, sr);
+    return buf;
+  }
   var actx = null;
   function jingle() {
     if (!soundOn()) return false;
     try {
       if (!actx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return false; actx = new A(); }
       if (actx.state === 'suspended' && actx.resume) actx.resume().catch(function () {});
-      JINGLE.forEach(function (n) {
-        var o = actx.createOscillator(), v = actx.createGain(), t0 = actx.currentTime + n[1];
-        o.type = n[3]; o.frequency.setValueAtTime(n[0], t0); v.gain.setValueAtTime(0.0001, t0);
-        v.gain.exponentialRampToValueAtTime(n[4], t0 + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2]);
-        o.connect(v).connect(actx.destination); o.start(t0); o.stop(t0 + n[2] + 0.05);
+      var J = JINGLE, t0 = actx.currentTime + 0.03, ctx = actx;
+      var out = ctx.createGain();                       // the fade, then out
+      out.gain.setValueAtTime(J.gain, ctx.currentTime); out.gain.setValueAtTime(J.gain, t0 + J.fade[0]); out.gain.linearRampToValueAtTime(0, t0 + J.fade[1]);
+      out.connect(ctx.destination);
+      var dry = ctx.createGain(); dry.gain.value = Math.SQRT2; dry.connect(out);   // centred panner = 1/sqrt2 a side
+      var room = ctx.createConvolver(); room.normalize = false;
+      room.buffer = noiseBuffer(ctx, J.room[0], J.room[3], function (u, sr) { return Math.pow(1 - u, 3) * J.room[1] / Math.sqrt(sr); });
+      var lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = J.room[2]; lp.Q.value = 1;
+      room.connect(lp); lp.connect(out);
+      var nudge = (Math.random() * 2 - 1) * 0.008;
+      J.notes.forEach(function (n, k) {
+        var chord = n[1] >= 0.36, top = k === J.notes.length - 1;
+        var t = t0 + n[1] + (chord ? nudge : (Math.random() * 2 - 1) * 0.008);
+        var g = n[2] * (!chord || top ? 1 + (Math.random() * 2 - 1) * 0.08 : 1);
+        var note = ctx.createGain(); note.connect(room);
+        if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = n[4]; note.connect(p); p.connect(dry); }
+        else { var c = ctx.createGain(); c.gain.value = Math.SQRT1_2; note.connect(c); c.connect(dry); }
+        J.partials.forEach(function (q) {
+          var dur = q[2] * n[3] + q[3], o = ctx.createOscillator(), v = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(n[0] * q[0], t);
+          v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(g * q[1], t + q[4]); v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(v); v.connect(note); o.start(t); o.stop(t + dur + 0.05);
+        });
+        var s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), cg = ctx.createGain();
+        s.buffer = noiseBuffer(ctx, J.click[0], J.room[3] + k + 1, function (u) { return 1 - u; });
+        bp.type = 'bandpass'; bp.frequency.value = n[0] * J.click[1]; bp.Q.value = J.click[2]; cg.gain.value = g * J.click[3];
+        s.connect(bp); bp.connect(cg); cg.connect(note); s.start(t);
       });
       try { document.documentElement.setAttribute('data-dn-jingle', String((+document.documentElement.getAttribute('data-dn-jingle') || 0) + 1)); } catch (e) {}
       return true;
@@ -658,7 +774,7 @@
       '<button type="button" class="fin-pill fin-primary fin-share-btn"><span class="fin-share-icon">' + SHARE_ICON + '</span><span class="fin-share-label">' + esc(shareLabel) + '</span></button>' +
       '<span class="fin-live" role="status" aria-live="polite"></span>';
     f.appendChild(card);
-    shareButton(card.querySelector('.fin-share-btn'), card.querySelector('.fin-live'), function () { return tagged(cfg.share.text()) + '\n' + url; }, shareLabel, cfg.type);
+    shareButton(card.querySelector('.fin-share-btn'), card.querySelector('.fin-live'), function () { return message(cfg, url); }, shareLabel, cfg.type);
     shown = { card: card, cfg: cfg };
     saveNotice(f);
 
@@ -685,9 +801,10 @@
       var how = el('a', 'fin-how', esc('How to play ' + NAME[cfg.type]) + ' \u203a');
       how.href = '../how-to-play.html?via=finish#' + cfg.type; foot.appendChild(how);
     }
-    // Get the app (15 Nov 2026, SITE.md › Getting the app): after a solve in an Android browser,
-    // ../dn-app.js decides (returning players only, not in the app, not after Not now) and adds the line
-    if (solved && !cfg.lab && window.__DN_APP !== 2 && /Android/.test(navigator.userAgent || '')) getApp(foot);
+    // Get the app (15 Nov 2026, SITE.md › Getting the app): after a solve in an Android browser (or an
+    // iPhone's, 29 Nov 2026), ../dn-app.js decides (returning players only, not in the app, not after
+    // Not now, and an iPhone only once the app is on the App Store) and adds the line
+    if (solved && !cfg.lab && window.__DN_APP !== 2 && /Android|iPhone|iPod/.test(navigator.userAgent || '')) getApp(foot);
     f.appendChild(foot);
 
     (cfg.keep || []).forEach(function (id) { var e = $(id); if (e) keep.appendChild(e); });

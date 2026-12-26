@@ -181,6 +181,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -193,10 +194,30 @@
   const m=/^(\d+):(\d\d)(?::(\d\d))?$/.exec(String(r.t||''));
   return m?(m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]):null;
  }
+ /* What earns gold, in a few words, for the start card's Gold star row (4 Dec 2026, Alec: "just the
+    rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
+    '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
+ const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+ function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
+ /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
+    put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
+    by .dn-gold-row in each engine's css. Each coin gets its own gradient id. */
+ let goldRows=0;
+ function goldRow(type){
+  const t=goldTarget(type);if(!t)return '';
+  const g='dnGoldRow'+(++goldRows);
+  return '<p class="dn-gold-row"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
+   '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBA3"/><stop offset=".45" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs>'+
+   '<circle cx="16" cy="16" r="15.6" fill="url(#'+g+')" stroke="#B07A06" stroke-width=".8"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#A87508" stroke-width="1.2"/>'+
+   '<ellipse cx="11.5" cy="9.8" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-25 11.5 9.8)"/>'+
+   '<path transform="translate(5.2 5.6) scale(.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#5A4300"/></svg>'+
+   '<span><b>Gold star</b> · '+t+'</span></p>';
+ }
  function gold(type,r){
   try{return object(r)&&GOLD[type]?GOLD[type](r):'';}catch(e){return '';}
  }
- return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,roundFor,keepRound,dropRound,mergeRounds};
+ return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,goldTarget,goldRow,roundFor,keepRound,dropRound,mergeRounds};
 });
 /* dn-core:end */
 'use strict';
@@ -477,6 +498,15 @@ function offText(g,a){const r=g/a;if(Math.abs(r-1)<0.005)return 'Spot on.';
   const k=Math.max(r,1/r),pc=Math.ceil((k-1)*100-1e-6),x=String(Math.ceil(k*10-1e-6)/10);
   if(r<1)return k<2?'The answer was '+pc+'% more than your guess.':'The answer was about '+x+'× your guess.';
   return k<2?'Your guess was '+pc+'% more than the answer.':'Your guess was about '+x+'× the answer.'}
+// The round in plain words (Alec, 4 Dec 2026, #290): the fifth-best guess's gap, so half the ten were at least that
+// close. Rounded up as offText rounds and banded at rules 2's zone edges, on rules 1 days too: it describes the gaps,
+// not the points. Five or more guesses spot on (offText's test) read "spot on". gs: the guesses; as: the answers.
+const HALF=[[1.2,'sharp reckoning'],[1.6,'good reckoning'],[2.2,'in the ballpark'],[Infinity,'a tough round']];
+function halfText(gs,as){if(!gs||gs.length<5)return '';
+  if(gs.filter((g,i)=>Math.abs(g/as[i]-1)<0.005).length>=5)return 'Half your guesses were spot on: sharp reckoning.';
+  const k=gs.map((g,i)=>Math.max(g/as[i],as[i]/g)).sort((x,y)=>x-y)[4];
+  const w=k<2?Math.ceil((k-1)*100-1e-6)+'%':String(Math.ceil(k*10-1e-6)/10)+' times either way';
+  return 'Half your guesses were within '+w+': '+HALF.find(h=>k<=h[0]+1e-9)[1]+'.'}
 function longDate(s){try{return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(new Date(s+'T12:00:00Z')).replace(',','');}catch(e){return s;}}
 function mmss(s){s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -501,7 +531,7 @@ function show(id){view=id;if(id!=='winModal')window.dnFinish.hide();for(const s 
 /* ---------- start ---------- */
 /* house-line:start (generated by tools/standfirst.js --sync: edit the wording there) */
 var dnHouseLine = (function () {
-  var TEXT = {"mini":"A crossword small enough for a coffee break. Fill every square from the clues.","doku":"A crossword with no clues. Place every letter so each line spells a word.","sweep":"Find the mines with logic alone. Flag them, then clear the grid.","path":"One unbroken trail from 1 to 36. Tap square by square to build it.","tangle":"Search for words before the clock runs out. The longer, the better.","borders":"Name the country from its outline. Size, sea and shape are your clues.","reckon":"Guesstimate your way to winning. What do you reckon?","tally":"Sudoku with a maths twist. Can you make every cage hit its number?","tilt":"Turn the maze and the ball rolls. Get it out as fast as you can.","redact":"There's a crossword hiding in here. Black out the letters that don't belong to find it.","tumbler":"Today's word is hidden in four wheels of letters. Give them a spin and close in on it.","cryptic":"One cryptic clue a day. Find the definition, crack the wordplay."};
+  var TEXT = {"mini":"A crossword small enough for a coffee break. Fill every square from the clues.","doku":"A crossword with no clues. Place every letter so each line spells a word.","sweep":"Find the mines with logic alone. Flag them, then clear the grid.","path":"One unbroken trail from 1 to 36. Tap square by square to build it.","tangle":"Search for words before the clock runs out. The longer, the better.","borders":"Name the country from its outline. Size, sea and shape are your clues.","reckon":"Guesstimate your way to winning. What do you reckon?","tally":"Sudoku with a maths twist. Can you make every cage hit its number?","tilt":"Turn the maze and the ball rolls. Get it out as fast as you can.","redact":"There's a crossword hiding in here. Black out the letters that don't belong to find it.","tumbler":"Today's word is hidden in four wheels of letters. Give them a spin and close in on it.","cryptic":"One cryptic clue a day. Find the definition, crack the wordplay.","prism":"Prisms are hidden in the box. Shine beams of light in and work out where they are.","queue":"Six people at a bus stop, and a handful of clues. Put the queue in order.","rule":"A hidden rule lights up some tiles. Test them, then name the rule."};
   var WORD = ["No","One","Two","Three","Four","Five","Six","Seven","Eight"];
   return function (type, P) {
     if (type !== 'link') return TEXT[type] || '';
@@ -649,6 +679,11 @@ function finish(){
   SND.done();
 }
 function noteFor(rec){
+  if(rec.b===NQ)return '<strong>Ten bullseyes.</strong> Perfect.';    // ten bullseyes say it all
+  const half=halfText(rec.g,P.qs.map(q=>q.a));
+  return noteLead(rec)+(half?' '+half:'');
+}
+function noteLead(rec){
   const b=rec.b,spot=rec.g.filter((g,i)=>Math.abs(g/P.qs[i].a-1)<0.005).length;
   if(b===NQ)return '<strong>Ten bullseyes.</strong> Perfect.';
   if(b>0)return '<strong>'+cap(W[b])+' bullseye'+(b>1?'s':'')+'</strong>'+(spot?', '+(spot===b?(b>1?'all':'and it was'):(spot===1?'one of them':W[spot]+' of them'))+' spot on.':'.');
@@ -684,10 +719,12 @@ function showResult(rec,fresh){
 function reviewEnd(k){if(!shown)return;VR={g:shown.g,z:shown.z};R=null;Q=k;paused=false;show('play');renderQ();}
 function backToResult(){VR=null;showResult(shown,false);}
 
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (', 4 Dec') */
+function dnDay(d){const m=String(d||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?', '+(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]:'';}
 /* ---------- share: one mark per question, in play order (🎯 bullseye, 🟩 close, 🟨 ballpark, 🟧 in range, ⬜ miss); never a question or an answer ---------- */
 function shareText(rec){
   const n=liveStreak();
-  return '🎯 Reckon #'+serial()+' — '+rec.z.map(z=>SQ[z]).join('')+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
+  return '🎯 Reckon #'+serial()+dnDay(P.date)+' — '+rec.z.map(z=>SQ[z]).join('')+' · '+rec.p+' pts'+(n>=2?' · 🔥'+n:'');
 }
 
 /* ---------- pause ---------- */
@@ -754,3 +791,5 @@ function loop(t){const dt=Math.min(0.25,Math.max(0,(t-last)/1000));last=t;
     lock:()=>lockIn(), next:()=>nextQ(), shareText:()=>shown&&shareText(shown), gate:GATE,
     zone, fmt, fmtA, off:offText, ladder:(lo,i)=>ladder(lo,i), packs:()=>Object.keys(PACKS), units:dnUnits, setUnits, shownGuess:()=>LAD[CI], iu:()=>IU};
 })();
+/* Gold star row on the start screen (4 Dec 2026, Alec): what earns gold, from dnCore.goldRow, under the three stats */
+(function(){try{var a=document.querySelector('#home .st3');if(a&&!document.querySelector('#home .dn-gold-row'))a.insertAdjacentHTML('afterend',window.dnCore.goldRow('reckon'));}catch(e){}})();

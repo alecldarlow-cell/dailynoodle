@@ -88,7 +88,9 @@ async function sheetChecks(p, ev, { type, boxId = 'winModal', ids, shareRe, endC
   if (endCheck) endCheck(ends(ev)[0] && ends(ev)[0].x, s);
   return s;
 }
-async function shareClipboard(p, ctx, type) {
+/* `invite` is the shared message's second line (#285, 4 Dec 2026): "Can you beat me?" after solving today's puzzle,
+   "Have a go:" after losing today's round, '' on an archive puzzle or after help */
+async function shareClipboard(p, ctx, type, invite) {
   const engine = engineOf(p);
   if (engine === 'chromium') await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://dailynoodle.co.uk' });
   else {
@@ -96,7 +98,8 @@ async function shareClipboard(p, ctx, type) {
     await p.evaluate(() => { try { delete Navigator.prototype.share; } catch (e) {} try { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); } catch (e) {} });
     await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'https://dailynoodle.co.uk' }).catch(e => console.log('  note  ', engine, 'refuses clipboard permissions:', e.message.split('\n')[0]));
   }
-  const line = await text(p, '.fin-share-text'), url = 'dailynoodle.co.uk/' + type, want = line + '\n' + url;
+  const line = await text(p, '.fin-share-text'), url = 'dailynoodle.co.uk/' + type, want = line + (invite ? '\n' + invite : '') + '\n' + url;
+  ok(!line.includes(invite || '\n'), `${type}: the sheet's line is the result alone ("${line}")`);
   ok(await text(p, '.fin-share-url') === url, `${type}: the short link shows under the line`);
   await tap(p, p.locator('.fin-share-btn')); await p.waitForTimeout(200);
   const got = await p.evaluate(() => navigator.clipboard.readText()).catch(e => ({ err: String(e && e.message || e) }));
@@ -106,13 +109,13 @@ async function shareClipboard(p, ctx, type) {
   await wait(p, 2500);
   ok(await text(p, '.fin-share-label') === 'Share result', `${type}: button goes back to Share result`);
 }
-async function shareNative(browser, file, driver, type) {
+async function shareNative(browser, file, driver, type, invite, { time } = {}) {
   const events = [];
   const ctx = await newPhone(browser, { events });
   await ctx.addInitScript(() => { window.__shared = []; navigator.share = d => { window.__shared.push(d.text); return Promise.resolve(); }; });
-  const { p } = await open(browser, file, { ctx });
+  const { p } = await open(browser, file, time ? { ctx, time } : { ctx });
   await driver(p);
-  const want = await text(p, '.fin-share-text') + '\ndailynoodle.co.uk/' + type;
+  const want = await text(p, '.fin-share-text') + (invite ? '\n' + invite : '') + '\ndailynoodle.co.uk/' + type;
   await tap(p, p.locator('.fin-share-btn')); await p.waitForTimeout(200);
   const got = await p.evaluate(() => window.__shared);
   ok(got.length === 1 && got[0] === want, `${type}: on a phone, Share opens the share sheet with the line and the short link`);
@@ -281,7 +284,7 @@ const TESTS = {
     const words = await play.tangle(p);
     const score = words.reduce((n, w) => n + w.length - 2, 0);
     await sheetChecks(p, ev, { type: 'tangle', ids: ['winTitle', 'winTime', 'rBig', 'rWords'],
-      shareRe: new RegExp(`^🧶 Tangle #12 — ${score} points, ${words.length} words$`),
+      shareRe: new RegExp(`^🧶 Tangle #12, 18 Oct — ${score} points, ${words.length} words$`),
       endCheck: x => ok(x && x.outcome === 'scored' && x.score === score && x.words === words.length, `tangle: tracker read score ${x && x.score}, words ${x && x.words}`) });
     ok(await text(p, '#winTitle') === 'Time’s up', 'tangle: title Time’s up');
     const bank = await p.evaluate(() => ({ got: document.querySelectorAll('.fin-w.got').length, miss: document.querySelectorAll('.fin-w.miss').length,
@@ -289,12 +292,22 @@ const TESTS = {
     ok(bank.got === words.length && bank.over === 0 && bank.more >= 1, `tangle: word bank shows ${bank.got} found, ${bank.miss} missed, long groups collapsed`);
     await tap(p, p.locator('.fin-more').first()); await wait(p, 200);
     ok(await p.locator('.fin-wl.open').count() === 1, 'tangle: Show more opens its group');
-    await shareClipboard(p, ctx, 'tangle');
+    // TANGLE-BOARD (20 Dec 2026): the day's board shows at the end; a tapped word lights its trace in order, again clears it
+    const tiles = await p.evaluate(() => [...document.querySelectorAll('.fin-tg-grid i')].map(i => i.firstChild.textContent));
+    const P = await p.evaluate(() => window.DN_PUZZLE || PUZZLE);
+    ok(tiles.length === 16 && tiles.join('') === P.tiles.map(t => t === 'QU' ? 'Qu' : t).join(''), 'tangle: the finish sheet shows the day’s board');
+    const star = p.locator('.fin-w.star'); await tap(p, star); await wait(p, 150);
+    const lit = await p.evaluate(() => [...document.querySelectorAll('.fin-tg-grid i')].map((i, k) => [k, i.classList.contains('on'), i.querySelector('b').textContent]).filter(x => x[1]).sort((a, b) => a[2] - b[2]).map(x => x[0]));
+    ok(JSON.stringify(lit) === JSON.stringify(P.starPath) && await star.getAttribute('aria-pressed') === 'true', `tangle: tapping the longest word traces it on the board (${lit})`);
+    ok(/^[A-Z]+, \d+ points, (found|missed)\./.test(await text(p, '.fin-tg-cap')) && await p.locator('.fin-tg.pin').count() === 1, 'tangle: the caption names the word and the board stays in view');
+    await tap(p, star); await wait(p, 150);
+    ok(await p.locator('.fin-tg-grid i.on').count() === 0 && await p.locator('.fin-tg.pin').count() === 0, 'tangle: tapping it again clears the trace');
+    await shareClipboard(p, ctx, 'tangle', 'Can you beat me?');
     await reopen(p, ev, 'tangle');
     ok(await text(p, '#winTitle') === 'Your score', 'tangle: reopened later, the title says Your score, not Time’s up');
     ok(!p.errs.length, 'tangle: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.tangle, p2 => play.tangle(p2, { n: 3 }), 'tangle');
+    await shareNative(b, F.tangle, p2 => play.tangle(p2, { n: 3 }), 'tangle', 'Can you beat me?');
   },
 
   async 'finish:link'(b) {
@@ -302,33 +315,48 @@ const TESTS = {
     await play.link(p, { wrong: 1 });
     ok(!/replay/i.test(await text(p, '#winSub')), 'link: first win is not labelled replay');
     await sheetChecks(p, ev, { type: 'link', ids: ['winTitle', 'winTime', 'winStreak', 'winBest'],
-      shareRe: /^🔗 Link #71 — 🟩❌🟦🟨⬛ · \d:\d\d$/,
+      shareRe: /^🔗 Link #71, 18 Oct — 🟩❌🟦🟨⬛ · \d:\d\d$/,
       endCheck: x => ok(x && x.outcome === 'solved' && x.mistakes === 1, `link: tracker read solved, ${x && x.mistakes} mistake`) });
     ok(await text(p, '#winTitle') === 'Linked', 'link: title Linked');
     ok(await p.locator('.fin-guess i').count() === 5 && await p.locator('.fin-guess .fin-gx').count() === 1, 'link: five guess squares, one miss');
     ok(/one mistake\. Hedgerow fruit caught you out\./.test(await text(p, '.fin-note')), 'link: note names the group that caught you out');
+    ok(/^All four groups in \d:\d\d, with one mistake\./.test(await text(p, '.fin-note')), 'link: note gives the solve time (gold is timed)');
     ok(await p.locator('.fin-band').count() === 4, 'link: four groups in the recap');
-    await shareClipboard(p, ctx, 'link');
+    await shareClipboard(p, ctx, 'link', 'Can you beat me?');
     await reopen(p, ev, 'link');
     ok(await text(p, '#rank') === '', 'link: reopened shows no replay label');
-    ok(/^🔗 Link #71 — 🟩❌🟦🟨⬛ · \d:\d\d$/.test(await text(p, '.fin-share-text')), 'link: reopened sheet shares the same line');
+    ok(/^All four groups in \d:\d\d, with one mistake\./.test(await text(p, '.fin-note')), 'link: reopened note keeps the solve time');
+    ok(/^🔗 Link #71, 18 Oct — 🟩❌🟦🟨⬛ · \d:\d\d$/.test(await text(p, '.fin-share-text')), 'link: reopened sheet shares the same line');
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.link, p2 => play.link(p2, { wrong: 0 }), 'link');
+    await shareNative(b, F.link, p2 => play.link(p2, { wrong: 0 }), 'link', 'Can you beat me?');
   },
   /* the celebration jingle (AF-013, 29 Oct 2026): a fresh win on the five grid types plays it once; a loss,
      a reopened puzzle and Sound off play nothing. From 7 Nov 2026 the Sound switch is on account.html
      (dn-sound), not on the start card or the sheet */
   async 'finish:jingle'(b) {
-    const stub = () => { window.__notes = 0; const A = function () { return { state: 'running', currentTime: 0, destination: {}, resume: () => Promise.resolve(),
-      createOscillator: () => { window.__notes++; return { type: '', frequency: { setValueAtTime() {} }, connect: x => x, start() {}, stop() {} }; },
-      createGain: () => ({ gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: x => x }) }; };
+    /* a stand-in AudioContext that counts what the jingle builds (from 21 Dec 2026 the "Marimba hop": nine mallet
+       notes of four sine partials and a struck click each, in one room, faded out by 1.09 s) */
+    const stub = () => { window.__notes = 0; window.__clicks = 0; window.__rooms = 0; window.__fadeEnd = 0; window.__waves = {};
+      const param = () => ({ value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {}, linearRampToValueAtTime(v, t) { if (v === 0) window.__fadeEnd = t; } });
+      const node = extra => Object.assign({ connect: x => x }, extra);
+      const A = function () { return { state: 'running', currentTime: 0, sampleRate: 22050, destination: {}, resume: () => Promise.resolve(),
+      createOscillator: () => { window.__notes++; const o = node({ frequency: param(), start() {}, stop() {} });
+        Object.defineProperty(o, 'type', { set(v) { window.__waves[v] = (window.__waves[v] || 0) + 1; } }); return o; },
+      createGain: () => node({ gain: param() }), createStereoPanner: () => node({ pan: param() }),
+      createBiquadFilter: () => node({ type: '', frequency: param(), Q: param() }),
+      createConvolver: () => { window.__rooms++; return node({ normalize: true, buffer: null }); },
+      createBuffer: (ch, n) => { const x = new Float32Array(n); return { getChannelData: () => x }; },
+      createBufferSource: () => { window.__clicks++; return node({ buffer: null, start() {} }); } }; };
       window.AudioContext = A; window.webkitAudioContext = A; };
     const jingles = p => p.evaluate(() => +(document.documentElement.getAttribute('data-dn-jingle') || 0));
     let { ctx, p } = await open(b, F.mini, {}); await ctx.addInitScript(stub); await p.reload(); await wait(p, 800);
     ok(await p.locator('#dnSound').count() === 0 && await p.locator('.dn-sound').count() === 0, 'jingle: no Sound switch on the Mini start card (Account settings)');
     await play.grid(p); await wait(p, 600);
-    ok(await jingles(p) === 1 && await p.evaluate(() => window.__notes) === 6, `jingle: a fresh Mini win plays the jingle once (${await jingles(p)})`);
+    const built = await p.evaluate(() => ({ notes: window.__notes, clicks: window.__clicks, rooms: window.__rooms, fadeEnd: window.__fadeEnd, waves: window.__waves }));
+    ok(await jingles(p) === 1 && built.notes === 36 && built.clicks === 9 && built.rooms === 1,
+      `jingle: a fresh Mini win plays the jingle once: 9 mallet notes (36 sine partials, 9 clicks) in one room (${await jingles(p)}, ${JSON.stringify(built)})`);
+    ok(Object.keys(built.waves).join() === 'sine' && Math.abs(built.fadeEnd - 1.12) < 0.001, `jingle: sine partials only, silent 1.09 s after it starts (${JSON.stringify(built)})`);
     ok(await p.locator('.fin-sound').count() === 0, 'jingle: no Sound switch on the sheet (Account settings)');
     await p.reload(); await wait(p, 1500);
     ok(await jingles(p) === 0, 'jingle: reopening the finished Mini plays nothing');
@@ -359,16 +387,62 @@ const TESTS = {
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
   },
+  /* #285 (4 Dec 2026, Alec): the shared message's second line goes between the result and the short link, never on
+     the sheet. A lost round of today's puzzle invites, help or an archive puzzle adds nothing, the league tag stays on
+     line 1, and a lost Link keeps its time. The wins of today's puzzles are checked in each finish:<type>. */
+  async 'finish:share-invite'(b) {
+    const phone = async (file, opts = {}) => {
+      const ctx = await newPhone(b);
+      await ctx.addInitScript(() => { window.__shared = []; navigator.share = d => { window.__shared.push(d.text); return Promise.resolve(); }; });
+      return open(b, file, Object.assign({ ctx }, opts));
+    };
+    const shared = async p => { await p.evaluate(() => { window.__shared = []; }); await tap(p, p.locator('.fin-share-btn')); await p.waitForTimeout(200); return p.evaluate(() => window.__shared); };
+    // GIVEN today's Link, WHEN it is lost, THEN line 1 keeps the time, the sheet shows it alone, and the message says "Have a go:"
+    let { ctx, p } = await phone(F.link);
+    await play.link(p, { wrong: 4 });
+    const lost = await text(p, '.fin-share-text');
+    ok(/^🔗 Link #71, 18 Oct — (🟩|🟦|🟨|⬛|❌)+ · \d:\d\d$/u.test(lost), `invite: a lost Link keeps its time on line 1 ("${lost}")`);
+    let got = await shared(p);
+    ok(got.length === 1 && got[0] === lost + '\nHave a go:\ndailynoodle.co.uk/link', `invite: a lost Link shares "Have a go:" (${JSON.stringify(got)})`);
+    // WHEN a league record tags the result, THEN 🏆 stays at the end of line 1
+    await p.evaluate(() => window.dnFinish.tag('🏆'));
+    got = await shared(p);
+    ok(got[0] === lost + ' 🏆\nHave a go:\ndailynoodle.co.uk/link', `invite: the 🏆 tag stays on line 1 (${JSON.stringify(got)})`);
+    ok(await text(p, '.fin-share-text') === lost + ' 🏆', 'invite: the sheet shows the tagged line alone');
+    ok(!p.errs.length, 'invite: no page errors ' + p.errs.join(' | '));
+    await ctx.close();
+    // GIVEN today's Sweep, WHEN it booms, THEN the message says "Have a go:"
+    ({ ctx, p } = await phone(F.sweep));
+    await play.sweep(p, { boom: true });
+    got = await shared(p);
+    ok(got.length === 1 && got[0] === '💥 Sweep 18 Oct — boom\nHave a go:\ndailynoodle.co.uk/sweep', `invite: a boomed Sweep shares "Have a go:" (${JSON.stringify(got)})`);
+    await ctx.close();
+    // GIVEN today's Mini, WHEN Reveal all finishes it (help, saved as h), THEN there is no second line
+    ({ ctx, p } = await phone(F.mini));
+    await play.start(p);
+    await p.evaluate(() => document.getElementById('revealAll').click()); await wait(p, 2500);
+    const rec = ((await ls(p, 'digi-mini-v1')) || { done: {} }).done['DP·MINI·0099'];
+    got = await shared(p);
+    ok(rec && rec.h === 1 && got.length === 1 && /^✏️ Mini #99, 18 Oct — \d:\d\d\ndailynoodle\.co\.uk\/mini$/.test(got[0]), `invite: after help the share has no second line (${JSON.stringify(got)}, ${JSON.stringify(rec)})`);
+    await ctx.close();
+    // GIVEN the 18 Oct Mini, WHEN it is solved on 19 Oct (an archive puzzle), THEN line 1 keeps its own date and there is no second line
+    ({ ctx, p } = await phone(F.mini, { time: '2026-10-19T14:30:00+01:00' }));
+    await play.grid(p);
+    got = await shared(p);
+    ok(got.length === 1 && /^✏️ Mini #99, 18 Oct — \d:\d\d\ndailynoodle\.co\.uk\/mini$/.test(got[0]), `invite: an archive puzzle shares no second line (${JSON.stringify(got)})`);
+    ok(!p.errs.length, 'invite: no page errors ' + p.errs.join(' | '));
+    await ctx.close();
+  },
   /* ---------- Tally: the ninth daily, from 5 Nov 2026 ---------- */
   async 'finish:tally'(b) {
     const ev = []; const { ctx, p } = await open(b, F.tally, { events: ev, time: TALLY_DAY });
     await play.tally(p);
     await sheetChecks(p, ev, { type: 'tally', boxId: 'modal', ids: ['winTitle', 'statTime', 'statStreak'],
-      shareRe: /^🧮 Tally #10 — \d:\d\d$/u,
+      shareRe: /^🧮 Tally #10, 3 Nov — \d:\d\d$/u,
       endCheck: x => ok(x && x.outcome === 'solved' && x.secs >= 0, `tally: tracker read solved in ${x && x.secs}s`) });
     ok(await text(p, '.fin-share-url') === 'dailynoodle.co.uk/tally', 'tally: shares the short link');
     ok(await p.locator('.fin-tally i').count() === 16, 'tally: the board in the recap');
-    await shareClipboard(p, ctx, 'tally');
+    await shareClipboard(p, ctx, 'tally', 'Can you beat me?');
     await reopen(p, ev, 'tally', 'modal');
     ok(!p.errs.length, 'tally: no page errors ' + p.errs.join(' | '));
     await ctx.close();
@@ -379,7 +453,7 @@ const TESTS = {
     const ev = []; const { ctx, p } = await open(b, F.reckon, { events: ev, time: RECKON_DAY });
     await play.reckon(p, { wrong: [2, 5] });
     await sheetChecks(p, ev, { type: 'reckon', ids: ['winTitle', 'winTime', 'rBig', 'rPts', 'rStreak', 'rBulls', 'rZones'],
-      shareRe: /^🎯 Reckon #1 — 🎯🎯⬜🎯🎯⬜🎯🎯🎯🎯 · 800 pts$/u,
+      shareRe: /^🎯 Reckon #1, 20 Oct — 🎯🎯⬜🎯🎯⬜🎯🎯🎯🎯 · 800 pts$/u,
       endCheck: x => ok(x && x.outcome === 'scored' && x.score === 800 && x.bulls === 8 && x.zones === '0040040000' && x.secs > 0,
         `reckon: tracker read ${x && x.score} pts, ${x && x.bulls} bullseyes, zones ${x && x.zones}, ${x && x.secs}s`) });
     ok(await text(p, '#winTitle') === 'Reckoned' && /^800\s*pts$/.test(await text(p, '#rBig')), 'reckon: Reckoned, 800 pts');
@@ -396,12 +470,12 @@ const TESTS = {
     await tap(p, p.locator('#act')); await wait(p, 800);
     ok(await p.evaluate(() => document.getElementById('winModal').classList.contains('fin-open')), 'reckon: Back to results reopens the sheet');
     ok(ends(ev).length === 1, 'reckon: reviewing logs no second puzzle_end');
-    await shareClipboard(p, ctx, 'reckon');
+    await shareClipboard(p, ctx, 'reckon', 'Can you beat me?');
     await reopen(p, ev, 'reckon');
     ok(await p.evaluate(() => document.documentElement.hasAttribute('data-dn-done')), 'reckon: a reopened round is marked done, so taps are not a new start');
     ok(!p.errs.length, 'reckon: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.reckon, p2 => play.reckon(p2), 'reckon');
+    await shareNative(b, F.reckon, p2 => play.reckon(p2), 'reckon', 'Can you beat me?', { time: RECKON_DAY });
   },
   /* The imperial switch (16 Nov 2026): one remembered setting per kind of unit; flipping keeps the guess where it is,
      works on the reveal too, and the score is the metric one (Reckon 1: q2 Severn tide m, q5 Underground km, q7 Statue m). */
@@ -498,7 +572,7 @@ const TESTS = {
     const d2 = await open(b, F.reckon2, { ctx, time: RECKON_DAY2 });
     ok(await text(d2.p, '#homeStreak') === '1-day streak', 'reckon: the next day shows yesterday\'s streak');
     await play.reckon(d2.p, { wrong: [] });
-    ok(/^🎯 Reckon #2 — 🎯{10} · 1000 pts · 🔥2$/u.test(await text(d2.p, '.fin-share-text')), `reckon: day two shares the streak ("${await text(d2.p, '.fin-share-text')}")`);
+    ok(/^🎯 Reckon #2, 21 Oct — 🎯{10} · 1000 pts · 🔥2$/u.test(await text(d2.p, '.fin-share-text')), `reckon: day two shares the streak ("${await text(d2.p, '.fin-share-text')}")`);
     ok(!d1.p.errs.length && !d2.p.errs.length, 'reckon: no page errors ' + d1.p.errs.concat(d2.p.errs).join(' | '));
     await ctx.close();
   },
@@ -506,7 +580,7 @@ const TESTS = {
     const ev = []; const { ctx, p } = await open(b, F.borders, { events: ev });
     await play.borders(p);
     await sheetChecks(p, ev, { type: 'borders', ids: ['winTitle', 'winTime', 'rBig', 'rPts', 'rStreak'],
-      shareRe: /^🌍 Borders #14 — 7\/10 · \d+ pts$/,
+      shareRe: /^🌍 Borders #14, 18 Oct — 7\/10 · \d+ pts$/,
       endCheck: x => ok(x && x.outcome === 'scored' && x.got === 7 && x.of === 10 && x.score > 0, `borders: tracker read ${x && x.got} of ${x && x.of}, ${x && x.score} pts`) });
     ok(await text(p, '#winTitle') === 'Spotted' && await text(p, '#rBig') === '7 of 10', 'borders: Spotted, 7 of 10');
     // 100 a right answer, 50 with Show on map, no bonus for answers in a row (Alec, 26 Oct 2026): six plain + one hinted.
@@ -514,11 +588,11 @@ const TESTS = {
     ok(/^You missed \w[\w ]*, [\w ]+ and [\w ]+\./.test(await text(p, '.fin-note')), `borders: note "${await text(p, '.fin-note')}"`);
     ok(await p.locator('.fin-outl figure').count() === 10 && await p.locator('.fin-outl figure.x').count() === 3, 'borders: ten outlines, three missed');
     ok(await p.locator('.fin a.fin-link, .endbtns a[href*="borderline"]').count() === 0, 'borders: no link out to Borderline (puzzles only, 22 Nov 2026)');
-    await shareClipboard(p, ctx, 'borders');
+    await shareClipboard(p, ctx, 'borders', 'Can you beat me?');
     await reopen(p, ev, 'borders');
     ok(!p.errs.length, 'borders: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.borders, p2 => play.borders(p2), 'borders');
+    await shareNative(b, F.borders, p2 => play.borders(p2), 'borders', 'Can you beat me?');
   },
   /* ---------- 29 Oct 2026: Borders shows the locator map large (AF-016) ---------- */
   async 'borders:big-map'(b) {
@@ -565,6 +639,35 @@ const TESTS = {
     const r = await d.p.evaluate(() => { const c = document.querySelector('#bigMap .bm-card').getBoundingClientRect(), g = document.querySelector('#bigMap .bm-go').getBoundingClientRect(); return { l: c.left, r: c.right, b: g.bottom, vw: innerWidth, vh: innerHeight }; });
     ok(r.l >= 0 && r.r <= r.vw && r.b <= r.vh, `borders: on a 320×568 phone the big map and its button fit (${JSON.stringify(r)})`);
     await d.ctx.close();
+  },
+  async 'start:teach'(b) {
+    // app #288 (4 Dec 2026, draft for Alec): GIVEN a puzzle you haven't started, WHEN its open page shows, THEN under the
+    // house line the card says the type's one teaching line (Mini and Sweep have none), the house line itself unchanged
+    const S = require('../standfirst');
+    const want = { doku: 'Sudoku with letters, not numbers.', path: 'Tap the 1 or the 36 to grow from either end.',
+      link: 'Three right gets a ‘one away’. Guessing the same four twice costs nothing.', tally: 'Each cage must make its number: 12× means multiply to 12.',
+      mini: null, sweep: null };
+    for (const [t, line] of Object.entries(want)) {
+      const { ctx, p } = await open(b, F[t], { width: 320, height: 568 });
+      const r = await p.evaluate(() => { const q = s => document.querySelector(s), go = q('#dnPlay').getBoundingClientRect();
+        return { line: (q('.dn-start-card h2+p') || {}).textContent, teach: (q('.dn-start-card .dn-start-teach') || {}).textContent || null,
+          n: document.querySelectorAll('.dn-start-teach').length, play: Math.round(go.bottom), vh: innerHeight,
+          lines: [...document.querySelectorAll('.dn-start-card h2~p')].map(e => Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight))) }; });
+      ok(r.teach === line && r.n === (line ? 1 : 0) && (t === 'link' ? r.line.startsWith(S.link(0)) : r.line === S.TEXT[t]),
+        `start: ${t} teaches ${line ? `"${r.teach}"` : 'nothing extra'} under "${r.line}"`);
+      // measured, not asserted: the site's start card scrolls on a short phone (SITE.md › Small phones), and #288 asks
+      // to be told rather than shrink the text if a line pushes Play below the fold
+      console.log(`  info  start: ${t} at 320×568: Play's bottom at ${r.play} of ${r.vh}${r.play > r.vh ? ' (below the fold)' : ''}; card lines ${r.lines.join(' + ')}`);
+      await ctx.close();
+    }
+    const { ctx, p } = await open(b, F.borders, { width: 320, height: 568 }); await wait(p, 800);
+    const r = await p.evaluate(() => { const go = document.getElementById('playGo').getBoundingClientRect();
+      return { line: (document.getElementById('playStatus') || {}).textContent, teach: (document.getElementById('playTeach') || {}).textContent,
+        lines: ['playStatus', 'playTeach'].map(id => { const e = document.getElementById(id); return e ? Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)) : 0; }),
+        n: document.querySelectorAll('#playTeach').length, play: Math.round(go.bottom), vh: innerHeight }; });
+    ok(r.line === S.TEXT.borders && r.teach === 'Stuck? Show on map for half points.' && r.n === 1, `start: borders teaches "${r.teach}" under "${r.line}"`);
+    console.log(`  info  start: borders at 320×568: Play's bottom at ${r.play} of ${r.vh}${r.play > r.vh ? ' (below the fold)' : ''}; card lines ${r.lines.join(' + ')}`);
+    await ctx.close();
   },
   async 'start:house-line'(b) {
     // Alec, 8 Nov 2026: GIVEN a puzzle you haven't started, WHEN its open page shows, THEN the card says the house line
@@ -623,17 +726,17 @@ const TESTS = {
     const ev = []; const { ctx, p } = await open(b, F.mini, { events: ev });
     await play.grid(p);
     await sheetChecks(p, ev, { type: 'mini', ids: ['winTitle', 'winTime', 'winStreak', 'winBest'],
-      shareRe: /^✏️ Mini #99 — \d:\d\d$/,
+      shareRe: /^✏️ Mini #99, 18 Oct — \d:\d\d$/,
       endCheck: x => ok(x && x.outcome === 'solved' && x.secs > 0, `mini: tracker read solved in ${x && x.secs}s`) });
     ok(await text(p, '#winTitle') === 'Solved' && /^\d:\d\d$/.test(await text(p, '#winTime')), 'mini: Solved, time as 0:00');
     ok(await text(p, '.fin-note') === 'No checks, no reveals.', 'mini: note');
     ok(await p.locator('.fin-grid.g5 i').count() === 25, 'mini: solved grid in the recap');
-    await shareClipboard(p, ctx, 'mini');
+    await shareClipboard(p, ctx, 'mini', 'Can you beat me?');
     await reopen(p, ev, 'mini');
     ok(await text(p, '.fin-streak') === '🔥 1-day Mini streak', 'mini: reopened sheet shows the streak');
     ok(!p.errs.length, 'mini: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.mini, p2 => play.grid(p2), 'mini');
+    await shareNative(b, F.mini, p2 => play.grid(p2), 'mini', 'Can you beat me?');
   },
   async 'track:app-inst'(b) {
     /* Inside the Daily Noodle app's WebView (window.__DN_APP = 2 before load) page views carry inst 2 (25 Oct 2026) */
@@ -673,15 +776,15 @@ const TESTS = {
     const ev = []; const { ctx, p } = await open(b, F.doku, { events: ev });
     await play.grid(p);
     await sheetChecks(p, ev, { type: 'doku', ids: ['winTitle', 'winTime', 'winStreak', 'winBest'],
-      shareRe: /^🔢 Doku #97 — \d:\d\d$/,
+      shareRe: /^🔢 Doku #97, 18 Oct — \d:\d\d$/,
       endCheck: x => ok(x && x.outcome === 'solved', `doku: tracker read ${x && x.outcome}`) });
     ok(await text(p, '.fin-note') === 'All twelve tiles placed.', 'doku: note');
     ok(await p.locator('.fin-grid i.giv').count() === 5, 'doku: five given letters shaded');
-    await shareClipboard(p, ctx, 'doku');
+    await shareClipboard(p, ctx, 'doku', 'Can you beat me?');
     await reopen(p, ev, 'doku');
     ok(!p.errs.length, 'doku: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.doku, p2 => play.grid(p2), 'doku');
+    await shareNative(b, F.doku, p2 => play.grid(p2), 'doku', 'Can you beat me?');
   },
   async 'finish:sweep'(b) {
     const ev = []; const { ctx, p } = await open(b, F.sweep, { events: ev });
@@ -693,38 +796,40 @@ const TESTS = {
     ok(await text(p, '#winTitle') === 'Swept' && await text(p, '.fin-note') === 'All seven mines found.', 'sweep: Swept, note');
     ok(await p.locator('#hint').count() === 0, 'sweep: no Hint button (removed 21 Nov 2026)');
     ok(await p.locator('.fin-grid.sw i.flag').count() === 7, 'sweep: board with seven flags');
-    await shareClipboard(p, ctx, 'sweep');
+    await shareClipboard(p, ctx, 'sweep', 'Can you beat me?');
     await reopen(p, ev, 'sweep');
     ok(!p.errs.length, 'sweep: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.sweep, p2 => play.sweep(p2), 'sweep');
+    await shareNative(b, F.sweep, p2 => play.sweep(p2), 'sweep', 'Can you beat me?');
   },
   async 'finish:sweep-boom'(b) {
     const ev = []; const { ctx, p } = await open(b, F.sweep, { events: ev });
     await play.sweep(p, { boom: true });
     ok(await text(p, '#winTitle') === 'Boom.' && ends(ev)[0] && ends(ev)[0].x.outcome === 'failed', 'sweep: loss keeps the exact title and logs failed');
     ok(/^💥 Sweep 18 Oct — boom$/.test(await text(p, '.fin-share-text')) && await p.locator('.fin-grid.sw i.boom').count() === 1, 'sweep: boom share line and the mine marked');
-    await tap(p, p.locator('.fin > .fin-link').first()); await wait(p, 800);
-    ok(!(await p.evaluate(() => document.getElementById('winModal').classList.contains('fin-open'))) && await text(p, '#rank') === '· replay', 'sweep: Play again closes the sheet and marks the replay');
+    await tap(p, p.locator('.fin > .fin-link').first());
+    // wait for the result (up to 5 s) rather than a fixed 800 ms, which the parallel release suite sometimes outran (#302, 21 Dec 2026)
+    const replayed = await p.waitForFunction(() => !document.getElementById('winModal').classList.contains('fin-open') && (document.getElementById('rank') || {}).textContent.trim() === '· replay', null, { timeout: 5000 }).then(() => true, () => false);
+    ok(replayed, 'sweep: Play again closes the sheet and marks the replay');
     await ctx.close();
   },
   async 'finish:path'(b) {
     const ev = []; const { ctx, p } = await open(b, F.path, { events: ev });
     await play.path(p);
     await sheetChecks(p, ev, { type: 'path', boxId: 'modal', ids: ['winTitle', 'statTime', 'statStreak'],
-      shareRe: /^〰️ Path #92 — \d:\d\d$/,
+      shareRe: /^〰️ Path #92, 18 Oct — \d:\d\d$/,
       endCheck: x => ok(x && x.outcome === 'solved' && x.secs > 0, `path: tracker read solved in ${x && x.secs}s`) });
     // AF-026 (29 Oct 2026): Path calls its line a path, not a thread
     ok(await text(p, '#winTitle') === 'Path complete' && await text(p, '.fin-note') === 'Every square, one to 36.', 'path: title and note');
     ok(await p.locator('#hintBtn').count() === 0, 'path: no Hint button (removed 21 Nov 2026)');
     ok(await p.locator('.fin-path .fin-grid i').count() === 36 && await p.locator('.fin-path polyline').count() === 1, 'path: the path in the recap');
     ok(await text(p, '.fin-recap h3') === 'The path', `path: recap heading "${await text(p, '.fin-recap h3')}"`);
-    await shareClipboard(p, ctx, 'path');
+    await shareClipboard(p, ctx, 'path', 'Can you beat me?');
     await reopen(p, ev, 'path', 'modal');
     ok(await text(p, '.fin-streak') === '🔥 1-day Path streak', 'path: reopened sheet keeps the streak');
     ok(!p.errs.length, 'path: no page errors ' + p.errs.join(' | '));
     await ctx.close();
-    await shareNative(b, F.path, p2 => play.path(p2), 'path');
+    await shareNative(b, F.path, p2 => play.path(p2), 'path', 'Can you beat me?');
   },
   /* ---------- streaks ---------- */
   async 'streak:doku-own'(b) {
@@ -820,7 +925,7 @@ const TESTS = {
     ok(rec && rec.o === 'win' && rec.m === 1 && JSON.stringify(rec.r) === '[1,2,3,4]' && rec.g.length === 5 && !s2.cur, `link: the finish is saved as before and the round is cleared (${JSON.stringify(rec)})`);
     const total = rec ? rec.t.split(':').reduce((m, s) => +m * 60 + +s) : 1e9;
     ok(total < 60, `link: the finished time leaves out the time away (${rec && rec.t})`);
-    ok(/^🔗 Link #71 — 🟩❌🟦🟨⬛ · \d:\d\d$/.test(await text(p, '.fin-share-text')), 'link: the share line is unchanged in form');
+    ok(/^🔗 Link #71, 18 Oct — 🟩❌🟦🟨⬛ · \d:\d\d$/.test(await text(p, '.fin-share-text')), 'link: the share line is unchanged in form');
     ok(ends(ev).length === 1 && ends(ev)[0].x.mistakes === 1 && ends(ev)[0].x.outcome === 'solved', 'link: one puzzle_end, solved, 1 mistake');
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
@@ -843,6 +948,38 @@ const TESTS = {
     // no replays from 15 Nov 2026 (was: Play again, then "a replay is never kept as a round")
     await p.reload(); await wait(p, 1500);
     ok(await p.locator('#board .tile').count() === 0 && !(await ls(p, 'digi-link-v1')).cur, 'link: the reopened loss stays finished, with no round kept');
+    ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
+    await ctx.close();
+  },
+  async 'link:one-left'(b) {
+    // App #289 (4 Dec 2026): with one mistake left the line says so in words, not only by the last pip
+    const { ctx, p } = await open(b, F.link);
+    await play.start(p);
+    const P = await play.puzzle(p), G = P.groups.map(g => g.members.map(m => m.toUpperCase()));
+    const ONE = 'One mistake left. Choose carefully.';
+    const tapW = async w => { await tap(p, p.locator(`#board .tile[data-w="${w}"]`)); await wait(p, 300); };
+    const pick = async ws => { if (await p.locator('#board .tile.sel').count()) { await tap(p, p.locator('#clear')); await wait(p, 300); } for (const w of ws) await tapW(w);
+      await tap(p, p.locator('#submit')); await wait(p, 300); };
+    const W = [[G[1][0], G[1][1], G[1][2], G[2][0]], [G[1][0], G[1][1], G[2][0], G[2][1]], [G[1][0], G[2][0], G[3][0], G[3][1]]];
+    // GIVEN two mistakes, WHEN the line clears, THEN it stays blank (two left is not the warning)
+    await pick(W[0]); await wait(p, 3200); await pick(W[1]); await wait(p, 3200); await tapW(W[1][0]);   // a wrong four stays held: let one go
+    ok(await text(p, '#msg') === '', `link: two mistakes left keeps the line blank ("${await text(p, '#msg')}")`);
+    // WHEN the third mistake lands, THEN its verdict has the line for its moment
+    await pick(W[2]);
+    ok(await text(p, '#msg') === 'Not a group', `link: the third mistake's verdict shows first ("${await text(p, '#msg')}")`);
+    // WHEN a tile is tapped and the verdict's time is up, THEN the line says one mistake is left, in plain style
+    await tapW(W[2][0]); await wait(p, 3200);
+    ok(await text(p, '#msg') === ONE, `link: one left is said in words ("${await text(p, '#msg')}")`);
+    ok(await p.evaluate(() => document.getElementById('msg').className) === 'msg', 'link: the warning is a plain line, not a verdict pill');
+    // WHEN Deselect is pressed or a right four lands, THEN the warning stays
+    await tap(p, p.locator('#clear')); await wait(p, 300);
+    ok(await text(p, '#msg') === ONE, 'link: Deselect keeps the warning');
+    for (const w of G[0]) await tapW(w);
+    await tap(p, p.locator('#submit')); await wait(p, 1500); await p.waitForTimeout(1500); await wait(p, 400);
+    ok(await p.locator('#board .band').count() === 1 && await text(p, '#msg') === ONE, `link: a right four keeps the warning ("${await text(p, '#msg')}")`);
+    // WHEN the page is reopened, THEN the paused line shows, and the warning returns once play carries on
+    await p.reload(); await wait(p, 1500); await play.start(p); await wait(p, 300);
+    ok(await text(p, '#msg') === ONE, `link: a resumed round with three mistakes says so ("${await text(p, '#msg')}")`);
     ok(!p.errs.length, 'link: no page errors ' + p.errs.join(' | '));
     await ctx.close();
   },

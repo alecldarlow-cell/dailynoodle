@@ -120,6 +120,7 @@ function check() {
     if (!want || want.secret !== p.secret || want.wheels.join() !== p.wheels.join()) errs.push(e.file + ' differs from its seed');
     const html = require('fs').readFileSync(path.join(REPORTS, e.file), 'utf8');
     if (!html.includes('content="' + e.date + '"')) errs.push(e.file + ' dn:date mismatch');
+    if (/<meta name="dn:badge"/.test(html)) errs.push(e.file + ' carries a Lab badge: Tumbler is a daily from 21 Dec 2026');
   }
   return errs;
 }

@@ -84,3 +84,55 @@ test('GET-APP-06: GIVEN a returning player on an iPhone WHEN Puzzles and Account
  await expect(p.locator('[data-getapp="account"]')).toBeHidden();
  await ctx.close();
 });
+
+/* iPhone (29 Nov 2026): ready before the app is on the App Store. With no App Store ID (as live), an iPhone
+   is offered nothing (GET-APP-06) and About shows no App Store badge anywhere. With an ID (here a test one,
+   window.__DN_ASID_TEST), iPhones get the same prompts pointing to the App Store, with the place as `ct`. */
+const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';
+const STORE=/^https:\/\/apps\.apple\.com\/app\/id1234567890\?ct=/;
+const iphone=async(browser,id)=>{const ctx=await H.newPhone(browser);
+ await ctx.addInitScript(([ua,id])=>{Object.defineProperty(Navigator.prototype,'userAgent',{get:()=>ua,configurable:true});if(id)window.__DN_ASID_TEST=id;},[IPHONE,id]);
+ return ctx;};
+
+test('GET-APP-07: GIVEN no App Store ID yet WHEN About opens on an Android phone THEN only the Play badge shows, and no Apple trademark line',async({phone})=>{
+ const {p}=phone;await goto(phone,'about.html');
+ await expect(p.getByRole('link',{name:'Get it on Google Play',exact:true})).toBeVisible();
+ await expect(p.locator('[data-getapp="about-badge-ios"]')).toBeHidden();
+ await expect(p.getByText('App Store and the App Store logo are trademarks of Apple Inc.')).toBeHidden();
+ expect(phone.errors).toEqual([]);
+});
+
+test('GET-APP-08: GIVEN an App Store ID WHEN a returning iPhone player opens Puzzles, Account and About THEN each points to the App Store',async({browser})=>{
+ const ctx=await iphone(browser,'1234567890');const p=await ctx.newPage();
+ await seed(ctx,TWO_DAYS);
+ await p.goto('https://dailynoodle.co.uk/puzzles.html');await H.wait(p,1500);
+ const card=p.locator('#getapp');
+ await expect(card).toBeVisible();
+ await expect(card.locator('b')).toHaveText('Daily Noodle is on the App Store');
+ expect(await card.locator('.go').getAttribute('href')).toMatch(new RegExp(STORE.source+'today$'));
+ await expect(card.locator('.go img')).toHaveAttribute('alt','Download on the App Store');
+ await p.goto('https://dailynoodle.co.uk/account.html');await H.wait(p,1500);
+ const row=p.getByRole('link',{name:'Get the iPhone app'});
+ await expect(row).toBeVisible();
+ expect(await row.getAttribute('href')).toMatch(new RegExp(STORE.source+'account-ios$'));
+ await expect(p.locator('[data-getapp="account"]')).toBeHidden();
+ await p.goto('https://dailynoodle.co.uk/about.html');await H.wait(p,1500);
+ const badge=p.locator('[data-getapp="about-badge-ios"]');
+ await expect(badge).toBeVisible();
+ expect(await badge.getAttribute('href')).toMatch(new RegExp(STORE.source+'about-badge-ios$'));
+ await expect(p.locator('[data-getapp="about-badge"]')).toBeHidden();
+ // the sentence still names the Android app on Google Play (its plain link, untouched on an iPhone)
+ expect(await p.getByRole('link',{name:'on Google Play',exact:true}).getAttribute('href')).toBe('https://play.google.com/store/apps/details?id=uk.co.dailynoodle.app');
+ await expect(p.getByText('App Store and the App Store logo are trademarks of Apple Inc.')).toBeVisible();
+ await ctx.close();
+});
+
+test('GET-APP-09: GIVEN an App Store ID WHEN a returning iPhone player solves a puzzle THEN the finish sheet links to the App Store',async({browser})=>{
+ const ctx=await iphone(browser,'1234567890');const p=await ctx.newPage();
+ await seed(ctx,TWO_DAYS);
+ await p.goto('https://dailynoodle.co.uk/reports/2026-10-19-logic-sweep.html');
+ const line=p.locator('.fin-box.fin-open .fin-getapp');
+ await expect(line).toHaveText('Get the Daily Noodle app ›',{timeout:8000});
+ expect(await line.getAttribute('href')).toMatch(new RegExp(STORE.source+'finish$'));
+ await ctx.close();
+});

@@ -128,66 +128,6 @@
   "note": "flat; label fixed to Animal collective nouns"
  },
  {
-  "serial": 114,
-  "band": "medium",
-  "r4kind": "fill",
-  "shape": "C",
-  "groups": [
-   {
-    "rank": 1,
-    "name": "Fish",
-    "members": [
-     "COD",
-     "HADDOCK",
-     "TROUT",
-     "PIKE"
-    ]
-   },
-   {
-    "rank": 2,
-    "name": "Baking spices",
-    "members": [
-     "GINGER",
-     "ALLSPICE",
-     "NUTMEG",
-     "CINNAMON"
-    ]
-   },
-   {
-    "rank": 3,
-    "name": "In the armoury",
-    "members": [
-     "SWORD",
-     "DAGGER",
-     "SPEAR",
-     "MACE"
-    ]
-   },
-   {
-    "rank": 4,
-    "name": "___BACK",
-    "members": [
-     "HUNCH",
-     "PIGGY",
-     "FLASH",
-     "PAPER"
-    ]
-   }
-  ],
-  "traps": [
-   {
-    "tile": "PIKE",
-    "not": "In the armoury"
-   },
-   {
-    "tile": "MACE",
-    "not": "Baking spices"
-   }
-  ],
-  "cold": "flat; hard group by elimination",
-  "note": "flat; ___BACK by elimination"
- },
- {
   "serial": 121,
   "band": "medium",
   "r4kind": "fill",
@@ -913,5 +853,1444 @@
    }
   ],
   "note": "run 5 spare, not cold-solved; homophone (FAIRY/ferry, HANDSOME/hansom): keep 7+ days from other sound-alikes"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "disney",
+   "charisma",
+   "mountains",
+   "christmas sound-alikes"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Disney princesses",
+    "members": [
+     "ARIEL",
+     "BELLE",
+     "JASMINE",
+     "AURORA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Charisma",
+    "members": [
+     "CHARM",
+     "ALLURE",
+     "MAGNETISM",
+     "APPEAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "British mountains",
+    "members": [
+     "BEN NEVIS",
+     "SNOWDON",
+     "SCAFELL",
+     "HELVELLYN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like Christmas words",
+    "members": [
+     "SLAY",
+     "CLAUSE",
+     "PRESENCE",
+     "YOU'LL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PRESENCE",
+    "not": "Charisma"
+   },
+   {
+    "tile": "BELLE",
+    "not": "Sound like Christmas words"
+   }
+  ],
+  "note": "run 7 candidate for 137, passed cold solve (fair and good); Christmas only (Sound like Christmas words); its Disney princesses/BELLE trap is also in live 152, so use 60+ days from it; keep the mountains label generic (SCAFELL is not Scafell Pike)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "emergency services",
+   "fans",
+   "winter sports",
+   "secrets"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Emergency services",
+    "members": [
+     "POLICE",
+     "FIRE",
+     "AMBULANCE",
+     "COASTGUARD"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fan",
+    "members": [
+     "BUFF",
+     "DEVOTEE",
+     "FOLLOWER",
+     "ENTHUSIAST"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Winter Olympic sports",
+    "members": [
+     "CURLING",
+     "LUGE",
+     "BOBSLEIGH",
+     "SKELETON"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "SECRET ___",
+    "members": [
+     "SANTA",
+     "ADMIRER",
+     "WEAPON",
+     "GARDEN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ADMIRER",
+    "not": "Fan"
+   },
+   {
+    "tile": "POLICE",
+    "not": "SECRET ___"
+   }
+  ],
+  "note": "run 7 candidate for 137, passed cold solve but flat (stock fill-in, easy decoys); SECRET SANTA makes it a December puzzle"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "strictness",
+   "ships",
+   "skating",
+   "cars"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Strict",
+    "members": [
+     "SEVERE",
+     "HARSH",
+     "AUSTERE",
+     "RIGID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Parts of a ship",
+    "members": [
+     "HULL",
+     "DECK",
+     "STERN",
+     "MAST"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Figure skating jumps",
+    "members": [
+     "LUTZ",
+     "SALCHOW",
+     "LOOP",
+     "FLIP"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like car parts",
+    "members": [
+     "BREAK",
+     "TIRE",
+     "PEDDLE",
+     "AXEL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "STERN",
+    "not": "Strict"
+   },
+   {
+    "tile": "AXEL",
+    "not": "Figure skating jumps"
+   }
+  ],
+  "note": "run 9 spare, passed cold solve (fair and good, the solver's best of its set); homophone: keep 7+ days from other sound-alikes; LUTZ/SALCHOW lean on Dancing on Ice; TIRE works only as the sound of tyre"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "radio",
+   "newspapers",
+   "shops",
+   "speaking"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Shopkeepers",
+    "members": [
+     "BAKER",
+     "BUTCHER",
+     "FISHMONGER",
+     "GROCER"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Give voice to",
+    "members": [
+     "VENT",
+     "STATE",
+     "UTTER",
+     "AIR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Daily papers",
+    "members": [
+     "GUARDIAN",
+     "MIRROR",
+     "EXPRESS",
+     "MAIL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "RADIO ___",
+    "members": [
+     "SILENCE",
+     "HAM",
+     "TIMES",
+     "WAVES"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "TIMES",
+    "not": "Daily papers"
+   },
+   {
+    "tile": "EXPRESS",
+    "not": "Give voice to"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (Shopkeepers group free); VOICE was changed to VENT because The Voice is a newspaper; keep 30+ days from any TV ___ / RADIO idea"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "homophone",
+  "shape": "B",
+  "themes": [
+   "desserts",
+   "maths",
+   "banks",
+   "opinions",
+   "food"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "High street banks",
+    "members": [
+     "BARCLAYS",
+     "LLOYDS",
+     "NATWEST",
+     "HALIFAX"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Point of view",
+    "members": [
+     "STANCE",
+     "SLANT",
+     "OUTLOOK",
+     "STANDPOINT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a maths lesson",
+    "members": [
+     "FRACTION",
+     "DECIMAL",
+     "EQUATION",
+     "ANGLE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like desserts",
+    "members": [
+     "SUNDAY",
+     "MOOSE",
+     "PI",
+     "I SCREAM"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PI",
+    "not": "In a maths lesson"
+   },
+   {
+    "tile": "ANGLE",
+    "not": "Point of view"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (I SCREAM gives the pun away; banks group free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "things you can",
+   "fear",
+   "beans",
+   "bread"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Continental breads",
+    "members": [
+     "BAGUETTE",
+     "CIABATTA",
+     "FOCACCIA",
+     "BRIOCHE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fear",
+    "members": [
+     "DREAD",
+     "FRIGHT",
+     "PANIC",
+     "TERROR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "___ BEAN",
+    "members": [
+     "JELLY",
+     "RUNNER",
+     "KIDNEY",
+     "COFFEE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can set",
+    "members": [
+     "TRAP",
+     "HOMEWORK",
+     "RECORD",
+     "ALARM"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ALARM",
+    "not": "Fear"
+   },
+   {
+    "tile": "JELLY",
+    "not": "Things you can set"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (breads and beans are plain lists; ALARM the only real trick)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "B",
+  "themes": [
+   "peter pan",
+   "children's books",
+   "pirates",
+   "copying",
+   "explorers"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Imitate",
+    "members": [
+     "APE",
+     "MIMIC",
+     "ECHO",
+     "COPY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Famous explorers",
+    "members": [
+     "SHACKLETON",
+     "COLUMBUS",
+     "MAGELLAN",
+     "COOK"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pirate costume",
+    "members": [
+     "CUTLASS",
+     "EYEPATCH",
+     "PEG LEG",
+     "PARROT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Peter Pan characters",
+    "members": [
+     "HOOK",
+     "SMEE",
+     "WENDY",
+     "NANA"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "HOOK",
+    "not": "Pirate costume"
+   },
+   {
+    "tile": "PARROT",
+    "not": "Imitate"
+   }
+  ],
+  "note": "run 9, passed cold solve but flat (no wordplay); decoy set with HOOK the only trap; keep 10+ days from other children's-book sets (Pooh at 208)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "letters",
+   "jewellery",
+   "sign-offs",
+   "philosophers"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Items of jewellery",
+    "members": [
+     "BANGLE",
+     "BROOCH",
+     "LOCKET",
+     "TIARA"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Letter sign-offs",
+    "members": [
+     "REGARDS",
+     "CHEERS",
+     "YOURS",
+     "LOVE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Ancient philosophers",
+    "members": [
+     "PLATO",
+     "SOCRATES",
+     "ARISTOTLE",
+     "CONFUCIUS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ LETTER",
+    "members": [
+     "CHAIN",
+     "COVERING",
+     "DEAD",
+     "CAPITAL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CHAIN",
+    "not": "Items of jewellery"
+   },
+   {
+    "tile": "LOVE",
+    "not": "___ LETTER"
+   }
+  ],
+  "note": "run 9 spare, passed cold solve but flat; its LOVE/LOVE LETTER crossover is also in 190's LOVE ___, so use 60+ days from 190"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "garden",
+   "athletics",
+   "sport",
+   "pretending"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Garden tools",
+    "members": [
+     "SPADE",
+     "FORK",
+     "HOE",
+     "RAKE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Pretend",
+    "members": [
+     "FEIGN",
+     "FAKE",
+     "SHAM",
+     "ACT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Field events",
+    "members": [
+     "HIGH JUMP",
+     "LONG JUMP",
+     "POLE VAULT",
+     "SHOT PUT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can call",
+    "members": [
+     "BLUFF",
+     "SHOTS",
+     "HALT",
+     "ELECTION"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SPADE",
+    "not": "Things you can call"
+   },
+   {
+    "tile": "BLUFF",
+    "not": "Pretend"
+   }
+  ],
+  "note": "run 10, passed cold solve (first solver fair and good; after KID -> ACT re-solved fair but flat: Field events free, SPADE dies on counting); Things you can ___ idea: space from other things-you-can puzzles"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "other",
+  "shape": "B",
+  "themes": [
+   "stealing",
+   "maths",
+   "transport"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Transport goods",
+    "members": [
+     "FREIGHT",
+     "HAUL",
+     "CONVEY",
+     "CART"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Branches of mathematics",
+    "members": [
+     "ALGEBRA",
+     "GEOMETRY",
+     "CALCULUS",
+     "STATISTICS"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Stolen goods",
+    "members": [
+     "LOOT",
+     "BOOTY",
+     "SWAG",
+     "SPOILS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can jump",
+    "members": [
+     "GUN",
+     "QUEUE",
+     "SHIP",
+     "BAIL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SHIP",
+    "not": "Transport goods"
+   },
+   {
+    "tile": "HAUL",
+    "not": "Stolen goods"
+   }
+  ],
+  "note": "run 10 spare, passed cold solve (fair and good); Things you can jump; its Transport goods/Stolen goods chain is the strength; space from other things-you-can puzzles"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "crossing",
+   "birds",
+   "music",
+   "draws"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Seabirds",
+    "members": [
+     "GANNET",
+     "GUILLEMOT",
+     "CORMORANT",
+     "PUFFIN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Neck and neck",
+    "members": [
+     "EVEN",
+     "SQUARE",
+     "TIED",
+     "EQUAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Tempo markings",
+    "members": [
+     "ALLEGRO",
+     "ADAGIO",
+     "LARGO",
+     "PRESTO"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ CROSSING",
+    "members": [
+     "ZEBRA",
+     "LEVEL",
+     "BORDER",
+     "CHANNEL"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PUFFIN",
+    "not": "___ CROSSING"
+   },
+   {
+    "tile": "LEVEL",
+    "not": "Neck and neck"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (tempos and seabirds obvious, PUFFIN decoy never bites); its Neck and neck group is near AS1's Not bumpy (254)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "language",
+   "anger",
+   "hospital",
+   "banking"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Angry",
+    "members": [
+     "IRATE",
+     "LIVID",
+     "FUMING",
+     "SHIRTY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Hospital staff",
+    "members": [
+     "MATRON",
+     "SURGEON",
+     "MIDWIFE",
+     "ORDERLY"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Offered by a bank",
+    "members": [
+     "MORTGAGE",
+     "OVERDRAFT",
+     "ISA",
+     "LOAN"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___WORD",
+    "members": [
+     "CROSS",
+     "PASS",
+     "BUZZ",
+     "WATCH"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CROSS",
+    "not": "Angry"
+   },
+   {
+    "tile": "LOAN",
+    "not": "___WORD"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (___WORD stock, BUZZ/WATCH/PASS give it away; hospital group free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "B",
+  "themes": [
+   "tv",
+   "tea",
+   "tables",
+   "panic"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "British sitcoms",
+    "members": [
+     "BLACKADDER",
+     "PORRIDGE",
+     "RED DWARF",
+     "THE OFFICE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "State of panic",
+    "members": [
+     "TIZZY",
+     "LATHER",
+     "DITHER",
+     "STEW"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Parts of a table",
+    "members": [
+     "LEG",
+     "TOP",
+     "DRAWER",
+     "FLAP"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "TEA ___",
+    "members": [
+     "LEAF",
+     "TOWEL",
+     "CHEST",
+     "COSY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "LEAF",
+    "not": "Parts of a table"
+   },
+   {
+    "tile": "FLAP",
+    "not": "State of panic"
+   }
+  ],
+  "note": "run 10 spare, passed cold solve but flat (no wordplay; sitcoms free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "B",
+  "themes": [
+   "films",
+   "children",
+   "allotment",
+   "make-up",
+   "garden"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Small child",
+    "members": [
+     "NIPPER",
+     "SPROG",
+     "BAIRN",
+     "MUNCHKIN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Make-up",
+    "members": [
+     "MASCARA",
+     "BLUSHER",
+     "LIPSTICK",
+     "EYELINER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "On an allotment",
+    "members": [
+     "SHED",
+     "WATER BUTT",
+     "COMPOST",
+     "BARROW"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Characters in The Wizard of Oz",
+    "members": [
+     "SCARECROW",
+     "TIN MAN",
+     "LION",
+     "TOTO"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MUNCHKIN",
+    "not": "Characters in The Wizard of Oz"
+   },
+   {
+    "tile": "SCARECROW",
+    "not": "On an allotment"
+   }
+  ],
+  "note": "run 10, passed cold solve but flat (Wizard of Oz set is a quick way in; make-up free)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "anagram",
+  "shape": "B",
+  "themes": [
+   "elements",
+   "science",
+   "church",
+   "supermarket",
+   "anniversaries",
+   "weddings"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Wedding anniversaries",
+    "members": [
+     "DIAMOND",
+     "GOLDEN",
+     "RUBY",
+     "PEARL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "In a church",
+    "members": [
+     "PEW",
+     "FONT",
+     "ALTAR",
+     "AISLE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a supermarket",
+    "members": [
+     "TROLLEY",
+     "CHECKOUT",
+     "BASKET",
+     "TILL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a chemical element",
+    "members": [
+     "ORGAN",
+     "NONE",
+     "SLIVER",
+     "ADORN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ORGAN",
+    "not": "In a church"
+   },
+   {
+    "tile": "AISLE",
+    "not": "In a supermarket"
+   }
+  ],
+  "note": "run 11 draft, passed cold solve (fair and good); held back because its ORGAN->ARGON trap repeats the instrument anagrams (265) trick; run 12 also has element anagrams (G326), so keep 60+ days from both"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "letter",
+  "shape": "B",
+  "themes": [
+   "books",
+   "add-letter-front",
+   "fireside",
+   "farm birds",
+   "cricket"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "By the hearth",
+    "members": [
+     "GRATE",
+     "POKER",
+     "TONGS",
+     "BELLOWS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Farmyard birds",
+    "members": [
+     "HEN",
+     "GOOSE",
+     "TURKEY",
+     "BANTAM"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In a game of cricket",
+    "members": [
+     "MAIDEN",
+     "YORKER",
+     "DUCK",
+     "GOOGLY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the front for part of a book",
+    "members": [
+     "LOT",
+     "OVER",
+     "PINE",
+     "AGE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "OVER",
+    "not": "In a game of cricket"
+   },
+   {
+    "tile": "DUCK",
+    "not": "Farmyard birds"
+   }
+  ],
+  "note": "run 11 draft, passed cold solve (fair and good); held back as a fourth add-a-letter-front; solver nit: PLOT is part of the story, so consider \"something in a book\""
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "sitcoms",
+   "tv",
+   "army",
+   "pizza",
+   "spain"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Spanish cities",
+    "members": [
+     "SEVILLE",
+     "MALAGA",
+     "VALENCIA",
+     "MADRID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Army officer ranks",
+    "members": [
+     "MAJOR",
+     "COLONEL",
+     "BRIGADIER",
+     "LIEUTENANT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pizza toppings",
+    "members": [
+     "PEPPERONI",
+     "ANCHOVY",
+     "OLIVE",
+     "PINEAPPLE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Fawlty Towers characters",
+    "members": [
+     "BASIL",
+     "SYBIL",
+     "MANUEL",
+     "POLLY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MAJOR",
+    "not": "Fawlty Towers characters"
+   },
+   {
+    "tile": "BASIL",
+    "not": "Pizza toppings"
+   }
+  ],
+  "note": "run 11 draft D, passed cold solve but fair but flat (no wordplay; Spanish cities free); Fawlty Towers decoy set with MAJOR and BASIL traps"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "muppets",
+   "tv",
+   "salads",
+   "parties",
+   "drums"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Parts of a drum kit",
+    "members": [
+     "SNARE",
+     "CYMBAL",
+     "HI-HAT",
+     "TOM-TOM"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Salads",
+    "members": [
+     "CAESAR",
+     "NICOISE",
+     "COLESLAW",
+     "CAPRESE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "PARTY ___",
+    "members": [
+     "POPPER",
+     "PIECE",
+     "BAG",
+     "ANIMAL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Muppets",
+    "members": [
+     "KERMIT",
+     "GONZO",
+     "BEAKER",
+     "WALDORF"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ANIMAL",
+    "not": "Muppets"
+   },
+   {
+    "tile": "WALDORF",
+    "not": "Salads"
+   }
+  ],
+  "note": "run 12 drafter D, candidate for 347, passed cold solve (two solvers, fair and good); Muppets decoy set with ANIMAL (PARTY ___) tempting in and WALDORF (Salads) out; label must say Parts of a drum kit"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "chinese zodiac",
+   "animals",
+   "fireworks",
+   "gymnastics",
+   "money slang"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Salad leaves",
+    "members": [
+     "ROCKET",
+     "WATERCRESS",
+     "SPINACH",
+     "RADICCHIO"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Gymnastics apparatus",
+    "members": [
+     "BEAM",
+     "RINGS",
+     "BARS",
+     "HORSE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Sums of money in slang",
+    "members": [
+     "QUID",
+     "FIVER",
+     "TENNER",
+     "GRAND"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Animals of the Chinese zodiac",
+    "members": [
+     "MONKEY",
+     "DRAGON",
+     "RABBIT",
+     "ROOSTER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MONKEY",
+    "not": "Sums of money in slang"
+   },
+   {
+    "tile": "HORSE",
+    "not": "Animals of the Chinese zodiac"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers: four plain lists); Chinese zodiac with HORSE and MONKEY crossovers"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "senses",
+   "smells",
+   "law",
+   "fabrics"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Stink",
+    "members": [
+     "REEK",
+     "PONG",
+     "HUM",
+     "SMELL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fabrics",
+    "members": [
+     "TWEED",
+     "DENIM",
+     "VELVET",
+     "SATIN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Court proceedings",
+    "members": [
+     "TRIAL",
+     "INQUEST",
+     "APPEAL",
+     "SENTENCING"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "The five senses",
+    "members": [
+     "SIGHT",
+     "HEARING",
+     "TASTE",
+     "TOUCH"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SMELL",
+    "not": "The five senses"
+   },
+   {
+    "tile": "HEARING",
+    "not": "Court proceedings"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers); five senses with SMELL and HEARING crossovers"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "decoy",
+  "shape": "INTO",
+  "themes": [
+   "deadly sins",
+   "anger",
+   "rainforest",
+   "mixed drinks"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Anger",
+    "members": [
+     "FURY",
+     "RAGE",
+     "IRE",
+     "SPLEEN"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Rainforest animals",
+    "members": [
+     "JAGUAR",
+     "TOUCAN",
+     "TAPIR",
+     "SLOTH"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Caribbean islands",
+    "members": [
+     "JAMAICA",
+     "BARBADOS",
+     "TRINIDAD",
+     "ANTIGUA"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "The seven deadly sins",
+    "members": [
+     "PRIDE",
+     "ENVY",
+     "WRATH",
+     "GLUTTONY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "WRATH",
+    "not": "Anger"
+   },
+   {
+    "tile": "SLOTH",
+    "not": "The seven deadly sins"
+   }
+  ],
+  "note": "run 12 spare, passed cold solve but fair but flat (two solvers: SLOTH/WRATH is a worn trap)"
+ },
+ {
+  "serial": 0,
+  "band": "medium",
+  "r4kind": "fill",
+  "shape": "CHAIN",
+  "themes": [
+   "streets",
+   "places",
+   "shoes",
+   "pack animals",
+   "colours"
+  ],
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Shoe styles",
+    "members": [
+     "BROGUE",
+     "LOAFER",
+     "PUMP",
+     "MULE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Beasts of burden",
+    "members": [
+     "DONKEY",
+     "OX",
+     "LLAMA",
+     "CAMEL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Shades of beige",
+    "members": [
+     "FAWN",
+     "ECRU",
+     "BISCUIT",
+     "OATMEAL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___ STREET",
+    "members": [
+     "BAKER",
+     "FLEET",
+     "SESAME",
+     "EASY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "MULE",
+    "not": "Beasts of burden"
+   },
+   {
+    "tile": "CAMEL",
+    "not": "Shades of beige"
+   }
+  ],
+  "note": "run 12 draft, passed cold solve but fair but flat (two solvers: ___ STREET found by elimination)"
  }
 ]

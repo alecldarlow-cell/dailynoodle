@@ -22,7 +22,7 @@
    together. None is linked to a name, email or IP address.
 
    Automatic events
-     all pages   page_view   {pv, topic, kind, new, ref, screen, [via], [app]}
+     all pages   page_view   {pv, topic, kind, new, ref, screen, seen, [via], [app]}
                  page_exit   {pv, secs, depth, [started, ended]}   each time the page is hidden (running totals)
      front pages card_click  {to, pos, topic, searched}
      articles    read_depth  {pv, pct: 25|50|75|100}
@@ -38,6 +38,16 @@
    headless browser or page tester. Crawlers that hide it still get through;
    the admin page hides "one-page readers" for those. The browser tests in
    tools/tests clear the webdriver flag so they still see the events.
+
+   A person first (20 Dec 2026, #258, Alec's option 2): crawlers that hid
+   themselves walked the Archive and puzzle pages on 3-4 and 14 Dec, each
+   load counted as a new reader. Nothing is sent until the page shows a
+   person: a tap, key, wheel or touch ('act'); the page on screen for
+   HUMAN_MS in all ('time'); or the page hidden or left after it was on
+   screen ('exit', sent with that page_exit). Inside the app it is at once
+   ('app'). page_view carries which one as `seen`. A page that is never on
+   screen sends nothing, and one closed without a pagehide before any of
+   these (what those crawlers did) sends nothing either.
 
    Never sent: names, emails, IP addresses, answers, keystrokes.
    Opt-out: the "Don't record my visits" button in any footer, or a browser
@@ -183,6 +193,23 @@
   }
   try { window.dnMove = { importData: importData }; } catch (e) {}
 
+  /* What a link may bring (5 Dec 2026, security review). A #dnmove= link can come from
+     anyone, so only puzzle and game saves and streaks (digi-…), the Lab answers shown on
+     this device and the tracker id are taken from it. Never a sign-in session
+     (noodle-sync-…), a setting (digi.optout) or the league identity outside b, which
+     adoptBoard never swaps silently. Sign-in sync calls importData itself, with the
+     account's own documents, and is not filtered here. */
+  var LINK_KEY = /^digi-[a-z0-9-]{1,40}$/,
+      LINK_ALSO = { 'noodle-lab-votes-v1': 1, 'lk_meta_v3': 1, 'lk_run_v3': 1, 'campfire-watch-bests-v1': 1 };
+  function linkData(d){
+    var out = {}, k;
+    for (k in d) {
+      if (!Object.prototype.hasOwnProperty.call(d, k) || typeof d[k] !== 'string') continue;
+      if (k === 'digi.aid' ? /^[0-9a-f-]{36}$/i.test(d[k]) : (LINK_KEY.test(k) || LINK_ALSO[k] === 1)) out[k] = d[k];
+    }
+    return out;
+  }
+
   try {
     if (location.hash.indexOf(TAG) !== 0) return;
     var p = parse(b64d(location.hash.slice(TAG.length)));
@@ -199,7 +226,7 @@
           localStorage.setItem('digi.aid.prev', JSON.stringify(prev.slice(-5)));
         }
       } catch (e) {}
-      importData(p.d, p.b);
+      importData(linkData(p.d), p.b);
     }
     window.DN_MOVING = true;
     history.replaceState(null, '', location.pathname + location.search + ((p && typeof p.h === 'string') ? p.h : ''));
@@ -218,7 +245,7 @@
 
   /* ---------- storage (every access guarded) ---------- */
   function get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function set(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function del(k){ try { localStorage.removeItem(k); } catch (e) {} }
 
   function uuid(){
@@ -247,13 +274,18 @@
   })();
 
   /* ---------- identity ---------- */
-  var isNew = false;
+  // A browser that won't keep localStorage (Safari with all cookies blocked, a
+  // sandboxed frame) reads nothing back, so until 2 Dec 2026 every event got a
+  // new reader and session: one page load became two to five "new readers", most
+  // of them sending only page_exit (#222). Ids this page couldn't store are kept
+  // here for the rest of the page load. Where storage works nothing changes.
+  var isNew = false, memA = '', memS = '', memLast = 0;
   function ids(){
-    var a = get('digi.aid');
-    if (!a) { a = uuid(); set('digi.aid', a); isNew = true; }
-    var s = get('digi.sid'), last = +get('digi.last') || 0, now = Date.now();
-    if (!s || now - last > IDLE) { s = uuid(); set('digi.sid', s); }
-    set('digi.last', String(now));
+    var a = get('digi.aid') || memA;
+    if (!a) { a = uuid(); isNew = true; if (!set('digi.aid', a)) memA = a; }
+    var s = get('digi.sid') || memS, last = +get('digi.last') || memLast, now = Date.now();
+    if (!s || now - last > IDLE) { s = uuid(); if (!set('digi.sid', s)) memS = s; }
+    if (!set('digi.last', String(now))) memLast = now;
     return { a: a, s: s };
   }
   var PV = uuid().slice(0, 8);   // this page load
@@ -275,12 +307,14 @@
     } catch (e) { return ''; }
   }
   var PATH = pathOf(location.href);
-  var PTYPE = (PATH.match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|geo-borders|word-tangle|quiz-reckon|logic-tally|logic-tilt|word-redact|word-tumbler|word-cryptic|digi-doku|digi-path)/) || [])[1] || '';
+  var PTYPE = (PATH.match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|geo-borders|word-tangle|quiz-reckon|logic-tally|logic-tilt|word-redact|word-tumbler|word-cryptic|logic-prism|logic-queue|logic-rule|digi-doku|digi-path)/) || [])[1] || '';
   if (PTYPE === 'digi-doku') PTYPE = 'logic-doku';
   if (PTYPE === 'digi-path') PTYPE = 'logic-path';
 
   /* ---------- queue + send ---------- */
   var queue = [];
+  // Why we know a person is here ('act', 'time', 'exit', 'app'); '' sends nothing yet (#258).
+  var person = window.__DN_APP === 2 ? 'app' : '', HUMAN_MS = 2000;
   function track(ev, props, path){
     if (BOT || optedOut()) return;
     var id = ids(), x = {};
@@ -290,7 +324,7 @@
     if (queue.length >= MAX_BATCH) flush();
   }
   function flush(){
-    if (!queue.length) return;
+    if (!person || !queue.length) return;   // held until the page shows a person (below)
     var batch = queue.splice(0, MAX_BATCH);
     try {
       fetch(URL_, {
@@ -341,8 +375,37 @@
   var VIA = viaTag(), APP = inApp();
   if (VIA) pvProps.via = VIA;
   if (APP) pvProps.app = APP;
+  if (person) pvProps.seen = person;
   track('page_view', pvProps);
+  var pvItem = queue.length && queue[queue.length - 1].ev === 'page_view' ? queue[queue.length - 1] : null;
   flush();
+
+  /* ---------- a person, not a crawler (20 Dec 2026, #258) ----------
+     Everything waits in the queue, page_view first, until one of these. */
+  var ACTS = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  var shownAt = document.visibilityState === 'visible' ? Date.now() : 0, shownMs = 0, everShown = !!shownAt, humanT = 0;
+  function personHere(why, quiet){
+    if (person) return;
+    person = why;
+    if (pvItem) pvItem.x.seen = why;
+    clearTimeout(humanT);
+    ACTS.forEach(function(t){ window.removeEventListener(t, onAct, true); });
+    if (!quiet) flush();
+  }
+  function onAct(){ personHere('act'); }
+  function armTimer(){
+    clearTimeout(humanT);
+    if (!person && shownAt) humanT = setTimeout(function(){ personHere('time'); }, Math.max(0, HUMAN_MS - shownMs));
+  }
+  if (!person) {
+    ACTS.forEach(function(t){ window.addEventListener(t, onAct, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', function(){
+      if (person) return;
+      if (document.visibilityState === 'visible') { if (!shownAt) shownAt = Date.now(); everShown = true; armTimer(); }
+      else { if (shownAt) shownMs += Date.now() - shownAt; shownAt = 0; clearTimeout(humanT); }
+    });
+    armTimer();
+  }
 
   /* ---------- time on page + depth, sent once when the page is first hidden ---------- */
   var visibleSince = document.visibilityState === 'visible' ? Date.now() : 0, activeMs = 0, maxDepth = 0, exited = 0;
@@ -352,6 +415,11 @@
   }
   window.addEventListener('scroll', function(){ var d = depthNow(); if (d > maxDepth) maxDepth = d; }, { passive: true });
   function exit(){
+    if (!person) {
+      // Left before anything showed a person: counted now, if it was ever on screen (#258).
+      if (!everShown) { queue.length = 0; return; }
+      personHere('exit', true);
+    }
     if (visibleSince) { activeMs += Date.now() - visibleSince; visibleSince = 0; }
     // Sent every time the page is hidden, with running totals: a reader who
     // switches apps and comes back is counted once, using the largest values.

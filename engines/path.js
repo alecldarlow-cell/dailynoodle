@@ -177,6 +177,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -189,10 +190,30 @@
   const m=/^(\d+):(\d\d)(?::(\d\d))?$/.exec(String(r.t||''));
   return m?(m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]):null;
  }
+ /* What earns gold, in a few words, for the start card's Gold star row (4 Dec 2026, Alec: "just the
+    rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
+    '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
+ const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+ function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
+ /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
+    put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
+    by .dn-gold-row in each engine's css. Each coin gets its own gradient id. */
+ let goldRows=0;
+ function goldRow(type){
+  const t=goldTarget(type);if(!t)return '';
+  const g='dnGoldRow'+(++goldRows);
+  return '<p class="dn-gold-row"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
+   '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBA3"/><stop offset=".45" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs>'+
+   '<circle cx="16" cy="16" r="15.6" fill="url(#'+g+')" stroke="#B07A06" stroke-width=".8"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#A87508" stroke-width="1.2"/>'+
+   '<ellipse cx="11.5" cy="9.8" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-25 11.5 9.8)"/>'+
+   '<path transform="translate(5.2 5.6) scale(.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#5A4300"/></svg>'+
+   '<span><b>Gold star</b> · '+t+'</span></p>';
+ }
  function gold(type,r){
   try{return object(r)&&GOLD[type]?GOLD[type](r):'';}catch(e){return '';}
  }
- return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,roundFor,keepRound,dropRound,mergeRounds};
+ return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,goldTarget,goldRow,roundFor,keepRound,dropRound,mergeRounds};
 });
 /* dn-core:end */
 
@@ -645,7 +666,7 @@ document.getElementById("closeBtn").addEventListener("click",()=>{
   document.getElementById("modal").classList.remove("on");
 });
 document.getElementById("shareBtn").addEventListener("click",()=>{
-  const text = "〰️ Path "+dnNum(PUZZLE.id)+" — "+dnTime(timerEl.textContent)+dnStreak(document.getElementById("statStreak").textContent);
+  const text = "〰️ Path "+dnNum(PUZZLE.id)+dnDay(dnDate())+" — "+dnTime(timerEl.textContent)+dnStreak(document.getElementById("statStreak").textContent);
   if(navigator.share){ navigator.share({text}).catch(()=>{}); }
   else { setMsg(text); document.getElementById("modal").classList.remove("on"); }
 });
@@ -664,7 +685,10 @@ function dnLabel(id){var s=String(id),m=s.match(/·(\d+)$/),n=m?parseInt(m[1],10
 function dnNum(id){const n=parseInt(String(id).split("·").pop(),10);return isNaN(n)?"":"#"+n;}
 function dnTime(t){return String(t||"").trim().replace(/^0+(\d)/,"$1");}
 function dnStreak(n){n=parseInt(String(n||"").replace(/\D/g,""),10)||0;return n>=2?" · 🔥"+n:"";}
-function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";return "〰️ Path "+dnNum(doneId())+" — "+dnTime(t)+dnStreak(doneUI("streakn"));}
+/* #285 (4 Dec 2026): the puzzle's own date after its number, Sweep's style (", 4 Dec"); the page's dn:date, else its file name */
+function dnDay(d){const m=String(d||"").match(/(\d{4})-(\d{2})-(\d{2})/);return m?", "+(+m[3])+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]:"";}
+function dnDate(){return (document.querySelector('meta[name="dn:date"]')||{}).content||location.pathname;}
+function doneText(rec){const t=(/^\d{1,4}:\d{2}$/.test(String(rec.t))?String(rec.t):null)||"0:00";return "〰️ Path "+dnNum(doneId())+dnDay(dnDate())+" — "+dnTime(t)+dnStreak(doneUI("streakn"));}
 function doneCopy(txt,b){
   const said=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Share result";},1600);};
   const fallback=()=>{try{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(ta);ta.select();const ok=document.execCommand&&document.execCommand("copy");document.body.removeChild(ta);said(ok?"Copied ✓":"Copy unavailable");}catch(e){said("Copy unavailable");}};
@@ -711,7 +735,7 @@ function finishSheet(fresh){
     PUZZLE.solution.map((row,r)=>row.map((v,c)=>`<i${giv.has(r+","+c)?' class="giv"':""}><span>${v}</span></i>`).join("")).join("")+`</div>`;
   window.dnFinish.show({type:"path",id:PUZZLE.id,n:parseInt(String(PUZZLE.id).split("·").pop(),10),date:(document.querySelector('meta[name="dn:date"]')||{}).content||"",
     box:"modal",title:"winTitle",hero:"statTime",note,
-    share:{text:()=>"〰️ Path "+dnNum(PUZZLE.id)+" — "+dnTime(timerEl.textContent)+dnStreak(String(state.streak))},
+    share:{text:()=>"〰️ Path "+dnNum(PUZZLE.id)+dnDay(dnDate())+" — "+dnTime(timerEl.textContent)+dnStreak(String(state.streak))},
     stats:[{id:"statStreak",label:"day streak"},{value:Math.max(st.best||0,state.streak||0),label:"best streak"},{value:played,label:"Paths played"}],
     recap:{title:"The path",sub:"The given numbers are shaded.",node:wrap}});
 }

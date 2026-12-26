@@ -452,6 +452,32 @@ test('TALLY-BOARD: a timed puzzle from its first daily, ranked by fastest time; 
   } finally { await db.close(); }
 });
 
+// TUMBLER-BOARD: toolchain/sql/2026-12-21-tumbler-board.sql. Tumbler is the tenth daily from 21 Dec 2026, timed, fastest first.
+test('TUMBLER-BOARD: GIVEN a league WHEN Tumbler rounds are posted THEN daily rounds rank by fastest time and Lab days stay out', async () => {
+  // GIVEN a league on the day after Tumbler's first daily
+  const db = await boardDb({ today: '2026-12-22' });
+  try {
+    const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+    const rpc = async (name, args) => (await q(`select public.${name}(${args.map((_, i) => '$'+(i+1)).join(',')}) as value`, args))[0].value;
+    const one = '00000000-0000-4000-8000-0000000000b1', two = '00000000-0000-4000-8000-0000000000b2';
+    const lg = await rpc('board_create', [one, 'Tumbler league', 'One']);
+    await rpc('board_join', [two, lg.code, 'Two']);
+    // WHEN both finish the first daily and one posts a Lab day
+    const path = 'reports/2026-12-21-word-tumbler-0065.html';
+    assert.equal(await rpc('board_submit', [one, path, 'solved', 61, null, null]), true);
+    assert.equal(await rpc('board_submit', [two, path, 'solved', 24, 999, 3]), true);
+    assert.equal(await rpc('board_submit', [one, 'reports/2026-12-20-word-tumbler-0064.html', 'solved', 30, null, null]), false);
+    // THEN the fastest ranks first, stray score and mistakes aren't kept, and the Lab day never landed
+    const day = await rpc('board_day', [one, lg.code, 'tumbler', '2026-12-21']);
+    assert.deepEqual(day.ranked.map(r => [r.rank, r.nick, r.secs, r.score, r.mistakes]), [[1, 'Two', 24, null, null], [2, 'One', 61, null, null]]);
+    assert.equal((await q("select count(*)::int as n from board.results where ptype = 'tumbler'"))[0].n, 2);
+    // AND the overall table counts it with the other dailies, and a solve in under 3 seconds is refused
+    const all = await rpc('board_overall', [one, lg.code, '2026-12-21']);
+    assert.ok(JSON.stringify(all).includes('Two'), 'Tumbler counts in All puzzles');
+    await assert.rejects(() => rpc('board_submit', [one, 'reports/2026-12-22-word-tumbler-0066.html', 'solved', 2, null, null]), /bad_result/);
+  } finally { await db.close(); }
+});
+
 // ADMIN-ARCHIVE-01: the admin page's Archive and stats panel (6 Nov 2026), on the live admin definitions.
 test('ADMIN-ARCHIVE-01: weekly archive and stats counts, admin only, excluded readers left out', async t => {
   const db = new PGlite();

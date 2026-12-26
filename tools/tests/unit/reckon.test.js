@@ -85,3 +85,21 @@ test('the engine has a chip for every Ballpark pack', () => {
   const have = [...slice(ENGINE, 'const PACKS={', '\n};').matchAll(/^ (\w+):\{n:/gm)].map(m => m[1]);
   for (const p of R.BANK.packs) assert.ok(have.includes(p.k), 'chip for ' + p.k);
 });
+
+test('RECKON-EXTRA-01: GIVEN the Reckon-only facts WHEN one is marked hard THEN it is in the bank but never counts as easy, and every one carries a source', () => {
+  const extra = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/reckon-extra-facts.json'), 'utf8')).facts;
+  let hard = 0;
+  for (const [k, list] of Object.entries(extra)) list.forEach((x, n) => {
+    const id = `${k}:r${n}`; assert.ok(R.BY_ID.has(id), id);
+    assert.equal(R.EASY.has(id), !x.hard, id); assert.ok(x.source, id + ' has no source'); if (x.hard) hard++;
+  });
+  assert.ok(hard > 0, 'some are marked hard');
+});
+
+test('RECKON-LEDGER-01: GIVEN every forthcoming Reckon THEN each fact it asks is in the fact-check ledger', () => {
+  const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'toolchain/reckon-factcheck-ledger.json'), 'utf8')).facts;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+  const missing = new Set();
+  for (const f of files) if (f.slice(0, 10) > today) for (const q of read(path.join(ROOT, 'reports', f)).qs) if (!ledger[q.f]) missing.add(q.f);
+  assert.deepEqual([...missing], []);
+});

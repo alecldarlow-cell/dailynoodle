@@ -32,6 +32,30 @@
   [
    299,
    347
+  ],
+  [
+   137,
+   137
+  ],
+  [
+   141,
+   180
+  ],
+  [
+   181,
+   220
+  ],
+  [
+   221,
+   260
+  ],
+  [
+   261,
+   300
+  ],
+  [
+   301,
+   347
   ]
  ],
  "plan": [
@@ -88,6 +112,60 @@
    ],
    "status": "done",
    "note": "seam check only: R6 and theme spacing across every batch boundary; fix by swapping forthcoming puzzles; then the final report. Done 28 Oct 2026: R6 had no breaks over 75-347 (seams included). Theme spacing: 75-134 had no theme tags, so they were tagged (themes added to link-075-081, 082-101, 102-134 records) and the whole run checked as one sequence. Fixed by 9 swaps of forthcoming puzzles (18 serials, all 83+; no puzzle rewritten; holiday pins kept): 100/103 both hidden fish, 3 days apart (103 to 295); 101/102 young and baby animals on consecutive days (102 to 343); 296/302 painters 6 days apart, 213/215 Greek myths 2 days apart (215 Alice/myths to 296, painter anagram to 215); 93/94 transport and 94/97 card games (94 to 231); 89/90 birds (90 to 169); 103/105 bathroom (with 103); 117/121 dances (121 to 189); 98/104/111 boats (104 to 315); 113/119 islands (119 to 101); 298/301 birds (298 to 319). Swaps: 90-169, 94-231, 101-119, 102-343, 103-295, 104-315, 121-189, 215-296, 298-319. Left as is: 76/78 fruit and 77/82 shoes (released or too close to edit), 132/139 Christmas (seasonal, deliberate), 129/137 rivers, 129/138 birds, 131/140 countries, 292/300 dogs (8-9 days, loose). Gate, smoke test (all 18), registry comparison and content --all passed."
+  },
+  {
+   "run": 7,
+   "range": [
+    137,
+    137
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 29 Nov 2026: Link 137 rewritten (23 Dec: 'Add a letter to the front for a nativity word' ANGER/TABLE/TAR/OLD; traps TABLE -> Furniture, RIB -> rank 4 via CRIB; Poets and Cuts of beef clean). 4 candidates drafted, all passed the cold solve; Christmas homophones (fair and good) and SECRET ___ (flat) to reserves; the snowman/vessel reversal went to 145. Cold solve of Links 117 and 123 (#200): both fair and good, single solution (123 at the easy end); kept as they are."
+  },
+  {
+   "run": 8,
+   "range": [
+    141,
+    180
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 29 Nov 2026, the same night as run 7: 40 published, 39 rewritten, 177 kept (passes R8/R9, cold solve fair and good). Every one has two traps. Pins: 146 New Year's Day (FIRST ___ with an At New Year group), 170 Burns Night (Things you can address: HAGGIS, with Scottish food and drink). 45 drafted (39 + 6 spares). Dropped at the editor's check: Things you can surf and Things you can strike, each written by two drafters (one of each kept, 179 and 142); hidden trees (PLANE/TEAK repeat 143's tree anagrams); two spares (two LEOs; KING twice). Fixed at the editor's check: sports-kit homophones TEA -> BALE (159 has the TEE/tea pun), LONG ON -> SLIP, IRIS -> DAHLIA (Iris is a Greek goddess, 171), CROWD -> NATION (170), FINE PRINT -> PALM (161), 175's weights group -> ROLLING ___ (STONE as a weight twice with 149), 163's Seats -> In a park (shared 3 with 179's Seats). Failed cold solve and dropped: Lose the first letter for things at school (CHUNK/HUNK against SLAB/LAB, second solution), Add a letter to the front for shopping words (TILL/PRICE/AISLE/CASH not found). Fixed after the cold solve: 178's Conjunctions clashed by name with 145's; now Conifers with PINE -> SPINE, re-solved clean. Spares used: vegetable add-a-letter (167), ___ TRIP (162), European city anagrams (180); reserve used: ___BACK (158, removed from reserves.json). Kept though flat: 173 ___ TABLE, 163 period-of-time add-a-letter. Kinds: fill 10, anagram 7 (with 177), hidden 6, other 5, homophone 5, letter 5, reversal 2; R6 checked over 128-196 on the live pages. Seam note for run 9: toolchain/link-batches still holds the old records for every re-edited serial (link-135-174, link-175-214, ...), and link-order.js counts them all, so 'before' double counts; this run ordered with a scratch copy fed one record per serial matched to the live page. Watch for run 9: 187 'Lose the last letter for a music genre' (ROCKY, FOLKS) is 7 days after 180's Kinds of music (FOLK, ROCK); 181 Joints is 3 days after 178's body-part rank 4; 182 hidden vegetables vs 167 vegetable add-a-letter."
+  },
+  {
+   "run": 9,
+   "range": [
+    181,
+    220
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 30 Nov 2026: 40 published, 39 rewritten, 188 kept (passes R8/R9, cold solve fair and good). Two traps each except 215 (hidden star signs) and 187 (RED ___), which have three. Pins: 185 Shrove Tuesday (Things you can toss, with Pancake toppings and Made with batter), 190 Valentine's Day (LOVE ___; fair but flat, kept for the day), 205 St David's Day (WELSH ___ with Legendary beasts and Vocal ranges), 208 World Book Day, Thu 4 Mar 2027 (hidden kinds of story, with Famous bears and the Hundred Acre Wood), 211 Mothering Sunday (MOTHER ___). 50 drafted (39 + 6 spares from three drafters, then 5 replacements from a fourth). Dropped at the editor's check: toy add-a-letter written twice (drafter C's copy; its darts group also shared 3 with 205's), a sailing reversal (KEEL/LEEK both ways with the food reversal), Sound like languages (the POLISH/Pole nationality trick was in three drafts). Fixed at the editor's check: YORKSHIRE -> PAKORA (not made with batter on its own), repeated tiles SWEET-TALK/SALMON/TABLE/DREAD/WHISTLE, two 'Nationalities' groups (the house-homophone puzzle's became NAIL ___, 200), a Scoundrel group in the Mothering Sunday puzzle repeating another draft's Rotter (now Dog commands), CHROME -> COPPER. Failed cold solve: Rearrange for a computer command (VIRUS/PARASITE could swap between 'Can cause infection' and 'Found online'; dropped), Things you can book (FLIGHT/TABLE/PLAYER/CHARM all lose a first letter to make words, a second solution; CHARM -> CHAT UP, re-solved clean, 202). Fixed after the cold solve: RADIO ___ (The Voice is a newspaper; VOICE -> VENT, re-solved, still flat), RED ___ (flat; Mountain chains -> Royal Navy ranks with ADMIRAL tempting out, re-solved fair and good), feelings lose-a-letter (THUMP -> HUMP as in 'the hump' was a near second solution; THUMP -> BASH, re-solved clean). Dropped as fair but flat (to reserves): Sound like desserts, Things you can set, Peter Pan characters, RADIO ___, ___ LETTER; the fourth drafter's five chain-shaped puzzles replaced them and all solved cold fair and good. Car-parts homophones (fair and good) also to reserves. Kinds: hidden 7, anagram 7 (with 188), fill 7, letter 6, other 5, homophone 5, reversal 3. Ordered with a scratch copy of link-order.js fed one record per serial matched to the live page (the run-8 seam workaround); no R6 break with 175-180 or live 221-226; theme tags and pins kept sport off the seam with 180's Bat-and-ball games and Toy Story (193) clear of 225's Snow White's dwarfs. Watch for run 10: 220 has Nationalities, Motor racing terms, Cathedral cities, ___FALL; 219 hidden deer with Rain heavily and Brimmed hats; 218 Magic Roundabout, ___ TALK, Kinds of oil, fabric anagrams; 217 owls, farmyard buildings, Things you can sink; 216 pink, beauty salon, MILK ___; 212 hidden meats (keep food wordplay off 221-222). Solvers again said the two-trap template (one wordplay group, two single crossovers, one clean group) is learnable; chains (a tile from group 1 tempting into 2, one from 2 into 3) solved best."
+  },
+  {
+   "run": 10,
+   "range": [
+    221,
+    260
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 1 Dec 2026: 40 published, 38 rewritten; 223 (Things with a mouth, now 235) and 231 (add a letter for transport, now 257) kept: both pass R8/R9 and solved cold fair and good; moved to new dates for spacing. Two traps each. Pins: 221 St Patrick's Day (Rearrange for an Irish county, with GREEN ___), 230 Good Friday (Things you can cross, In a hot cross bun), 232 Easter Sunday (___ EGG, EASTER tempting out of Christian festivals; fair but flat, kept for the day), 236 April Fools' Day (FOOL'S ___ with Practical jokes), 258 St George's Day (a Shakespeare character hides in each, with the St George legend). 47 drafted (38 + 6 spares from three drafters, then 3 from a fourth). Dropped at the editor's check: Sound like English towns and Things you can blow, each written by two drafters (one of each kept, 248 and 238). Fixed at the editor's check: the transport-reversal puzzle (223) had a free Seasons group and an Imperial units group repeating 243's answers (now tides / Understand / Units of length with a FATHOM chain); Spring flowers in both 232 and 236 (236 now Practical jokes); Garden tools twice (224 now Knitting words); Coiled was untrue of WRAPPED (246 now Twisted round). Failed the cold solve: In Scooby-Doo (CARROT/BEETROOT could swap between ___ CAKE and Root vegetables via beetroot cake; also flat; dropped). Fixed after the cold solve and re-solved: GROOM -> SCHOOL in Train someone (233). Dropped as fair but flat: ___ CROSSING, ___WORD, Things you can call (re-solved flat after KID -> ACT), Wizard of Oz, TEA ___ (all to reserves). Spares used: hidden trees (231), film anagrams (234), Things you can plant (254); drafter D: girl's-name reversals (227), ___WOOD (260). Kinds: anagram 7, hidden 7, fill 6, letter 6, other 6, homophone 5, reversal 3. Ordered with a scratch copy of link-order.js fed one record per serial matched to the live page (215-220, 261-266); the scratch file must be named link-SSS-EEE.json or link-order ignores it and checks no seam. No R6 break; the five Things you can puzzles sit 5-8 days apart, off the seams with 217 (sink) and 261 (catch). Watch for run 11: 254 Things you can plant (UK radio stations, Not bumpy), 255 ___ REVOLUTION (rainbow colours, Cowardly, ancient wonders), 256 plant-part homophones, 257 cards/tennis/endearments with add-a-letter transport, 258 hidden Shakespeare, 259 lose-a-letter kitchen (school staff, bridge, ___ CHECK), 260 ___WOOD (deserts, Lazy person, shoes). Solvers again said the skeleton (one free plain list, two groups joined by a two-meaning tile, three obvious rank-4 members plus one borrowed) is learnable; hide one or two rank-4 members inside a plausible decoy group more often."
+  },
+  {
+   "run": 11,
+   "range": [
+    261,
+    300
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 2 Dec 2026: 40 published, 39 rewritten; 295 (Hidden fish) kept (passes R8/R9, solved cold fair and good; moved to 294). Two traps each. Pins: 268 early May bank holiday (May Day folk customs, Forms of industrial action, Backwards a thing to eat), 296 spring bank holiday (Beach kit with Sound like famous scientists). 53 drafted (38 + 7 spares from three drafters, then 6 from a fourth, plus the two passing live Links). Dropped at the editor's check: ___ ISLAND (repeated the meal homophones' MAROON/STRAND/DESERT trick; Shades of red twice), ___WORD (flat in run 10), two spares duplicating Garden tools and a bowling group. Failed the cold solve: live 299 (IRON reversed is NORI, a second solution; IRON -> GLOVE re-solved clean, then used in run 12 for variety), Things you can pitch (PING-PONG or POOL could finish OLYMPIC ___; dropped). Fixed and re-solved by two solvers each: hidden toys (JEEPERS -> BLIMEY), chocolate anagrams (OPTIC/Topic -> MAID/Daim), bird anagrams (BANGOR is a city -> BARRY). Dropped as fair but flat: Cluedo, furniture add-a-letter, Fawlty Towers (to reserves). Held back for variety (to reserves): element anagrams (ORGAN/ARGON repeated 265's trick), book-part add-a-letter (a fourth add-a-letter-front). Kinds: hidden 7, fill 7, other 6, letter 6, anagram 5, homophone 4, reversal 3, decoy 2. Ordered with a scratch copy of link-order.js fed the live 255-260 and 301-306 (file link-255-306.json); pins kept the meal homophones, add-a-letter-front and lose-first-letter puzzles 8+ days from 256/257/259, and reversals, homophones and Things you can about 10 days apart. Watch for run 12: 294 Hidden fish (cheese, Somerset), 295 DOCTOR ___ (Sherlock Holmes, question words), 296 scientists homophones (beach, boxing), 297 Things you can jump (cricket, garden tools), 298 TITLE ___ (field events, rugby, brawl), 299 bird anagrams (cattle, knitwear, Welsh towns), 300 add-a-letter-front cooking (kitchen utensils, artists' media)."
+  },
+  {
+   "run": 12,
+   "range": [
+    301,
+    347
+   ],
+   "status": "done",
+   "note": "R8/R9 re-edit (Alec, 29 Nov 2026; #226). Done 2 Dec 2026, the same night as run 11 (Alec asked mid-run for more agents and more edits): 47 published, the last Link in the stock. 44 new drafts, the live 330 kept (passes R8/R9, solved cold fair and good; now 309), and two run-11 candidates that solved cold fair and good: the old 299 garden reversal with IRON -> GLOVE (322) and a hidden-dance spare (303). The live 318 was not kept (its LOOP reversal repeated 289's 29 days earlier). Two traps each. Pins: 316 Father's Day (___FATHER with Father, informally), 317 midsummer (LONG ___ with Times of day); the tennis homophones sit at 321, the week Wimbledon starts. Drafted: 53 from four drafters (E-H, 11-12 each plus 2 spares), then 2 candidates for 347 from drafter D. Dropped at the editor's check: hidden school subjects (APPOSITE hides IT, a possible second solution; GERMANE repeated the language puzzle's trick), game anagrams (FLOG and PANS repeated 289's game reversal), a second Cluedo, two spares. Fixed at the editor's check: clean groups the four drafters duplicated (four gemstone groups, two each of Fireworks, Kinds of orange, Classic board games, Snooker terms and coffee) replaced, three replacements re-done after the gate found them too close to live groups; SKIPPER/KIPPER used both ways (KIPPER -> LUMBER in the jobs puzzle); HYMN is not a homophone of hem (-> PEARL/purl, label needlework); COS and ROMAINE are one lettuce (-> BUTTERHEAD); DUMB -> PSYCH (Dumbo was in another puzzle's Disney films). Cold solve: every puzzle by two independent solvers; none unfair. Dropped as fair but flat by both: ___ STREET, Chinese zodiac, the five senses, the seven deadly sins (to reserves), FAIRY ___ (soft LIQUID/DUST swap), Things you can carve (run-11 draft after a fix). Muppets (fair and good) to reserves as the second 347 candidate. Split verdicts (one good, one flat), kept: DOUBLE ___ (327), Only Fools and Horses (323), hidden children's authors (343). Label fixed after the solve: Types of coffee -> Coffee drinks (ARABICA is a type of coffee). Kinds: hidden 9, fill 9, letter 9, anagram 7, other 5, homophone 4, decoy 2, reversal 2. Ordered with a scratch copy of link-order.js fed only the new link-261-300.json for the seam; pins and theme tags kept the food wordplay, add-a-letter-front, tennis, cream, fish-shop, Disney and reversal puzzles 9+ days apart and off run 11's 300 (add-a-letter-front cooking). Solvers again said the INTO template (one easy group of five, the spare going to the wordplay group) is learnable; chains solved best."
   }
  ]
 }

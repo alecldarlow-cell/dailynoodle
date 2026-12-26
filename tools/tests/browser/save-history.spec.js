@@ -11,7 +11,7 @@ for(const type of ['borders','tangle'])test('SAVE-TABS: '+type+' retains both re
   const a=await H.open(browser,files[0],{ctx,time:'2026-10-19T12:00:00Z'});
   const b=await H.open(browser,files[1],{ctx,time:'2026-10-19T12:00:00Z'});
   const idA=await a.p.evaluate(()=>window.DN_PUZZLE.id),idB=await b.p.evaluate(()=>window.DN_PUZZLE.id);
-  const finish=p=>type==='borders'?play.borders(p,{wrong:[],hint:[]}):play.tangle(p,{n:1});
+  const finish=p=>type==='borders'?play.borders(p,{wrong:[],hint:[],brisk:true}):play.tangle(p,{n:1});
   await finish(a.p);
   const first=await a.p.evaluate(key=>JSON.parse(localStorage.getItem(key)), 'digi-'+type+'-v1');
   expect(first.done[idA]).toBeTruthy();

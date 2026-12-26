@@ -1,0 +1,971 @@
+[
+ {
+  "serial": 114,
+  "band": "medium",
+  "r4kind": "hidden",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Snooker balls",
+    "members": [
+     "RED",
+     "BLACK",
+     "BLUE",
+     "PINK"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "On a football team",
+    "members": [
+     "STRIKER",
+     "WINGER",
+     "FULL BACK",
+     "MIDFIELDER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "EGG ___",
+    "members": [
+     "CUP",
+     "TIMER",
+     "BOX",
+     "SHELL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A body part hides in each",
+    "members": [
+     "HEARSAY",
+     "FARMER",
+     "LEGEND",
+     "BROWNIE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "BROWNIE",
+    "not": "Snooker balls"
+   },
+   {
+    "tile": "FULL BACK",
+    "not": "A body part hides in each"
+   }
+  ]
+ },
+ {
+  "serial": 116,
+  "band": "medium",
+  "r4kind": "fill",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Dairy",
+    "members": [
+     "MILK",
+     "BUTTER",
+     "YOGHURT",
+     "CREAM"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Fuels",
+    "members": [
+     "PETROL",
+     "DIESEL",
+     "COAL",
+     "CHARCOAL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Shades of grey",
+    "members": [
+     "SLATE",
+     "PEWTER",
+     "GUNMETAL",
+     "DOVE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___CLOTH",
+    "members": [
+     "CHEESE",
+     "TABLE",
+     "LOIN",
+     "SACK"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CHEESE",
+    "not": "Dairy"
+   },
+   {
+    "tile": "CHARCOAL",
+    "not": "Shades of grey"
+   }
+  ]
+ },
+ {
+  "serial": 117,
+  "band": "medium",
+  "r4kind": "other",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Family games",
+    "members": [
+     "BUCKAROO",
+     "KERPLUNK",
+     "JENGA",
+     "GUESS WHO"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Styles of dance",
+    "members": [
+     "BALLET",
+     "SALSA",
+     "TANGO",
+     "JIVE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "West Country cities",
+    "members": [
+     "BRISTOL",
+     "EXETER",
+     "PLYMOUTH",
+     "BATH"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can run",
+    "members": [
+     "RISK",
+     "ERRAND",
+     "BUSINESS",
+     "RACE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "RISK",
+    "not": "Family games"
+   },
+   {
+    "tile": "BATH",
+    "not": "Things you can run"
+   }
+  ]
+ },
+ {
+  "serial": 118,
+  "band": "medium",
+  "r4kind": "homophone",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Kinds of flour",
+    "members": [
+     "STRONG",
+     "WHOLEMEAL",
+     "SPELT",
+     "RYE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Cheat out of money",
+    "members": [
+     "SCAM",
+     "STING",
+     "HUSTLE",
+     "DIDDLE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Animal coverings",
+    "members": [
+     "WOOL",
+     "PELT",
+     "HIDE",
+     "FLEECE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like trees",
+    "members": [
+     "PAIR",
+     "EWE",
+     "BEACH",
+     "PLAIN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "PLAIN",
+    "not": "Kinds of flour"
+   },
+   {
+    "tile": "FLEECE",
+    "not": "Cheat out of money"
+   }
+  ]
+ },
+ {
+  "serial": 119,
+  "band": "medium",
+  "r4kind": "letter",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Young animals",
+    "members": [
+     "FOAL",
+     "CALF",
+     "LAMB",
+     "KID"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Tease playfully",
+    "members": [
+     "RIB",
+     "JOSH",
+     "RAG",
+     "WIND UP"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Pre-euro currencies",
+    "members": [
+     "LIRA",
+     "PESETA",
+     "DRACHMA",
+     "GUILDER"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Add a letter to the end for a country",
+    "members": [
+     "SWEDE",
+     "MALT",
+     "CUB",
+     "PER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CUB",
+    "not": "Young animals"
+   },
+   {
+    "tile": "KID",
+    "not": "Tease playfully"
+   }
+  ]
+ },
+ {
+  "serial": 121,
+  "band": "medium",
+  "r4kind": "fill",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Realm",
+    "members": [
+     "COUNTRY",
+     "NATION",
+     "STATE",
+     "KINGDOM"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "In a courtroom",
+    "members": [
+     "JUDGE",
+     "JURY",
+     "DOCK",
+     "USHER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "At a harbour",
+    "members": [
+     "QUAY",
+     "JETTY",
+     "WHARF",
+     "BREAKWATER"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___MARK",
+    "members": [
+     "LAND",
+     "BIRTH",
+     "TRADE",
+     "BOOK"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "LAND",
+    "not": "Realm"
+   },
+   {
+    "tile": "DOCK",
+    "not": "At a harbour"
+   }
+  ]
+ },
+ {
+  "serial": 123,
+  "band": "medium",
+  "r4kind": "decoy",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Bars of chocolate",
+    "members": [
+     "TWIX",
+     "SNICKERS",
+     "CRUNCHIE",
+     "GALAXY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "An attempt",
+    "members": [
+     "STAB",
+     "BASH",
+     "SHOT",
+     "ENDEAVOUR"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Hounds",
+    "members": [
+     "BASSET",
+     "WHIPPET",
+     "AFGHAN",
+     "GREYHOUND"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Famous ships",
+    "members": [
+     "BOUNTY",
+     "MAYFLOWER",
+     "CUTTY SARK",
+     "VICTORY"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "BOUNTY",
+    "not": "Bars of chocolate"
+   },
+   {
+    "tile": "ENDEAVOUR",
+    "not": "Famous ships"
+   }
+  ]
+ },
+ {
+  "serial": 124,
+  "band": "medium",
+  "r4kind": "other",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Football kit",
+    "members": [
+     "SHORTS",
+     "SOCKS",
+     "SHIN PADS",
+     "BOOTS"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Into the recycling bin",
+    "members": [
+     "CAN",
+     "CARDBOARD",
+     "NEWSPAPER",
+     "FOIL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "High street names",
+    "members": [
+     "NEXT",
+     "ARGOS",
+     "GREGGS",
+     "SUPERDRUG"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things with a neck",
+    "members": [
+     "GIRAFFE",
+     "SHIRT",
+     "VASE",
+     "VIOLIN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SHIRT",
+    "not": "Football kit"
+   },
+   {
+    "tile": "BOOTS",
+    "not": "High street names"
+   }
+  ]
+ },
+ {
+  "serial": 125,
+  "band": "medium",
+  "r4kind": "letter",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Found in a church",
+    "members": [
+     "ALTAR",
+     "PULPIT",
+     "CRYPT",
+     "VESTRY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Silly person",
+    "members": [
+     "TWIT",
+     "CLOT",
+     "NINNY",
+     "WALLY"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Picture book favourites",
+    "members": [
+     "GRUFFALO",
+     "ELMER",
+     "MOG",
+     "SPOT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Put a silent K in front",
+    "members": [
+     "NIGHT",
+     "NAVE",
+     "NOW",
+     "NEED"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "NAVE",
+    "not": "Found in a church"
+   },
+   {
+    "tile": "WALLY",
+    "not": "Picture book favourites"
+   }
+  ]
+ },
+ {
+  "serial": 126,
+  "band": "medium",
+  "r4kind": "homophone",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Parts of a pizza",
+    "members": [
+     "CRUST",
+     "SAUCE",
+     "TOPPING",
+     "CHEESE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Dishonest people",
+    "members": [
+     "CHEAT",
+     "FRAUD",
+     "LIAR",
+     "SWINDLER"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Storage containers",
+    "members": [
+     "CRATES",
+     "BARRELS",
+     "HAMPERS",
+     "CASKS"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like instruments",
+    "members": [
+     "TUBER",
+     "BASE",
+     "LOOT",
+     "BELLE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "BASE",
+    "not": "Parts of a pizza"
+   },
+   {
+    "tile": "LIAR",
+    "not": "Sound like instruments"
+   }
+  ]
+ },
+ {
+  "serial": 128,
+  "band": "medium",
+  "r4kind": "other",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Angler's kit",
+    "members": [
+     "REEL",
+     "MAGGOT",
+     "WADERS",
+     "TACKLE BOX"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "A period of time",
+    "members": [
+     "STINT",
+     "STRETCH",
+     "PATCH",
+     "BOUT"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Boxing terms",
+    "members": [
+     "JAB",
+     "CORNER",
+     "UPPERCUT",
+     "KNOCKOUT"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things you can cast",
+    "members": [
+     "SPELL",
+     "VOTE",
+     "DOUBT",
+     "GLANCE"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "SPELL",
+    "not": "A period of time"
+   },
+   {
+    "tile": "BOUT",
+    "not": "Boxing terms"
+   }
+  ]
+ },
+ {
+  "serial": 130,
+  "band": "medium",
+  "r4kind": "fill",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "In a salad",
+    "members": [
+     "LETTUCE",
+     "CUCUMBER",
+     "RADISH",
+     "TOMATO"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Parties",
+    "members": [
+     "BASH",
+     "SHINDIG",
+     "KNEES-UP",
+     "RAVE"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Ford models",
+    "members": [
+     "ESCORT",
+     "MONDEO",
+     "CORTINA",
+     "FIESTA"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "___CORN",
+    "members": [
+     "BARLEY",
+     "POP",
+     "SWEET",
+     "CAPRI"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "CAPRI",
+    "not": "Ford models"
+   },
+   {
+    "tile": "FIESTA",
+    "not": "Parties"
+   }
+  ]
+ },
+ {
+  "serial": 132,
+  "band": "medium",
+  "r4kind": "other",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "At Christmas",
+    "members": [
+     "TINSEL",
+     "BAUBLE",
+     "MINCE PIE",
+     "CRACKER"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Horror film creatures",
+    "members": [
+     "VAMPIRE",
+     "WEREWOLF",
+     "MUMMY",
+     "GHOUL"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "In the hedgerow",
+    "members": [
+     "NETTLE",
+     "HAWTHORN",
+     "ELDER",
+     "HOLLY"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Mixed drinks",
+    "members": [
+     "ZOMBIE",
+     "MOJITO",
+     "MANHATTAN",
+     "SIDECAR"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "ZOMBIE",
+    "not": "Horror film creatures"
+   },
+   {
+    "tile": "HOLLY",
+    "not": "At Christmas"
+   }
+  ]
+ },
+ {
+  "serial": 135,
+  "band": "medium",
+  "r4kind": "other",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Parts of the face",
+    "members": [
+     "CHIN",
+     "BROW",
+     "CHEEK",
+     "TEMPLE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "___MATE",
+    "members": [
+     "CHECK",
+     "CLASS",
+     "ROOM",
+     "PLAY"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Fabric patterns",
+    "members": [
+     "POLKA DOT",
+     "PINSTRIPE",
+     "PAISLEY",
+     "FLORAL"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Things with a bridge",
+    "members": [
+     "NOSE",
+     "GUITAR",
+     "GLASSES",
+     "VIOLIN"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "NOSE",
+    "not": "Parts of the face"
+   },
+   {
+    "tile": "CHECK",
+    "not": "Fabric patterns"
+   }
+  ]
+ },
+ {
+  "serial": 136,
+  "band": "medium",
+  "r4kind": "anagram",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Affectionate touches",
+    "members": [
+     "PAT",
+     "CARESS",
+     "NUZZLE",
+     "CUDDLE"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Mythical monsters",
+    "members": [
+     "GORGON",
+     "CYCLOPS",
+     "MINOTAUR",
+     "KRAKEN"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Have tentacles",
+    "members": [
+     "SQUID",
+     "OCTOPUS",
+     "JELLYFISH",
+     "ANEMONE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Rearrange for a classic author",
+    "members": [
+     "HYDRA",
+     "STEAK",
+     "UNSEAT",
+     "WIELD"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "HYDRA",
+    "not": "Mythical monsters"
+   },
+   {
+    "tile": "KRAKEN",
+    "not": "Have tentacles"
+   }
+  ]
+ },
+ {
+  "serial": 138,
+  "band": "medium",
+  "r4kind": "hidden",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Tools",
+    "members": [
+     "SPANNER",
+     "PLIERS",
+     "SAW",
+     "DRILL"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Sayings",
+    "members": [
+     "ADAGE",
+     "MAXIM",
+     "MOTTO",
+     "PROVERB"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "Two-wheelers",
+    "members": [
+     "PUSHBIKE",
+     "MOPED",
+     "TANDEM",
+     "MOTORBIKE"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "A bird hides in each",
+    "members": [
+     "WRENCH",
+     "CROWD",
+     "LANTERN",
+     "BOWLER"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "WRENCH",
+    "not": "Tools"
+   },
+   {
+    "tile": "SAW",
+    "not": "Sayings"
+   }
+  ]
+ },
+ {
+  "serial": 140,
+  "band": "medium",
+  "r4kind": "homophone",
+  "groups": [
+   {
+    "rank": 1,
+    "name": "Cold",
+    "members": [
+     "FROSTY",
+     "NIPPY",
+     "BITTER",
+     "PARKY"
+    ]
+   },
+   {
+    "rank": 2,
+    "name": "Stage musicals",
+    "members": [
+     "EVITA",
+     "WICKED",
+     "MATILDA",
+     "CHICAGO"
+    ]
+   },
+   {
+    "rank": 3,
+    "name": "US cities",
+    "members": [
+     "DENVER",
+     "BOSTON",
+     "DALLAS",
+     "ATLANTA"
+    ]
+   },
+   {
+    "rank": 4,
+    "name": "Sound like countries",
+    "members": [
+     "GARNER",
+     "GREASE",
+     "WHALES",
+     "CYPRESS"
+    ]
+   }
+  ],
+  "traps": [
+   {
+    "tile": "GREASE",
+    "not": "Stage musicals"
+   },
+   {
+    "tile": "CHICAGO",
+    "not": "US cities"
+   }
+  ]
+ }
+]

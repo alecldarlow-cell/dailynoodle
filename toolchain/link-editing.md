@@ -35,7 +35,13 @@ self-contained: a fresh session with no memory of earlier chats can follow it.
 6. The same rank-4 kind at most twice in any 7 consecutive days, across batch seams too (R6).
 7. Every puzzle is solved cold before it ships (see the run book). A mistake not caused by a listed
    decoy sends it back.
-Mechanical part of 1, 2, 4 and 6, plus freshness (no category name reused, no group sharing 3+ members
+8. (28 Nov 2026) The hardest group holds at most ONE decoy tile from the traps ledger, unless it is a
+   famous closed set on the allow-list in `tools/link-quality.js` (checked by `gateBatch`).
+9. (28 Nov 2026) At least one of ranks 1–3 is clean: no trap's `not` names it, so there is a safe first find.
+   A decoy may sit in an easier group and tempt INTO rank 4 (ENDEAVOUR in "An attempt", tempting into
+   "Famous ships"). Rule 1's DECOY SET shape now needs a famous closed set (data: Wombles 60% won,
+   TV Gladiators 25%, Santa's reindeer 90%).
+Mechanical part of 1, 2, 4, 6, 8 and 9, plus freshness (no category name reused, no group sharing 3+ members
 with any live group, blocked substrings such as GRAPES): `tools/link-reedit.js --check`.
 Tiles: 1–10 characters, A–Z plus space, apostrophe or hyphen, UPPER CASE, 16 distinct.
 The blocklist matches substrings in tiles and labels, so innocent words fail (FAGIN, SCREW, ESSEX, SUSSEX,

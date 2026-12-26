@@ -274,3 +274,8 @@ details.how p{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){#bigMap.on{animation:none}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #bigMap{background:rgba(0,0,0,.55)}}
 :root[data-theme="dark"] #bigMap{background:rgba(0,0,0,.55)}
+
+/* Gold star row on the start card (4 Dec 2026, Alec, option C: the rule, no count; dnCore.goldRow) */
+.dn-gold-row{display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:20px;color:var(--ink)}
+.dn-gold-row svg{flex:none;display:block}
+.dn-gold-row b{font-weight:600}

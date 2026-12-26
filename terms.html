@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-section="site">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
+   On every page load Android briefly brings its bars back, which changed these and made the page jump.
+   A value is taken up only once it has held for 0.7 s, and remembered per orientation for the next page. */
+(function(){try{
+  if(!window.__dnPinTest&&(!window.matchMedia||!matchMedia('(display-mode: fullscreen)').matches))return;   // __dnPinTest: tools/tests
+  var r=document.documentElement,K='dn-pin',saved={},cur=null,t=0;
+  var p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+  r.appendChild(p);
+  try{saved=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+  function key(){return innerWidth>innerHeight?'l':'p';}
+  function now(){var s=getComputedStyle(p);return {t:Math.round(parseFloat(s.height)||0),b:Math.round(parseFloat(s.paddingBottom)||0),h:innerHeight,w:innerWidth};}
+  function apply(v){r.style.setProperty('--dn-top',v.t+'px');r.style.setProperty('--dn-bot',v.b+'px');r.style.setProperty('--dn-vh',v.h+'px');}
+  var s0=saved[key()];cur=(s0&&s0.w===innerWidth)?s0:now();apply(cur);
+  function check(){clearTimeout(t);t=setTimeout(function(){var v=now();
+    if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w){cur=v;apply(v);}
+    saved[key()]=v;try{localStorage.setItem(K,JSON.stringify(saved));}catch(e){}},700);}
+  addEventListener('resize',check);if(window.visualViewport)visualViewport.addEventListener('resize',check);check();
+  setInterval(function(){if(document.hidden)return;var v=now();if(v.t!==cur.t||v.b!==cur.b||v.h!==cur.h||v.w!==cur.w)check();},1000);   // an inset can change without a resize
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131A" media="(prefers-color-scheme: dark)">
+<title>Terms of use — The Daily Noodle</title>
+<meta name="description" content="The terms for using The Daily Noodle's puzzles on the website, in the app and in AI chats.">
+<link rel="canonical" href="https://dailynoodle.co.uk/terms.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="front.css">
+<style>
+  /* Terms of use (28 Nov 2026; needed for the ChatGPT app listing). Styled like About; data-section stays "site". */
+  html:root{--accent:var(--puzzles);--accent-soft:var(--puzzles-soft)}
+  .doc{padding:22px 0 8px}
+  .doc h1{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+  .doc .lede{color:var(--muted);margin-top:8px}
+  .doc h2{font-family:var(--display);font-weight:700;font-size:18px;margin-top:26px}
+  .doc p,.doc li{font-size:16px;margin-top:8px}
+  .doc ul{padding-left:20px}
+  .doc a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+  .doc .when{color:var(--faint);font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mono" aria-hidden="true"><svg class="noodle" viewBox="292 220 462 600" width="18" height="23" focusable="false"><path d="M352 760V360a80 80 0 0 1 160 0v320a80 80 0 0 0 160 0V298" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round"/><circle cx="672" cy="298" r="66" fill="none" stroke="currentColor" stroke-width="20"/><circle cx="672" cy="298" r="66" fill="#FFD54A"/></svg></div>
+    <div class="word">Daily <b>Noodle</b></div>
+    <div class="kick">Terms</div>
+  </header>
+
+
+  <main class="doc">
+    <h1>Terms of use</h1>
+    <p class="lede">The rules for playing The Daily Noodle on this website, in the Daily Noodle app and in AI chats such as Claude and ChatGPT. They’re short, and written to be read.</p>
+
+    <h2>Who we are</h2>
+    <p>The Daily Noodle is made by one person in the UK, not a company. Contact: <a href="mailto:contact@dailynoodle.co.uk">contact@dailynoodle.co.uk</a>. By playing, you agree to these terms. If you don’t, please don’t use the puzzles.</p>
+
+    <h2>Playing</h2>
+    <p>The puzzles are free to play for your own enjoyment. Share your results and links to puzzles as much as you like. Please don’t:</p>
+    <ul>
+      <li>copy, republish or sell the puzzles or their answers, beyond sharing the odd one with friends;</li>
+      <li>scrape the site, or automate play in a way that puts a load on it or on our servers;</li>
+      <li>try to break, overload or get round how the website, the app or our servers work;</li>
+      <li>use any of it to break the law or to harm anyone.</li>
+    </ul>
+
+    <h2>Leagues and names</h2>
+    <p>Nicknames and league names are seen by other players, so they must follow the <a href="privacy.html#league-rules">league rules</a>. We can rename or remove a player, or close a league, that breaks them.</p>
+
+    <h2>Signing in</h2>
+    <p>Signing in is optional and uses your email address. Keep that email account secure, as anyone who can read it can sign in as you. You can ask us to <a href="privacy.html#delete">delete your data</a> at any time.</p>
+
+    <h2>In AI chats</h2>
+    <p>Our app for AI chats shows our public puzzles and guides inside the conversation. Your use of the chat service itself (Claude, ChatGPT or another) is covered by that company’s own terms and privacy policy, not ours. The chat’s AI writes its own replies: we supply the puzzles, rules and links, and aren’t responsible for anything else it says.</p>
+
+    <h2>What’s ours</h2>
+    <p>Apart from the things made by others listed under <a href="privacy.html#credits">credits and licences</a>, which are used under their own licences, the puzzles, clues, pictures, sounds and code are ours. Please don’t copy them except as these terms allow.</p>
+
+    <h2>Changes and availability</h2>
+    <p>We aim to publish new puzzles every day, but we can’t promise that the website, the app or the in-chat app will always be available, free of mistakes or unchanged. We may change, pause or stop any part of them, including a puzzle type.</p>
+
+    <h2>Our responsibility to you</h2>
+    <ul>
+      <li>We’re responsible for loss or damage you suffer that is a foreseeable result of our breaking these terms or failing to use reasonable care. We’re not responsible for loss or damage that isn’t foreseeable.</li>
+      <li>The puzzles are for personal use, so we’re not responsible for any business loss.</li>
+      <li>We don’t exclude or limit our responsibility where the law doesn’t allow it, including for death or personal injury caused by our negligence, or for fraud.</li>
+      <li>Nothing in these terms takes away your legal rights.</li>
+    </ul>
+
+    <h2>Changes to these terms</h2>
+    <p>We may update these terms. The date below shows the last change, and we’ll say so on the site if a change matters. If you keep playing after a change, the new terms apply.</p>
+
+    <h2>The law</h2>
+    <p>These terms are governed by the law of England and Wales, and you can bring legal proceedings in the courts of England and Wales. If you live in Scotland, you can also bring them in the Scottish courts; if you live in Northern Ireland, in the courts of Northern Ireland.</p>
+
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:contact@dailynoodle.co.uk">contact@dailynoodle.co.uk</a>. How visits are counted, and how to switch that off, is on the <a href="privacy.html">privacy page</a>.</p>
+    <p class="when">Last updated 28 November 2026.</p>
+  </main>
+
+  <footer class="foot">
+    <p class="privacy"><a href="puzzles.html">← All puzzles</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:contact@dailynoodle.co.uk">Contact us</a></p>
+  </footer>
+</div>
+<script src="dn-track.js" defer></script>
+<script src="dn-app.js" defer></script>
+</body>
+</html>

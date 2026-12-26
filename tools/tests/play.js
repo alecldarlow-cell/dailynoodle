@@ -188,19 +188,34 @@ async function tangle(p, { n = 26 } = {}) {
   await wait(p, 95000); await wait(p, 1500);
   return words;
 }
-/* Borders: Play, then answer the ten; `wrong` lists the questions to miss, `hint` the ones to use the map on */
-async function borders(p, { wrong = [3, 6, 8], hint = [5] } = {}) {
+/* Settle (#246): advance the page clock in short steps until `ok` holds, never past `cap` ms, the
+   fixed pause a step otherwise takes. Borders runs an animation loop on every frame, so each
+   second of page time costs real time (most in WebKit); a brisk play-through waits only as long as
+   each step needs, and the cap keeps a step that never settles exactly as slow as before. */
+async function settle(p, ok, cap) {
+  for (let t = 0; t < cap; t += 100) { await wait(p, Math.min(100, cap - t)); if (await ok()) return; }
+}
+const saved = (p, key, id) => p.evaluate(([k, i]) => { try { return !!JSON.parse(localStorage.getItem(k)).done[i]; } catch (e) { return false; } }, [key, id]);
+/* Borders: Play, then answer the ten; `wrong` lists the questions to miss, `hint` the ones to use the map on.
+   `brisk` waits for each step to land instead of the full fixed pause (the two-tab save test, #246). */
+async function borders(p, { wrong = [3, 6, 8], hint = [5], brisk = false } = {}) {
   const P = await puzzle(p);
-  await tap(p, p.locator('#playCard')); await wait(p, 1500);
+  const pause = (ms, ok) => brisk ? settle(p, ok, ms) : wait(p, ms);
+  const opts = p.locator('#opts .opt'), nextOn = () => p.locator('#nextBtn').isVisible();
+  await tap(p, p.locator('#playCard')); await pause(1500, async () => await opts.count() > 0 && await opts.first().isVisible());
   for (let i = 0; i < P.qs.length; i++) {
     const q = P.qs[i];
     if (hint.includes(i)) { await tap(p, p.locator('#hintBtn')); await wait(p, 800); }
-    const names = await p.locator('#opts .opt').allTextContents();
+    const names = await opts.allTextContents();
     const k = wrong.includes(i) ? names.findIndex(n => n !== q.n) : names.indexOf(q.n);
-    await tap(p, p.locator('#opts .opt').nth(k)); await wait(p, 1200);
-    if (await p.locator('#nextBtn').isVisible()) { await tap(p, p.locator('#nextBtn')); await wait(p, 1000); }
+    await tap(p, opts.nth(k)); await pause(1200, nextOn);
+    if (await nextOn()) {
+      const last = i === P.qs.length - 1;
+      await tap(p, p.locator('#nextBtn'));
+      await pause(1000, async () => last || (!await nextOn() && await opts.count() > 0 && await opts.first().isVisible()));
+    }
   }
-  await wait(p, 3000);
+  await pause(3000, () => saved(p, 'digi-borders-v1', P.id));
 }
 
 /* Reckon: Play, then for each question touch the scale at the answer (a bullseye) or at the end farthest

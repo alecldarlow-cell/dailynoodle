@@ -1,0 +1,113 @@
+/* The Daily Noodle design tokens. Reference copy, generated from tokens.json: no page loads this file. */
+:root,
+[data-theme="light"] {
+  --canvas: #f4f3ef; /* Page background everywhere: lists, leagues, archive, account and the puzzle players. */
+  --paper: #ffffff; /* Cards, chips, form panels, start cards and share cards, lifted off canvas. */
+  --ink: #15171c; /* Headlines and all main text, on lists, boards, start cards and finish sheets; the 2px rule under the masthead. */
+  --muted: #5f636b; /* Descriptions and secondary text on canvas and paper; the border of a text field. */
+  --faint: #63686f; /* Dates, counts, kickers and footers at 11 to 13px, on canvas and paper. */
+  --hair: #dcdbd5; /* Hairline rules between cards and round panels. Decorative only: too faint for a control edge. */
+  --accent: #0e7a4b; /* The Noodle green. Main buttons, the word Noodle in the wordmark, links, results, right answers and the current tab icon, on canvas and paper. A right answer also gets a tick or words. */
+  --accent-soft: #e4f4eb; /* Fill of a tonal button and other quiet green washes; carries accent text. */
+  --on-accent: #ffffff; /* Text and icons on an accent fill. Dark in the dark theme, so never hard-code white. */
+  --mono-ink: #ffffff; /* The noodle mark drawn on the accent tile in the masthead. */
+  --brand: #0e7a4b; /* The app icon green tile, the same in both themes. For the logo only; interface green is accent. */
+  --play: #ffd54a; /* Marigold: the noodle dot, the square a player is on and the started-round dot. A fill, never text on a light ground. */
+  --on-play: #15171c; /* Text and icons on play, in both themes. */
+  --started-ink: #7a5a00; /* The word Continue on a puzzle you have started, on canvas and paper. */
+  --bad: #b3261e; /* Errors and destructive actions, as text on canvas, paper or bad-soft. Always with words. */
+  --bad-soft: #fbeae8; /* Fill of a destructive button. Destructive buttons are never solid red. */
+  --switch-off: #80858f; /* Track of a switch that is off, under a white thumb. */
+  --lab: #c2185b; /* The Lab pink: the Lab name, badge and links, on lab-soft and canvas. */
+  --lab-soft: #fbeaf1; /* Background of the From the Lab panel and Lab badges. */
+  --lab-line: #f2cfdd; /* Rules inside the Lab panel. */
+  --tile-frame: #15171c; /* Frame and blocked squares of a small grid preview. */
+  --tile-cell: #ffffff; /* Open squares of a small grid preview. */
+  --tile-lock: #ecf0fc; /* Given squares of a small grid preview. */
+  --board-ink-soft: #545a6e; /* Secondary text on start cards and finish sheets. */
+  --board-card: #ffffff; /* A board square that can be filled in. */
+  --board-block: #15171c; /* A blocked crossword square. */
+  --board-line: #15171c; /* The outer frame of a board. */
+  --board-line-soft: #d3d6e0; /* Rules between rows on the start card. */
+  --board-cell-edge: #cfd3dc; /* The edge of each square. */
+  --board-active-word: #fff0b8; /* The rest of the word being filled in. */
+  --board-brand: #2e5bff; /* Cobalt: board lines, Path trails and selected tiles. The puzzle illustration blue, not a button colour. */
+  --board-on-brand: #ffffff; /* Text on board-brand. */
+  --board-brand-tint: #dce4ff; /* A found word or a tile on a traced path. */
+  --board-bad: #e4483b; /* Wrong answers and mines as a mark on the board. For error text on a light sheet use bad. */
+  --board-near: #a85a00; /* Link’s “One away” message. */
+  --board-gold: #e0a100; /* Outline of a gold star result. A faint mark on light grounds (about 2:1), so always pair it with the coin or words. */
+  --board-gold-tint: var(--board-active-word); /* Fill behind a gold star result. The same pale marigold as the current word. */
+  --board-gold-ink: #5c4300; /* Text on board-gold-tint. */
+  --shadow-card: 0 1px 2px rgba(21,23,28,0.06), 0 2px 8px rgba(21,23,28,0.04); /* White cards on canvas in the light theme. The dark theme uses no shadow. */
+}
+
+[data-theme="dark"] {
+  --canvas: #11131a;
+  --paper: #1b1e29;
+  --ink: #eceef4;
+  --muted: #a6abbd;
+  --faint: #80869a;
+  --hair: #2e3344;
+  --accent: #4cc793;
+  --accent-soft: #142c24;
+  --on-accent: #0b0d12;
+  --mono-ink: #11131a;
+  --brand: #0e7a4b;
+  --play: #ffd54a;
+  --on-play: #15171c;
+  --started-ink: #ffd54a;
+  --bad: #ff7a6e;
+  --bad-soft: #3a2024;
+  --switch-off: #6b7186;
+  --lab: #f48fb8;
+  --lab-soft: #2a1621;
+  --lab-line: #45283a;
+  --tile-frame: #050608;
+  --tile-cell: #2e3344;
+  --tile-lock: #3a4466;
+  --board-ink-soft: #a6abbd;
+  --board-card: #2e3344;
+  --board-block: #050608;
+  --board-line: #4a5066;
+  --board-line-soft: #3a3f52;
+  --board-cell-edge: #1c1f2a;
+  --board-active-word: #4a4220;
+  --board-brand: #3d63ff;
+  --board-on-brand: #ffffff;
+  --board-brand-tint: #25305c;
+  --board-bad: #ff7a6e;
+  --board-near: #ffb547;
+  --board-gold: #f2be2e;
+  --board-gold-tint: var(--board-active-word);
+  --board-gold-ink: #ffe08a;
+  --shadow-card: none;
+}
+
+:root {
+  --space-4: 4px; /* Between a title and its description. */
+  --space-6: 6px; /* Between chips. */
+  --space-8: 8px; /* Between buttons, and the least gap between two tap targets. */
+  --space-10: 10px; /* Padding above and below small controls. */
+  --space-12: 12px; /* Between a tile and its text in compact rows. */
+  --space-14: 14px; /* Between a puzzle tile and its text. */
+  --space-16: 16px; /* Page side padding on phones; panel padding. */
+  --space-20: 20px; /* Above and below every puzzle card; side padding in the players. */
+  --space-22: 22px; /* Between blocks on start and finish pages. */
+  --radius-mark: 4px; /* The masthead tile and notes. */
+  --radius-tile: 8px; /* Small Lab tiles. */
+  --radius-field: 10px; /* Text fields. */
+  --radius-panel: 12px; /* Panels and settings cards. */
+  --radius-sheet: 18px; /* The start card and the Lab panel. */
+  --radius-pill: 999px; /* Every button and chip. */
+  --size-tap: 44px; /* Smallest tap height on the website. The app uses 48. */
+  --size-button-main: 52px; /* Height of a screen’s one main button. */
+  --size-button: 44px; /* Height of every other button. */
+  --size-puzzle-tile: 96px; /* Puzzle tile on a card; 120px from 560px wide. */
+  --size-page: 720px; /* Widest a list page gets. */
+  --size-player: 480px; /* Widest a start card or finish sheet gets. */
+  --font-display: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-tile: "Archivo SemiCondensed", Archivo, Arial, sans-serif;
+}

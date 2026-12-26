@@ -145,6 +145,7 @@ function main() {
     if (NOSTAR.has(P.star)) err(f, 'star on the nostar list: ' + P.star);
     if (stars.has(P.star)) err(f, `star ${P.star} repeats ${stars.get(P.star)}`); else stars.set(P.star, f);
     const k = d4(P.tiles); if (boards.has(k)) err(f, 'board repeats ' + boards.get(k) + ' under D4'); else boards.set(k, f);
+    { const q = require('./tangle-quality').tangleQuality(P); if (!q.ok) err(f, 'dead-tile rule (tools/tangle-quality.js): ' + q.reasons.join('; ')); }   // Alec, 28 Nov 2026
   }
   const mc = out.map(x => x.d.main.length);
   console.log(JSON.stringify({ days: out.length, first: out[0] && out[0].f, last: out.at(-1) && out.at(-1).f, mainWords: [Math.min(...mc), Math.max(...mc)], errors: errs.length, written: write }));

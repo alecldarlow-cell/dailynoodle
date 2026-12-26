@@ -236,3 +236,8 @@ details.how p{margin:0 0 12px;line-height:1.5}
 .scorebox span{white-space:normal}
 .pill{max-width:100%;white-space:normal}
 #play{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* Gold star row on the start card (4 Dec 2026, Alec, option C: the rule, no count; dnCore.goldRow) */
+.dn-gold-row{display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:20px;color:var(--ink)}
+.dn-gold-row svg{flex:none;display:block}
+.dn-gold-row b{font-weight:600}

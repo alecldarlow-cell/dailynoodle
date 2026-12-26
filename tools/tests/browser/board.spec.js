@@ -407,7 +407,7 @@ test.describe('BOARD-E2E', () => {
       await expect(A.p.locator('#app [data-act="share"]')).toHaveText('Share leaderboard');
       await expect(A.p.locator('details.set')).toHaveCount(0);
       await expect(A.p.locator('.pg-ico img')).toHaveAttribute('src', 'assets/mini-thumb.svg');
-      await expect(A.p.locator('.dot')).toHaveCount(11);   // All puzzles, the nine, Records: Astro Drop left the pager on 22 Nov 2026
+      await expect(A.p.locator('.dot')).toHaveCount(12);   // All puzzles, the ten (Tumbler from 21 Dec 2026), Records: Astro Drop left the pager on 22 Nov 2026
       await expect(A.p.locator('.dot[data-p="astro"]')).toHaveCount(0);
       await expect(A.p.locator('.dot[data-p="mini"]')).toHaveAttribute('aria-pressed', 'true');
       // the arrows step along the stops; the last stop is Records, which has no next

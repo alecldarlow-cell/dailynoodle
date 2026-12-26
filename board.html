@@ -2,6 +2,7 @@
 <html lang="en" data-section="puzzles">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-aiNO1m9L674y7BZfOeL8FIO8yiV3hBRdbYEmwS+TfhU=' 'sha256-KIYtROiZ3v4M3kNOB+zD1giyLQL3QJDAQWd6qgnxnmU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>
 /* full-screen app only: hold the top and bottom insets and the screen height steady (dn-pin, 18 Oct 2026).
@@ -42,7 +43,7 @@
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +56,7 @@
   board" link in each puzzle's result box, and league join links.
 -->
 <link rel="stylesheet" href="front.css">
+<link rel="stylesheet" href="year.css">
 <style>
   .mast .home{display:flex;align-items:center;gap:11px;flex:none}
   .mast .home .mono{display:grid}
@@ -145,7 +147,7 @@
   .notyet{margin-top:6px;font-size:14.5px;color:var(--muted)}
   .nobody{padding:28px 0 10px;text-align:center;color:var(--muted);font-size:15px}
   .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:9px 16px;
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 16px;
     border-radius:999px;border:1px solid var(--hair);background:var(--paper);color:var(--ink);
     font:600 14px var(--body);cursor:pointer}
   .btn.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -233,6 +235,7 @@
   </nav>
   <section class="pager" id="pillbar" aria-label="Puzzle" hidden></section>
 
+  <div id="dn-year-banner" hidden></div>
   <main id="app"><p class="loading">Loading…</p></main>
 
   <footer class="foot">
@@ -240,7 +243,7 @@
   </footer>
 </div>
 <script src="dn-sync.js?v=2026-11-07"></script>
-<script src="dn-board.js?v=2026-10-25"></script>
+<script src="dn-board.js?v=2026-11-28"></script>
 <script>
 (function () {
   var NB = window.noodleBoard, TYPES = NB.TYPES;
@@ -319,7 +322,7 @@
   function syncUrl() {
     var u = new URL(location.href);
     u.searchParams.set('p', S.type); u.searchParams.set('d', S.date);
-    u.searchParams.delete('join'); u.searchParams.delete('from'); u.searchParams.delete('v');
+    u.searchParams.delete('join'); u.searchParams.delete('from'); u.searchParams.delete('v'); u.searchParams.delete('go');
     try { history.replaceState(null, '', u.pathname + u.search); } catch (e) {}
   }
 
@@ -676,8 +679,8 @@
                   'and open it in Safari or the home-screen app, wherever you play, so your results reach the board.</p>' : '') +
            '<div class="acts">' + (IOS ? '<button class="btn go" data-act="key">Send me my link</button>' : '') +
            '<button class="btn alt" data-go="start" data-from="joined">Start another league</button></div>' +
-           /* Android browsers only (dn-app.js decides and fills the link; 15 Nov 2026, SITE.md › Getting the app) */
-           '<p class="tip" data-getapp="joined" hidden>Playing on Android? <a>Get the Daily Noodle app</a>. Sign in with the same email ' +
+           /* Android browsers only, and iPhones once the app is on the App Store (dn-app.js decides and fills the link; 15 Nov 2026, SITE.md › Getting the app) */
+           '<p class="tip" data-getapp="joined" hidden>Playing on <span data-getapp-os>Android</span>? <a>Get the Daily Noodle app</a>. Sign in with the same email ' +
            '<a href="account.html?via=joined">here</a> and in the app, and ' + esc(L.name) + ' comes with you.</p></div>';
       S.joined = 0;
     } else if (S.moved) {
@@ -716,7 +719,7 @@
     if (d.ranked.length) h += shareBtn('share');
     $app.innerHTML = h;
   }
-  /* ---------- all nine puzzles (24 Oct 2026): the day and its Monday-to-Sunday week ---------- */
+  /* ---------- all the daily puzzles (24 Oct 2026): the day and its Monday-to-Sunday week ---------- */
   function pts(n) { return n + (n === 1 ? ' pt' : ' pts'); }
   /* under a board, one small line (7 Nov 2026, as the app): who hasn't played yet */
   function notes(rows) {
@@ -735,7 +738,7 @@
     var o = { day: 'numeric', month: 'short', timeZone: 'UTC' };
     return f.toLocaleDateString('en-GB', o) + ' – ' + t.toLocaleDateString('en-GB', o);
   }
-  function dayCount(day) { return day >= '2026-11-05' ? 9 : 8; }   // Tally joined the leagues on 5 Nov 2026
+  function dayCount(day) { return day >= '2026-12-21' ? 10 : day >= '2026-11-05' ? 9 : 8; }   // Tally joined the leagues on 5 Nov 2026, Tumbler on 21 Dec 2026
   function weekDays(d) {   // puzzles so far this week, up to the chosen day
     var n = Math.round((new Date(S.date + 'T12:00:00Z') - new Date(d.week_from + 'T12:00:00Z')) / 864e5) + 1, sum = 0;
     n = Math.max(1, Math.min(7, n));
@@ -744,7 +747,7 @@
   }
   function renderOverall(L, d) {
     var h = topCard(L);
-    h += dayBar('🏆 All nine puzzles · ' + longDay(S.date), d.first || S.date);
+    h += dayBar('🏆 All puzzles · ' + longDay(S.date), d.first || S.date);
     if (!d.day.length) h += '<p class="nobody">Nobody in ' + esc(L.name) + ' has played ' + (S.date === NB.today() ? 'yet today' : 'on this day') + '.</p>';
     else h += '<ol class="rows">' + d.day.map(function (r) { return allRow(r, dayCount(S.date)); }).join('') + '</ol>';
     h += notes(d.not_yet);
@@ -968,6 +971,10 @@
           'Ask for a new link.</p></div>';
       });
     }
+    /* the finish sheet's league offer (28 Nov 2026, SITE.md › League offer): go=start opens Start a league,
+       go=code opens Join a league; board_create then records from: offer */
+    if (Q.get('go') === 'start') { S.startFrom = 'offer'; return startForm(); }
+    if (Q.get('go') === 'code') return codeForm();
     NB.inAny() ? loadBoard() : intro();
   });
 
@@ -992,5 +999,7 @@
 <script src="dn-nav.js" defer></script>
 <script src="dn-track.js" defer></script>
 <script src="dn-app.js" defer></script>
+<script src="dn-stats.js" defer></script>
+<script src="dn-year.js" defer></script>
 </body>
 </html>

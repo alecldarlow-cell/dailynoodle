@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://dailynoodle.co.uk/assets/share-card-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Daily Noodle: nine daily puzzles">
+<meta property="og:image:alt" content="The Daily Noodle: daily puzzles">
 <meta name="twitter:card" content="summary_large_image">
 <!-- og:end -->
 </head><body><div class="app">
@@ -80,10 +80,10 @@
 window.DN_PUZZLE={
   type:"link", id:"DP·LINK·0215", band:"medium",
   groups:[
-    {rank:1, name:"Gloomy",                  members:["DISMAL","DREARY","GRIM","SOMBRE"]},
-    {rank:2, name:"Train tickets",           members:["SEASON","OFF-PEAK","ADVANCE","SINGLE"]},
-    {rank:3, name:"Music releases",          members:["ALBUM","EP","LP","MIXTAPE"]},
-    {rank:4, name:"Rearrange for a painter", members:["BLEAK","RETURN","DIAL","MEANT"]}
+    {rank:1, name:"In a ballet class",         members:["PLIE","PIROUETTE","ARABESQUE","LEOTARD"]},
+    {rank:2, name:"Annoy",                     members:["RILE","MIFF","PEEVE","NEEDLE"]},
+    {rank:3, name:"Have a sting",              members:["WASP","HORNET","JELLYFISH","NETTLE"]},
+    {rank:4, name:"A star sign hides in each", members:["LIBRARY","VARIES","GALLEON","SCORPION"]}
   ],
   /* The trap ledger: every tile the author knows reads as a member of another
      group, and the group it must NOT land in. Gated, so a trap can't silently
@@ -91,9 +91,9 @@ window.DN_PUZZLE={
      fair if the group it's tempting you away from is full of members at least
      as well known as the trap itself. */
   traps:[
-    {tile:"BLEAK",  not:"Gloomy"},
-    {tile:"RETURN", not:"Train tickets"},
-    {tile:"SINGLE", not:"Music releases"}
+    {tile:"SCORPION", not:"Have a sting"},
+    {tile:"NETTLE",   not:"Annoy"},
+    {tile:"LEOTARD",  not:"A star sign hides in each"}
   ]
 };
 </script>

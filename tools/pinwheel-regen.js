@@ -39,7 +39,7 @@ const { broadAlts } = require("./doku-broad-check.js");
 // Mini clue gate: stray it/them, padding, Americanisms, same clue within 365 days (19 Oct 2026)
 const { checkMinis } = require("./check-mini-clues.js");
 // Doku difficulty rule (19 Oct 2026): easy needs a crossing deduction, medium/hard never need trial and error
-const { fitsOK: gradeFits, shapeOK: lockShapeOK } = require("./doku-grade.js");
+const { fitsOK: gradeFits, shapeOK: lockShapeOK, CAP: DOKU_CAP } = require("./doku-grade.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const REPORTS = path.join(ROOT, "reports");
@@ -261,13 +261,17 @@ function gapTargets(all, from, until) {
 // Locks for a new Doku: within the band's density, passing the engine gate, with
 // no second fill in everyday words, and meeting the difficulty rule of
 // tools/doku-grade.js (easy: at least one crossing deduction and no stall;
-// medium/hard: at most one stall). The first 300 tries also ask a medium or
+// medium/hard: at most one stall; and at most DOKU_CAP letters to place on a
+// medium or hard, 28 Nov 2026). The first 300 tries also ask a medium or
 // hard one for a way in (first move a deduction); the last 150 drop that.
 // The lock pattern is screened like a layout too, as the feed card shades it.
 function lockFor(E, grid, band, rnd) {
   const cells = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) if (grid[r][c] !== "#") cells.push([r, c]);
   const [lo, hi] = E.DENSITY[band];
-  const nMin = Math.ceil(lo * cells.length - 1e-9), nMax = Math.floor(hi * cells.length + 1e-9);
+  const nMax = Math.floor(hi * cells.length + 1e-9);
+  // letter cap: enough locks to leave at most DOKU_CAP[band] letters; a grid too big for that is skipped
+  const nMin = Math.max(Math.ceil(lo * cells.length - 1e-9), DOKU_CAP[band] != null ? cells.length - DOKU_CAP[band] : 0);
+  if (nMin > nMax) return null;
   for (let t = 0; t < 450; t++) {
     const n = nMin + Math.floor(rnd() * (Math.max(nMax, nMin) - nMin + 1));
     const sh = cells.slice().sort(() => rnd() - 0.5).slice(0, n).sort((a, b) => a[0] - b[0] || a[1] - b[1]);

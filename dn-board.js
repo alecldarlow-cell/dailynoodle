@@ -172,6 +172,7 @@
   sweep:r=>r.o==='win'&&secsOf(r)!==null&&secsOf(r)<=30?'Swept in under 0:30':'',
   path:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',
   tally:r=>secsOf(r)!==null&&secsOf(r)<=60?'Under 1:00':'',
+  tumbler:r=>secsOf(r)!==null&&secsOf(r)<=20?'Under 0:20':'',   // 20 Dec 2026: about one finish in ten (p10 19 s, 222 finishes)
   link:r=>r.o==='win'&&r.m===0&&secsOf(r)!==null&&secsOf(r)<=60?'No mistakes, under 1:00':'',
   tangle:r=>num(r.s)&&r.s>=40?'40 points or more':'',
   borders:r=>r.c===10&&(!num(r.p)||r.p>=1000)?'A perfect ten':'',
@@ -184,10 +185,30 @@
   const m=/^(\d+):(\d\d)(?::(\d\d))?$/.exec(String(r.t||''));
   return m?(m[3]?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2]):null;
  }
+ /* What earns gold, in a few words, for the start card's Gold star row (4 Dec 2026, Alec: "just the
+    rule"). Says the same as GOLD above and how-to-play.html's guides (unit GUIDE-GOLD checks all three);
+    '' for a type with no gold star (the Lab). The app's packages/core/src/gold.ts carries the same table. */
+ const GOLD_TARGET={mini:'under 0:40, no checks or reveals',doku:'under 0:30',sweep:'under 0:30',path:'under 0:20',
+  tally:'under 1:00',tumbler:'under 0:20',link:'no mistakes, under 1:00',tangle:'40 points or more',borders:'all ten, without Show on map',reckon:'750 points or more'};
+ function goldTarget(type){return Object.prototype.hasOwnProperty.call(GOLD_TARGET,type)?GOLD_TARGET[type]:'';}
+ /* The start card's Gold star row: the gold coin, then "Gold star · <target>"; '' for the Lab. Engines
+    put it under the start card's stats (house.js, tangle.js, reckon.js, borders.js), styled
+    by .dn-gold-row in each engine's css. Each coin gets its own gradient id. */
+ let goldRows=0;
+ function goldRow(type){
+  const t=goldTarget(type);if(!t)return '';
+  const g='dnGoldRow'+(++goldRows);
+  return '<p class="dn-gold-row"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">'+
+   '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBA3"/><stop offset=".45" stop-color="#F5C542"/><stop offset="1" stop-color="#C98A06"/></linearGradient></defs>'+
+   '<circle cx="16" cy="16" r="15.6" fill="url(#'+g+')" stroke="#B07A06" stroke-width=".8"/><circle cx="16" cy="16" r="13.4" fill="none" stroke="#A87508" stroke-width="1.2"/>'+
+   '<ellipse cx="11.5" cy="9.8" rx="5" ry="2.6" fill="#fff" opacity=".35" transform="rotate(-25 11.5 9.8)"/>'+
+   '<path transform="translate(5.2 5.6) scale(.9)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#5A4300"/></svg>'+
+   '<span><b>Gold star</b> · '+t+'</span></p>';
+ }
  function gold(type,r){
   try{return object(r)&&GOLD[type]?GOLD[type](r):'';}catch(e){return '';}
  }
- return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,roundFor,keepRound,dropRound,mergeRounds};
+ return {londonDay,dayBefore,getDone,putDone,mergeProgress,saveProgress,saveStreak,saveIssues,onSaveChange,retrySaves,gold,goldTarget,goldRow,roundFor,keepRound,dropRound,mergeRounds};
 });
 /* dn-core:end */
 /* ==========================================================================
@@ -228,12 +249,13 @@
     { id: 'tangle',  tv: 'word-tangle',    name: 'Tangle',  emoji: '🧶' },
     { id: 'borders', tv: 'geo-borders',    name: 'Borders', emoji: '🌍' },
     { id: 'reckon',  tv: 'quiz-reckon',    name: 'Reckon',  emoji: '🎯' },
-    { id: 'tally',   tv: 'logic-tally',    name: 'Tally',   emoji: '🧮' }
+    { id: 'tally',   tv: 'logic-tally',    name: 'Tally',   emoji: '🧮' },
+    { id: 'tumbler', tv: 'word-tumbler',   name: 'Tumbler', emoji: '🎛️' }   // from 21 Dec 2026
   ];
   var BY_TV = {}, BY_ID = {};
   TYPES.forEach(function (t) { BY_TV[t.tv] = t; BY_ID[t.id] = t; });
   function typeOfPath(p) {
-    var m = String(p || '').match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|word-tangle|geo-borders|quiz-reckon|logic-tally)/);
+    var m = String(p || '').match(/(crossword-mini|logic-doku|logic-path|logic-sweep|word-link|word-tangle|geo-borders|quiz-reckon|logic-tally|word-tumbler)/);
     return m ? BY_TV[m[1]] : null;
   }
   function dateOfPath(p) {
@@ -384,7 +406,8 @@
     { key: 'digi-tangle-v1',  code: 'TANG',  t: 'tangle',  read: function (r) { return { outcome: 'scored', score: r.s }; } },
     { key: 'digi-borders-v1', code: 'BORD',  t: 'borders', read: function (r) { return { outcome: 'scored', score: r.p, secs: r.secs }; } },
     { key: 'digi-reckon-v1',  code: 'RECK',  t: 'reckon',  read: function (r) { return { outcome: 'scored', score: r.p, secs: r.secs }; } },
-    { key: 'digi-tally-v1',   code: 'TALLY', t: 'tally',   read: function (r) { return { outcome: 'solved', secs: r.s }; } }
+    { key: 'digi-tally-v1',   code: 'TALLY', t: 'tally',   read: function (r) { return { outcome: 'solved', secs: r.s }; } },
+    { key: 'digi-tumbler-v1', code: 'TUMB',  t: 'tumbler', read: function (r) { return { outcome: 'solved', secs: r.s }; } }
   ];
   function clock(v) {
     var m = String(v || '').match(/^(\d{1,4}):(\d{2})$/);
@@ -468,7 +491,7 @@
      without overwriting newer progress, and the board id is adopted (or, if
      that browser is already in a league as someone else, offered as a choice
      here). The link is the player's key, so the page calls it personal.   */
-  var PUZZLE_KEY = /^digi-(mini|doku|sweep|path|link|tangle|borders|reckon|tally)-(v1|streak)$/;
+  var PUZZLE_KEY = /^digi-(mini|doku|sweep|path|link|tangle|borders|reckon|tally|tumbler)-(v1|streak)$/;
   var GAME_BUDGET = 40000;   // characters of game saves; puzzle saves always go
   function b64e(s) {
     return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -483,7 +506,9 @@
       if (v != null) d[k] = v;
     });
     keys.forEach(function (k) {   // then games, while they fit
-      if (PUZZLE_KEY.test(k) || k === LS || !/^(digi|noodle)-/.test(k)) return;
+      // Game saves and the Lab answers only (5 Dec 2026, security review): never the sign-in
+      // session (noodle-sync-auth) or this device's own notes; dn-track.js refuses them too.
+      if (PUZZLE_KEY.test(k) || k === LS || !(/^digi-/.test(k) || k === 'noodle-lab-votes-v1')) return;
       try { v = localStorage.getItem(k); } catch (e) { v = null; }
       if (v != null && spent + v.length <= GAME_BUDGET) { d[k] = v; spent += v.length; }
     });
@@ -573,7 +598,17 @@
     'padding:8px 12px;border-radius:999px}.nn-board-link:hover{text-decoration:underline}' +
     '.nn-board-link svg{width:20px;height:20px}' +
     '.nn-board-wrap{text-align:center}' +
-    '.nn-moment{margin:10px 0 0;font:700 15px/1.35 Inter,system-ui,sans-serif;color:inherit}';
+    '.nn-moment{margin:10px 0 0;font:700 15px/1.35 Inter,system-ui,sans-serif;color:inherit}' +
+    /* the league offer card (4. below): the finish sheet's own colours, light and dark */
+    '.nn-offer{margin:4px 0 0;padding:16px;border-radius:16px;background:var(--f-goT,#E4F4EB);color:var(--f-ink,#15171C);text-align:left}' +
+    '.nn-offer-h{display:flex;align-items:center;gap:10px}.nn-offer-h svg{width:22px;height:22px;flex:none;color:var(--f-go,#0E7A4B)}' +
+    '.nn-offer h2{margin:0;font:700 18px/1.3 var(--f-sans,Archivo,system-ui,sans-serif)}' +
+    '.nn-offer p{margin:10px 0 0;font:400 14px/1.45 var(--f-sans,Archivo,system-ui,sans-serif)}' +
+    '.nn-offer-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0}' +
+    '.nn-offer-go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--f-go,#0E7A4B);' +
+    'color:var(--f-onGo,#fff)!important;font:600 15px/1 var(--f-sans,Archivo,system-ui,sans-serif);text-decoration:none}' +
+    '.nn-offer-no{min-height:44px;padding:0 10px;border:0;background:none;color:var(--f-ink2,#5F636B);font:600 15px/1 var(--f-sans,Archivo,system-ui,sans-serif);cursor:pointer}' +
+    '.nn-offer-join{display:inline-flex;align-items:center;min-height:44px;margin:2px 0 -8px;color:var(--f-goInk,#0B5E39)!important;font:600 13px/1.3 var(--f-sans,Archivo,system-ui,sans-serif);text-decoration:none}';
   function ordinal(n) { var v = n % 100; return n + ((v >= 11 && v <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
   function rankText(d, name) {
     var me = null; (d && d.ranked || []).forEach(function (r) { if (r.me && !me) me = r; });
@@ -613,7 +648,7 @@
     }
     var w = document.createElement('div'); w.className = 'nn-board-wrap'; w.appendChild(a);
     var slot = box.querySelector('.fin-board-slot');   // the shared finish sheet (engines/finish.js) has a place for it
-    if (slot) { slot.appendChild(w); showMoment(box); if (L) fillRank(a); return; }
+    if (slot) { slot.appendChild(w); showMoment(box); if (L) fillRank(a); else if (fresh) offer(box); return; }
     var share = box.querySelector('#winShare, #shareBtn, #shareAgain');
     var host = (share && share.parentNode) || box.querySelector('.modalbtns') || box.querySelector('.modalcard') || box;
     if (share && host === share.parentNode && host.classList && host.classList.contains('modalbtns')) {
@@ -646,6 +681,67 @@
       slot.insertBefore(p, slot.firstChild);
     }, function () { momentShown = false; });
   }
+  /* 4. The league offer (28 Nov 2026, Alec's go-ahead after mocks; SITE.md › League offer). A player in no
+     league on this browser, with results on 3 or more different days, sees a card in the finish slot after a
+     fresh finish (dn:puzzle_end; never on a reopened result) in place of the small "Start a league with
+     friends ›" line: "Play with your family?" for 3–6 days played, "<N> days of puzzles. Bring your people
+     in?" from 7 (their past results go on the board when they join: backfill). Asked at most twice: once,
+     then once more 30 or more days later; never after a tap on Start or Join. Not now puts the small line
+     back. Never inside the app's web view (the app has its own). Kept: noodle-leagueoffer-v1 =
+     {a: [ms of each ask], t: ms of a tap} (new key). Sent (only when the tracker records):
+     league_offer_view, league_offer_tap {act: start|join}, league_offer_dismiss, each with {days: 3-6|7+, n}. */
+  var OFFER = 'noodle-leagueoffer-v1', MONTH = 30 * 864e5, fresh = false;
+  function offerState() { try { var o = JSON.parse(localStorage.getItem(OFFER)); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+  function offerSave(o) { try { localStorage.setItem(OFFER, JSON.stringify(o)); } catch (e) {} }
+  function playDays() {   // distinct days in this browser's puzzle saves (ids and results carry ISO dates), as dn-app.js
+    var seen = {}, n = 0;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!/^digi-[a-z]+-v1$/.test(k)) continue;
+        var m = (localStorage.getItem(k) || '').match(/20\d\d-\d\d-\d\d/g) || [];
+        for (var j = 0; j < m.length; j++) if (!seen[m[j]]) { seen[m[j]] = 1; n++; }
+      }
+    } catch (e) {}
+    return n;
+  }
+  function inAppView() { return window.__DN_APP === 2 || /[?&]via=app\b/.test(location.search); }
+  function offerDue(now) {
+    if (inAny() || inAppView()) return false;
+    var o = offerState(), asks = Array.isArray(o.a) ? o.a : [];
+    if (o.t || asks.length >= 2 || (asks.length === 1 && now - asks[0] < MONTH)) return false;
+    return playDays() >= 3;
+  }
+  function offerTrack(ev, x) { try { if (window.digi) { window.digi.track(ev, x); window.digi.flush(); } } catch (e) {} }
+  function offer(box) {
+    var slot = box && box.querySelector('.fin-board-slot'), w = slot && slot.querySelector('.nn-board-wrap');
+    if (!w || slot.querySelector('.nn-offer') || !offerDue(Date.now())) return;
+    var n = playDays(), long = n >= 7, o = offerState(), asks = Array.isArray(o.a) ? o.a : [];
+    asks.push(Date.now()); o.a = asks; offerSave(o);
+    var x = { days: long ? '7+' : '3-6', n: asks.length };
+    var c = document.createElement('section'); c.className = 'nn-offer'; c.setAttribute('aria-label', 'Start a league');
+    c.innerHTML = '<div class="nn-offer-h">' + TROPHY + '<h2></h2></div><p></p>' +
+      '<div class="nn-offer-acts"><a class="nn-offer-go" href="../board.html?from=offer&amp;go=start">Start a league</a>' +
+      '<button type="button" class="nn-offer-no">Not now</button></div>' +
+      '<a class="nn-offer-join" href="../board.html?from=offer&amp;go=code">Got a league link from someone? Join instead ›</a>';
+    c.querySelector('h2').textContent = long ? n + ' days of puzzles. Bring your people in?' : 'Play with your family?';
+    c.querySelector('p').textContent = long
+      ? 'Start a league for family or friends and see who’s quickest each day. Your past results go on the board too. No sign-up, just a nickname.'
+      : 'Start a league and you all play the same puzzles, with a table each day. No sign-up, just a nickname.';
+    function took(act) { var s = offerState(); s.t = Date.now(); offerSave(s); offerTrack('league_offer_tap', { act: act, days: x.days, n: x.n }); }
+    c.querySelector('.nn-offer-go').addEventListener('click', function () { took('start'); });
+    c.querySelector('.nn-offer-join').addEventListener('click', function () { took('join'); });
+    c.querySelector('.nn-offer-no').addEventListener('click', function () {
+      c.remove(); w.hidden = false; offerTrack('league_offer_dismiss', x);
+    });
+    w.hidden = true; slot.appendChild(c);
+    offerTrack('league_offer_view', x);
+  }
+  document.addEventListener('dn:puzzle_end', function () {
+    fresh = true;
+    offer(document.getElementById('winModal') || document.getElementById('modal'));
+  });
+
   function watch() {
     var box = document.getElementById('winModal') || document.getElementById('modal');
     if (!box || !('MutationObserver' in window)) return;
