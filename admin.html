@@ -2,7 +2,7 @@
 <html lang="en" data-section="admin">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Z4Zj8WratiM+yt8AO0gBZKVMmoHDOM6nXgxzFtzUtpg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-fhklJntPHxM9rTZtP3YlS+MdhMdYkp7EFLU65EGYrJE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self' https://gnehttjheoyutrfsvslq.supabase.co https://gnehttjheoyutrfsvslq.supabase.invalid https://api.github.com https://news.dailynoodle.co.uk https://games.dailynoodle.co.uk; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FCFCFB" media="(prefers-color-scheme: light)">
@@ -396,6 +396,19 @@
   .tab[data-tab="lab"][aria-selected="true"]{border-bottom-color:var(--lab)}
   .pill-btn{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--hair);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600;color:var(--ink)}
   .wait{color:var(--faint);font-size:13.5px;padding:10px 0}
+  .txseg{display:flex;gap:8px;flex-wrap:wrap}
+  .txseg button{min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:999px;background:var(--paper);font-size:13px;font-weight:600}
+  .txseg button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+  .txrow{padding:11px 0;border-top:1px solid var(--hair)}
+  .txrow:first-child{border-top:0}
+  .txrow .top{display:flex;align-items:center;gap:8px;font-size:14px}
+  .txrow .fig{font-family:var(--display);font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.3}
+  .txrow .sub{display:block}
+  .txmeter{height:8px;border-radius:4px;background:var(--wash);overflow:hidden;margin-top:6px}
+  .txmeter i{display:block;height:100%;background:var(--games);border-radius:4px}
+  .txbars{display:flex;align-items:flex-end;gap:2px;height:72px}
+  .txbars i{flex:1;max-width:22px;min-height:2px;background:var(--games);border-radius:3px 3px 0 0}
+  .txbars i.z{background:var(--track)}
 </style>
 </head>
 <body>
@@ -431,6 +444,7 @@
       <button class="tab" role="tab" type="button" data-tab="puzzles" id="t-puzzles" aria-controls="puzzles">Puzzles</button>
       <button class="tab" role="tab" type="button" data-tab="lab" id="t-lab" aria-controls="lab">Lab</button>
       <button class="tab" role="tab" type="button" data-tab="leagues" id="t-leagues" aria-controls="leagues">Leagues</button>
+      <button class="tab" role="tab" type="button" data-tab="trax" id="t-trax" aria-controls="trax">Trax</button>
       <button class="tab" role="tab" type="button" data-tab="other" id="t-other" aria-controls="other">Other</button>
       <button class="tab" role="tab" type="button" data-tab="basis" id="t-basis" aria-controls="basis">Basis</button>
     </nav>
@@ -595,6 +609,20 @@
         <div class="inner" id="lgClosed"><p class="sub">Closed leagues and removed players are kept and can be brought back.</p></div>
       </details>
       <p class="sub" id="lgMsg" role="status"></p>
+    </section>
+
+    <!-- TRAX: the racing game's shared laps against published market benchmarks (27 Dec 2026) -->
+    <section class="tabpanel" id="trax" role="tabpanel" aria-labelledby="t-trax" hidden>
+      <section class="card" id="txHead"><h1 style="font-family:var(--display);font-size:19px">Trax</h1><p class="sub">Loading…</p></section>
+      <div class="txseg" id="txCopy" role="group" aria-label="Which copy of Trax"></div>
+      <div id="txBody" class="stack" hidden>
+        <section class="card"><h2>Against the market</h2><p class="sub" id="txMarketSub"></p><div id="txMarket"></div></section>
+        <section class="card"><h2>First visits</h2><p class="sub" id="txFirstSub"></p><div id="txFirst"></div></section>
+        <section class="card"><h2>Phones a day</h2><p class="sub" id="txDaysSub"></p><div class="txbars" id="txDays"></div></section>
+        <section class="card"><h2>Tracks</h2><p class="sub" id="txTracksSub"></p><div class="tscroll"><table id="tTrax"></table></div></section>
+        <details class="more"><summary>Phones and frame rate</summary><div class="inner"><p class="sub">Average frames a second while driving, slowest first.</p><div class="tscroll"><table id="tTraxPhones"></table></div></div></details>
+      </div>
+      <section class="card" id="txPlay"></section>
     </section>
 
     <!-- OTHER: site visitors, News, Games and Sources (News and Games have their own sites from 22 Nov 2026) -->
@@ -815,6 +843,16 @@
       ['labpace','Vote pace','New voters in the last 7 days.',''],
       ['labvotes','Votes','One-tap answers to “Should it go daily?”: one per voter, their latest answer.','Not linked to plays.']
     ]],
+    ['Trax', [
+      ['txwho','Who is counted','Only phones whose player said yes to “Share laps”. The game asks after three tracks or on the second visit, so whoever leaves before that is never seen here.','That makes coming back look better than it is. Play Console counts everyone: use its figure for the true one.'],
+      ['txd1','Back next day and on day 7','Phones back exactly 1 and exactly 7 days after their first day, as GameAnalytics counts D1 and D7. Next day comes from the game’s own note of the first visits where there is one, day 7 from laps that arrived that day.','Only phones whose day is over are counted.'],
+      ['txstick','Daily ÷ monthly','Average phones a day ÷ phones in the last 30 full days.','Shown once there are 28 days of laps; over fewer days it always looks high.'],
+      ['txopens','Opens a day','Times the app was started ÷ days it was opened, from the first-visits note.','A return to an app still running is not a start here, but is a session at GameAnalytics, so ours reads low.'],
+      ['txmins','Minutes a day','Time on the track per phone per day it drove.','Menus, garage and laps given up within 5 seconds are missing, so ours reads low.'],
+      ['txwin','Medal rate','Goes at a track that ended with a medal ÷ all goes longer than 5 seconds. The guide bands are a rule of thumb from Galaxy4Games for level-based games, not measured racing data.','Restarting a lap early is normal in a racing game and counts as a go without a medal.'],
+      ['txstop','Stopped here','Phones whose last lap ever was on this track, 7 or more days ago: how Rovio measured players lost at a level.',''],
+      ['txfps','Frame rate','The average over each lap. Google suggests 30 frames a second as the least for a game and 60 for quick ones.','Android’s own “slow session” looks at single frames, so its figure in Play Console will differ.']
+    ]],
     ['Other', [
       ['readers','Visitors','Distinct browsers with at least one recorded event in the period. One-page visitors are left out unless switched on in Settings.',''],
       ['articles','Article opens','Openings of a news piece on news.dailynoodle.co.uk.',''],
@@ -1008,7 +1046,7 @@
   /* ---------------- tabs ----------------
      Each tab loads its own figures the first time it opens (27 Nov 2026), so opening the page asks only
      for Today's. Old addresses still work: #overview and #publishing open Today; #news, #games, #sources Other. */
-  var TABS = ['today','players','puzzles','lab','leagues','other','basis'];
+  var TABS = ['today','players','puzzles','lab','leagues','trax','other','basis'];
   var ALIAS = { overview:'today', publishing:'today', news:'other', games:'other', sources:'other' };
   function showTab(t, opts){
     opts = opts || {};
@@ -1104,7 +1142,7 @@
   function ensure(t){
     if (S.loaded[t] || !S.ready) return;
     S.loaded[t] = true;
-    ({ today: loadToday, players: loadPlayers, puzzles: loadPuzzles, lab: loadLab, leagues: loadLeagues, other: loadOther, basis: function(){} }[t])();
+    ({ today: loadToday, players: loadPlayers, puzzles: loadPuzzles, lab: loadLab, leagues: loadLeagues, trax: loadTrax, other: loadOther, basis: function(){} }[t])();
   }
   function reloadAll(){
     S.gen++; S.cache = {}; S.loaded = {};
@@ -1671,6 +1709,88 @@
     else if (pull === 'strong') { tone = 'warn'; head = 'Split vote, but players keep coming back'; }
     else { tone = 'bad'; head = 'Not landing: below the bar and few return'; }
     return { name:name, tone:tone, head:head, pts:pts };
+  }
+
+  /* ---------------- TRAX ----------------
+     admin_trax answers counts from the laps players chose to share. The published figures count every player, ours only
+     sharers, so being above a benchmark proves nothing ("Guide only") while being below it does ("Below typical"). */
+  var TX = { copy:'play', gen:0 }, TXNAME = { play:'Google Play', iphone:'iPhone', test:'Test copies' };
+  function loadTrax(){
+    var g = ++TX.gen;
+    call('admin_trax', { p_copy: TX.copy }).then(function(r){
+      if (g !== TX.gen) return;
+      if (!r || !r.data) { $('#txHead').innerHTML = '<h1 style="font-family:var(--display);font-size:19px">Trax</h1><p class="sub">'+esc(setupMsg(r, 'admin_trax', 'admin_trax'))+'</p>'; $('#txBody').hidden = true; return; }
+      renderTrax(r.data);
+    });
+  }
+  function trackName(id){ return id === 'daily' ? 'Daily race' : ({ 'see-saw':'See-Saw', 'topsy-turvy':'Topsy-Turvy' })[id] || String(id).split('-').map(function(w, i){ return i && /^(the|of|and|or)$/.test(w) ? w : w.charAt(0).toUpperCase()+w.slice(1); }).join(' '); }
+  function winVerdict(t, T){
+    var W = T.win || {};
+    if (t.goes < (T.min_goes||20) || t.phones < 5) return { v:'Too few', tone:'' };
+    var p = share(t.medals, t.goes), b = t.track !== 'daily' && (T.early_tracks||[]).indexOf(t.track) >= 0 ? W.early : W.later;
+    if (p < W.too_hard) return { v:'Too hard', tone:'bad' };
+    if (p > W.too_easy) return { v:'Very easy', tone:'warn' };
+    return p < b[0] ? { v:'Hard', tone:'warn' } : p > b[1] ? { v:'Easy', tone:'' } : { v:'In band', tone:'good' };
+  }
+  function renderTrax(D){
+    var T = TARGETS && TARGETS.trax || {}, M = T.market || {}, few = T.min_phones || 10;
+    $('#txCopy').innerHTML = ['play','iphone','test'].map(function(c){ var x = D.copies && D.copies[c] || {}; return '<button type="button" data-copy="'+c+'" aria-pressed="'+(c === TX.copy)+'">'+TXNAME[c]+' · '+num(x.phones||0)+'</button>'; }).join('');
+    $$('#txCopy button').forEach(function(b){ b.onclick = function(){ TX.copy = b.dataset.copy; loadTrax(); }; });
+    $('#txHead').innerHTML = '<h1 style="font-family:var(--display);font-size:19px">'+(D.phones ? num(D.phones)+' '+plural(D.phones,'phone')+' sharing laps' : 'No shared laps yet')+'</h1>' +
+      '<p class="sub">'+(D.phones ? num(D.laps)+' '+plural(D.laps,'lap')+' since '+esc(fmtDay(D.first_day))+' · '+num(D.phones_today)+' '+plural(D.phones_today,'phone')+' today, '+num(D.phones_7)+' in 7 days' : 'Trax asks to share after three tracks or on the second visit, so the first can take a day or two.')+'</p>' +
+      '<p class="sub">Only players who said yes to sharing are here, never those who left first. '+defLink('txwho')+'</p>';
+    $('#txBody').hidden = !D.phones;
+    var P = T.play || {};
+    $('#txPlay').innerHTML = '<h2>Look up in Play Console</h2><p class="sub">These count everybody, and Trax does not record them.</p>' +
+      [['Crashes players notice', 'Google’s limit '+P.crash+'% of daily players'], ['Freezes (ANR)', 'Google’s limit '+P.anr+'% of daily players'], ['Everyone back next day', M.d1 ? 'typical '+Math.round(M.d1[0])+'%, top quarter '+Math.round(M.d1[1])+'%' : '']].map(function(x){ return '<div class="txrow"><div class="top"><b>'+x[0]+'</b></div><span class="sub">'+esc(x[1])+'</span></div>'; }).join('') +
+      '<p class="sub"><a href="https://play.google.com/console" target="_blank" rel="noopener">Open Play Console</a></p>';
+    if (!D.phones) return;
+
+    function row(id, label, def, fig, base, nOk, b, unit, below){   // b: [median, top quarter]
+      var pill = !nOk.ok ? { v:nOk.v || 'Too few', tone:'' } : fig == null ? { v:'No data', tone:'' } : fig < b[0] && below ? { v:'Below typical', tone:'warn' } : { v:'Guide only', tone:'' };
+      var r = function(x){ return (unit === '%' ? Math.round(x) : Math.round(x*10)/10)+(unit === '%' ? '%' : unit); };
+      return '<div class="txrow" data-m="'+id+'"><div class="top"><b>'+label+'</b>'+defLink(def)+'<span class="vp '+pill.tone+'">'+pill.v+'</span></div>' +
+        '<div class="fig">'+(nOk.ok && fig != null ? r(fig) : esc(nOk.fig || '–'))+'</div><span class="sub">'+esc(base)+(b ? ' · typical '+r(b[0])+', top quarter '+r(b[1])+'+' : '')+'</span></div>';
+    }
+    function ratio(id, label, x, b){ var ok = x.n >= few; return row(id, label, 'txd1', ok ? 100*x.k/x.n : null, x.n ? 'of '+num(x.n)+' '+plural(x.n,'phone') : 'No phone has got that far yet', { ok:ok, fig: x.n ? x.k+' of '+x.n : '–' }, b, '%', true); }
+    var st = D.stick || {}, op = D.opens || {}, dr = D.drive || {}, fp = D.fps || {}, F = T.fps || {}, slow = fp.n ? 100*fp.slow30/fp.n : null;
+    $('#txMarketSub').innerHTML = 'Typical and top quarter: <a href="'+esc(M.url||'#')+'" target="_blank" rel="noopener">'+esc(M.source||'')+'</a>. Theirs count every player and ours only sharers, so “Guide only” means it can’t be called good.';
+    $('#txMarket').innerHTML =
+      ratio('d1', 'Back next day', D.d1 || {n:0,k:0}, M.d1) +
+      ratio('d7', 'Back on day 7', D.d7 || {n:0,k:0}, M.d7) +
+      row('stick', 'Daily ÷ monthly', 'txstick', st.phones_30 ? 100*st.avg_daily/st.phones_30 : null, st.days >= 28 ? num(st.phones_30)+' phones in 30 days' : 'Needs 28 days of laps, has '+num(st.days||0), { ok: st.days >= 28 && st.phones_30 >= few, v: st.days >= 28 ? 'Too few' : 'Too early' }, M.stick, '%', true) +
+      row('opens', 'Opens a day', 'txopens', op.per_day == null ? null : Number(op.per_day), num(op.n||0)+' '+plural(op.n,'phone')+' · ours reads low', { ok: op.n >= few, fig: op.per_day == null ? '–' : String(op.per_day) }, M.opens, '', false) +
+      row('mins', 'Minutes a day', 'txmins', dr.mins == null ? null : Number(dr.mins), 'Driving only, about '+num(dr.laps)+' laps · ours reads low', { ok: D.phones >= few, fig: dr.mins == null ? '–' : dr.mins+' min' }, M.mins, ' min', false) +
+      '<div class="txrow" data-m="fps"><div class="top"><b>Frame rate</b>'+defLink('txfps')+'<span class="vp '+(!fp.n ? '' : slow > F.slow_laps_max ? 'bad' : fp.avg >= F.good-5 ? 'good' : 'warn')+'">'+(!fp.n ? 'No data' : slow > F.slow_laps_max ? 'Slow for some' : fp.avg >= F.good-5 ? 'Smooth' : 'Fair')+'</span></div><div class="fig">'+(fp.n ? num(fp.avg)+' a second' : '–')+'</div><span class="sub">'+(fp.n ? num(fp.slow30)+' of '+num(fp.n)+' laps under '+F.min+' · ' : '')+'Google suggests '+F.min+' at least, '+F.good+' for quick games</span></div>';
+
+    var f = D.first || { n:0 };
+    $('#txFirstSub').textContent = f.n ? 'How far '+num(f.n)+' new '+plural(f.n,'phone')+' got, with the middle time since the app was first opened.' : 'No shared laps from anybody new yet. Phones that played before 26 December don’t carry this.';
+    var secs = function(x){ return x == null ? '' : ' · after '+(x < 90 ? Math.round(x)+' s' : x < 5400 ? Math.round(x/60)+' min' : x < 172800 ? Math.round(x/3600)+' hours' : Math.round(x/86400)+' days'); };
+    $('#txFirst').innerHTML = !f.n ? '' : [['touch','First drove','touch_s'],['done','Finished a lap','done_s'],['medal','Won a medal','medal_s'],['second','Started another track','second_s'],['back','Came back another day',null]].map(function(x){
+      var k = f[x[0]] || 0, extra = x[0] === 'touch' ? ' · '+num(f.touch_60)+' within a minute (the usual aim)' : x[0] === 'medal' && f.medal_lap != null ? ' · on lap '+f.medal_lap : '';
+      return '<div class="txrow" data-step="'+x[0]+'"><div class="top"><b>'+x[1]+'</b><span style="margin-left:auto" class="num">'+k+' of '+f.n+'</span></div><div class="txmeter"><i style="width:'+share(k, f.n)+'%"></i></div><span class="sub">'+esc((share(k, f.n))+'%'+(x[2] ? secs(f[x[2]]) : '')+extra)+'</span></div>';
+    }).join('');
+
+    var days = D.daily || [], top = Math.max.apply(null, days.map(function(d){ return d.phones; }).concat(1));
+    $('#txDaysSub').textContent = days.length ? fmtSpan(days[0].day, days[days.length-1].day)+' · most in a day '+top+' · '+num(days.reduce(function(a,d){ return a+d.laps; }, 0))+' laps' : '';
+    $('#txDays').innerHTML = days.map(function(d){ var w = fmtDay(d.day)+': '+d.phones+' '+plural(d.phones,'phone')+', '+d.new+' new, '+d.laps+' '+plural(d.laps,'lap'); return '<i'+(d.phones ? '' : ' class="z"')+' role="img" aria-label="'+esc(w)+'" title="'+esc(w)+'" style="height:'+Math.max(3, Math.round(100*d.phones/top))+'%"></i>'; }).join('');
+
+    var W = T.win || { early:[70,85], later:[55,75] };
+    $('#txTracksSub').innerHTML = 'Medals ÷ goes. A guide: '+W.early.join('–')+'% on the first five tracks, '+W.later.join('–')+'% later; under '+W.too_hard+'% is too hard, over '+W.too_easy+'% very easy. Judged from 5 phones and '+(T.min_goes||20)+' goes. '+defLink('txwin');
+    table($('#tTrax'), [
+      {key:'track', label:'Track', left:true, sort:function(t){ return trackName(t.track); }, fmt:function(t){ var v = winVerdict(t, T); return '<span class="hl">'+esc(trackName(t.track))+'</span><span class="meta">'+(v.tone ? '<span style="color:var(--'+v.tone+')">'+v.v+'</span>' : v.v)+'</span>'; }},
+      {key:'goes', label:'Goes', fmt:function(t){ return n(t.goes)+'<span class="meta">'+num(t.phones)+' '+plural(t.phones,'phone')+'</span>'; }},
+      {key:'medals', label:'Medals', def:'txwin', sort:function(t){ return t.medals/t.goes; }, fmt:function(t){ return share(t.medals, t.goes)+'%<span class="meta">'+num(t.gold)+' gold or better</span>'; }},
+      {key:'finished', label:'Finished', sort:function(t){ return t.finished/t.goes; }, fmt:function(t){ return share(t.finished, t.goes)+'%<span class="meta">'+clock(t.med_secs)+'</span>'; }},
+      {key:'fell', label:'Fell off', sort:function(t){ return t.fell/t.goes; }, fmt:function(t){ return share(t.fell, t.goes)+'%'; }},
+      {key:'stopped', label:'Stopped here', def:'txstop', fmt:function(t){ return n(t.stopped); }}
+    ], D.tracks || [], { sortKey:'goes', sortDir:'desc' });
+    table($('#tTraxPhones'), [
+      {key:'model', label:'Phone', left:true, fmt:function(m){ return '<span class="hl">'+esc(m.model)+'</span>'; }},
+      {key:'fps', label:'Frames a second', fmt:function(m){ return n(m.fps); }},
+      {key:'slow30', label:'Laps under 30', fmt:function(m){ return n(m.slow30)+'<span class="meta">of '+num(m.laps)+'</span>'; }},
+      {key:'phones', label:'Phones', fmt:function(m){ return n(m.phones); }}
+    ], D.models || [], { sortKey:'fps', sortDir:'asc' });
   }
 
   /* ---------------- OTHER: visitors, News, Games, Sources ---------------- */
