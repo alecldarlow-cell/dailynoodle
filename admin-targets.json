@@ -33,6 +33,25 @@
     "reckon":  { "finished": 95, "mean": [550, 650] }
   },
   "flags": { "worst_pct": 5, "floor_won": { "link": 25, "sweep": 25 }, "floor_finished": 40, "group_at": 5 },
+  "trax": {
+    "about": "Market benchmarks for the Trax tab, looked up 27 Dec 2026. Update when GameAnalytics publishes a new month.",
+    "min_phones": 10,
+    "min_goes": 20,
+    "market": {
+      "source": "GameAnalytics Benchmarks Hub, November 2026 (about 5,500 mobile games with 10,000+ monthly players)",
+      "url": "https://www.gameanalytics.com/benchmarks-hub",
+      "d1": [20.33, 28.02],
+      "d7": [3.78, 7.0],
+      "stick": [6.0, 8.32],
+      "opens": [4.42, 6.18],
+      "mins": [12.84, 26.6]
+    },
+    "first_drive_secs": 60,
+    "fps": { "min": 30, "good": 60, "slow_laps_max": 5 },
+    "play": { "crash": 1.09, "anr": 0.47 },
+    "win": { "early": [70, 85], "later": [55, 75], "too_hard": 30, "too_easy": 90 },
+    "early_tracks": ["dusk-drop", "helter-skelter", "switchback", "big-dipper", "loop-the-loop"]
+  },
   "lab": {
     "votes": 20, "yes": 70, "finished": 85, "secs": [30, 180], "retire_returning": 50,
     "trials": {

@@ -566,3 +566,59 @@ test('ADMIN-PUZZLES-ONLY: from 22 Nov the bare address counts as Puzzles, the Ne
   assert.strictEqual(day['2026-11-21'].puzzles, 0, 'before the switch the home page is not Puzzles');
   assert.strictEqual(day['2026-11-22'].puzzles, 1);
 });
+
+// ADMIN-TRAX: toolchain/sql/2026-12-27-admin-trax.sql, the Trax tab's counts from shared laps.
+test('ADMIN-TRAX: only an admin reads it; copies are told apart; coming back, first visits and tracks are counted; nobody can be picked out', async t => {
+  const db = new PGlite();
+  t.after(() => db.close());
+  await db.exec(`
+    create role anon; create role authenticated; create role service_role;
+    create schema auth; create schema insights; create schema trax;
+    create function auth.jwt() returns jsonb language sql stable as
+      $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
+    grant usage on schema auth to anon, authenticated;
+    create table insights.admins(email text primary key);
+    insert into insights.admins values ('editor@example.test');
+    create function insights.admin_check(p_from date, p_to date) returns void language plpgsql stable security definer set search_path to '' as $$
+      begin if not exists (select 1 from insights.admins a where lower(a.email) = lower(coalesce(auth.jwt()->>'email', ''))) then raise exception 'not_admin' using errcode = '42501'; end if; end $$;
+    create table trax.laps(id uuid primary key default gen_random_uuid(), got_at timestamptz not null default now(), install text not null, app text not null, physics text, track text not null,
+      track_hash text, control text, lap_time double precision, done boolean, falls smallint, hits smallint, medal text, fps real, info jsonb, thumb text);
+  `);
+  await db.exec(fs.readFileSync(path.join(__dirname, '../../toolchain/sql/2026-12-27-admin-trax.sql'), 'utf8'));
+  const q = async (sql, params = []) => (await db.query(sql, params)).rows;
+  // `ago` whole days before now, so London's day moves with it
+  const lap = (who, ago, track, o = {}) => q(
+    `insert into trax.laps(got_at, install, app, track, lap_time, done, falls, medal, fps, info, thumb) values (now() - $1::int * interval '1 day', $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, '1 2 3')`,
+    [ago, who, o.app || '0.12.2 build 1009', track, o.secs || 30, o.done !== false, o.falls || 0, o.medal === undefined ? 'gold' : o.medal, o.fps || 60,
+      JSON.stringify({ android: o.phone || 'Pixel 9a, Android 17', set: o.first ? { first: o.first } : {} })]);
+  await lap('phone-aaaa', 10, 'dusk-drop'); await lap('phone-aaaa', 9, 'dusk-drop'); await lap('phone-aaaa', 3, 'switchback');           // back on day 1 and day 7
+  await lap('phone-bbbb', 10, 'switchback', { done: false, medal: '', falls: 1 });                                                    // never back: stopped at Switchback
+  await lap('phone-cccc', 5, 'daily-2026-12-26', { first: { starts: 4, days: 2, back: 1, touch: 20, done: 70, medal: 90, medal_lap: 2 } }); // back next day by its own note
+  await lap('phone-dddd', 0, 'daily-2026-12-27', { fps: 25, phone: 'Moto G04, Android 14', first: { starts: 2, days: 1, touch: 200 } });    // today: too soon to say
+  await lap('phone-eeee', 2, 'dusk-drop', { app: '0.12.4 build 50' }); await lap('phone-ffff', 2, 'dusk-drop', { app: '0.12.3' });
+  await lap('phone-aaaa', 2, 'speed-test');
+
+  await db.exec('set role anon');
+  await assert.rejects(() => q('select public.admin_trax()'), /permission denied/);
+  await db.exec('reset role'); await db.exec('set role authenticated');
+  await assert.rejects(() => q('select public.admin_trax()'), /not_admin/);
+  await q("select set_config('request.jwt.claims',$1,false)", [JSON.stringify({ email: 'Editor@example.test' })]);
+  await assert.rejects(() => q("select public.admin_trax('web')"), /bad_copy/);
+  const d = (await q('select public.admin_trax() as v'))[0].v;
+  assert.deepStrictEqual(d.copies, { play: { phones: 4, laps: 6 }, iphone: { phones: 1, laps: 1 }, test: { phones: 1, laps: 1 } });
+  assert.deepStrictEqual([d.phones, d.laps, d.phones_today], [4, 6, 1], 'the speed test is no lap');
+  assert.deepStrictEqual(d.d1, { n: 3, k: 2 });
+  assert.deepStrictEqual(d.d7, { n: 2, k: 1 });
+  assert.deepStrictEqual([d.opens.n, Number(d.opens.per_day)], [2, 2]);
+  assert.deepStrictEqual([d.first.n, d.first.touch, d.first.touch_60, d.first.done, d.first.second, d.first.back], [2, 2, 1, 1, 0, 1]);
+  assert.strictEqual(d.daily.length, 11, 'every day from the first, quiet ones too');
+  const tr = Object.fromEntries(d.tracks.map(x => [x.track, x]));
+  assert.deepStrictEqual([tr.daily.goes, tr.daily.phones], [2, 2], 'daily races count together');
+  assert.deepStrictEqual([tr.switchback.goes, tr.switchback.finished, tr.switchback.medals, tr.switchback.fell, tr.switchback.stopped], [2, 1, 1, 1, 1]);
+  assert.deepStrictEqual([d.fps.slow30, d.models[0].model], [1, 'Moto G04, Android 14']);
+  assert.ok(!/phone-[a-f]{4}|1 2 3/.test(JSON.stringify(d)), 'no install number and no thumb line');
+  assert.strictEqual((await q("select public.admin_trax('test') as v"))[0].v.phones, 1);
+  await q('reset role'); await q('delete from trax.laps'); await db.exec('set role authenticated');
+  const none = (await q('select public.admin_trax() as v'))[0].v;
+  assert.deepStrictEqual([none.phones, none.laps, none.tracks.length], [0, 0, 0], 'an empty table answers too');
+});

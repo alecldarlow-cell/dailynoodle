@@ -76,13 +76,21 @@ const lab=()=>({types:[
  labRow('tilt',{players:20,starters:19,finishers:16,starts:87,abandons:13,pct_abandoned:15,median_solve_secs:42,yes:11,no:3,pct_yes:79,app:{yes:8,no:2},web:{yes:3,no:1},pct_finished:85,trial_days:12,returners:11,regulars:6,pct_returned:58}),
  labRow('cryptic',{players:18,starters:17,finishers:14,starts:40,abandons:6,pct_abandoned:15,median_solve_secs:40,yes:7,no:1,pct_yes:88,app:{yes:5,no:1},web:{yes:2,no:0},pct_finished:85,trial_days:6,returners:8,regulars:3,pct_returned:47}),
  labRow('redact',{})]});
+const trax=(o)=>Object.assign({copy:'play',today:TODAY,copies:{play:{phones:12,laps:240},iphone:{phones:0,laps:0},test:{phones:3,laps:435}},phones:12,laps:240,first_day:'2026-11-10',last_at:TODAY+'T12:00:00Z',phones_7:9,phones_today:4,
+ daily:Array.from({length:18},(_,i)=>({day:addDay('2026-11-10',i),phones:i===5?0:1+i%6,laps:i===5?0:12,new:i<12?1:0})),
+ d1:{n:12,k:2},d7:{n:8,k:3},stick:{days:17,avg_daily:3.1,phones_30:12},opens:{n:11,per_day:2.4},drive:{n:40,mins:9.5,laps:14},
+ first:{n:11,touch:11,touch_60:10,done:10,medal:9,second:8,back:4,touch_s:21,done_s:75,medal_s:160,second_s:200,medal_lap:2},
+ fps:{n:240,phones:12,avg:57,slow30:20,slow20:4,smooth:200},
+ tracks:[{track:'switchback',phones:9,goes:60,finished:40,medals:15,gold:3,phones_medal:6,fell:4,med_secs:31.2,stopped:2},{track:'dusk-drop',phones:12,goes:50,finished:45,medals:40,gold:9,phones_medal:12,fell:1,med_secs:24.1,stopped:0},
+  {track:'daily',phones:3,goes:9,finished:9,medals:9,gold:2,phones_medal:3,fell:0,med_secs:28,stopped:0}],
+ models:[{model:'Moto G04, Android 14',phones:1,laps:20,fps:27,slow30:20,slow20:4},{model:'Pixel 9a, Android 17',phones:2,laps:60,fps:60,slow30:0,slow20:0}]},o);
 const runs={workflow_runs:[{id:102,status:'completed',conclusion:'success',updated_at:TODAY+'T06:12:00Z'},{id:100,status:'completed',conclusion:'success',updated_at:Y+'T18:05:00Z'}]};
 const tests={workflow_runs:[{id:900,status:'completed',conclusion:'success',created_at:TODAY+'T03:17:00Z'}]};
 /** Sign in as an admin with these answers; `over` replaces any function's answer ({data} or {error}). */
 async function auth(phone,over={},mode='admin'){
  if(!over.keepTargets)await phone.ctx.route('**/admin-targets.json',r=>r.fulfill({json:targets()}));
  over={...over};delete over.keepTargets;
- const answers={admin_players:{data:players()},admin_scorecard:{data:scorecard()},admin_ops:{data:ops()},admin_lab:{data:lab()},
+ const answers={admin_players:{data:players()},admin_scorecard:{data:scorecard()},admin_ops:{data:ops()},admin_lab:{data:lab()},admin_trax:{data:trax()},
   admin_board:{data:{leagues:[]}},admin_archive_stats:{data:{weeks:[]}},admin_dashboard:{data:{range:{from:'2026-10-28',to:Y},generated_at:TODAY+'T12:00:00Z',kpis:{},items:[]}},
   admin_sources:{data:{first:[],visits:[],tags:[]}},admin_links:{data:[]},admin_refresh:{data:TODAY+'T17:00:00Z'},...over};
  await phone.ctx.addInitScript(([answers,mode])=>{
@@ -114,4 +122,4 @@ async function publishing(phone,{stockOver}={}){
  await phone.ctx.route('**/feed-lite.json*',r=>r.fulfill({json:{items:[{path:'reports/2026-11-23-logic-doku-0133.html',band:'hard'}]}}));
  return state;
 }
-module.exports={auth,publishing,TODAY,Y,stock,scorecard,players,ops,lab,labRow,targets};
+module.exports={auth,trax,publishing,TODAY,Y,stock,scorecard,players,ops,lab,labRow,targets};
