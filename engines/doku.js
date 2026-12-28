@@ -591,6 +591,9 @@ $("#toggleHints").onclick=()=>{
 function startTimer(){if(started||solved)return;started=true;tHandle=setInterval(()=>{seconds++;renderTime();},1000);}
 function stopTimer(){if(tHandle)clearInterval(tHandle);tHandle=null;}
 function renderTime(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("#timer").textContent=`${m}:${s}`;}
+/* The clock starts on Play, when the board is first shown (28 Dec 2026, Alec: waiting for the first letter
+   let players solve it untimed). The first letter or delete still starts it if the start card fails to load. */
+window.addEventListener("dn:play",startTimer);
 
 /* ---- dn-doku-full-note (19 Oct 2026): a full grid that isn't today's answer says so,
    instead of sitting silent. With Hints on it also says how many squares are off. ---- */
