@@ -297,7 +297,7 @@ var dnHouseLine = (function () {
      worked out as before, leads How to play (Alec, 8 Nov 2026) */
   var LINE = dnHouseLine(TYPE, P);
   var RULE = {
-    mini: (cap(W[nClues] || nClues)) + ' clues, across and down. The clock starts with your first letter.',
+    mini: (cap(W[nClues] || nClues)) + ' clues, across and down. The clock starts when you tap Play.',
     doku: 'Place the ' + (W[tiles] || tiles) + ' letter tiles so every word across and down is real.',
     sweep: 'Clear the board without hitting one of the ' + (W[mines] || mines) + ' mines. Start on the highlighted square.',
     path: 'Join 1 to 36 in one unbroken path, through every given number.',   // "path", not "thread" (AF-026)
@@ -371,7 +371,7 @@ var dnHouseLine = (function () {
   root.classList.add('dn-starting');
   $('dnPlay').addEventListener('click', function () {
     root.classList.remove('dn-starting'); card.hidden = true;
-    window.dispatchEvent(new Event('dn:play'));   // Doku, Path, Link and others start their clocks when the board is shown
+    window.dispatchEvent(new Event('dn:play'));   // Mini, Doku, Path, Link and others start their clocks when the board is shown
     // Doku: keep the bank at its starting height, so the grid doesn't jump as it empties
     var bank = TYPE === 'doku' && $('bank'); if (bank) requestAnimationFrame(function () { bank.style.minHeight = bank.offsetHeight + 'px'; });
     try { window.scrollTo(0, 0); } catch (e) {}

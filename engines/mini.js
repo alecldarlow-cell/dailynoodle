@@ -504,6 +504,9 @@ $("#revealAll").onclick=()=>{used.all=true;revealCells(allCells());};
 function startTimer(){if(started||solved)return;started=true;tHandle=setInterval(()=>{seconds++;renderTime();},1000);}
 function stopTimer(){if(tHandle)clearInterval(tHandle);tHandle=null;}
 function renderTime(){const m=String(Math.floor(seconds/60)).padStart(2,"0"),s=String(seconds%60).padStart(2,"0");$("#timer").textContent=`${m}:${s}`;}
+/* The clock starts on Play, when the clues are first shown (28 Dec 2026, Alec: waiting for the first letter let
+   players read every clue untimed). A letter, delete or reveal still starts it if the start card fails to load. */
+window.addEventListener("dn:play",startTimer);
 
 /* ---- win + streak ---- */
 async function checkWin(){
