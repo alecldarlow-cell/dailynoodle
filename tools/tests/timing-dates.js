@@ -7,7 +7,7 @@ const assert = require('assert/strict');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const { REPO, launch, open, tap, wait } = require('./harness');
 const play = require('./play');
-const F = { path: '2026-10-19-logic-path-0093.html', link: '2026-10-19-word-link-0072.html', sweep: '2026-10-19-logic-sweep.html' };
+const F = { doku: '2026-10-18-logic-doku-0097.html', path: '2026-10-19-logic-path-0093.html', link: '2026-10-19-word-link-0072.html', sweep: '2026-10-19-logic-sweep.html' };
 let passed = 0;
 function check(value, message) { assert.ok(value, message); passed++; console.log('PASS ' + message); }
 const seconds = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
@@ -49,10 +49,10 @@ async function timer(browser, type) {
     check(await clock(p) >= 5 && await clock(p) <= 6, type + ': clock starts on Play');
     await p.evaluate(() => window.digi.flush());
     check(!ev.some(e => e.ev === 'puzzle_start'), type + ': Play still does not count as a tracker start');
-    const cell = type === 'path' ? p.locator('#grid .cell').first() : p.locator('#board .tile').first();
+    const cell = type === 'doku' ? p.locator('#grid .cell:not(.block):not(.locked)').first() : type === 'path' ? p.locator('#grid .cell').first() : p.locator('#board .tile').first();
     await tap(p, cell); await wait(p, 2000);
     check(await clock(p) >= 7 && await clock(p) <= 8, type + ': first board tap does not restart or duplicate the clock');
-    if (type === 'path') await play.path(p); else await play.link(p, { wrong: 4 });
+    if (type === 'doku') await play.grid(p); else if (type === 'path') await play.path(p); else await play.link(p, { wrong: 4 });
     const atEnd = await clock(p);
     check(atEnd > 7 && atEnd < 60, type + ': completed time excludes the minute on the start card');
     await wait(p, 5000);
@@ -80,7 +80,7 @@ async function midnight(browser) {
 (async () => {
   savedDates();
   const browser = await launch();
-  try { await timer(browser, 'path'); await timer(browser, 'link'); await midnight(browser); }
+  try { await timer(browser, 'doku'); await timer(browser, 'path'); await timer(browser, 'link'); await midnight(browser); }
   finally { await browser.close(); }
   console.log('\ntiming-dates: ' + passed + ' passed');
 })().catch(e => { console.error(e); process.exitCode = 1; });
