@@ -83,6 +83,95 @@
           "path": "reports/2026-11-15-word-tangle-0040.html"
         }
       ]
+    },
+    {
+      "month": "2026-12",
+      "types": {
+        "mini": {
+          "plays": 526,
+          "players": 42,
+          "median_secs": 64,
+          "gold_pct": 21.1
+        },
+        "doku": {
+          "plays": 445,
+          "players": 35,
+          "median_secs": 72,
+          "gold_pct": 9.2
+        },
+        "sweep": {
+          "plays": 300,
+          "players": 31,
+          "median_secs": 46,
+          "gold_pct": 18
+        },
+        "path": {
+          "plays": 487,
+          "players": 40,
+          "median_secs": 31,
+          "gold_pct": 22
+        },
+        "link": {
+          "plays": 318,
+          "players": 35,
+          "median_secs": 83,
+          "gold_pct": 22
+        },
+        "tangle": {
+          "plays": 550,
+          "players": 44,
+          "median_score": 27,
+          "gold_pct": 20.5
+        },
+        "borders": {
+          "plays": 409,
+          "players": 38,
+          "median_score": 5
+        },
+        "reckon": {
+          "plays": 398,
+          "players": 38,
+          "median_score": 620,
+          "gold_pct": 7.8
+        },
+        "tally": {
+          "plays": 365,
+          "players": 31,
+          "median_secs": 112,
+          "gold_pct": 13.4
+        },
+        "tumbler": {
+          "plays": 227,
+          "players": 28,
+          "median_secs": 48
+        }
+      },
+      "facts": [
+        {
+          "label": "Quickest Mini of the month",
+          "value": "0:41",
+          "line": "The median for Mini 152 on 10 December, among Minis with enough solves to count, against 1:04 for the month.",
+          "plays": 20,
+          "players": 20,
+          "path": "reports/2026-12-10-crossword-mini-0152.html"
+        },
+        {
+          "label": "Quickest Path of the month",
+          "value": "0:25",
+          "line": "The median for Path 143 on 8 December, among Paths with enough solves to count, against 0:31 for the month.",
+          "plays": 20,
+          "players": 20,
+          "path": "reports/2026-12-08-logic-path-0143.html"
+        },
+        {
+          "label": "Highest-scoring Tangle of the month",
+          "value": "30 points",
+          "line": "The median score for Tangle 60 on 5 December, among Tangles with enough rounds to count, against 27 for the month.",
+          "plays": 20,
+          "players": 20,
+          "path": "reports/2026-12-05-word-tangle-0060.html"
+        }
+      ]
     }
   ]
 }
